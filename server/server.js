@@ -1,0 +1,436 @@
+'use strict';
+/* =========================================================================
+   Quizzy Live — HTTP (statik + API) va WebSocket serveri.
+   Ishga tushirish:  npm install  &&  npm start
+   ========================================================================= */
+
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { WebSocketServer } = require('ws');
+
+const config = require('./config');
+const auth = require('./auth');
+const ai = require('./ai');
+const R = require('./rooms');
+
+/* ------------------------------------------------------------ statik fayl */
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.map': 'application/json'
+};
+
+const BLOCKED = [/^server([\\/]|$)/i, /^\.env/i, /\.zip$/i, /^node_modules([\\/]|$)/i, /^\./];
+
+function serveStatic(req, res, urlPath) {
+  let rel = decodeURIComponent(urlPath.split('?')[0]).replace(/^\/+/, '');
+  if (!rel) rel = 'index.html';
+  const full = path.resolve(config.root, rel);
+  if (!full.startsWith(config.root)) return send(res, 403, 'text/plain', 'Forbidden');
+  const relNorm = path.relative(config.root, full);
+  if (BLOCKED.some((re) => re.test(relNorm))) return send(res, 404, 'text/plain', 'Not found');
+
+  fs.stat(full, (err, st) => {
+    if (err || !st.isFile()) {
+      if (path.extname(full)) return send(res, 404, 'text/plain', 'Not found');
+      return serveStatic(req, res, '/index.html');
+    }
+    const type = MIME[path.extname(full).toLowerCase()] || 'application/octet-stream';
+    res.writeHead(200, {
+      'Content-Type': type,
+      'Content-Length': st.size,
+      'Cache-Control': rel === 'index.html' ? 'no-cache' : 'public, max-age=300'
+    });
+    fs.createReadStream(full).pipe(res);
+  });
+}
+
+function send(res, code, type, body) {
+  res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store' });
+  res.end(body);
+}
+function json(res, code, obj) {
+  send(res, code, 'application/json; charset=utf-8', JSON.stringify(obj));
+}
+
+function readBody(req, limit) {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks = [];
+    req.on('data', (c) => {
+      size += c.length;
+      if (size > limit) {
+        reject(new Error('too_large'));
+        req.destroy();
+        return;
+      }
+      chunks.push(c);
+    });
+    req.on('end', () => {
+      try {
+        const s = Buffer.concat(chunks).toString('utf8');
+        resolve(s ? JSON.parse(s) : {});
+      } catch (e) {
+        reject(new Error('bad_json'));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+/* --------------------------------------------------------------------- API */
+async function api(req, res, url) {
+  if (req.method === 'OPTIONS') return send(res, 204, 'text/plain', '');
+
+  if (url === '/api/config' && req.method === 'GET') {
+    return json(res, 200, {
+      ok: true,
+      googleClientId: config.google.clientId,
+      allowDevLogin: config.allowDevLogin,
+      ai: ai.providerInfo(),
+      maxPlayers: R.MAX_PLAYERS
+    });
+  }
+
+  if (url === '/api/auth/google' && req.method === 'POST') {
+    let body;
+    try {
+      body = await readBody(req, 200e3);
+    } catch (e) {
+      return json(res, 400, { ok: false, error: 'bad_request' });
+    }
+    try {
+      const profile = await auth.verifyGoogleIdToken(body.idToken);
+      if (!auth.isAllowed(profile.email)) return json(res, 403, { ok: false, error: 'not_allowed' });
+      const s = auth.createSession(profile);
+      return json(res, 200, {
+        ok: true,
+        session: { token: s.token, name: s.name, email: s.email, picture: s.picture }
+      });
+    } catch (e) {
+      const msg = String(e.message || 'auth_failed');
+      const code = msg === 'google_not_configured' ? 503 : 401;
+      return json(res, code, { ok: false, error: msg });
+    }
+  }
+
+  if (url === '/api/auth/dev' && req.method === 'POST') {
+    if (!config.allowDevLogin) return json(res, 403, { ok: false, error: 'dev_login_disabled' });
+    let body;
+    try {
+      body = await readBody(req, 20e3);
+    } catch (e) {
+      return json(res, 400, { ok: false, error: 'bad_request' });
+    }
+    const name = String(body.name || '').trim().slice(0, 40) || 'Test Host';
+    const email = String(body.email || '').trim().toLowerCase().slice(0, 80) || 'dev@localhost';
+    const s = auth.createSession({ sub: 'dev:' + email, name: name, email: email, picture: '' });
+    return json(res, 200, { ok: true, dev: true, session: { token: s.token, name: s.name, email: s.email, picture: '' } });
+  }
+
+  if (url === '/api/auth/logout' && req.method === 'POST') {
+    let body = {};
+    try {
+      body = await readBody(req, 20e3);
+    } catch (e) {}
+    auth.dropSession(body.token);
+    return json(res, 200, { ok: true });
+  }
+
+  if (url === '/api/ai/generate' && req.method === 'POST') {
+    let body;
+    try {
+      body = await readBody(req, 25e6);
+    } catch (e) {
+      return json(res, 413, { ok: false, error: e.message === 'too_large' ? 'file_too_large' : 'bad_request' });
+    }
+    const session = auth.getSession(body.token);
+    if (!session) return json(res, 401, { ok: false, error: 'no_session' });
+    if (!config.ai.enabled) return json(res, 503, { ok: false, error: 'ai_not_configured' });
+
+    const mode = ['topic', 'text', 'pdf'].indexOf(body.mode) >= 0 ? body.mode : 'topic';
+    const opts = {
+      mode: mode,
+      topic: String(body.topic || '').slice(0, 300),
+      text: String(body.text || '').slice(0, 120000),
+      pdf: typeof body.pdf === 'string' ? body.pdf : '',
+      count: Math.max(1, Math.min(20, parseInt(body.count, 10) || 6)),
+      lang: ['uz', 'ru', 'en'].indexOf(body.lang) >= 0 ? body.lang : 'uz',
+      types: Array.isArray(body.types) ? body.types : null,
+      time: Math.max(5, Math.min(120, parseInt(body.time, 10) || 20))
+    };
+    if (mode === 'topic' && !opts.topic) return json(res, 400, { ok: false, error: 'no_topic' });
+    if (mode === 'text' && opts.text.replace(/\s+/g, ' ').trim().length < 120)
+      return json(res, 400, { ok: false, error: 'text_too_short' });
+    if (mode === 'pdf' && !opts.pdf && opts.text.length < 120)
+      return json(res, 400, { ok: false, error: 'no_pdf' });
+    if (mode === 'pdf' && opts.pdf && !config.ai.supportsPdfNative && opts.text.length < 120)
+      return json(res, 400, { ok: false, error: 'pdf_unsupported_provider' });
+    if (mode === 'pdf' && !config.ai.supportsPdfNative) opts.pdf = '';
+
+    try {
+      const out = await ai.generate(opts);
+      if (!out.questions.length && !out.final) return json(res, 502, { ok: false, error: 'empty_result' });
+      return json(res, 200, { ok: true, title: out.title, questions: out.questions, final: out.final });
+    } catch (e) {
+      console.error('[ai]', e.message);
+      return json(res, 502, { ok: false, error: 'ai_failed', detail: String(e.message).slice(0, 200) });
+    }
+  }
+
+  return json(res, 404, { ok: false, error: 'not_found' });
+}
+
+/* ------------------------------------------------------------------ server */
+const server = http.createServer((req, res) => {
+  const url = req.url || '/';
+  if (url.startsWith('/api/')) {
+    api(req, res, url.split('?')[0]).catch((e) => {
+      console.error('[api]', e);
+      json(res, 500, { ok: false, error: 'server_error' });
+    });
+    return;
+  }
+  if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'text/plain', 'Method not allowed');
+  serveStatic(req, res, url);
+});
+
+/* -------------------------------------------------------------- WebSocket */
+const wss = new WebSocketServer({ server: server, path: '/ws', maxPayload: 1e6 });
+
+wss.on('connection', (sock) => {
+  const ctx = { role: null, session: null, room: null, player: null };
+  sock.isAlive = true;
+  sock.on('pong', () => (sock.isAlive = true));
+
+  sock.on('message', (raw) => {
+    let m;
+    try {
+      m = JSON.parse(String(raw));
+    } catch (e) {
+      return;
+    }
+    handle(ctx, sock, m);
+  });
+
+  sock.on('close', () => {
+    if (ctx.role === 'host' && ctx.room) {
+      ctx.room.hostSockets.delete(sock);
+    }
+    if (ctx.role === 'player' && ctx.room && ctx.player) {
+      ctx.player.connected = false;
+      ctx.player.sock = null;
+      if (ctx.room.phase === 'lobby') {
+        ctx.room.players.delete(ctx.player.pid);
+        R.pushLobby(ctx.room);
+      } else {
+        R.pushLobby(ctx.room);
+      }
+    }
+  });
+});
+
+const heartbeat = setInterval(() => {
+  wss.clients.forEach((s) => {
+    if (s.isAlive === false) return s.terminate();
+    s.isAlive = false;
+    try {
+      s.ping();
+    } catch (e) {}
+  });
+}, 30e3);
+heartbeat.unref();
+
+function err(sock, code) {
+  R.send(sock, { t: 'err', code: code });
+}
+
+function handle(ctx, sock, m) {
+  switch (m.t) {
+    case 'ping':
+      return R.send(sock, { t: 'pong', serverNow: Date.now() });
+
+    /* ----------------------------------------------------------- HOST */
+    case 'host_hello': {
+      const s = auth.getSession(m.token);
+      if (!s) return err(sock, 'no_session');
+      ctx.role = 'host';
+      ctx.session = s;
+      R.send(sock, { t: 'host_ok', name: s.name, email: s.email, picture: s.picture });
+      // agar ochiq xonasi bo'lsa — qaytadan ulanamiz
+      let mine = null;
+      R.rooms.forEach((r) => {
+        if (r.hostSub === s.sub) mine = r;
+      });
+      if (mine) {
+        ctx.room = mine;
+        mine.hostSockets.add(sock);
+        R.send(sock, { t: 'room_created', code: mine.code, resumed: true, phase: mine.phase });
+        R.send(sock, R.lobbyMsg(mine));
+      }
+      return;
+    }
+
+    case 'host_create': {
+      const s = auth.getSession(m.token);
+      if (!s) return err(sock, 'no_session');
+      ctx.role = 'host';
+      ctx.session = s;
+      // eski xonani yopamiz
+      R.rooms.forEach((r) => {
+        if (r.hostSub === s.sub) R.closeRoom(r, 'replaced');
+      });
+      const room = R.createRoom(s, m.quiz);
+      if (!room) return err(sock, 'empty_quiz');
+      ctx.room = room;
+      room.hostSockets.add(sock);
+      R.send(sock, { t: 'room_created', code: room.code });
+      R.send(sock, R.lobbyMsg(room));
+      return;
+    }
+
+    case 'host_attach': {
+      const s = auth.getSession(m.token);
+      if (!s) return err(sock, 'no_session');
+      const room = R.getRoom(m.code);
+      if (!room || room.hostSub !== s.sub) return err(sock, 'no_room');
+      ctx.role = 'host';
+      ctx.session = s;
+      ctx.room = room;
+      room.hostSockets.add(sock);
+      R.send(sock, { t: 'room_created', code: room.code, resumed: true, phase: room.phase });
+      R.send(sock, R.lobbyMsg(room));
+      return;
+    }
+
+    case 'host_start':
+      if (ctx.role !== 'host' || !ctx.room) return err(sock, 'no_room');
+      if (!R.activeCount(ctx.room)) return err(sock, 'no_players');
+      return R.startGame(ctx.room);
+
+    case 'host_skip':
+      if (ctx.role !== 'host' || !ctx.room) return;
+      return R.hostSkip(ctx.room);
+
+    case 'host_next':
+      if (ctx.role !== 'host' || !ctx.room) return;
+      return R.hostNext(ctx.room);
+
+    case 'host_reset':
+      if (ctx.role !== 'host' || !ctx.room) return;
+      ctx.room.phase = 'lobby';
+      ctx.room.index = -1;
+      ctx.room.players.forEach((p) => {
+        p.score = 0;
+        p.streak = 0;
+        p.ans = null;
+        p.last = null;
+      });
+      return R.pushLobby(ctx.room);
+
+    case 'host_close':
+      if (ctx.role !== 'host' || !ctx.room) return;
+      R.closeRoom(ctx.room, 'host');
+      ctx.room = null;
+      return;
+
+    /* --------------------------------------------------------- PLAYER */
+    case 'join': {
+      const room = R.getRoom(m.code);
+      if (!room) return err(sock, 'bad_code');
+      if (room.phase !== 'lobby') return err(sock, 'in_progress');
+      const p = R.addPlayer(room, sock);
+      if (!p) return err(sock, 'room_full');
+      ctx.role = 'player';
+      ctx.room = room;
+      ctx.player = p;
+      R.send(sock, { t: 'joined', pid: p.pid, nick: p.nick, avatar: p.avatar, code: room.code, title: room.title });
+      R.pushLobby(room);
+      return;
+    }
+
+    case 'rejoin': {
+      const room = R.getRoom(m.code);
+      if (!room) return err(sock, 'bad_code');
+      const p = room.players.get(String(m.pid || ''));
+      if (!p) return err(sock, 'no_player');
+      p.connected = true;
+      p.sock = sock;
+      ctx.role = 'player';
+      ctx.room = room;
+      ctx.player = p;
+      R.send(sock, {
+        t: 'joined',
+        pid: p.pid,
+        nick: p.nick,
+        avatar: p.avatar,
+        code: room.code,
+        title: room.title,
+        score: p.score,
+        resumed: true,
+        phase: room.phase
+      });
+      R.pushLobby(room);
+      if (room.phase === 'question') {
+        const q = room.questions[room.index];
+        R.send(sock, {
+          t: 'question',
+          index: room.index,
+          total: room.questions.length,
+          serverNow: Date.now(),
+          endsAt: room.qEnd,
+          isLast: room.index === room.questions.length - 1,
+          isFinal: q.type === 'match',
+          q: require('../js/qtypes').publicView(q)
+        });
+      }
+      return;
+    }
+
+    case 'profile': {
+      if (ctx.role !== 'player' || !ctx.player) return;
+      const nick = String(m.nick || '').trim().slice(0, 16);
+      if (nick) ctx.player.nick = nick;
+      if (typeof m.avatar === 'string' && m.avatar.length < 24) ctx.player.avatar = m.avatar;
+      R.send(sock, { t: 'profile_ok', nick: ctx.player.nick, avatar: ctx.player.avatar });
+      R.pushLobby(ctx.room);
+      return;
+    }
+
+    case 'answer':
+      if (ctx.role !== 'player' || !ctx.room || !ctx.player) return;
+      return R.submitAnswer(ctx.room, ctx.player, m.a || {});
+
+    case 'leave':
+      if (ctx.role === 'player' && ctx.room && ctx.player) {
+        ctx.room.players.delete(ctx.player.pid);
+        R.pushLobby(ctx.room);
+        ctx.room = null;
+        ctx.player = null;
+        ctx.role = null;
+      }
+      return;
+  }
+}
+
+/* --------------------------------------------------------------- ishga tushirish */
+server.listen(config.port, () => {
+  const line = (s) => console.log('  ' + s);
+  console.log('\n  \x1b[36mQuizzy Live\x1b[0m — server ishga tushdi');
+  line('http://localhost:' + config.port);
+  line('Google OAuth : ' + (config.google.clientId ? '\x1b[32mсозланган\x1b[0m'.replace('созланган', 'sozlangan') : '\x1b[33mGOOGLE_CLIENT_ID yo\'q (.env)\x1b[0m'));
+  line('AI provayder : ' + config.ai.provider + (config.ai.enabled ? ' \x1b[32m(tayyor)\x1b[0m' : " \x1b[33m(API kalit yo'q)\x1b[0m"));
+  if (config.allowDevLogin) line("\x1b[33mALLOW_DEV_LOGIN=1 — test kirishi yoqilgan, saytni e'lon qilishdan oldin 0 qiling\x1b[0m");
+  console.log('');
+});

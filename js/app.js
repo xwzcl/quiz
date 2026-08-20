@@ -1,0 +1,580 @@
+/* =========================================================================
+   Quizzy Live — asosiy qobiq: til, mavzu, ekranlar, Google kirish, WebSocket
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const I18N = window.QUIZZY_I18N;
+  const AVATARS = window.QUIZZY_AVATARS;
+
+  /* ---------------------------------------------------------- xotira */
+  const SAFE = (function () {
+    try {
+      const s = window.localStorage;
+      s.setItem('__t', '1');
+      s.removeItem('__t');
+      return s;
+    } catch (e) {
+      return null;
+    }
+  })();
+  const mem = {};
+  const store = {
+    get(k) {
+      try {
+        return SAFE ? SAFE.getItem(k) : mem[k];
+      } catch (e) {
+        return mem[k];
+      }
+    },
+    set(k, v) {
+      mem[k] = v;
+      try {
+        if (SAFE) SAFE.setItem(k, v);
+      } catch (e) {}
+    },
+    del(k) {
+      delete mem[k];
+      try {
+        if (SAFE) SAFE.removeItem(k);
+      } catch (e) {}
+    }
+  };
+
+  /* ------------------------------------------------------------- i18n */
+  let lang = store.get('quizzy_lang') || 'uz';
+  if (!I18N[lang]) lang = 'uz';
+  const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.uz[k] || k;
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    $$('[data-i18n]').forEach((el) => (el.textContent = t(el.dataset.i18n)));
+    $$('[data-i18n-html]').forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
+    $$('[data-i18n-ph]').forEach((el) => (el.placeholder = t(el.dataset.i18nPh)));
+    $$('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+    $$('#langSwitch button').forEach((b) => b.classList.toggle('is-on', b.dataset.lang === lang));
+    if (QZ.editor) QZ.editor.render();
+    if (QZ.play) QZ.play.relang();
+  }
+
+  /* ------------------------------------------------------------ mavzu */
+  const savedTheme = store.get('quizzy_theme');
+  if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+  else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)
+    document.documentElement.dataset.theme = 'dark';
+
+  /* ---------------------------------------------------------- ekranlar */
+  function show(id) {
+    $$('.screen').forEach((s) => s.classList.toggle('is-active', s.id === 'screen-' + id));
+    document.body.classList.toggle('in-game', id === 'host' || id === 'play');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    state.screen = id;
+  }
+
+  function goHome() {
+    if (QZ.play) QZ.play.stopConfetti();
+    if (state.role === 'player' && sock && sock.readyState === 1) send({ t: 'leave' });
+    state.role = null;
+    state.you = null;
+    state.lastReveal = null;
+    state.lastFinal = null;
+    store.del('quizzy_player');
+    show('home');
+  }
+
+  /* -------------------------------------------------------------- holat */
+  const state = {
+    screen: 'home',
+    role: null,
+    session: null,
+    config: { googleClientId: '', allowDevLogin: false, ai: { enabled: false, provider: '' } },
+    code: null,
+    quiz: { title: '', time: 20, questions: [] },
+    you: null,
+    lastLobby: null,
+    lastQuestion: null,
+    lastReveal: null,
+    lastFinal: null,
+    clockOffset: 0,
+    answered: false
+  };
+
+  /* --------------------------------------------------------- toast */
+  let toastTimer = null;
+  function toast(msg, kind) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.className = 'toast is-on' + (kind ? ' is-' + kind : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => (el.className = 'toast'), 3200);
+  }
+
+  /* --------------------------------------------------------- WebSocket */
+  const WS_URL = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws';
+  let sock = null;
+  let queue = [];
+  let reconnectTimer = null;
+
+  function setConn(ok) {
+    const d = $('#connDot');
+    d.classList.toggle('is-on', !!ok);
+    d.title = ok ? 'online' : t('offline');
+  }
+
+  function connect() {
+    if (sock && (sock.readyState === 0 || sock.readyState === 1)) return sock;
+    sock = new WebSocket(WS_URL);
+    sock.addEventListener('open', () => {
+      setConn(true);
+      queue.forEach((m) => sock.send(JSON.stringify(m)));
+      queue = [];
+      send({ t: 'ping' });
+      if (state.session) send({ t: 'host_hello', token: state.session.token });
+      resumePlayer();
+    });
+    sock.addEventListener('message', (ev) => {
+      let m;
+      try {
+        m = JSON.parse(ev.data);
+      } catch (e) {
+        return;
+      }
+      handle(m);
+    });
+    sock.addEventListener('close', () => {
+      setConn(false);
+      if (!reconnectTimer) {
+        reconnectTimer = setTimeout(() => {
+          reconnectTimer = null;
+          connect();
+        }, 1400);
+      }
+    });
+    sock.addEventListener('error', () => setConn(false));
+    return sock;
+  }
+
+  function send(m) {
+    connect();
+    if (sock.readyState === 1) sock.send(JSON.stringify(m));
+    else queue.push(m);
+  }
+
+  function resumePlayer() {
+    if (state.role !== 'player') return;
+    try {
+      const raw = JSON.parse(store.get('quizzy_player') || 'null');
+      if (raw && raw.pid && raw.code) send({ t: 'rejoin', code: raw.code, pid: raw.pid });
+    } catch (e) {}
+  }
+
+  /* ============================================================
+     GOOGLE ORQALI KIRISH (yagona host kirish usuli)
+     ============================================================ */
+  const loginModal = $('#loginModal');
+
+  function openLogin() {
+    loginModal.hidden = false;
+    document.body.classList.add('modal-open');
+    setupGoogle();
+  }
+  function closeLogin() {
+    loginModal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+
+  let gsiLoaded = false;
+  function loadGsi() {
+    return new Promise((resolve, reject) => {
+      if (gsiLoaded) return resolve();
+      const s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client';
+      s.async = true;
+      s.defer = true;
+      s.onload = () => {
+        gsiLoaded = true;
+        resolve();
+      };
+      s.onerror = () => reject(new Error('gsi_load'));
+      document.head.appendChild(s);
+    });
+  }
+
+  let gsiReady = false;
+  async function setupGoogle() {
+    const box = $('#googleBox');
+    const warn = $('#loginWarn');
+    const clientId = state.config.googleClientId;
+
+    if (!clientId) {
+      box.innerHTML = '';
+      warn.hidden = false;
+      warn.textContent = t('googleMissing');
+      $('#devLoginWrap').hidden = !state.config.allowDevLogin;
+      return;
+    }
+    warn.hidden = true;
+    $('#devLoginWrap').hidden = !state.config.allowDevLogin;
+    if (gsiReady) return;
+
+    try {
+      await loadGsi();
+      window.google.accounts.id.initialize({
+        client_id: clientId,
+        callback: onGoogleCredential,
+        auto_select: false,
+        cancel_on_tap_outside: true,
+        ux_mode: 'popup'
+      });
+      box.innerHTML = '';
+      window.google.accounts.id.renderButton(box, {
+        theme: document.documentElement.dataset.theme === 'dark' ? 'filled_black' : 'outline',
+        size: 'large',
+        shape: 'pill',
+        width: 300,
+        text: 'continue_with',
+        locale: lang
+      });
+      gsiReady = true;
+    } catch (e) {
+      warn.hidden = false;
+      warn.textContent = t('authFailed');
+    }
+  }
+
+  async function onGoogleCredential(resp) {
+    const warn = $('#loginWarn');
+    warn.hidden = true;
+    try {
+      const r = await fetch('/api/auth/google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken: resp.credential })
+      });
+      const data = await r.json();
+      if (!data.ok) throw new Error(data.error || 'auth');
+      setSession(data.session);
+      closeLogin();
+      enterDash();
+    } catch (e) {
+      warn.hidden = false;
+      warn.textContent = String(e.message) === 'not_allowed' ? t('notAllowed') : t('authFailed');
+    }
+  }
+
+  async function devLogin() {
+    const name = ($('#devName').value || '').trim() || 'Test Host';
+    const email = ($('#devEmail').value || '').trim() || 'dev@localhost';
+    try {
+      const r = await fetch('/api/auth/dev', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name, email: email })
+      });
+      const data = await r.json();
+      if (!data.ok) throw new Error(data.error);
+      setSession(data.session);
+      closeLogin();
+      enterDash();
+    } catch (e) {
+      toast(t('authFailed'), 'bad');
+    }
+  }
+
+  function setSession(s) {
+    state.session = s;
+    store.set('quizzy_host', JSON.stringify(s));
+    paintHostChip();
+    send({ t: 'host_hello', token: s.token });
+  }
+
+  function paintHostChip() {
+    const s = state.session;
+    $('#hostBtn').hidden = !!s;
+    $('#hostChip').hidden = !s;
+    if (!s) return;
+    $('#hostChipName').textContent = s.name;
+    const av = $('#hostAvatar');
+    if (s.picture) {
+      av.style.backgroundImage = 'url(' + s.picture + ')';
+      av.textContent = '';
+    } else {
+      av.style.backgroundImage = '';
+      av.textContent = (s.name || '?').charAt(0).toUpperCase();
+    }
+  }
+
+  function signOut() {
+    if (state.session) {
+      fetch('/api/auth/logout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: state.session.token })
+      }).catch(() => {});
+    }
+    if (gsiReady && window.google) {
+      try {
+        window.google.accounts.id.disableAutoSelect();
+      } catch (e) {}
+    }
+    state.session = null;
+    state.role = null;
+    state.code = null;
+    store.del('quizzy_host');
+    paintHostChip();
+    goHome();
+  }
+
+  function enterDash() {
+    state.role = 'host';
+    if (!state.quiz.questions.length && QZ.editor) QZ.editor.seed();
+    if (QZ.editor) QZ.editor.render();
+    show('dash');
+  }
+
+  function requireHost() {
+    if (state.session) return true;
+    openLogin();
+    return false;
+  }
+
+  /* -------------------------------------------------------- xabar router */
+  function handle(m) {
+    switch (m.t) {
+      case 'pong':
+        state.clockOffset = m.serverNow - Date.now();
+        break;
+
+      case 'host_ok':
+        if (state.session) {
+          state.session.name = m.name;
+          state.session.picture = m.picture || state.session.picture;
+          store.set('quizzy_host', JSON.stringify(state.session));
+          paintHostChip();
+        }
+        break;
+
+      case 'room_created':
+        state.code = m.code;
+        state.role = 'host';
+        if (!m.resumed) show('hostlobby');
+        break;
+
+      case 'lobby':
+        state.code = m.code;
+        QZ.play.renderLobby(m);
+        if (state.role === 'player' && state.screen === 'final') {
+          QZ.play.stopConfetti();
+          if (state.you) state.you.score = 0;
+          show('plobby');
+        }
+        break;
+
+      case 'joined':
+        state.role = 'player';
+        state.you = { pid: m.pid, nick: m.nick, avatar: m.avatar, score: m.score || 0 };
+        state.code = m.code;
+        store.set('quizzy_player', JSON.stringify({ pid: m.pid, code: m.code }));
+        $('#nickInput').value = m.nick;
+        $('#nickCode').textContent = m.code;
+        QZ.play.renderAvatarGrid();
+        QZ.play.renderNickPreview();
+        QZ.play.renderYouCard();
+        $('#codeInput').value = '';
+        $('#joinErr').textContent = '';
+        if (!m.resumed) show('nick');
+        else if (m.phase === 'lobby') show('plobby');
+        break;
+
+      case 'profile_ok':
+        if (state.you) {
+          state.you.nick = m.nick;
+          state.you.avatar = m.avatar;
+        }
+        QZ.play.renderYouCard();
+        break;
+
+      case 'question':
+        QZ.play.onQuestion(m);
+        break;
+
+      case 'ans_ok':
+        QZ.play.onAnsOk(m);
+        break;
+
+      case 'answered':
+        QZ.play.onAnsweredCount(m);
+        break;
+
+      case 'reveal':
+        QZ.play.onReveal(m);
+        break;
+
+      case 'final':
+        QZ.play.onFinal(m);
+        break;
+
+      case 'closed':
+        if (state.role === 'player') {
+          $('#joinErr').textContent = t('roomClosed');
+          goHome();
+        } else {
+          state.code = null;
+          show('dash');
+        }
+        break;
+
+      case 'err':
+        onError(m);
+        break;
+    }
+  }
+
+  function onError(m) {
+    if (m.code === 'no_session') {
+      state.session = null;
+      store.del('quizzy_host');
+      paintHostChip();
+      openLogin();
+      return;
+    }
+    const map = {
+      bad_code: 'errBadCode',
+      in_progress: 'errInProgress',
+      room_full: 'errFull',
+      no_room: 'errNoRoom',
+      no_player: 'errNoRoom',
+      empty_quiz: 'needQuestions',
+      no_players: 'needPlayers'
+    };
+    const msg = t(map[m.code] || 'errConn');
+    if (m.code === 'empty_quiz') $('#dashErr').textContent = msg;
+    else if (m.code === 'no_players') $('#waitNote').textContent = msg;
+    else if (state.role === 'player' && state.screen === 'home') $('#joinErr').textContent = msg;
+    else toast(msg, 'bad');
+  }
+
+  /* ------------------------------------------------------------ hodisalar */
+  function wire() {
+    $('#langSwitch').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-lang]');
+      if (!b) return;
+      lang = b.dataset.lang;
+      store.set('quizzy_lang', lang);
+      gsiReady = false;
+      applyLang();
+    });
+
+    $('#themeToggle').addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      store.set('quizzy_theme', next);
+      gsiReady = false;
+    });
+
+    $$('[data-nav]').forEach((el) =>
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const to = el.dataset.nav;
+        if (to === 'home') goHome();
+        else show(to);
+      })
+    );
+
+    $('#hostBtn').addEventListener('click', () => {
+      if (state.session) enterDash();
+      else openLogin();
+    });
+    $('#hostChipName').addEventListener('click', () => {
+      if (!state.session) return;
+      state.role = 'host';
+      show(state.code && state.lastLobby && state.screen !== 'final' ? 'hostlobby' : 'dash');
+    });
+    $('#signOutBtn').addEventListener('click', signOut);
+    $('#loginCancel').addEventListener('click', closeLogin);
+    $('#devLoginBtn').addEventListener('click', devLogin);
+    loginModal.addEventListener('click', (e) => {
+      if (e.target === loginModal) closeLogin();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !loginModal.hidden) closeLogin();
+    });
+
+    /* join */
+    const codeInput = $('#codeInput');
+    codeInput.addEventListener('input', () => {
+      codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 6);
+      $('#joinErr').textContent = '';
+    });
+    $('#joinForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = codeInput.value.trim();
+      if (code.length !== 6) {
+        $('#joinErr').textContent = t('errCode6');
+        return;
+      }
+      state.role = 'player';
+      send({ t: 'join', code: code });
+    });
+  }
+
+  /* ---------------------------------------------------------------- boot */
+  const QZ = (window.QZ = {
+    $: $,
+    $$: $$,
+    t: t,
+    esc: esc,
+    store: store,
+    state: state,
+    send: send,
+    show: show,
+    goHome: goHome,
+    toast: toast,
+    requireHost: requireHost,
+    openLogin: openLogin,
+    avatars: AVATARS,
+    lang: () => lang,
+    now: () => Date.now() + state.clockOffset,
+    applyLang: applyLang
+  });
+
+  async function boot() {
+    wire();
+    try {
+      const raw = store.get('quizzy_host');
+      if (raw) {
+        const s = JSON.parse(raw);
+        if (s && s.token) {
+          state.session = s;
+          paintHostChip();
+        }
+      }
+    } catch (e) {}
+
+    try {
+      const r = await fetch('/api/config');
+      const cfg = await r.json();
+      if (cfg && cfg.ok) state.config = cfg;
+    } catch (e) {}
+
+    if (QZ.editor) QZ.editor.init();
+    if (QZ.play) QZ.play.init();
+    applyLang();
+    setConn(false);
+    connect();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else setTimeout(boot, 0);
+})();

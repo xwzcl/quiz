@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="uz" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Quizzy Live — Jonli Quiz Platformasi</title>
+    <meta
+      name="description"
+      content="Quizzy Live — jonli ko‘p o‘yinchili quiz platformasi. 9 xil savol turi, AI yordamida matn va PDF dan test tuzish, 1000 ballik tezlik tizimi."
+    />
+    <meta name="theme-color" content="#0d9488" />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=clash-display@500,600,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230D9488'/%3E%3Cpath d='M11 13a5 5 0 1 1 6 4.9V20' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='24' r='1.6' fill='white'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main" data-i18n="skipToMain">Asosiy qismga o‘tish</a>
+
+    <header class="site-header">
+      <a class="brand" href="#" data-nav="home" aria-label="Quizzy Live">
+        <svg class="logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="35" height="35" rx="11" stroke="currentColor" stroke-width="2.4" />
+          <path d="M14 16.2a6 6 0 1 1 7.2 5.9v2.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="21.2" cy="29.2" r="1.9" fill="currentColor" />
+        </svg>
+        <span class="brand-name">Quizzy<span class="brand-live">Live</span></span>
+      </a>
+
+      <div class="header-right">
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Til / Язык / Language">
+          <button type="button" data-lang="uz" class="is-on">UZ</button>
+          <button type="button" data-lang="ru">RU</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+
+        <button class="btn btn-quiet host-btn" id="hostBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="host-ico">
+            <path d="M12 13.5a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5Z" stroke="currentColor" stroke-width="1.7" />
+            <path d="M4.5 20c1.4-3.4 4.1-5 7.5-5s6.1 1.6 7.5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <span data-i18n="hostSignIn">Host sifatida kirish</span>
+        </button>
+
+        <span class="host-chip" id="hostChip" hidden>
+          <span class="host-av" id="hostAvatar" aria-hidden="true"></span>
+          <button type="button" id="hostChipName" class="chip-name"></button>
+          <button type="button" id="signOutBtn" class="chip-out" data-i18n="signOut">Chiqish</button>
+        </span>
+
+        <button class="icon-btn" id="themeToggle" type="button" data-i18n-aria="themeToggle" aria-label="Mavzu">
+          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+            <path
+              d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ======================= HOME ======================= -->
+      <section class="screen is-active" id="screen-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="dot"></span> <span data-i18n="heroEyebrow">Jonli quiz</span></p>
+            <h1 class="hero-title" data-i18n-html="heroTitle"></h1>
+            <p class="hero-sub" data-i18n="heroSub"></p>
+
+            <form class="join-box" id="joinForm" autocomplete="off">
+              <label class="join-label" for="codeInput" data-i18n="codeLabel">O‘yin kodini kiriting</label>
+              <div class="join-row">
+                <input class="code-input" id="codeInput" inputmode="numeric" maxlength="6" pattern="[0-9]*"
+                  placeholder="000000" data-i18n-ph="codePlaceholder" aria-describedby="joinErr" />
+                <button class="btn btn-primary" id="joinBtn" type="submit">
+                  <span data-i18n="joinBtn">Qo‘shilish</span>
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="btn-arrow">
+                    <path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+              <p class="err-line" id="joinErr" role="alert"></p>
+            </form>
+
+            <dl class="stats">
+              <div><dt>100</dt><dd data-i18n="statPlayers">o‘yinchi</dd></div>
+              <div><dt>1000</dt><dd data-i18n="statPoints">maks. ball</dd></div>
+              <div><dt>9</dt><dd data-i18n="statTypes">savol turi</dd></div>
+            </dl>
+          </div>
+          <div class="hero-visual">
+            <canvas id="heroCanvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+
+        <section class="how" id="how">
+          <h2 class="section-title" data-i18n="howTitle">Uch qadamda</h2>
+          <ol class="how-list">
+            <li><span class="how-num">01</span><h3 data-i18n="how1t"></h3><p data-i18n="how1d"></p></li>
+            <li><span class="how-num">02</span><h3 data-i18n="how2t"></h3><p data-i18n="how2d"></p></li>
+            <li><span class="how-num">03</span><h3 data-i18n="how3t"></h3><p data-i18n="how3d"></p></li>
+          </ol>
+        </section>
+      </section>
+
+      <!-- ==================== HOST DASHBOARD ==================== -->
+      <section class="screen" id="screen-dash">
+        <div class="screen-head">
+          <h2 class="screen-title" data-i18n="dashTitle">Quiz yaratish</h2>
+          <p class="screen-sub" data-i18n="dashSub"></p>
+        </div>
+
+        <div class="dash">
+          <div class="dash-top">
+            <label class="field grow">
+              <span data-i18n="quizTitleLabel">Quiz nomi</span>
+              <input id="quizTitle" type="text" data-i18n-ph="quizTitlePh" />
+            </label>
+            <div class="field">
+              <span data-i18n="timeLabel">Standart vaqt</span>
+              <div class="time-pick" id="timePick" role="group">
+                <button type="button" data-time="10">10s</button>
+                <button type="button" data-time="20" class="is-on">20s</button>
+                <button type="button" data-time="30">30s</button>
+                <button type="button" data-time="60">60s</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabs" id="dashTabs" role="tablist">
+            <button type="button" class="is-on" data-tab="manual" data-i18n="tabManual">Savollar</button>
+            <button type="button" data-tab="ai" data-i18n="tabAI">AI generatsiya</button>
+          </div>
+
+          <!-- ---- qo'lda ---- -->
+          <div class="tab-panel is-on" id="panel-manual">
+            <div id="qList" class="q-list"></div>
+            <div class="dash-actions">
+              <button class="btn btn-primary" id="addQBtn" type="button">
+                <span class="plus">+</span><span data-i18n="addQ">Savol qo‘shish</span>
+              </button>
+              <button class="btn btn-ghost" id="addFinalBtn" type="button" data-i18n="addFinal">Final savol</button>
+              <button class="btn btn-quiet" id="demoBtn" type="button" data-i18n="loadDemo">Namuna</button>
+              <button class="btn btn-quiet" id="clearBtn" type="button" data-i18n="clearAll">Tozalash</button>
+            </div>
+          </div>
+
+          <!-- ---- AI ---- -->
+          <div class="tab-panel" id="panel-ai">
+            <p class="ai-warn" id="aiNoKey" hidden data-i18n="aiNoKey"></p>
+
+            <div class="src-tabs" id="aiSourceTabs" role="tablist">
+              <button type="button" class="is-on" data-src="topic" data-i18n="aiSourceTopic">Mavzu</button>
+              <button type="button" data-src="text" data-i18n="aiSourceText">Matn</button>
+              <button type="button" data-src="pdf" data-i18n="aiSourcePdf">PDF</button>
+            </div>
+
+            <div class="ai-src" id="aiTopicWrap">
+              <label class="field grow">
+                <span data-i18n="aiTopic">Mavzu</span>
+                <input id="aiTopic" type="text" data-i18n-ph="aiTopicPh" />
+              </label>
+            </div>
+
+            <div class="ai-src" id="aiTextWrap" hidden>
+              <label class="field grow">
+                <span data-i18n="aiText">Matn</span>
+                <textarea id="aiText" rows="8" data-i18n-ph="aiTextPh"></textarea>
+              </label>
+            </div>
+
+            <div class="ai-src" id="aiPdfWrap" hidden>
+              <div class="drop" id="aiPdfDrop">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" class="drop-ico">
+                  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
+                  <path d="M14 3v5h5" />
+                  <path d="M9 14h6M9 17h4" />
+                </svg>
+                <p data-i18n="aiPdfDrop">PDF faylni shu yerga tashlang</p>
+                <button class="btn btn-quiet btn-sm" id="aiPdfPick" type="button" data-i18n="aiPdfPick">PDF tanlash</button>
+                <input type="file" id="aiPdfInput" accept="application/pdf,.pdf" hidden />
+                <p class="drop-info" id="aiPdfInfo" hidden></p>
+              </div>
+            </div>
+
+            <p class="strict-note" id="aiStrictNote" hidden data-i18n="aiStrictNote"></p>
+
+            <div class="ai-form">
+              <label class="field">
+                <span data-i18n="aiCount">Savollar soni</span>
+                <input id="aiCount" type="number" min="1" max="20" value="6" />
+              </label>
+              <label class="field">
+                <span data-i18n="aiLang">Savollar tili</span>
+                <select id="aiLang">
+                  <option value="uz">O‘zbek</option>
+                  <option value="ru">Русский</option>
+                  <option value="en">English</option>
+                </select>
+              </label>
+              <div class="field grow">
+                <span data-i18n="aiTypes">Turlar</span>
+                <div class="type-checks" id="aiTypes">
+                  <label><input type="checkbox" value="buttons" checked /><span data-i18n="t_buttons">Tugmalar</span></label>
+                  <label><input type="checkbox" value="checkboxes" checked /><span data-i18n="t_checkboxes">Katakchalar</span></label>
+                  <label><input type="checkbox" value="reorder" /><span data-i18n="t_reorder">Ketma-ketlik</span></label>
+                  <label><input type="checkbox" value="range" /><span data-i18n="t_range">Oraliq</span></label>
+                  <label><input type="checkbox" value="type" /><span data-i18n="t_type">Javobni yozish</span></label>
+                  <label><input type="checkbox" value="info" /><span data-i18n="t_info">Ma’lumot</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="ai-run">
+              <button class="btn btn-primary" id="aiBtn" type="button" data-i18n="aiGenerate">Generatsiya qilish</button>
+              <span class="ai-provider" id="aiProvider"></span>
+              <p class="ai-status" id="aiStatus" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="dash-foot">
+            <span class="pill" id="qCountPill">0</span>
+            <p class="err-line" id="dashErr" role="alert"></p>
+            <button class="btn btn-primary btn-lg" id="startGameBtn" type="button" data-i18n="startGame">O‘yinni boshlash</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HOST LOBBY ==================== -->
+      <section class="screen" id="screen-hostlobby">
+        <div class="lobby-host">
+          <p class="eyebrow"><span class="dot"></span> <span data-i18n="lobbyHostTitle">O‘yin kodi</span></p>
+          <div class="code-row">
+            <div class="code-big" id="codeBig">000000</div>
+            <button class="icon-btn" id="copyCodeBtn" type="button" data-i18n-aria="copyCode" aria-label="copy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2.5" />
+                <path d="M15 5.5H6.5A2.5 2.5 0 0 0 4 8v8.5" />
+              </svg>
+            </button>
+          </div>
+          <p class="screen-sub" data-i18n="lobbyHostSub"></p>
+          <div class="lobby-meta">
+            <span class="pill" id="lobbyTitlePill"></span>
+            <span class="pill" id="lobbyQPill"></span>
+            <span class="pill"><b id="lobbyCount">0</b> <span data-i18n="playersJoined">qo‘shildi</span></span>
+          </div>
+          <div class="player-grid" id="lobbyGrid"></div>
+          <p class="waiting-note" id="waitNote" data-i18n="waitingPlayers"></p>
+          <div class="lobby-actions">
+            <button class="btn btn-primary btn-lg" id="startNowBtn" type="button" data-i18n="startNow">Boshlash</button>
+            <button class="btn btn-quiet" id="closeRoomBtn" type="button" data-i18n="closeRoom">Xonani yopish</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HOST GAME ==================== -->
+      <section class="screen" id="screen-host">
+        <div class="game-wrap">
+          <div class="game-top">
+            <div class="game-top-left">
+              <span class="pill" id="hQCounter">1 / 5</span>
+              <span class="pill pill-code" id="hCodePill"></span>
+            </div>
+            <div class="timer">
+              <svg viewBox="0 0 44 44" class="timer-ring" aria-hidden="true">
+                <circle class="ring-bg" cx="22" cy="22" r="19" />
+                <circle class="ring-fg" cx="22" cy="22" r="19" id="hRing" />
+              </svg>
+              <span class="timer-num" id="hTimer">20</span>
+            </div>
+            <div class="game-top-right">
+              <span class="live-score" id="hLive">1000</span>
+              <span class="pill" id="hAnswered">0 / 0</span>
+            </div>
+          </div>
+          <div class="progress"><span id="hProgress"></span></div>
+
+          <article class="q-card host-card">
+            <div class="q-head">
+              <span class="qtype-chip" id="hQType"></span>
+              <span class="final-badge" id="hFinalBadge" hidden data-i18n="finalBadge">FINAL</span>
+            </div>
+            <h2 class="q-text" id="hQText"></h2>
+            <div class="q-image" id="hQImage"></div>
+            <div class="stage" id="hStage"></div>
+          </article>
+
+          <div class="reveal-box" id="hRevealBox" hidden>
+            <p class="correct-line" id="hCorrect"></p>
+            <p class="explain-line" id="hExplain" hidden></p>
+            <h3 class="mini-title" data-i18n="miniBoard">Yetakchilar</h3>
+            <ol class="mini-board" id="hMiniBoard"></ol>
+            <button class="btn btn-primary btn-lg" id="hNextBtn" type="button" data-i18n="nextQ">Keyingi savol</button>
+          </div>
+          <div class="host-foot">
+            <button class="btn btn-quiet" id="hSkipBtn" type="button" data-i18n="skipQ">Vaqtni tugatish</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PLAYER PROFILE ==================== -->
+      <section class="screen" id="screen-nick">
+        <div class="nick-wrap">
+          <p class="eyebrow"><span class="dot"></span> <span data-i18n="inRoom">Xona</span> <b id="nickCode"></b></p>
+          <h2 class="screen-title" data-i18n="nickTitle">Sizning profilingiz</h2>
+          <p class="screen-sub" data-i18n="nickSub"></p>
+          <div class="nick-card">
+            <div class="nick-preview" id="nickPreview"></div>
+            <label class="field grow">
+              <span data-i18n="nickLabel">Nik</span>
+              <input id="nickInput" type="text" maxlength="16" />
+            </label>
+            <button class="btn btn-quiet" id="shuffleBtn" type="button" data-i18n="shuffle">Tasodifiy</button>
+          </div>
+          <p class="field-label" data-i18n="avatarLabel">Avatar tanlang</p>
+          <div class="avatar-grid" id="avatarGrid"></div>
+          <button class="btn btn-primary btn-lg" id="readyBtn" type="button" data-i18n="ready">Tayyor</button>
+        </div>
+      </section>
+
+      <!-- ==================== PLAYER LOBBY ==================== -->
+      <section class="screen" id="screen-plobby">
+        <div class="lobby-player">
+          <div class="you-card" id="youCard"></div>
+          <h2 class="screen-title" data-i18n="lobbyTitle">Kutish xonasi</h2>
+          <p class="screen-sub" data-i18n="lobbyWait"></p>
+          <div class="dots-loader" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="lobby-meta">
+            <span class="pill"><span data-i18n="inRoom">Xona</span> <b id="pLobbyCode"></b></span>
+            <span class="pill"><b id="pLobbyCount">0</b> <span data-i18n="playersJoined">qo‘shildi</span></span>
+          </div>
+          <div class="player-grid" id="pLobbyGrid"></div>
+          <button class="btn btn-quiet" id="pEditBtn" type="button" data-i18n="nickTitle">Profil</button>
+        </div>
+      </section>
+
+      <!-- ==================== PLAYER GAME ==================== -->
+      <section class="screen" id="screen-play">
+        <div class="game-wrap">
+          <div class="game-top">
+            <span class="pill" id="pQCounter">1 / 5</span>
+            <div class="timer">
+              <svg viewBox="0 0 44 44" class="timer-ring" aria-hidden="true">
+                <circle class="ring-bg" cx="22" cy="22" r="19" />
+                <circle class="ring-fg" cx="22" cy="22" r="19" id="pRing" />
+              </svg>
+              <span class="timer-num" id="pTimer">20</span>
+            </div>
+            <div class="game-top-right">
+              <span class="live-score" id="pLive">1000</span>
+              <span class="pill" id="pTotal">0</span>
+            </div>
+          </div>
+          <div class="progress"><span id="pProgress"></span></div>
+
+          <div class="q-head">
+            <span class="qtype-chip" id="pQType"></span>
+            <span class="final-badge" id="pFinalBadge" hidden data-i18n="finalBadge">FINAL</span>
+          </div>
+          <h2 class="q-text play-q" id="pQText"></h2>
+          <div class="q-image" id="pQImage"></div>
+          <div class="stage" id="pStage"></div>
+
+          <button class="btn btn-primary btn-lg submit-btn" id="pSubmit" type="button" hidden data-i18n="submit">
+            Javobni yuborish
+          </button>
+
+          <div class="play-status" id="pStatus" aria-live="polite"></div>
+
+          <div class="reveal-box" id="pRevealBox" hidden>
+            <div class="reveal-head" id="pRevealHead"></div>
+            <p class="correct-line" id="pCorrect"></p>
+            <p class="explain-line" id="pExplain" hidden></p>
+            <h3 class="mini-title" data-i18n="miniBoard">Yetakchilar</h3>
+            <ol class="mini-board" id="pMiniBoard"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FINAL ==================== -->
+      <section class="screen" id="screen-final">
+        <canvas id="confetti" aria-hidden="true"></canvas>
+        <div class="final">
+          <p class="eyebrow">
+            <span class="dot"></span> <span data-i18n="finalTitle">Yakuniy natijalar</span>
+            <span class="pill" id="finalTitlePill"></span>
+          </p>
+          <h2 class="final-msg" id="finalMsg"></h2>
+          <div class="podium" id="podium"></div>
+          <div id="rankWrap" hidden>
+            <h3 class="mini-title" data-i18n="fullRanking">To‘liq reyting</h3>
+            <ol class="rank-list" id="rankList"></ol>
+          </div>
+          <div class="final-actions">
+            <button class="btn btn-primary" id="newGameBtn" type="button" hidden data-i18n="newGame">Yangi o‘yin</button>
+            <button class="btn btn-ghost" id="newQuizBtn" type="button" hidden data-i18n="newQuiz">Yangi quiz</button>
+            <button class="btn btn-ghost" data-nav="home" type="button" data-i18n="backHome">Bosh sahifa</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span data-i18n="footer">© 2026 Quizzy Live</span>
+      <span class="foot-dot">•</span>
+      <span data-i18n="footer2"></span>
+      <span class="foot-dot">•</span>
+      <span class="conn" id="connDot" title="server"></span>
+    </footer>
+
+    <!-- ==================== LOGIN (Google) ==================== -->
+    <div class="modal-back" id="loginModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+        <h2 class="modal-title" id="loginTitle" data-i18n="loginTitle">Host sifatida kirish</h2>
+        <p class="modal-sub" data-i18n="loginSub"></p>
+
+        <div class="google-box" id="googleBox"></div>
+        <p class="modal-note" data-i18n="googleOnly"></p>
+        <p class="modal-warn" id="loginWarn" hidden></p>
+
+        <div class="dev-login" id="devLoginWrap" hidden>
+          <p class="dev-title" data-i18n="devLogin">Test kirish</p>
+          <div class="dev-fields">
+            <label class="field"><span data-i18n="nameLabel">Ism</span><input id="devName" type="text" /></label>
+            <label class="field"><span data-i18n="emailLabel">Email</span><input id="devEmail" type="email" /></label>
+          </div>
+          <button class="btn btn-quiet btn-sm" id="devLoginBtn" type="button" data-i18n="continueBtn">Davom etish</button>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-quiet" id="loginCancel" type="button" data-i18n="cancel">Bekor qilish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SAVOL TURI TANLASH ==================== -->
+    <div class="modal-back" id="typeModal" hidden>
+      <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="typeTitle">
+        <h2 class="modal-title" id="typeTitle" data-i18n="pickType">Savol turini tanlang</h2>
+        <div class="type-grid" id="typeGrid"></div>
+        <div class="modal-actions">
+          <button class="btn btn-quiet" type="button" data-close data-i18n="cancel">Bekor qilish</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/qtypes.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/avatars.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/play.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.js" } }
+    </script>
+    <script type="module" src="js/hero3d.js"></script>
+  </body>
+</html>

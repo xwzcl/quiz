@@ -1,0 +1,297 @@
+'use strict';
+/* =========================================================================
+   AI orqali savol yaratish.
+   Uch manba: mavzu (topic), matn (text), PDF hujjat.
+   Matn/PDF bo'lsa — model FAQAT o'sha manbadagi ma'lumotdan foydalanadi.
+   ========================================================================= */
+
+const config = require('./config');
+const QT = require('../js/qtypes');
+
+const LANGS = {
+  uz: "o'zbek tilida (lotin yozuvida)",
+  ru: 'на русском языке',
+  en: 'in English'
+};
+
+const TYPE_HELP = `
+Savol turlari (har biri uchun maydonlar):
+- "buttons"     : 4 ta variant, bitta to'g'ri. -> options: string[4], correct: 0..3
+- "checkboxes"  : 4 ta variant, 2 yoki 3 tasi to'g'ri. -> options: string[4], correctSet: number[]
+- "reorder"     : 4 element, TO'G'RI TARTIBDA. -> items: string[4]
+- "range"       : son taxmin qilish. -> min, max, answer, tolerance (answer manbadagi aniq son bo'lsin)
+- "type"        : javobni yozish (1-3 so'z). -> answerText, accept: string[] (sinonim/imlo variantlari)
+- "info"        : savol emas, qisqa ma'lumot slaydi. -> note
+`;
+
+const SCHEMA = {
+  type: 'object',
+  properties: {
+    title: { type: 'string' },
+    questions: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          type: {
+            type: 'string',
+            enum: ['buttons', 'checkboxes', 'reorder', 'range', 'type', 'info']
+          },
+          text: { type: 'string' },
+          options: { type: 'array', items: { type: 'string' } },
+          correct: { type: 'integer' },
+          correctSet: { type: 'array', items: { type: 'integer' } },
+          items: { type: 'array', items: { type: 'string' } },
+          min: { type: 'number' },
+          max: { type: 'number' },
+          answer: { type: 'number' },
+          tolerance: { type: 'number' },
+          answerText: { type: 'string' },
+          accept: { type: 'array', items: { type: 'string' } },
+          note: { type: 'string' },
+          explain: { type: 'string' }
+        },
+        required: ['type', 'text']
+      }
+    },
+    final: {
+      type: 'object',
+      properties: {
+        text: { type: 'string' },
+        pairs: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: { left: { type: 'string' }, right: { type: 'string' } },
+            required: ['left', 'right']
+          }
+        }
+      },
+      required: ['text', 'pairs']
+    }
+  },
+  required: ['title', 'questions', 'final']
+};
+
+function buildPrompt(opts) {
+  const lang = LANGS[opts.lang] || LANGS.uz;
+  const count = opts.count;
+  const types = (opts.types && opts.types.length ? opts.types : ['buttons', 'checkboxes', 'reorder', 'type'])
+    .filter((t) => ['buttons', 'checkboxes', 'reorder', 'range', 'type', 'info'].indexOf(t) >= 0);
+
+  const grounding =
+    opts.mode === 'topic'
+      ? `Mavzu: "${opts.topic}". Shu mavzu bo'yicha aniq, tekshirilgan faktlarga asoslangan savollar tuz.`
+      : `QAT'IY QOIDA: savollarni FAQAT quyida berilgan manba matnidan tuz.
+Manbada YO'Q bo'lgan hech qanday fakt, son, ism yoki sanani ishlatma va o'zingdan to'qima.
+Har bir savolning javobi manba matnida so'zma-so'z yoki bevosita mavjud bo'lishi shart.
+Agar manba qisqa bo'lsa — so'ralganidan kam savol tuz, lekin hech narsani o'ylab topma.`;
+
+  return `Sen tajribali o'qituvchi va quiz muallifisan. Interaktiv jonli quiz uchun savollar tayyorlaysan.
+
+${grounding}
+
+Til: barcha matnlar ${lang} bo'lsin.
+Savollar soni: aniq ${count} ta (final savol bundan tashqari).
+Ruxsat etilgan turlar: ${types.join(', ')}. Turlarni aralashtir, lekin ${types.join('/')} doirasidan chiqma.
+${TYPE_HELP}
+Qo'shimcha talablar:
+- Savol matni qisqa va tushunarli (120 belgidan oshmasin).
+- Variantlar bir-biriga yaqin uzunlikda, "hammasi to'g'ri" kabi variantlar bo'lmasin.
+- Noto'g'ri variantlar ham ishonarli bo'lsin.
+- "explain" maydoniga to'g'ri javob nega to'g'riligini bir jumlada yoz.
+- Oxirida MAJBURIY: "final" obyekti — aynan 4 ta juftlik (pairs) bo'lgan moslashtirish savoli.
+  Juftliklar ham ${opts.mode === 'topic' ? 'mavzuga' : 'manba matniga'} asoslangan bo'lsin (masalan: atama -> ta'rif, sana -> voqea).
+
+Javobni FAQAT JSON obyekt sifatida qaytar, hech qanday izoh yoki markdown bo'lmasin.`;
+}
+
+/* ------------------------------------------------------------- provayderlar */
+
+async function callGemini(prompt, source) {
+  const { key, model } = config.ai.gemini;
+  const parts = [{ text: prompt }];
+  if (source && source.text) parts.push({ text: '\n\n--- MANBA MATN BOSHI ---\n' + source.text + '\n--- MANBA MATN OXIRI ---' });
+  if (source && source.pdf) {
+    parts.push({ inlineData: { mimeType: 'application/pdf', data: source.pdf } });
+    parts.push({ text: '\nYuqoridagi PDF hujjat — yagona manba. Faqat undagi ma\'lumotdan foydalan.' });
+  }
+
+  const res = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: parts }],
+        generationConfig: {
+          temperature: source ? 0.35 : 0.8,
+          responseMimeType: 'application/json',
+          responseSchema: SCHEMA
+        }
+      })
+    }
+  );
+  if (!res.ok) throw new Error('gemini_' + res.status + '_' + (await res.text()).slice(0, 300));
+  const data = await res.json();
+  const cand = data.candidates && data.candidates[0];
+  const text = ((cand && cand.content && cand.content.parts) || [])
+    .map((p) => p.text || '')
+    .join('');
+  if (!text) throw new Error('gemini_empty');
+  return text;
+}
+
+async function callAnthropic(prompt, source) {
+  const { key, model } = config.ai.anthropic;
+  const content = [{ type: 'text', text: prompt }];
+  if (source && source.text)
+    content.push({ type: 'text', text: '\n--- MANBA MATN BOSHI ---\n' + source.text + '\n--- MANBA MATN OXIRI ---' });
+  if (source && source.pdf)
+    content.push({ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: source.pdf } });
+
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': key,
+      'anthropic-version': '2023-06-01'
+    },
+    body: JSON.stringify({
+      model: model,
+      max_tokens: 8000,
+      temperature: source ? 0.3 : 0.8,
+      system: 'Sen faqat yaroqli JSON qaytaruvchi quiz generatorisan.',
+      messages: [{ role: 'user', content: content }]
+    })
+  });
+  if (!res.ok) throw new Error('anthropic_' + res.status + '_' + (await res.text()).slice(0, 300));
+  const data = await res.json();
+  return (data.content || []).map((c) => c.text || '').join('');
+}
+
+async function callOpenAI(prompt, source) {
+  const { key, model, baseUrl } = config.ai.openai;
+  let userText = prompt;
+  if (source && source.text) userText += '\n\n--- MANBA MATN BOSHI ---\n' + source.text + '\n--- MANBA MATN OXIRI ---';
+  const res = await fetch(baseUrl + '/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+    body: JSON.stringify({
+      model: model,
+      temperature: source ? 0.3 : 0.8,
+      response_format: { type: 'json_object' },
+      messages: [
+        { role: 'system', content: 'Sen faqat yaroqli JSON qaytaruvchi quiz generatorisan.' },
+        { role: 'user', content: userText }
+      ]
+    })
+  });
+  if (!res.ok) throw new Error('openai_' + res.status + '_' + (await res.text()).slice(0, 300));
+  const data = await res.json();
+  return ((data.choices || [])[0] || {}).message?.content || '';
+}
+
+function parseJson(raw) {
+  let s = String(raw || '').trim();
+  s = s.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+  try {
+    return JSON.parse(s);
+  } catch (e) {}
+  const a = s.indexOf('{');
+  const b = s.lastIndexOf('}');
+  if (a >= 0 && b > a) {
+    try {
+      return JSON.parse(s.slice(a, b + 1));
+    } catch (e) {}
+  }
+  throw new Error('bad_json');
+}
+
+/* ------------------------------------------------------- natijani moslashtirish */
+function toQuestions(data, opts) {
+  const out = [];
+  const list = Array.isArray(data.questions) ? data.questions : [];
+  list.slice(0, 30).forEach((r) => {
+    const type = ['buttons', 'checkboxes', 'reorder', 'range', 'type', 'info'].indexOf(r.type) >= 0 ? r.type : 'buttons';
+    const q = QT.blank(type, opts.lang);
+    q.text = String(r.text || '').slice(0, 300);
+    q.time = opts.time || 20;
+    q.explain = String(r.explain || '').slice(0, 240);
+    if (type === 'buttons') {
+      q.options = (r.options || []).map(String).slice(0, 4);
+      while (q.options.length < 4) q.options.push('—');
+      q.correct = Math.max(0, Math.min(3, parseInt(r.correct, 10) || 0));
+    } else if (type === 'checkboxes') {
+      q.options = (r.options || []).map(String).slice(0, 4);
+      while (q.options.length < 4) q.options.push('—');
+      const set = (r.correctSet || []).map((n) => parseInt(n, 10)).filter((n) => n >= 0 && n < q.options.length);
+      q.correctSet = set.length ? Array.from(new Set(set)) : [0];
+    } else if (type === 'reorder') {
+      q.items = (r.items || []).map(String).slice(0, 5);
+      while (q.items.length < 3) q.items.push('—');
+    } else if (type === 'range') {
+      const min = Number(r.min);
+      const max = Number(r.max);
+      const ans = Number(r.answer);
+      const lo = Number.isFinite(min) ? min : 0;
+      const hi = Number.isFinite(max) && max > lo ? max : lo + 100;
+      q.range = {
+        min: lo,
+        max: hi,
+        step: (hi - lo) > 50 ? 1 : 0.5,
+        answer: Number.isFinite(ans) ? ans : (lo + hi) / 2,
+        tolerance: Number.isFinite(Number(r.tolerance)) ? Number(r.tolerance) : (hi - lo) * 0.05
+      };
+    } else if (type === 'type') {
+      q.answer = String(r.answerText || '').slice(0, 120);
+      q.accept = (r.accept || []).map(String).slice(0, 6);
+      if (!q.answer) return;
+    } else if (type === 'info') {
+      q.note = String(r.note || r.text || '').slice(0, 800);
+    }
+    if (QT.isComplete(QT.normalize(q))) out.push(QT.normalize(q));
+  });
+
+  // Final — moslashtirish (4 juftlik)
+  let final = null;
+  const f = data.final;
+  if (f && Array.isArray(f.pairs) && f.pairs.length >= 2) {
+    final = QT.blank('match', opts.lang);
+    final.text = String(f.text || final.text).slice(0, 300);
+    final.pairs = f.pairs
+      .slice(0, 4)
+      .map((p) => ({ left: String(p.left || '').slice(0, 120), right: String(p.right || '').slice(0, 120) }))
+      .filter((p) => p.left && p.right);
+    final.time = 40;
+    final = QT.normalize(final);
+    if (!QT.isComplete(final)) final = null;
+  }
+
+  return { title: String(data.title || '').slice(0, 120), questions: out, final: final };
+}
+
+/* -------------------------------------------------------------------- API */
+/**
+ * @param {{mode:'topic'|'text'|'pdf', topic?:string, text?:string, pdf?:string,
+ *          count:number, lang:string, types:string[], time:number}} opts
+ */
+async function generate(opts) {
+  if (!config.ai.enabled) throw new Error('ai_not_configured');
+  const prompt = buildPrompt(opts);
+  const source =
+    opts.mode === 'topic'
+      ? null
+      : { text: opts.text ? String(opts.text).slice(0, 120000) : '', pdf: opts.mode === 'pdf' ? opts.pdf : '' };
+
+  let raw;
+  const p = config.ai.provider;
+  if (p === 'gemini') raw = await callGemini(prompt, source);
+  else if (p === 'anthropic') raw = await callAnthropic(prompt, source);
+  else if (p === 'openai') raw = await callOpenAI(prompt, source);
+  else throw new Error('ai_not_configured');
+
+  return toQuestions(parseJson(raw), opts);
+}
+
+module.exports = { generate, providerInfo: () => ({ provider: config.ai.provider, enabled: config.ai.enabled, pdfNative: config.ai.supportsPdfNative }) };

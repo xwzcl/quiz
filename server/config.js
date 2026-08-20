@@ -1,0 +1,79 @@
+'use strict';
+/* Minimal .env loader — hech qanday tashqi kutubxona kerak emas. */
+
+const fs = require('fs');
+const path = require('path');
+
+function loadEnvFile(file) {
+  let raw;
+  try {
+    raw = fs.readFileSync(file, 'utf8');
+  } catch (e) {
+    return;
+  }
+  raw.split(/\r?\n/).forEach((line) => {
+    const s = line.trim();
+    if (!s || s.startsWith('#')) return;
+    const eq = s.indexOf('=');
+    if (eq < 1) return;
+    const key = s.slice(0, eq).trim();
+    let val = s.slice(eq + 1).trim();
+    if (
+      (val.startsWith('"') && val.endsWith('"')) ||
+      (val.startsWith("'") && val.endsWith("'"))
+    ) {
+      val = val.slice(1, -1);
+    }
+    if (process.env[key] === undefined) process.env[key] = val;
+  });
+}
+
+loadEnvFile(path.join(__dirname, '.env'));
+
+const env = process.env;
+const bool = (v) => v === '1' || v === 'true' || v === 'yes';
+const list = (v) =>
+  String(v || '')
+    .split(/[,\s]+/)
+    .map((x) => x.trim().toLowerCase())
+    .filter(Boolean);
+
+const config = {
+  port: parseInt(env.PORT, 10) || 8000,
+  root: path.resolve(__dirname, '..'),
+
+  google: {
+    clientId: (env.GOOGLE_CLIENT_ID || '').trim(),
+    allowlist: list(env.HOST_ALLOWLIST)
+  },
+  allowDevLogin: bool(env.ALLOW_DEV_LOGIN),
+
+  ai: {
+    provider: (env.AI_PROVIDER || 'gemini').trim().toLowerCase(),
+    gemini: {
+      key: (env.GEMINI_API_KEY || '').trim(),
+      model: (env.GEMINI_MODEL || 'gemini-3.6-flash').trim()
+    },
+    anthropic: {
+      key: (env.ANTHROPIC_API_KEY || '').trim(),
+      model: (env.ANTHROPIC_MODEL || 'claude-sonnet-5').trim()
+    },
+    openai: {
+      key: (env.OPENAI_API_KEY || '').trim(),
+      model: (env.OPENAI_MODEL || 'gpt-4o-mini').trim(),
+      baseUrl: (env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '')
+    }
+  }
+};
+
+config.ai.enabled = (function () {
+  const p = config.ai.provider;
+  if (p === 'gemini') return !!config.ai.gemini.key;
+  if (p === 'anthropic') return !!config.ai.anthropic.key;
+  if (p === 'openai') return !!config.ai.openai.key;
+  return false;
+})();
+
+config.ai.supportsPdfNative = config.ai.provider === 'gemini' || config.ai.provider === 'anthropic';
+
+module.exports = config;

@@ -1,0 +1,973 @@
+/* =========================================================================
+   Quizzy Live — quiz muharriri (barcha savol turlari + AI generatsiya)
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  const QZ = window.QZ;
+  const QT = window.QTYPES;
+  const $ = QZ.$;
+  const $$ = QZ.$$;
+  const t = QZ.t;
+  const esc = QZ.esc;
+  const state = QZ.state;
+
+  let openId = null; // ochiq turgan savol kartasi
+
+  /* ------------------------------------------------------------- ikonkalar */
+  const ICONS = {
+    buttons:
+      '<rect x="3" y="4" width="8" height="7" rx="2"/><rect x="13" y="4" width="8" height="7" rx="2"/><rect x="3" y="13" width="8" height="7" rx="2"/><rect x="13" y="13" width="8" height="7" rx="2"/>',
+    checkboxes:
+      '<rect x="3" y="4" width="7" height="7" rx="2"/><rect x="3" y="13" width="7" height="7" rx="2"/><path d="M13 7.5h8M13 16.5h8"/><path d="M4.6 7.4l1.3 1.3 2.4-2.6"/>',
+    reorder: '<path d="M8 5h13M8 12h13M8 19h13"/><path d="M4 4.5v4M2.6 6.2 4 4.6l1.4 1.6"/><path d="M4 19.5v-4M2.6 17.8 4 19.4l1.4-1.6"/>',
+    range: '<path d="M3 12h18"/><circle cx="9" cy="12" r="3"/><path d="M6 6v2M12 6v2M18 6v2"/>',
+    location: '<path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>',
+    pinpoint: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="15" cy="14" r="3"/><path d="M15 9v1.5M15 17.5V19M10 14h1.5M18.5 14H20"/>',
+    type: '<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 10.5h4M7 14h8"/>',
+    ai: '<path d="M12 3v3M12 18v3M4.9 7.5l2.6 1.5M16.5 15l2.6 1.5M4.9 16.5l2.6-1.5M16.5 9l2.6-1.5"/><circle cx="12" cy="12" r="3.4"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.2"/>',
+    match: '<path d="M4 7h6M4 17h6M14 7h6M14 17h6"/><path d="M10 7c3 0 1 10 4 10M10 17c3 0 1-10 4-10"/>'
+  };
+
+  function icon(name, cls) {
+    return (
+      '<svg class="' +
+      (cls || 'qt-ico') +
+      '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (ICONS[name] || ICONS.info) +
+      '</svg>'
+    );
+  }
+
+  const PICKER = ['buttons', 'checkboxes', 'reorder', 'range', 'location', 'pinpoint', 'type', 'ai', 'info', 'match'];
+
+  /* ---------------------------------------------------------------- helper */
+  function qs() {
+    return state.quiz.questions;
+  }
+  function byId(id) {
+    return qs().find((q) => q.id === id);
+  }
+  function idx(id) {
+    return qs().findIndex((q) => q.id === id);
+  }
+  function saveDraft() {
+    try {
+      QZ.store.set(
+        'quizzy_draft',
+        JSON.stringify({ title: $('#quizTitle').value || '', time: state.quiz.time, questions: qs() })
+      );
+    } catch (e) {}
+  }
+  function loadDraft() {
+    try {
+      const d = JSON.parse(QZ.store.get('quizzy_draft') || 'null');
+      if (d && Array.isArray(d.questions) && d.questions.length) {
+        state.quiz.questions = d.questions.map(QT.normalize);
+        state.quiz.time = d.time || 20;
+        $('#quizTitle').value = d.title || '';
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  /** Final (match) savolini doim oxirida saqlaydi. */
+  function reorderFinal() {
+    const list = qs();
+    const fi = list.findIndex((q) => q.type === 'match');
+    if (fi >= 0 && fi !== list.length - 1) list.push(list.splice(fi, 1)[0]);
+  }
+
+  function completeCount() {
+    return qs().filter((q) => QT.isComplete(q)).length;
+  }
+
+  /* ================================================================ RENDER */
+  function render() {
+    if (!$('#qList')) return;
+    reorderFinal();
+    const list = qs();
+    const wrap = $('#qList');
+
+    if (!list.length) {
+      wrap.innerHTML =
+        '<div class="empty-card">' +
+        icon('buttons', 'empty-ico') +
+        '<p>' + esc(t('needQuestions')) + '</p></div>';
+    } else {
+      wrap.innerHTML = list.map((q, i) => card(q, i, list.length)).join('');
+      if (openId) {
+        const box = wrap.querySelector('.qcard[data-id="' + openId + '"]');
+        if (box) mountBody(box, byId(openId));
+      }
+    }
+    $('#qCountPill').textContent = completeCount() + ' ' + t('qCount');
+    const st = $('#startGameBtn');
+    if (st) st.disabled = completeCount() === 0;
+    saveDraft();
+  }
+
+  function card(q, i, total) {
+    const open = q.id === openId;
+    const complete = QT.isComplete(q);
+    const isFinal = q.type === 'match';
+    const title = q.text || (q.type === 'info' ? q.note : '') || t('qTextPh');
+    return (
+      '<article class="qcard' + (open ? ' is-open' : '') + (isFinal ? ' is-final' : '') + '" data-id="' + q.id + '">' +
+      '<header class="qcard-head" data-act="toggle">' +
+      '<span class="qcard-num">' + (isFinal ? '★' : i + 1) + '</span>' +
+      '<span class="qtype-chip">' + icon(q.type) + '<span>' + esc(t('t_' + q.type)) + '</span></span>' +
+      '<span class="qcard-title">' + esc(String(title).slice(0, 90)) + '</span>' +
+      (isFinal ? '<span class="final-badge">' + esc(t('finalBadge')) + '</span>' : '') +
+      (complete ? '' : '<span class="warn-chip">' + esc(t('incompleteQ')) + '</span>') +
+      '<span class="qcard-meta">' + q.time + t('secShort') + ' · ' + q.points + '</span>' +
+      '<span class="qcard-tools">' +
+      (isFinal
+        ? ''
+        : '<button type="button" data-act="up" ' + (i === 0 ? 'disabled' : '') + ' aria-label="' + esc(t('up')) + '">' + arrow('up') + '</button>' +
+          '<button type="button" data-act="down" ' + (i >= total - 1 || (total > 1 && qs()[i + 1] && qs()[i + 1].type === 'match') ? 'disabled' : '') + ' aria-label="' + esc(t('down')) + '">' + arrow('down') + '</button>' +
+          '<button type="button" data-act="dup" aria-label="' + esc(t('dup')) + '">' + dupIco() + '</button>') +
+      '<button type="button" data-act="del" class="is-danger" aria-label="' + esc(t('del')) + '">' + xIco() + '</button>' +
+      '</span></header>' +
+      '<div class="qcard-body"></div>' +
+      '</article>'
+    );
+  }
+
+  const arrow = (d) =>
+    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    (d === 'up' ? '<path d="M10 15.5V5M5.5 9.5 10 5l4.5 4.5"/>' : '<path d="M10 4.5V15M5.5 10.5 10 15l4.5-4.5"/>') +
+    '</svg>';
+  const dupIco = () =>
+    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 4.5H5.5A1.5 1.5 0 0 0 4 6v7.5"/></svg>';
+  const xIco = () =>
+    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg>';
+
+  /* -------------------------------------------------------- karta ichi */
+  function mountBody(box, q) {
+    const body = box.querySelector('.qcard-body');
+    body.innerHTML = bodyHtml(q);
+    if (q.type === 'location') initMapEditor(body, q);
+    if (q.type === 'pinpoint') initPinEditor(body, q);
+  }
+
+  function field(label, inner) {
+    return '<label class="field"><span>' + esc(label) + '</span>' + inner + '</label>';
+  }
+
+  function bodyHtml(q) {
+    let h = '<div class="qedit">';
+
+    /* umumiy: savol matni */
+    if (q.type === 'info') {
+      h +=
+        field(t('qLabel'), '<input type="text" data-act="text" value="' + esc(q.text) + '" placeholder="' + esc(t('qTextPh')) + '" />') +
+        field(t('infoBody'), '<textarea data-act="note" rows="4" placeholder="' + esc(t('infoBody')) + '">' + esc(q.note) + '</textarea>');
+    } else {
+      h += field(t('qLabel'), '<textarea data-act="text" rows="2" placeholder="' + esc(t('qTextPh')) + '">' + esc(q.text) + '</textarea>');
+    }
+
+    /* turga xos */
+    switch (q.type) {
+      case 'buttons':
+      case 'checkboxes': {
+        const multi = q.type === 'checkboxes';
+        h +=
+          '<p class="hint">' + esc(multi ? t('correctHintMulti') : t('correctHint')) + '</p>' +
+          '<div class="opt-list">' +
+          q.options
+            .map((o, j) => {
+              const on = multi ? q.correctSet.indexOf(j) >= 0 : q.correct === j;
+              return (
+                '<div class="opt-row opt-' + (j % 4) + (on ? ' is-correct' : '') + '">' +
+                '<span class="opt-key">' + String.fromCharCode(65 + j) + '</span>' +
+                '<input type="text" data-act="opt" data-j="' + j + '" value="' + esc(o) + '" placeholder="' + esc(t('optionPh')) + ' ' + (j + 1) + '" />' +
+                '<button type="button" class="mark' + (on ? ' is-on' : '') + '" data-act="mark" data-j="' + j + '" aria-label="' + esc(t('correctHint')) + '">' + checkIco() + '</button>' +
+                (q.options.length > 2
+                  ? '<button type="button" class="opt-del" data-act="optdel" data-j="' + j + '" aria-label="' + esc(t('del')) + '">' + xIco() + '</button>'
+                  : '') +
+                '</div>'
+              );
+            })
+            .join('') +
+          '</div>' +
+          (q.options.length < 6 ? '<button type="button" class="btn btn-quiet btn-sm" data-act="optadd">' + esc(t('addOption')) + '</button>' : '');
+        break;
+      }
+      case 'reorder':
+        h +=
+          '<p class="hint">' + esc(t('orderHint')) + '</p>' +
+          '<div class="opt-list">' +
+          q.items
+            .map(
+              (o, j) =>
+                '<div class="opt-row opt-' + (j % 4) + '">' +
+                '<span class="opt-key">' + (j + 1) + '</span>' +
+                '<input type="text" data-act="item" data-j="' + j + '" value="' + esc(o) + '" placeholder="' + esc(t('optionPh')) + ' ' + (j + 1) + '" />' +
+                (q.items.length > 2
+                  ? '<button type="button" class="opt-del" data-act="itemdel" data-j="' + j + '" aria-label="' + esc(t('del')) + '">' + xIco() + '</button>'
+                  : '') +
+                '</div>'
+            )
+            .join('') +
+          '</div>' +
+          (q.items.length < 6 ? '<button type="button" class="btn btn-quiet btn-sm" data-act="itemadd">' + esc(t('addItem')) + '</button>' : '');
+        break;
+
+      case 'range':
+        h +=
+          '<div class="grid-4">' +
+          field(t('rangeMin'), '<input type="number" data-act="r-min" value="' + q.range.min + '" />') +
+          field(t('rangeMax'), '<input type="number" data-act="r-max" value="' + q.range.max + '" />') +
+          field(t('rangeStep'), '<input type="number" data-act="r-step" min="0.001" step="any" value="' + q.range.step + '" />') +
+          field(t('rangeTol'), '<input type="number" data-act="r-tol" min="0" step="any" value="' + q.range.tolerance + '" />') +
+          '</div>' +
+          field(
+            t('rangeAnswer'),
+            '<div class="range-edit"><input type="range" data-act="r-ans" min="' + q.range.min + '" max="' + q.range.max + '" step="' + q.range.step + '" value="' + q.range.answer + '" />' +
+              '<input type="number" class="range-num" data-act="r-ansn" step="any" value="' + q.range.answer + '" /></div>'
+          );
+        break;
+
+      case 'location':
+        h +=
+          '<p class="hint">' + esc(t('locHint')) + '</p>' +
+          '<div class="map-edit"><div class="map-box" data-map></div>' +
+          '<div class="map-side">' +
+          field(t('locRadius'), '<input type="number" data-act="l-r" min="1" max="5000" value="' + q.location.radiusKm + '" />') +
+          '<p class="coord" data-coord>' + q.location.lat.toFixed(4) + ', ' + q.location.lng.toFixed(4) + '</p>' +
+          '</div></div>';
+        break;
+
+      case 'pinpoint':
+        h +=
+          '<p class="hint">' + esc(t('pinHint')) + '</p>' +
+          '<div class="pin-edit">' +
+          (q.pinpoint.image
+            ? '<div class="pin-stage" data-pin><img src="' + q.pinpoint.image + '" alt="" /><span class="pin-dot" style="left:' + q.pinpoint.x * 100 + '%;top:' + q.pinpoint.y * 100 + '%;--pr:' + q.pinpoint.radius * 100 + '%"></span></div>'
+            : '<div class="pin-empty">' + icon('pinpoint', 'empty-ico') + '</div>') +
+          '<div class="pin-side">' +
+          '<button type="button" class="btn btn-quiet btn-sm" data-act="pinimg">' + esc(t('uploadImage')) + '</button>' +
+          (q.pinpoint.image ? '<button type="button" class="btn btn-quiet btn-sm" data-act="pinimgdel">' + esc(t('removeImage')) + '</button>' : '') +
+          field(t('pinRadius'), '<input type="range" data-act="p-r" min="0.02" max="0.35" step="0.01" value="' + q.pinpoint.radius + '" />') +
+          '</div></div>';
+        break;
+
+      case 'type':
+        h +=
+          field(t('typeAnswer'), '<input type="text" data-act="answer" value="' + esc(q.answer) + '" />') +
+          field(t('typeAccept'), '<input type="text" data-act="accept" value="' + esc(q.accept.join(', ')) + '" placeholder="…, …" />');
+        break;
+
+      case 'match':
+        h +=
+          '<div class="pair-list">' +
+          '<div class="pair-head"><span>' + esc(t('matchLeft')) + '</span><span>' + esc(t('matchRight')) + '</span></div>' +
+          q.pairs
+            .map(
+              (p, j) =>
+                '<div class="pair-row">' +
+                '<span class="opt-key">' + (j + 1) + '</span>' +
+                '<input type="text" data-act="pair-l" data-j="' + j + '" value="' + esc(p.left) + '" />' +
+                '<span class="pair-link">→</span>' +
+                '<input type="text" data-act="pair-r" data-j="' + j + '" value="' + esc(p.right) + '" />' +
+                (q.pairs.length > 2
+                  ? '<button type="button" class="opt-del" data-act="pairdel" data-j="' + j + '" aria-label="' + esc(t('del')) + '">' + xIco() + '</button>'
+                  : '') +
+                '</div>'
+            )
+            .join('') +
+          '</div>' +
+          (q.pairs.length < 6 ? '<button type="button" class="btn btn-quiet btn-sm" data-act="pairadd">' + esc(t('addPair')) + '</button>' : '');
+        break;
+    }
+
+    /* pastki qator */
+    if (q.type !== 'pinpoint') {
+      h +=
+        '<div class="q-media">' +
+        (q.image
+          ? '<div class="q-media-prev"><img src="' + q.image + '" alt="" /><button type="button" data-act="imgdel" aria-label="' + esc(t('removeImage')) + '">' + xIco() + '</button></div>'
+          : '<button type="button" class="btn btn-quiet btn-sm" data-act="img">' + esc(t('uploadImage')) + '</button>') +
+        '</div>';
+    }
+
+    if (q.type !== 'info') {
+      h += field(t('explainLabel'), '<input type="text" data-act="explain" value="' + esc(q.explain || '') + '" />');
+    }
+
+    h +=
+      '<div class="qedit-foot">' +
+      '<label class="mini-field"><span>' + esc(t('timeShort')) + '</span>' +
+      '<input type="number" data-act="time" min="5" max="300" value="' + q.time + '" /><i>' + t('secShort') + '</i></label>' +
+      (q.type === 'info'
+        ? ''
+        : '<label class="mini-field"><span>' + esc(t('pointsLabel')) + '</span><input type="number" data-act="points" min="0" max="5000" step="100" value="' + q.points + '" /></label>') +
+      '<button type="button" class="btn btn-quiet btn-sm" data-act="close">' + esc(t('collapse')) + '</button>' +
+      '</div></div>';
+
+    return h;
+  }
+
+  const checkIco = () =>
+    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10.5 8.5 14 15 6.5"/></svg>';
+
+  /* ============================================================== HODISALAR */
+  function wireList() {
+    const list = $('#qList');
+
+    list.addEventListener('click', (e) => {
+      const box = e.target.closest('.qcard');
+      if (!box) return;
+      const q = byId(box.dataset.id);
+      if (!q) return;
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const act = btn.dataset.act;
+      const j = btn.dataset.j != null ? +btn.dataset.j : -1;
+
+      switch (act) {
+        case 'toggle':
+          openId = openId === q.id ? null : q.id;
+          render();
+          if (openId) {
+            const el = $('.qcard[data-id="' + openId + '"]');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          return;
+        case 'close':
+          openId = null;
+          return render();
+        case 'up': {
+          const i = idx(q.id);
+          if (i > 0) qs().splice(i - 1, 0, qs().splice(i, 1)[0]);
+          return render();
+        }
+        case 'down': {
+          const i = idx(q.id);
+          if (i < qs().length - 1) qs().splice(i + 1, 0, qs().splice(i, 1)[0]);
+          return render();
+        }
+        case 'dup': {
+          const copy = QT.normalize(JSON.parse(JSON.stringify(q)));
+          copy.id = QT.uid();
+          qs().splice(idx(q.id) + 1, 0, copy);
+          return render();
+        }
+        case 'del': {
+          qs().splice(idx(q.id), 1);
+          if (openId === q.id) openId = null;
+          return render();
+        }
+        case 'mark':
+          if (q.type === 'buttons') q.correct = j;
+          else {
+            const at = q.correctSet.indexOf(j);
+            if (at >= 0) {
+              if (q.correctSet.length > 1) q.correctSet.splice(at, 1);
+            } else q.correctSet.push(j);
+            q.correctSet.sort((a, b) => a - b);
+          }
+          return render();
+        case 'optadd':
+          q.options.push('');
+          if (q.type === 'checkboxes') q.correctSet = q.correctSet.filter((i) => i < q.options.length);
+          return render();
+        case 'optdel':
+          q.options.splice(j, 1);
+          if (q.type === 'buttons') q.correct = Math.min(q.correct, q.options.length - 1);
+          else {
+            q.correctSet = q.correctSet.filter((i) => i !== j).map((i) => (i > j ? i - 1 : i));
+            if (!q.correctSet.length) q.correctSet = [0];
+          }
+          return render();
+        case 'itemadd':
+          q.items.push('');
+          return render();
+        case 'itemdel':
+          q.items.splice(j, 1);
+          return render();
+        case 'pairadd':
+          q.pairs.push({ left: '', right: '' });
+          return render();
+        case 'pairdel':
+          q.pairs.splice(j, 1);
+          return render();
+        case 'img':
+          return pickImage((dataUrl) => {
+            q.image = dataUrl;
+            render();
+          });
+        case 'imgdel':
+          q.image = '';
+          return render();
+        case 'pinimg':
+          return pickImage((dataUrl) => {
+            q.pinpoint.image = dataUrl;
+            render();
+          });
+        case 'pinimgdel':
+          q.pinpoint.image = '';
+          return render();
+      }
+    });
+
+    /* matn kiritish — qayta chizmasdan */
+    list.addEventListener('input', (e) => {
+      const box = e.target.closest('.qcard');
+      if (!box) return;
+      const q = byId(box.dataset.id);
+      const el = e.target;
+      const act = el.dataset.act;
+      if (!q || !act) return;
+      const j = el.dataset.j != null ? +el.dataset.j : -1;
+      const v = el.value;
+
+      switch (act) {
+        case 'text':
+          q.text = v;
+          box.querySelector('.qcard-title').textContent = v.slice(0, 90) || t('qTextPh');
+          break;
+        case 'note':
+          q.note = v;
+          break;
+        case 'opt':
+          q.options[j] = v;
+          break;
+        case 'item':
+          q.items[j] = v;
+          break;
+        case 'answer':
+          q.answer = v;
+          break;
+        case 'accept':
+          q.accept = v.split(',').map((s) => s.trim()).filter(Boolean);
+          break;
+        case 'explain':
+          q.explain = v;
+          break;
+        case 'pair-l':
+          q.pairs[j].left = v;
+          break;
+        case 'pair-r':
+          q.pairs[j].right = v;
+          break;
+        case 'time':
+          q.time = Math.max(5, Math.min(300, parseInt(v, 10) || 20));
+          box.querySelector('.qcard-meta').textContent = q.time + t('secShort') + ' · ' + q.points;
+          break;
+        case 'points':
+          q.points = Math.max(0, Math.min(5000, parseInt(v, 10) || 0));
+          box.querySelector('.qcard-meta').textContent = q.time + t('secShort') + ' · ' + q.points;
+          break;
+        case 'r-min':
+          q.range.min = parseFloat(v) || 0;
+          break;
+        case 'r-max':
+          q.range.max = parseFloat(v) || 0;
+          break;
+        case 'r-step':
+          q.range.step = Math.max(0.001, parseFloat(v) || 1);
+          break;
+        case 'r-tol':
+          q.range.tolerance = Math.max(0, parseFloat(v) || 0);
+          break;
+        case 'r-ans':
+        case 'r-ansn': {
+          q.range.answer = parseFloat(v);
+          const other = box.querySelector(act === 'r-ans' ? '[data-act="r-ansn"]' : '[data-act="r-ans"]');
+          if (other) other.value = v;
+          break;
+        }
+        case 'l-r': {
+          q.location.radiusKm = Math.max(1, Math.min(5000, parseFloat(v) || 250));
+          if (box._circle) box._circle.setRadius(q.location.radiusKm * 1000);
+          break;
+        }
+        case 'p-r': {
+          q.pinpoint.radius = parseFloat(v);
+          const dot = box.querySelector('.pin-dot');
+          if (dot) dot.style.setProperty('--pr', q.pinpoint.radius * 100 + '%');
+          break;
+        }
+      }
+      markState(box, q);
+      saveDraft();
+    });
+
+    list.addEventListener('change', (e) => {
+      const box = e.target.closest('.qcard');
+      if (!box) return;
+      const q = byId(box.dataset.id);
+      if (!q) return;
+      if (['r-min', 'r-max', 'r-step'].indexOf(e.target.dataset.act) >= 0) render();
+    });
+  }
+
+  function markState(box, q) {
+    const ok = QT.isComplete(q);
+    let chip = box.querySelector('.warn-chip');
+    if (ok && chip) chip.remove();
+    if (!ok && !chip) {
+      chip = document.createElement('span');
+      chip.className = 'warn-chip';
+      chip.textContent = t('incompleteQ');
+      box.querySelector('.qcard-meta').before(chip);
+    }
+    $('#qCountPill').textContent = completeCount() + ' ' + t('qCount');
+    const st = $('#startGameBtn');
+    if (st) st.disabled = completeCount() === 0;
+  }
+
+  /* ---------------------------------------------------------- rasm yuklash */
+  function pickImage(cb) {
+    const inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = 'image/*';
+    inp.onchange = () => {
+      const f = inp.files && inp.files[0];
+      if (!f) return;
+      shrinkImage(f, 1280, 0.82).then(cb).catch(() => QZ.toast(t('aiError'), 'bad'));
+    };
+    inp.click();
+  }
+
+  function shrinkImage(file, maxSide, quality) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = reject;
+        img.src = fr.result;
+      };
+      fr.onerror = reject;
+      fr.readAsDataURL(file);
+    });
+  }
+
+  /* -------------------------------------------------------------- xarita */
+  let leafletReady = null;
+  function loadLeaflet() {
+    if (leafletReady) return leafletReady;
+    leafletReady = new Promise((resolve, reject) => {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      document.head.appendChild(css);
+      const s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.onload = () => resolve(window.L);
+      s.onerror = () => reject(new Error('leaflet'));
+      document.head.appendChild(s);
+    });
+    return leafletReady;
+  }
+
+  function baseLayer(L) {
+    return L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '© OpenStreetMap'
+    });
+  }
+
+  function initMapEditor(body, q) {
+    const el = body.querySelector('[data-map]');
+    const box = body.closest('.qcard');
+    loadLeaflet()
+      .then((L) => {
+        const map = L.map(el, { attributionControl: true }).setView([q.location.lat, q.location.lng], 4);
+        baseLayer(L).addTo(map);
+        const marker = L.marker([q.location.lat, q.location.lng]).addTo(map);
+        const circle = L.circle([q.location.lat, q.location.lng], {
+          radius: q.location.radiusKm * 1000,
+          color: '#0d9488',
+          fillColor: '#14b8a6',
+          fillOpacity: 0.15,
+          weight: 1.5
+        }).addTo(map);
+        box._circle = circle;
+        map.on('click', (ev) => {
+          q.location.lat = ev.latlng.lat;
+          q.location.lng = ev.latlng.lng;
+          marker.setLatLng(ev.latlng);
+          circle.setLatLng(ev.latlng);
+          const c = body.querySelector('[data-coord]');
+          if (c) c.textContent = q.location.lat.toFixed(4) + ', ' + q.location.lng.toFixed(4);
+          markState(box, q);
+          saveDraft();
+        });
+        setTimeout(() => map.invalidateSize(), 120);
+      })
+      .catch(() => {
+        el.innerHTML = '<p class="hint">' + esc(t('errConn')) + '</p>';
+      });
+  }
+
+  function initPinEditor(body, q) {
+    const stage = body.querySelector('[data-pin]');
+    if (!stage) return;
+    const box = body.closest('.qcard');
+    stage.addEventListener('click', (e) => {
+      const r = stage.getBoundingClientRect();
+      q.pinpoint.x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      q.pinpoint.y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+      const dot = stage.querySelector('.pin-dot');
+      dot.style.left = q.pinpoint.x * 100 + '%';
+      dot.style.top = q.pinpoint.y * 100 + '%';
+      markState(box, q);
+      saveDraft();
+    });
+  }
+
+  /* ============================================================ TUR TANLASH */
+  function openPicker() {
+    const m = $('#typeModal');
+    $('#typeGrid').innerHTML = PICKER.map(
+      (k) =>
+        '<button type="button" class="type-card" data-type="' + k + '">' +
+        '<span class="type-ico">' + icon(k, 'qt-ico') + '</span>' +
+        '<b>' + esc(t('t_' + k)) + '</b><span>' + esc(t('t_' + k + '_d')) + '</span>' +
+        (k === 'match' ? '<i class="final-badge">' + esc(t('finalBadge')) + '</i>' : '') +
+        '</button>'
+    ).join('');
+    m.hidden = false;
+    document.body.classList.add('modal-open');
+  }
+  function closePicker() {
+    $('#typeModal').hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+
+  function addType(type) {
+    closePicker();
+    if (type === 'ai') {
+      switchTab('ai');
+      return;
+    }
+    if (type === 'match' && qs().some((q) => q.type === 'match')) {
+      const f = qs().find((q) => q.type === 'match');
+      openId = f.id;
+      render();
+      return;
+    }
+    const q = QT.normalize(QT.blank(type, QZ.lang()));
+    q.time = type === 'match' ? 40 : state.quiz.time;
+    qs().push(q);
+    openId = q.id;
+    render();
+    const el = $('.qcard[data-id="' + q.id + '"]');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  /* ================================================================== AI */
+  let aiSource = 'topic';
+  let pdfFile = null; // {name, base64, text, pages}
+
+  function switchTab(name) {
+    $$('#dashTabs button').forEach((b) => b.classList.toggle('is-on', b.dataset.tab === name));
+    $('#panel-manual').classList.toggle('is-on', name === 'manual');
+    $('#panel-ai').classList.toggle('is-on', name === 'ai');
+    if (name === 'ai') refreshAiState();
+  }
+
+  function refreshAiState() {
+    const enabled = state.config.ai && state.config.ai.enabled;
+    $('#aiNoKey').hidden = !!enabled;
+    $('#aiBtn').disabled = !enabled;
+    $('#aiProvider').textContent = (state.config.ai && state.config.ai.provider) || '';
+  }
+
+  function setSource(src) {
+    aiSource = src;
+    $$('#aiSourceTabs button').forEach((b) => b.classList.toggle('is-on', b.dataset.src === src));
+    $('#aiTopicWrap').hidden = src !== 'topic';
+    $('#aiTextWrap').hidden = src !== 'text';
+    $('#aiPdfWrap').hidden = src !== 'pdf';
+    $('#aiStrictNote').hidden = src === 'topic';
+  }
+
+  /* --- PDF matnini brauzerda o'qish (ixtiyoriy, oldindan ko'rish uchun) --- */
+  let pdfjsReady = null;
+  function loadPdfJs() {
+    if (pdfjsReady) return pdfjsReady;
+    pdfjsReady = import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.7.76/build/pdf.min.mjs').then((mod) => {
+      mod.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.7.76/build/pdf.worker.min.mjs';
+      return mod;
+    });
+    return pdfjsReady;
+  }
+
+  async function readPdf(file) {
+    const buf = await file.arrayBuffer();
+    const base64 = bufToB64(buf);
+    let text = '';
+    let pages = 0;
+    try {
+      const pdfjs = await loadPdfJs();
+      const doc = await pdfjs.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise;
+      pages = doc.numPages;
+      const chunks = [];
+      for (let i = 1; i <= Math.min(pages, 60); i++) {
+        const page = await doc.getPage(i);
+        const tc = await page.getTextContent();
+        chunks.push(tc.items.map((it) => it.str).join(' '));
+      }
+      text = chunks.join('\n\n').replace(/\s+\n/g, '\n').trim();
+    } catch (e) {
+      text = '';
+    }
+    return { name: file.name, base64: base64, text: text, pages: pages };
+  }
+
+  function bufToB64(buf) {
+    const bytes = new Uint8Array(buf);
+    let bin = '';
+    const CH = 0x8000;
+    for (let i = 0; i < bytes.length; i += CH) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    }
+    return btoa(bin);
+  }
+
+  async function onPdfPicked(file) {
+    if (!file) return;
+    if (file.size > 18 * 1024 * 1024) return QZ.toast(t('aiFileTooBig'), 'bad');
+    const info = $('#aiPdfInfo');
+    info.hidden = false;
+    info.textContent = t('aiPdfReading');
+    try {
+      pdfFile = await readPdf(file);
+      info.textContent =
+        pdfFile.name +
+        (pdfFile.pages ? ' · ' + pdfFile.pages + ' ' + t('aiPdfPages') : '') +
+        (pdfFile.text ? ' · ' + Math.round(pdfFile.text.length / 1000) + 'k' : '');
+      $('#aiPdfDrop').classList.add('is-filled');
+    } catch (e) {
+      pdfFile = null;
+      info.textContent = t('aiError');
+    }
+  }
+
+  async function generate() {
+    if (!QZ.requireHost()) return;
+    const status = $('#aiStatus');
+    const btn = $('#aiBtn');
+    const types = $$('#aiTypes input:checked').map((i) => i.value);
+    const payload = {
+      token: state.session.token,
+      mode: aiSource,
+      count: Math.max(1, Math.min(20, parseInt($('#aiCount').value, 10) || 6)),
+      lang: $('#aiLang').value,
+      types: types.length ? types : ['buttons'],
+      time: state.quiz.time
+    };
+
+    if (aiSource === 'topic') {
+      payload.topic = ($('#aiTopic').value || '').trim();
+      if (!payload.topic) return $('#aiTopic').focus();
+    } else if (aiSource === 'text') {
+      payload.text = ($('#aiText').value || '').trim();
+      if (payload.text.length < 120) {
+        status.className = 'ai-status is-bad';
+        status.textContent = t('aiTextShort');
+        return;
+      }
+    } else {
+      if (!pdfFile) return $('#aiPdfPick').click();
+      payload.pdf = pdfFile.base64;
+      payload.text = pdfFile.text || '';
+    }
+
+    btn.disabled = true;
+    status.className = 'ai-status is-busy';
+    status.textContent = t('aiGenerating');
+
+    try {
+      const r = await fetch('/api/ai/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await r.json();
+      if (!data.ok) throw new Error(data.error || 'ai');
+
+      const incoming = (data.questions || []).map(QT.normalize);
+      incoming.forEach((q) => {
+        q.id = QT.uid();
+        qs().push(q);
+      });
+      if (data.final) {
+        const f = QT.normalize(data.final);
+        f.id = QT.uid();
+        const old = qs().findIndex((q) => q.type === 'match');
+        if (old >= 0) qs().splice(old, 1);
+        qs().push(f);
+      }
+      if (!$('#quizTitle').value) $('#quizTitle').value = data.title || payload.topic || '';
+      status.className = 'ai-status is-ok';
+      status.textContent = incoming.length + ' ' + t('aiDone');
+      openId = null;
+      render();
+      switchTab('manual');
+      $('#qList').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) {
+      const key = {
+        ai_not_configured: 'aiNoKey',
+        text_too_short: 'aiTextShort',
+        no_session: 'aiNeedLogin',
+        file_too_large: 'aiFileTooBig'
+      }[String(e.message)];
+      status.className = 'ai-status is-bad';
+      status.textContent = t(key || 'aiError');
+      if (String(e.message) === 'no_session') QZ.openLogin();
+    }
+    btn.disabled = false;
+  }
+
+  /* ================================================================= DEMO */
+  function seed() {
+    if (loadDraft()) return;
+    demo();
+  }
+
+  function demo() {
+    const pool = window.QUIZ_DATA || [];
+    const cat = pool.length ? pool[(Math.random() * pool.length) | 0] : null;
+    const list = [];
+    if (cat) {
+      cat.questions
+        .slice()
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 4)
+        .forEach((raw) => {
+          const q = QT.normalize({
+            type: 'buttons',
+            text: raw.q,
+            options: raw.a,
+            correct: raw.c,
+            time: state.quiz.time
+          });
+          list.push(q);
+        });
+      if (!$('#quizTitle').value) $('#quizTitle').value = cat.name;
+    }
+    const f = QT.normalize(QT.blank('match', QZ.lang()));
+    f.pairs = [
+      { left: 'Toshkent', right: "O'zbekiston" },
+      { left: 'Ankara', right: 'Turkiya' },
+      { left: 'Tokio', right: 'Yaponiya' },
+      { left: 'Kair', right: 'Misr' }
+    ];
+    list.push(f);
+    state.quiz.questions = list;
+    openId = null;
+    render();
+  }
+
+  /* ================================================================= INIT */
+  function init() {
+    wireList();
+
+    $('#quizTitle').addEventListener('input', saveDraft);
+
+    $('#timePick').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-time]');
+      if (!b) return;
+      state.quiz.time = parseInt(b.dataset.time, 10);
+      $$('#timePick button').forEach((x) => x.classList.toggle('is-on', x === b));
+      qs().forEach((q) => {
+        if (q.type !== 'match') q.time = state.quiz.time;
+      });
+      render();
+    });
+
+    $('#dashTabs').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-tab]');
+      if (b) switchTab(b.dataset.tab);
+    });
+
+    $('#addQBtn').addEventListener('click', openPicker);
+    $('#addFinalBtn').addEventListener('click', () => addType('match'));
+    $('#demoBtn').addEventListener('click', demo);
+    $('#clearBtn').addEventListener('click', () => {
+      if (!qs().length) return;
+      if (!confirm(t('confirmClear'))) return;
+      state.quiz.questions = [];
+      openId = null;
+      render();
+    });
+
+    $('#typeGrid').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-type]');
+      if (b) addType(b.dataset.type);
+    });
+    $('#typeModal').addEventListener('click', (e) => {
+      if (e.target === $('#typeModal') || e.target.closest('[data-close]')) closePicker();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !$('#typeModal').hidden) closePicker();
+    });
+
+    /* AI panel */
+    $('#aiSourceTabs').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-src]');
+      if (b) setSource(b.dataset.src);
+    });
+    $('#aiBtn').addEventListener('click', generate);
+    $('#aiPdfPick').addEventListener('click', () => $('#aiPdfInput').click());
+    $('#aiPdfInput').addEventListener('change', (e) => onPdfPicked(e.target.files[0]));
+    const drop = $('#aiPdfDrop');
+    ['dragenter', 'dragover'].forEach((ev) =>
+      drop.addEventListener(ev, (e) => {
+        e.preventDefault();
+        drop.classList.add('is-over');
+      })
+    );
+    ['dragleave', 'drop'].forEach((ev) =>
+      drop.addEventListener(ev, (e) => {
+        e.preventDefault();
+        drop.classList.remove('is-over');
+      })
+    );
+    drop.addEventListener('drop', (e) => {
+      const f = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f && /pdf$/i.test(f.name)) onPdfPicked(f);
+    });
+
+    /* o'yinni boshlash */
+    $('#startGameBtn').addEventListener('click', () => {
+      const list = qs().filter((q) => QT.isComplete(q));
+      const err = $('#dashErr');
+      if (!list.length) {
+        err.textContent = t('needQuestions');
+        return;
+      }
+      err.textContent = '';
+      if (!QZ.requireHost()) return;
+      state.role = 'host';
+      QZ.send({
+        t: 'host_create',
+        token: state.session.token,
+        quiz: { title: ($('#quizTitle').value || '').trim(), questions: list }
+      });
+    });
+
+    setSource('topic');
+    switchTab('manual');
+    if (!qs().length) loadDraft();
+    render();
+  }
+
+  QZ.editor = { init: init, render: render, seed: seed, icon: icon, addType: addType };
+})();
