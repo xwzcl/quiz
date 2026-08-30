@@ -7,6 +7,7 @@
 
 const crypto = require('crypto');
 const QT = require('../js/qtypes');
+const QB = require('../js/qbank');
 
 const MAX_PLAYERS = 100;
 const ROOM_TTL = 6 * 3600e3;
@@ -34,6 +35,9 @@ function send(sock, msg) {
 
 /* ------------------------------------------------------------------ xona */
 function createRoom(session, quizRaw) {
+  const topicId = quizRaw && quizRaw.topicId;
+  if (topicId) return createIndividualRoom(session, quizRaw);
+
   const questions = (Array.isArray(quizRaw && quizRaw.questions) ? quizRaw.questions : [])
     .map(QT.normalize)
     .filter(QT.isComplete)
@@ -52,6 +56,7 @@ function createRoom(session, quizRaw) {
     hostName: session.name,
     hostSockets: new Set(),
     title: String((quizRaw && quizRaw.title) || '').slice(0, 80) || 'Quiz',
+    mode: 'fixed',
     questions: ordered,
     players: new Map(),
     phase: 'lobby',
@@ -63,6 +68,39 @@ function createRoom(session, quizRaw) {
   };
   rooms.set(room.code, room);
   return room;
+}
+
+// Har o'quvchiga bitta mavzudan, bir xil tartibda (QB.SLOT_TEMPLATE),
+// lekin har xil mazmunli savol beriladigan xona — ko'chirib bo'lmaydi.
+function createIndividualRoom(session, quizRaw) {
+  const deck = QB.createDeck(quizRaw.topicId);
+  if (!deck) return null;
+  const topic = QB.TOPICS[quizRaw.topicId];
+
+  const room = {
+    code: newCode(),
+    hostSub: session.sub,
+    hostName: session.name,
+    hostSockets: new Set(),
+    title: String((quizRaw && quizRaw.title) || topic.title || '').slice(0, 80) || topic.title,
+    mode: 'individual',
+    deck: deck,
+    slotTemplate: QB.SLOT_TEMPLATE,
+    hostSample: null,
+    players: new Map(),
+    phase: 'lobby',
+    index: -1,
+    qStart: 0,
+    qEnd: 0,
+    timer: null,
+    createdAt: nowMs()
+  };
+  rooms.set(room.code, room);
+  return room;
+}
+
+function totalQuestions(room) {
+  return room.mode === 'individual' ? room.slotTemplate.length : room.questions.length;
 }
 
 function getRoom(code) {
@@ -97,7 +135,7 @@ function lobbyMsg(room) {
     t: 'lobby',
     code: room.code,
     title: room.title,
-    total: room.questions.length,
+    total: totalQuestions(room),
     players: Array.from(room.players.values())
       .filter((p) => p.connected)
       .map((p) => ({ pid: p.pid, nick: p.nick, avatar: p.avatar }))
@@ -144,7 +182,9 @@ function startGame(room) {
     p.streak = 0;
     p.ans = null;
     p.last = null;
+    if (room.mode === 'individual') p.questions = QB.buildPlayerSet(room.deck);
   });
+  if (room.mode === 'individual') room.hostSample = QB.previewSet(room.deck.topicId);
   room.index = -1;
   nextQuestion(room);
 }
@@ -152,19 +192,23 @@ function startGame(room) {
 function nextQuestion(room) {
   clearTimeout(room.timer);
   room.index++;
-  if (room.index >= room.questions.length) return finish(room);
+  const total = totalQuestions(room);
+  if (room.index >= total) return finish(room);
+
+  room.phase = 'question';
+  room.players.forEach((p) => (p.ans = null));
+
+  if (room.mode === 'individual') return nextQuestionIndividual(room, total);
 
   const q = room.questions[room.index];
-  const isLast = room.index === room.questions.length - 1;
-  room.phase = 'question';
+  const isLast = room.index === total - 1;
   room.qStart = nowMs();
   room.qEnd = room.qStart + q.time * 1000;
-  room.players.forEach((p) => (p.ans = null));
 
   const base = {
     t: 'question',
     index: room.index,
-    total: room.questions.length,
+    total: total,
     serverNow: room.qStart,
     endsAt: room.qEnd,
     isLast: isLast,
@@ -178,6 +222,43 @@ function nextQuestion(room) {
   room.timer = setTimeout(() => reveal(room), q.time * 1000 + 120);
 }
 
+// Har o'quvchiga xuddi shu bosqichda (index) o'z savoli yuboriladi — hammada
+// tuzilish (savol turi va tartib) bir xil, lekin mazmun har xil.
+function nextQuestionIndividual(room, total) {
+  const sample = room.hostSample[room.index];
+  const isLast = room.index === total - 1;
+  room.qStart = nowMs();
+  room.qEnd = room.qStart + sample.time * 1000;
+
+  room.players.forEach((p) => {
+    const q = p.questions[room.index];
+    send(p.sock, {
+      t: 'question',
+      index: room.index,
+      total: total,
+      serverNow: room.qStart,
+      endsAt: room.qEnd,
+      isLast: isLast,
+      isFinal: q.type === 'match',
+      q: QT.publicView(q)
+    });
+  });
+  toHost(room, {
+    t: 'question',
+    index: room.index,
+    total: total,
+    serverNow: room.qStart,
+    endsAt: room.qEnd,
+    isLast: isLast,
+    isFinal: sample.type === 'match',
+    individual: true,
+    q: QT.publicView(sample)
+  });
+  toHost(room, { t: 'answered', n: 0, total: activeCount(room) });
+
+  room.timer = setTimeout(() => reveal(room), sample.time * 1000 + 120);
+}
+
 function activeCount(room) {
   let n = 0;
   room.players.forEach((p) => {
@@ -188,8 +269,8 @@ function activeCount(room) {
 
 function submitAnswer(room, player, payload) {
   if (room.phase !== 'question' || player.ans) return;
-  const q = room.questions[room.index];
-  if (!QT.TYPES[q.type].scored) return;
+  const q = room.mode === 'individual' ? player.questions[room.index] : room.questions[room.index];
+  if (!q || !QT.TYPES[q.type].scored) return;
   const at = Math.min(nowMs(), room.qEnd);
   const frozen = QT.liveScore(q.points, at - room.qStart, q.time * 1000);
   player.ans = { at: at, frozen: frozen, payload: payload };
@@ -215,15 +296,20 @@ function reveal(room) {
   if (room.phase !== 'question') return;
   clearTimeout(room.timer);
   room.phase = 'reveal';
-  const q = room.questions[room.index];
-  const isLast = room.index === room.questions.length - 1;
-  const scored = QT.TYPES[q.type].scored;
+  const individual = room.mode === 'individual';
+  const total = totalQuestions(room);
+  const sampleQ = individual ? room.hostSample[room.index] : room.questions[room.index];
+  const isLast = room.index === total - 1;
+  const scored = QT.TYPES[sampleQ.type].scored;
 
-  const tally = q.type === 'buttons' || q.type === 'checkboxes' ? q.options.map(() => 0) : null;
+  // individual rejimda har o'quvchining savoli boshqa bo'lgani uchun
+  // variant bo'yicha umumiy tally (kim nechta X tanladi) ma'nosiz — o'chiriladi
+  const tally = !individual && (sampleQ.type === 'buttons' || sampleQ.type === 'checkboxes') ? sampleQ.options.map(() => 0) : null;
 
   room.players.forEach((p) => {
     p.last = { answered: false, correct: false, gain: 0, ratio: 0, frozen: 0, detail: {} };
     if (!scored) return;
+    const q = individual ? p.questions[room.index] : sampleQ;
     if (!p.ans) {
       p.streak = 0;
       return;
@@ -266,7 +352,8 @@ function reveal(room) {
     index: room.index,
     isLast: isLast,
     scored: scored,
-    answer: QT.answerView(q),
+    individual: individual,
+    answer: QT.answerView(sampleQ),
     tally: tally,
     answered: answered,
     players: active,
@@ -274,6 +361,7 @@ function reveal(room) {
   });
 
   room.players.forEach((p) => {
+    const q = individual ? p.questions[room.index] : sampleQ;
     const me = board.find((b) => b.pid === p.pid) || { rank: 0, score: p.score };
     send(p.sock, {
       t: 'reveal',
@@ -317,14 +405,14 @@ function finish(room) {
   clearTimeout(room.timer);
   room.phase = 'final';
   const board = ranking(room);
-  const msg = { t: 'final', ranking: board, title: room.title, total: room.questions.length };
+  const msg = { t: 'final', ranking: board, title: room.title, total: totalQuestions(room) };
   toHost(room, msg);
   toPlayers(room, msg);
 }
 
 function hostNext(room) {
   if (room.phase !== 'reveal') return;
-  if (room.index >= room.questions.length - 1) finish(room);
+  if (room.index >= totalQuestions(room) - 1) finish(room);
   else nextQuestion(room);
 }
 
@@ -350,5 +438,6 @@ module.exports = {
   ranking,
   send,
   activeCount,
+  totalQuestions,
   MAX_PLAYERS
 };

@@ -945,6 +945,33 @@
       if (f && /pdf$/i.test(f.name)) onPdfPicked(f);
     });
 
+    /* individual (mavzu banki) rejim */
+    if (typeof QBANK !== 'undefined' && $('#individualTopic')) {
+      const sel = $('#individualTopic');
+      QBANK.listTopics().forEach((tp) => {
+        const opt = document.createElement('option');
+        opt.value = tp.id;
+        opt.textContent = tp.title;
+        sel.appendChild(opt);
+      });
+      $('#startIndividualBtn').addEventListener('click', () => {
+        const topicId = sel.value;
+        const err = $('#dashErr');
+        if (!topicId) {
+          err.textContent = 'Avval mavzuni tanlang';
+          return;
+        }
+        err.textContent = '';
+        if (!QZ.requireHost()) return;
+        state.role = 'host';
+        QZ.send({
+          t: 'host_create',
+          token: state.session.token,
+          quiz: { title: ($('#quizTitle').value || '').trim(), topicId: topicId }
+        });
+      });
+    }
+
     /* o'yinni boshlash */
     $('#startGameBtn').addEventListener('click', () => {
       const list = qs().filter((q) => QT.isComplete(q));

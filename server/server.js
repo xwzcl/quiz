@@ -383,14 +383,15 @@ function handle(ctx, sock, m) {
       });
       R.pushLobby(room);
       if (room.phase === 'question') {
-        const q = room.questions[room.index];
+        const q = room.mode === 'individual' ? p.questions[room.index] : room.questions[room.index];
+        const total = R.totalQuestions(room);
         R.send(sock, {
           t: 'question',
           index: room.index,
-          total: room.questions.length,
+          total: total,
           serverNow: Date.now(),
           endsAt: room.qEnd,
-          isLast: room.index === room.questions.length - 1,
+          isLast: room.index === total - 1,
           isFinal: q.type === 'match',
           q: require('../js/qtypes').publicView(q)
         });
