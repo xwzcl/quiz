@@ -73,7 +73,7 @@ function createRoom(session, quizRaw) {
 // Har o'quvchiga bitta mavzudan, bir xil tartibda (QB.SLOT_TEMPLATE),
 // lekin har xil mazmunli savol beriladigan xona — ko'chirib bo'lmaydi.
 function createIndividualRoom(session, quizRaw) {
-  const deck = QB.createDeck(quizRaw.topicId);
+  const deck = QB.createDeck(quizRaw.topicId, quizRaw.slotTemplate);
   if (!deck) return null;
   const topic = QB.TOPICS[quizRaw.topicId];
 
@@ -85,7 +85,7 @@ function createIndividualRoom(session, quizRaw) {
     title: String((quizRaw && quizRaw.title) || topic.title || '').slice(0, 80) || topic.title,
     mode: 'individual',
     deck: deck,
-    slotTemplate: QB.SLOT_TEMPLATE,
+    slotTemplate: deck.template,
     hostSample: null,
     players: new Map(),
     phase: 'lobby',
@@ -184,7 +184,7 @@ function startGame(room) {
     p.last = null;
     if (room.mode === 'individual') p.questions = QB.buildPlayerSet(room.deck);
   });
-  if (room.mode === 'individual') room.hostSample = QB.previewSet(room.deck.topicId);
+  if (room.mode === 'individual') room.hostSample = QB.previewSet(room.deck.topicId, room.deck.template);
   room.index = -1;
   nextQuestion(room);
 }

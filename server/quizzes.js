@@ -6,6 +6,7 @@
 const crypto = require('crypto');
 const config = require('./config');
 const QT = require('../js/qtypes');
+const QB = require('../js/qbank');
 
 const TABLE = 'saved_quizzes';
 
@@ -30,23 +31,32 @@ function newSlug() {
 
 async function saveQuiz(data) {
   if (!config.supabase.enabled) throw new Error('supabase_not_configured');
-
-  const questions = (Array.isArray(data.questions) ? data.questions : [])
-    .map(QT.normalize)
-    .filter(QT.isComplete)
-    .slice(0, 60);
-  if (!questions.length) throw new Error('no_questions');
+  const individual = data.mode === 'individual';
 
   const row = {
     slug: newSlug(),
+    mode: individual ? 'individual' : 'fixed',
     title: String(data.title || '').slice(0, 80) || 'Quiz',
     grade: Number.isFinite(data.grade) ? data.grade : null,
     subject: data.subject ? String(data.subject).slice(0, 60) : null,
     topic: data.topic ? String(data.topic).slice(0, 200) : null,
     book_title: data.bookTitle ? String(data.bookTitle).slice(0, 200) : null,
-    teacher_email: data.teacherEmail ? String(data.teacherEmail).slice(0, 160) : null,
-    questions: questions
+    teacher_email: data.teacherEmail ? String(data.teacherEmail).slice(0, 160) : null
   };
+
+  if (individual) {
+    if (!QB.TOPICS[data.topicId]) throw new Error('bad_topic');
+    row.topic_id = data.topicId;
+    row.slot_template = QB.normalizeTemplate(data.topicId, data.slotTemplate);
+    row.questions = null;
+  } else {
+    const questions = (Array.isArray(data.questions) ? data.questions : [])
+      .map(QT.normalize)
+      .filter(QT.isComplete)
+      .slice(0, 60);
+    if (!questions.length) throw new Error('no_questions');
+    row.questions = questions;
+  }
 
   const r = await fetch(restUrl(TABLE), {
     method: 'POST',

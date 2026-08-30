@@ -138,13 +138,16 @@ async function api(req, res, url) {
 
     try {
       const row = await quizzes.saveQuiz({
+        mode: body.mode === 'individual' ? 'individual' : 'fixed',
         title: body.title,
         grade: parseInt(body.grade, 10),
         subject: body.subject,
         topic: body.topic,
         bookTitle: body.bookTitle,
         teacherEmail: session.email,
-        questions: body.questions
+        questions: body.questions,
+        topicId: body.topicId,
+        slotTemplate: body.slotTemplate
       });
       return json(res, 200, { ok: true, slug: row.slug });
     } catch (e) {

@@ -139,6 +139,7 @@
           <div class="tabs" id="dashTabs" role="tablist">
             <button type="button" class="is-on" data-tab="manual" data-i18n="tabManual">Savollar</button>
             <button type="button" data-tab="ai" data-i18n="tabAI">AI generatsiya</button>
+            <button type="button" data-tab="book">📚 Kitobdan</button>
           </div>
 
           <!-- ---- qo'lda ---- -->
@@ -251,8 +252,19 @@
                 <option value="">— tanlanmagan —</option>
               </select>
             </label>
+            <label class="field">
+              <span>Sinf</span>
+              <input id="individualGrade" type="number" min="1" max="11" placeholder="masalan 6" />
+            </label>
             <button class="btn btn-ghost" id="startIndividualBtn" type="button">Individual boshlash</button>
+            <button class="btn btn-ghost" id="individualSaveLinkBtn" type="button">Havola bilan saqlash</button>
           </div>
+          <p class="hint" id="individualSaveLinkStatus"></p>
+
+          <details id="individualTypesWrap">
+            <summary>Savol turlari tartibini o‘zgartirish (ixtiyoriy)</summary>
+            <div class="ai-form" id="individualTypesGrid"></div>
+          </details>
 
           <div class="dash-foot">
             <span class="pill" id="qCountPill">0</span>
