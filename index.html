@@ -138,7 +138,9 @@
 
           <div class="tabs" id="dashTabs" role="tablist">
             <button type="button" class="is-on" data-tab="manual" data-i18n="tabManual">Savollar</button>
-            <button type="button" data-tab="ai" data-i18n="tabAI">AI generatsiya</button>
+            <button type="button" data-tab="topic" data-i18n="aiSourceTopic">Mavzu</button>
+            <button type="button" data-tab="text" data-i18n="aiSourceText">Matn</button>
+            <button type="button" data-tab="pdf" data-i18n="aiSourcePdf">PDF</button>
             <button type="button" data-tab="book">📚 Kitobdan</button>
           </div>
 
@@ -158,13 +160,6 @@
           <!-- ---- AI ---- -->
           <div class="tab-panel" id="panel-ai">
             <p class="ai-warn" id="aiNoKey" hidden data-i18n="aiNoKey"></p>
-
-            <div class="src-tabs" id="aiSourceTabs" role="tablist">
-              <button type="button" class="is-on" data-src="topic" data-i18n="aiSourceTopic">Mavzu</button>
-              <button type="button" data-src="text" data-i18n="aiSourceText">Matn</button>
-              <button type="button" data-src="pdf" data-i18n="aiSourcePdf">PDF</button>
-              <button type="button" data-src="book">Kitobdan</button>
-            </div>
 
             <div class="ai-src" id="aiBookWrap" hidden>
               <label class="field grow">
