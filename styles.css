@@ -1320,6 +1320,45 @@ input[type='range']::-moz-range-thumb {
   font-size: 14px;
   min-height: 20px;
 }
+#reviewWrap {
+  text-align: left;
+  max-width: 640px;
+  margin: 16px auto 0;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+}
+#reviewWrap summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+.review-list {
+  max-height: 320px;
+  overflow-y: auto;
+  margin-top: 10px;
+  font-size: 13.5px;
+}
+.review-list h4 {
+  margin: 14px 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.review-list h4:first-child {
+  margin-top: 0;
+}
+.review-list ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.review-list li {
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.review-list b {
+  color: var(--ok);
+}
 .lobby-actions {
   display: flex;
   gap: 10px;
