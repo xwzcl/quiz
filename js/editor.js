@@ -1242,6 +1242,15 @@
   function loadSaved(data) {
     if ($('#quizTitle')) $('#quizTitle').value = data.title || '';
 
+    // Havola orqali ochilganda — "Quiz nomi" va bo'lim tanlash tugmalarini
+    // yashiramiz, faqat testni ko'rib chiqish/boshlash qoladi.
+    if ($('.dash-top')) $('.dash-top').hidden = true;
+    if ($('#dashTabs')) $('#dashTabs').hidden = true;
+    if (data.title) {
+      const heading = document.querySelector('.screen-title');
+      if (heading) heading.textContent = data.title;
+    }
+
     if (data.mode === 'individual') {
       if (Array.isArray(data.slot_template)) {
         const grid = $('#individualTypesGrid');

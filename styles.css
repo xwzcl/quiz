@@ -2,6 +2,12 @@
    Quizzy Live — ko'k-yashil minimalistik uslub
    ========================================================================= */
 
+/* `hidden` atributi har doim ustun bo'lsin — aks holda display: flex/grid
+   kabi qoidalar bilan tenglashib, elementlar yashirilmay qolib qoladi. */
+[hidden] {
+  display: none !important;
+}
+
 /* ------------------------------------------------------------- tokenlar */
 :root {
   --brand: #0d9488;
