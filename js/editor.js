@@ -759,10 +759,16 @@
     bookToc[subject][grade].forEach((book, bi) => {
       (book.chapters || []).forEach((ch, ci) => {
         const subs = ch.subtopics && ch.subtopics.length ? ch.subtopics : [ch];
+        const bobNo = ci + 1;
+        opts.push('<optgroup label="' + bobNo + '-bob: ' + esc(ch.title) + '">');
         subs.forEach((t, ti) => {
           const val = [bi, ci, ti].join(':');
-          opts.push('<option value="' + esc(val) + '">' + esc(ch.title) + ' — ' + esc(t.title) + '</option>');
+          const bandNo = bobNo + '.' + (ti + 1);
+          opts.push(
+            '<option value="' + esc(val) + '">' + bandNo + '-band: ' + esc(t.title) + '</option>'
+          );
         });
+        opts.push('</optgroup>');
       });
     });
     topicSel.innerHTML = opts.join('');
@@ -784,6 +790,9 @@
     const nextTopic = subs[ti + 1];
     const from = topic.page;
     const to = nextTopic ? nextTopic.page : ch.page && book.chapters[ci + 1] ? book.chapters[ci + 1].page : null;
+    const bobNo = ci + 1;
+    const bandNo = bobNo + '.' + (ti + 1);
+    const fullLabel = bobNo + '-bob (' + ch.title + '), ' + bandNo + '-band: ' + topic.title;
 
     status.textContent = 'Mavzu matni yuklanmoqda...';
     try {
@@ -791,8 +800,8 @@
       const r = await fetch('/api/books/topic-text?' + qs);
       const d = await r.json();
       if (!d.ok || !d.text) throw new Error('empty');
-      bookTopicData = { file: book.file, title: topic.title, text: d.text };
-      status.textContent = '“' + topic.title + '” mavzusi tayyor (' + Math.round(d.text.length / 1000) + 'k belgi).';
+      bookTopicData = { file: book.file, title: topic.title, fullLabel: fullLabel, text: d.text };
+      status.textContent = '“' + fullLabel + '” tayyor (' + Math.round(d.text.length / 1000) + 'k belgi).';
     } catch (e) {
       status.textContent = 'Mavzu matnini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
     }
