@@ -12,10 +12,11 @@
 })(typeof self !== 'undefined' ? self : this, function (QT) {
   'use strict';
 
-  // Har testning qat'iy tuzilishi: 1-3 buttons, 4-6 checkboxes,
-  // 7-8 type (bitta so'zli), 9-10 match — bu tartib hech qachon o'zgarmaydi.
+  // Har testning qat'iy tuzilishi: 1-7 buttons (bitta javob), 8 checkboxes
+  // (bir nechta javob), 9 type (yozma javob), 10 match (moslashtirish) —
+  // bu tartib hech qachon o'zgarmaydi.
   // "reorder" (ketma-ketlik) 10 talik testdan olib tashlandi.
-  const SLOT_TEMPLATE = ['buttons', 'buttons', 'buttons', 'checkboxes', 'checkboxes', 'checkboxes', 'type', 'type', 'match', 'match'];
+  const SLOT_TEMPLATE = ['buttons', 'buttons', 'buttons', 'buttons', 'buttons', 'buttons', 'buttons', 'checkboxes', 'type', 'match'];
 
   // Har slot turi uchun bir xil, adolatli vaqt (hamma o'quvchida bir xil bo'lsin)
   const TIME_BY_TYPE = { buttons: 20, checkboxes: 25, type: 20, match: 40 };
