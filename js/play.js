@@ -267,6 +267,7 @@
     state.lastQuestion = m;
     state.lastReveal = null;
     state.answered = false;
+    lastAnsweredN = 0;
     stopConfetti();
     stopAutoNext();
     isPaused = false;
@@ -659,7 +660,6 @@
     const retry = canRetry();
     if (state.answered && !retry) return;
     state.answered = true;
-    if (window.SFX) SFX.select();
     g.frozen = QT.liveScore(g.points, QZ.now() - g.startAt, g.limitMs);
     QZ.send({ t: 'answer', a: payload });
     const submit = $('#pSubmit');
@@ -685,8 +685,12 @@
     if (typeof m.frozen === 'number') g.frozen = m.frozen;
   }
 
+  let lastAnsweredN = 0;
   function onAnsweredCount(m) {
-    if (state.role === 'host') $('#hAnswered').textContent = m.n + ' / ' + m.total + ' ' + t('answered');
+    if (state.role !== 'host') return;
+    $('#hAnswered').textContent = m.n + ' / ' + m.total + ' ' + t('answered');
+    if (window.SFX && m.n > lastAnsweredN) SFX.select();
+    lastAnsweredN = m.n;
   }
 
   /* -------------------------------------------------------------- xarita */
@@ -782,6 +786,7 @@
   function revealHost(m) {
     const q = g.q;
     const a = m.answer;
+    if (window.SFX) SFX.correct();
     if (q.type === 'buttons' || q.type === 'checkboxes') {
       const right = q.type === 'buttons' ? [a.correct] : a.correctSet;
       $$('#hStage .host-ans').forEach((el, i) => {
@@ -916,10 +921,6 @@
     const a = m.answer;
     const me = m.me || {};
     if (state.you) state.you.score = me.score || 0;
-    if (window.SFX && m.scored) {
-      if (me.answered && me.correct) SFX.correct();
-      else if (me.answered) SFX.wrong();
-    }
 
     if (q.type === 'buttons' || q.type === 'checkboxes') {
       const right = q.type === 'buttons' ? [a.correct] : a.correctSet;
