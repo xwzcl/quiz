@@ -6,7 +6,7 @@
    ========================================================================= */
 
 const TOC_URL = 'https://navoiy-ai.uz/api/books/toc';
-const RAW_BASE = 'https://raw.githubusercontent.com/xwzcl/Navoiy-ai/main/books/';
+const RAW_BASE = 'https://raw.githubusercontent.com/xwzcl/navoiy-ai/main/books/';
 
 const TOC_TTL = 60 * 60e3; // 1 soat
 const BOOK_TTL = 24 * 60 * 60e3; // 1 kun (kitob matni deyarli o'zgarmaydi)
