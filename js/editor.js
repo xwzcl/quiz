@@ -712,6 +712,14 @@
   // Havola orqali ochilgan saqlangan individual test (AI qayta chaqirilmaydi)
   let savedIndividual = null; // { slug, title, grade, subject, topic, bookTitle }
 
+  // "1-amaliy ko'nikma", "Mashg'ulot", "Mashq" kabi amaliy/mashq bo'limlaridan
+  // test tuzilmasin — bular nazariy mavzu emas, faqat mustaqil bajarish uchun.
+  const PRACTICE_TITLE_RE = /amaliy\s*ko[o'‘’]nikma|mashg[o'‘’]?ulot|mashq/i;
+  function bookSubtopics(ch) {
+    const subs = ch.subtopics && ch.subtopics.length ? ch.subtopics : [ch];
+    return subs.filter((t) => !PRACTICE_TITLE_RE.test(t.title || ''));
+  }
+
   async function loadBookToc() {
     if (bookTocLoaded) return;
     const status = $('#bookStatus');
@@ -766,7 +774,8 @@
     const opts = ['<option value="">— tanlang —</option>'];
     bookToc[subject][grade].forEach((book, bi) => {
       (book.chapters || []).forEach((ch, ci) => {
-        const subs = ch.subtopics && ch.subtopics.length ? ch.subtopics : [ch];
+        const subs = bookSubtopics(ch);
+        if (!subs.length) return;
         const bobNo = ci + 1;
         opts.push('<optgroup label="' + bobNo + '-bob: ' + esc(ch.title) + '">');
         subs.forEach((t, ti) => {
@@ -794,7 +803,7 @@
     const [bi, ci, ti] = val.split(':').map(Number);
     const book = bookToc[subject][grade][bi];
     const ch = book.chapters[ci];
-    const subs = ch.subtopics && ch.subtopics.length ? ch.subtopics : [ch];
+    const subs = bookSubtopics(ch);
     const topic = subs[ti];
     const nextTopic = subs[ti + 1];
     const from = topic.page;
@@ -1155,11 +1164,21 @@
       match: 'Moslashtirish'
     };
 
+    // Savollar soni ("#aiCount") nechta bo'lsa, pastdagi turlar ro'yxati
+    // ham shuncha qatordan iborat bo'lsin — aks holda masalan 15 ta savol
+    // so'ralib, faqat 10 tasi tuzilib qolardi.
+    function individualSlotCount() {
+      const n = parseInt($('#aiCount') ? $('#aiCount').value : '', 10);
+      return Math.max(1, Math.min(20, n || QBANK.SLOT_TEMPLATE.length));
+    }
+
     function buildIndividualTypesGrid() {
       const grid = $('#individualTypesGrid');
       if (!grid) return;
+      const count = individualSlotCount();
       grid.innerHTML = '';
-      QBANK.SLOT_TEMPLATE.forEach((defType, i) => {
+      for (let i = 0; i < count; i++) {
+        const defType = QBANK.SLOT_TEMPLATE[i % QBANK.SLOT_TEMPLATE.length];
         const label = document.createElement('label');
         label.className = 'field';
         const optsHtml = QBANK.TYPES_WITH_BANK.map(
@@ -1167,7 +1186,7 @@
         ).join('');
         label.innerHTML = '<span>' + (i + 1) + '-savol</span><select data-slot="' + i + '">' + optsHtml + '</select>';
         grid.appendChild(label);
-      });
+      }
     }
 
     function readIndividualSlotTemplate() {
@@ -1179,6 +1198,7 @@
 
     if (typeof QBANK !== 'undefined' && $('#individualTypesGrid')) {
       buildIndividualTypesGrid();
+      if ($('#aiCount')) $('#aiCount').addEventListener('input', buildIndividualTypesGrid);
 
       $('#startIndividualBtn').addEventListener('click', () => {
         const indiv = getIndividualSource();
@@ -1260,10 +1280,78 @@
       });
     });
 
+    initSavedBrowse();
+
     setSource('topic');
     switchTab('manual');
     if (!qs().length) loadDraft();
     render();
+  }
+
+  /* Saqlangan testlarni fan bo'yicha qayta ishlatish uchun ro'yxat. */
+  function initSavedBrowse() {
+    const wrap = $('#savedBrowseWrap');
+    if (!wrap) return;
+    const subjSel = $('#savedBrowseSubject');
+    const listEl = $('#savedBrowseList');
+    const status = $('#savedBrowseStatus');
+    let all = null; // butun ro'yxat (subject filtri shundan olinadi)
+
+    function renderList(rows) {
+      if (!rows.length) {
+        listEl.innerHTML = '';
+        status.textContent = 'Saqlangan test topilmadi.';
+        return;
+      }
+      status.textContent = '';
+      listEl.innerHTML = rows
+        .map((r) => {
+          const parts = [];
+          if (r.grade) parts.push(r.grade + '-sinf');
+          if (r.subject) parts.push(esc(r.subject));
+          if (r.topic) parts.push(esc(r.topic));
+          return (
+            '<button type="button" class="saved-item" data-slug="' + esc(r.slug) + '">' +
+            '<b>' + esc(r.title || 'Test') + '</b>' +
+            (parts.length ? '<span>' + parts.join(' · ') + '</span>' : '') +
+            '</button>'
+          );
+        })
+        .join('');
+    }
+
+    async function load() {
+      if (all) return;
+      status.textContent = 'Yuklanmoqda...';
+      try {
+        const r = await fetch('/api/quizzes/list');
+        const d = await r.json();
+        if (!d.ok) throw new Error('bad');
+        all = Array.isArray(d.quizzes) ? d.quizzes : [];
+        const subjects = Array.from(new Set(all.map((r2) => r2.subject).filter(Boolean))).sort();
+        subjSel.innerHTML =
+          '<option value="">— barchasi —</option>' +
+          subjects.map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
+        renderList(all);
+      } catch (e) {
+        status.textContent = 'Ro‘yxatni yuklab bo‘lmadi.';
+        all = null;
+      }
+    }
+
+    wrap.addEventListener('toggle', () => {
+      if (wrap.open) load();
+    });
+    subjSel.addEventListener('change', () => {
+      if (!all) return;
+      const s = subjSel.value;
+      renderList(s ? all.filter((r) => r.subject === s) : all);
+    });
+    listEl.addEventListener('click', (e) => {
+      const b = e.target.closest('.saved-item');
+      if (!b) return;
+      location.href = '/?q=' + encodeURIComponent(b.dataset.slug);
+    });
   }
 
   function loadSaved(data) {

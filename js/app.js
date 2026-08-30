@@ -470,10 +470,20 @@
       no_room: 'errNoRoom',
       no_player: 'errNoRoom',
       empty_quiz: 'needQuestions',
+      create_failed: 'aiError',
       no_players: 'needPlayers'
     };
     const msg = t(map[m.code] || 'errConn');
-    if (m.code === 'empty_quiz') $('#dashErr').textContent = msg;
+    // "Individual boshlash"/"O'yinni boshlash" tugmasi "Yaratilmoqda..." holatida
+    // muzlab qolmasin — xato kelsa darhol asl holatiga qaytariladi.
+    ['startIndividualBtn', 'startGameBtn'].forEach((id) => {
+      const b = $('#' + id);
+      if (b && b.disabled) {
+        b.disabled = false;
+        b.textContent = id === 'startIndividualBtn' ? 'Individual boshlash' : t('startGame');
+      }
+    });
+    if (m.code === 'empty_quiz' || m.code === 'create_failed') $('#dashErr').textContent = msg;
     else if (m.code === 'no_players') $('#waitNote').textContent = msg;
     else if (state.role === 'player' && state.screen === 'home') $('#joinErr').textContent = msg;
     else toast(msg, 'bad');

@@ -123,6 +123,7 @@ async function createIndividualRoomFromBook(session, quizRaw) {
   try {
     bank = await ai.generateIndividualBank(bt.text, quizRaw.lang);
   } catch (e) {
+    console.error('[createIndividualRoomFromBook]', e.message);
     return null;
   }
   const deck = QB.createDeckFromBank(bank, quizRaw.slotTemplate);
