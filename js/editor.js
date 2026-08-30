@@ -701,6 +701,7 @@
     $('#aiPdfWrap').hidden = src !== 'pdf';
     $('#aiBookWrap').hidden = src !== 'book';
     $('#aiStrictNote').hidden = src === 'topic';
+    if ($('#aiTypesWrap')) $('#aiTypesWrap').hidden = src === 'book';
     if (src === 'book') loadBookToc();
   }
 
@@ -1204,10 +1205,11 @@
         const slotTemplate = readIndividualSlotTemplate();
 
         // Saqlash oynasi uchun ma'lumot: sinf/fan/mavzu boshida tanlangani
-        // uchun avtomat to'ldiriladi.
-        state.indivMeta = indiv
+        // uchun avtomat to'ldiriladi. "Test nomi" ham shulardan avtomat
+        // yasaladi — eski "Quiz nomi" qoralamasi (boshqa maqsad uchun
+        // yozilgan bo'lishi mumkin) bu yerga aralashmasin.
+        const meta = indiv
           ? {
-              title: title,
               grade: indiv.grade || '',
               subject: indiv.subject || '',
               topic: indiv.title || '',
@@ -1215,13 +1217,16 @@
               slug: null
             }
           : {
-              title: title,
               grade: savedIndividual.grade || '',
               subject: savedIndividual.subject || '',
               topic: savedIndividual.topic || '',
               bookTitle: savedIndividual.bookTitle || '',
               slug: savedIndividual.slug
             };
+        meta.title = [meta.subject, meta.grade ? meta.grade + '-sinf' : '', meta.topic]
+          .filter(Boolean)
+          .join(' · ') || (indiv ? indiv.title : savedIndividual.title) || 'Individual test';
+        state.indivMeta = meta;
 
         // Saqlangan test bo'lsa — aynan o'sha bank ishlatiladi (AI chaqirilmaydi)
         const quiz = indiv
