@@ -1070,29 +1070,44 @@
       if (f && /pdf$/i.test(f.name)) onPdfPicked(f);
     });
 
-    /* havola bilan saqlash (Supabase) */
+    /* havola bilan saqlash (Supabase) — oddiy/AI test yoki individual testni saqlaydi */
     $('#saveLinkBtn').addEventListener('click', async () => {
-      const list = qs().filter((q) => QT.isComplete(q));
       const status = $('#saveLinkStatus');
-      if (!list.length) {
-        status.textContent = 'Avval savol qo‘shing.';
-        return;
+      const individualTopicId = $('#individualTopic') ? $('#individualTopic').value : '';
+      const isIndividual = !!individualTopicId;
+
+      let body;
+      if (isIndividual) {
+        body = {
+          mode: 'individual',
+          title: ($('#quizTitle').value || '').trim() || QBANK.TOPICS[individualTopicId].title,
+          grade: $('#individualGrade') ? $('#individualGrade').value : '',
+          topicId: individualTopicId,
+          slotTemplate: readIndividualSlotTemplate()
+        };
+      } else {
+        const list = qs().filter((q) => QT.isComplete(q));
+        if (!list.length) {
+          status.textContent = 'Avval savol qo‘shing yoki mavzu tanlang.';
+          return;
+        }
+        body = {
+          title: ($('#quizTitle').value || '').trim(),
+          grade: $('#bookGrade') ? $('#bookGrade').value : '',
+          subject: $('#bookSubject') ? $('#bookSubject').value : '',
+          topic: bookTopicData ? bookTopicData.title : '',
+          bookTitle: bookTopicData ? bookTopicData.file : '',
+          questions: list
+        };
       }
+
       if (!QZ.requireHost()) return;
       status.textContent = 'Saqlanmoqda...';
       try {
         const r = await fetch('/api/quizzes/save', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            token: state.session.token,
-            title: ($('#quizTitle').value || '').trim(),
-            grade: $('#bookGrade') ? $('#bookGrade').value : '',
-            subject: $('#bookSubject') ? $('#bookSubject').value : '',
-            topic: bookTopicData ? bookTopicData.title : '',
-            bookTitle: bookTopicData ? bookTopicData.file : '',
-            questions: list
-          })
+          body: JSON.stringify(Object.assign({ token: state.session.token }, body))
         });
         const d = await r.json();
         if (!d.ok) throw new Error(d.error || 'fail');
@@ -1177,41 +1192,6 @@
             slotTemplate: readIndividualSlotTemplate()
           }
         });
-      });
-
-      $('#individualSaveLinkBtn').addEventListener('click', async () => {
-        const topicId = sel.value;
-        const status = $('#individualSaveLinkStatus');
-        if (!topicId) {
-          status.textContent = 'Avval mavzuni tanlang.';
-          return;
-        }
-        if (!QZ.requireHost()) return;
-        status.textContent = 'Saqlanmoqda...';
-        try {
-          const r = await fetch('/api/quizzes/save', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              token: state.session.token,
-              mode: 'individual',
-              title: ($('#quizTitle').value || '').trim() || QBANK.TOPICS[topicId].title,
-              grade: $('#individualGrade').value,
-              topicId: topicId,
-              slotTemplate: readIndividualSlotTemplate()
-            })
-          });
-          const d = await r.json();
-          if (!d.ok) throw new Error(d.error || 'fail');
-          const link = location.origin + '/?q=' + d.slug;
-          status.innerHTML = 'Havola tayyor: <a href="' + esc(link) + '" target="_blank">' + esc(link) + '</a>';
-          try {
-            await navigator.clipboard.writeText(link);
-            status.innerHTML += ' (nusxalandi)';
-          } catch (e) {}
-        } catch (e) {
-          status.textContent = 'Saqlab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
-        }
       });
     }
 
