@@ -1021,7 +1021,7 @@
   }
 
   /* ================================================================= INIT */
-  function init() {
+  function init(opts) {
     wireList();
 
     $('#quizTitle').addEventListener('input', saveDraft);
@@ -1284,7 +1284,11 @@
 
     setSource('topic');
     switchTab('manual');
-    if (!qs().length) loadDraft();
+    // Havola orqali (?q=...) ochilganda eski qoralamani yuklamaymiz — aks
+    // holda haqiqiy saqlangan test kelguncha eski (bошqa) qoralama ko'rinib,
+    // keyin "Quiz nomi"/tab panellari noto'g'ri ochilib qolishi mumkin edi.
+    const skipDraft = opts && opts.skipDraft;
+    if (!qs().length && !skipDraft) loadDraft();
     render();
   }
 

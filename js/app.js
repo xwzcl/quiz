@@ -599,23 +599,31 @@
       if (cfg && cfg.ok) state.config = cfg;
     } catch (e) {}
 
-    if (QZ.editor) QZ.editor.init();
+    const slug = new URLSearchParams(location.search).get('q');
+
+    if (QZ.editor) QZ.editor.init({ skipDraft: !!slug });
     if (QZ.play) QZ.play.init();
     applyLang();
     setConn(false);
     connect();
 
-    try {
-      const slug = new URLSearchParams(location.search).get('q');
-      if (slug && QZ.editor) {
+    if (slug && QZ.editor) {
+      try {
         const r = await fetch('/api/quizzes/' + encodeURIComponent(slug));
         const d = await r.json();
         if (d.ok && d.quiz) {
           QZ.editor.loadSaved(d.quiz);
+          // Havola orqali ochilganda darhol test ko'rinishiga o'tamiz —
+          // aks holda "xona kodini kiriting" bosh sahifasida qolib qolardi.
+          show('dash');
           toast('Test havoladan yuklandi', 'ok');
+        } else {
+          toast('Bu havola yaroqsiz yoki test topilmadi.', 'bad');
         }
+      } catch (e) {
+        toast('Testni yuklab bo‘lmadi. Sahifani qayta yuklab ko‘ring.', 'bad');
       }
-    } catch (e) {}
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
