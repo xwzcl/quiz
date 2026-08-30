@@ -687,7 +687,6 @@
     const enabled = state.config.ai && state.config.ai.enabled;
     $('#aiNoKey').hidden = !!enabled;
     $('#aiBtn').disabled = !enabled;
-    $('#aiProvider').textContent = (state.config.ai && state.config.ai.provider) || '';
   }
 
   function setSource(src) {
@@ -803,7 +802,15 @@
       const r = await fetch('/api/books/topic-text?' + qs);
       const d = await r.json();
       if (!d.ok || !d.text) throw new Error('empty');
-      bookTopicData = { file: book.file, title: topic.title, fullLabel: fullLabel, text: d.text };
+      bookTopicData = {
+        file: book.file,
+        title: topic.title,
+        fullLabel: fullLabel,
+        text: d.text,
+        grade: grade,
+        page: from,
+        displayTitle: grade + '-sinf: ' + topic.title + ' (' + from + '-bet)'
+      };
       status.textContent = '“' + fullLabel + '” tayyor (' + Math.round(d.text.length / 1000) + 'k belgi).';
     } catch (e) {
       status.textContent = 'Mavzu matnini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
@@ -904,7 +911,7 @@
       }
       payload.mode = 'text';
       payload.text = bookTopicData.text;
-      if (!($('#quizTitle').value || '').trim()) $('#quizTitle').value = bookTopicData.title;
+      $('#quizTitle').value = bookTopicData.displayTitle;
     } else {
       if (!pdfFile) return $('#aiPdfPick').click();
       payload.pdf = pdfFile.base64;
