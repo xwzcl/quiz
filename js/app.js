@@ -573,6 +573,18 @@
     applyLang();
     setConn(false);
     connect();
+
+    try {
+      const slug = new URLSearchParams(location.search).get('q');
+      if (slug && QZ.editor) {
+        const r = await fetch('/api/quizzes/' + encodeURIComponent(slug));
+        const d = await r.json();
+        if (d.ok && d.quiz) {
+          QZ.editor.loadSaved(d.quiz);
+          toast('Test havoladan yuklandi', 'ok');
+        }
+      }
+    } catch (e) {}
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

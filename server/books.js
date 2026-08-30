@@ -1,0 +1,57 @@
+'use strict';
+/* =========================================================================
+   navoiy-ai kitoblar banki bilan integratsiya.
+   Faqat o'qish: mundarijani (TOC) va tanlangan mavzu matnini olib keladi,
+   xotirada keshlab turadi. navoiy-ai kodiga hech qanday yozuv qilinmaydi.
+   ========================================================================= */
+
+const TOC_URL = 'https://navoiy-ai.uz/api/books/toc';
+const RAW_BASE = 'https://raw.githubusercontent.com/xwzcl/Navoiy-ai/main/books/';
+
+const TOC_TTL = 60 * 60e3; // 1 soat
+const BOOK_TTL = 24 * 60 * 60e3; // 1 kun (kitob matni deyarli o'zgarmaydi)
+const MAX_TOPIC_TEXT = 12000; // AI promptga uzatiladigan matn chegarasi
+
+let tocCache = null; // { at, data }
+const bookCache = new Map(); // file -> { at, data }
+
+function fetchJson(url) {
+  return fetch(url, { headers: { accept: 'application/json' } }).then((r) => {
+    if (!r.ok) throw new Error('http_' + r.status);
+    return r.json();
+  });
+}
+
+async function getToc() {
+  if (tocCache && Date.now() - tocCache.at < TOC_TTL) return tocCache.data;
+  const data = await fetchJson(TOC_URL);
+  tocCache = { at: Date.now(), data: data };
+  return data;
+}
+
+async function getBookPages(file) {
+  const safe = String(file || '').replace(/[^a-zA-Z0-9_.-]/g, '');
+  if (!safe || !safe.endsWith('.json')) throw new Error('bad_file');
+  const cached = bookCache.get(safe);
+  if (cached && Date.now() - cached.at < BOOK_TTL) return cached.data;
+  const data = await fetchJson(RAW_BASE + safe);
+  bookCache.set(safe, { at: Date.now(), data: data });
+  return data;
+}
+
+// [fromPage, toPage) oralig'idagi sahifalar matnini birlashtirib qaytaradi
+async function getTopicText(file, fromPage, toPage) {
+  const book = await getBookPages(file);
+  const from = Math.max(1, parseInt(fromPage, 10) || 1);
+  const to = toPage ? parseInt(toPage, 10) : Infinity;
+  const pages = Array.isArray(book.pages) ? book.pages : [];
+  const chunks = pages
+    .filter((p) => p.page >= from && p.page < to)
+    .sort((a, b) => a.page - b.page)
+    .map((p) => String(p.text || ''));
+  let text = chunks.join('\n\n').trim();
+  if (text.length > MAX_TOPIC_TEXT) text = text.slice(0, MAX_TOPIC_TEXT);
+  return { title: book.title || file, text: text };
+}
+
+module.exports = { getToc, getTopicText };

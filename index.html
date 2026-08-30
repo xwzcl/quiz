@@ -162,6 +162,23 @@
               <button type="button" class="is-on" data-src="topic" data-i18n="aiSourceTopic">Mavzu</button>
               <button type="button" data-src="text" data-i18n="aiSourceText">Matn</button>
               <button type="button" data-src="pdf" data-i18n="aiSourcePdf">PDF</button>
+              <button type="button" data-src="book">Kitobdan</button>
+            </div>
+
+            <div class="ai-src" id="aiBookWrap" hidden>
+              <label class="field grow">
+                <span>Fan</span>
+                <select id="bookSubject"><option value="">— tanlang —</option></select>
+              </label>
+              <label class="field grow">
+                <span>Sinf</span>
+                <select id="bookGrade" disabled><option value="">— avval fanni tanlang —</option></select>
+              </label>
+              <label class="field grow">
+                <span>Mavzu</span>
+                <select id="bookTopic" disabled><option value="">— avval sinfni tanlang —</option></select>
+              </label>
+              <p class="hint" id="bookStatus"></p>
             </div>
 
             <div class="ai-src" id="aiTopicWrap">
@@ -227,11 +244,23 @@
             </div>
           </div>
 
+          <div class="ai-form" id="individualBlock">
+            <label class="field grow">
+              <span>Individual test (har o‘quvchiga har xil)</span>
+              <select id="individualTopic">
+                <option value="">— tanlanmagan —</option>
+              </select>
+            </label>
+            <button class="btn btn-ghost" id="startIndividualBtn" type="button">Individual boshlash</button>
+          </div>
+
           <div class="dash-foot">
             <span class="pill" id="qCountPill">0</span>
             <p class="err-line" id="dashErr" role="alert"></p>
+            <button class="btn btn-ghost" id="saveLinkBtn" type="button">Havola bilan saqlash</button>
             <button class="btn btn-primary btn-lg" id="startGameBtn" type="button" data-i18n="startGame">O‘yinni boshlash</button>
           </div>
+          <p class="hint" id="saveLinkStatus"></p>
         </div>
       </section>
 
@@ -457,6 +486,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="js/qtypes.js"></script>
+    <script src="js/qbank.js"></script>
     <script src="js/i18n.js"></script>
     <script src="js/avatars.js"></script>
     <script src="js/data.js"></script>

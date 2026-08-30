@@ -1,0 +1,129 @@
+/* =========================================================================
+   Quizzy Live — mavzu banki (individual/randomized test rejimi)
+   Har o'yinchiga bitta mavzudan, bir xil tartibda (SLOT_TEMPLATE), lekin
+   har xil savol mazmuni beriladigan mexanizm. Brauzer + server birga
+   ishlatadi (qtypes.js kabi isomorphic modul).
+   ========================================================================= */
+(function (root, factory) {
+  const QT = typeof module === 'object' && module.exports ? require('./qtypes') : root.QTYPES;
+  const api = factory(QT);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.QBANK = api;
+})(typeof self !== 'undefined' ? self : this, function (QT) {
+  'use strict';
+
+  // Har testning qat'iy tuzilishi: 1-2 buttons, 3-4 checkboxes, 5-6 reorder,
+  // 7-8 type (bitta so'zli), 9-10 match — bu tartib hech qachon o'zgarmaydi.
+  const SLOT_TEMPLATE = ['buttons', 'buttons', 'checkboxes', 'checkboxes', 'reorder', 'reorder', 'type', 'type', 'match', 'match'];
+
+  // Har slot turi uchun bir xil, adolatli vaqt (hamma o'quvchida bir xil bo'lsin)
+  const TIME_BY_TYPE = { buttons: 20, checkboxes: 25, reorder: 25, type: 20, match: 40 };
+
+  const TOPICS = {
+    'rasm-tahrirlash': {
+      id: 'rasm-tahrirlash',
+      title: "Rasm tahrirlash (Informatika)",
+      bank: {
+        buttons: [
+          { text: "Rasmning kerakli qismini kesib olish uchun qaysi asbob ishlatiladi?", options: ['Crop', 'Brush', 'Eraser', 'Zoom'], correct: 0 },
+          { text: "Rasmni katta yoki kichik qilish uchun qaysi funksiya ishlatiladi?", options: ['Resize', 'Rotate', 'Crop', 'Fill'], correct: 0 },
+          { text: "Rasmni soat yo'nalishida burish uchun qaysi buyruq kerak?", options: ['Rotate', 'Flip', 'Crop', 'Zoom'], correct: 0 },
+          { text: "Rangni tanlash uchun qaysi asbobdan foydalaniladi?", options: ['Picker', 'Eraser', 'Lasso', 'Zoom'], correct: 0 },
+          { text: "Rasm fonini shaffof saqlash uchun qaysi format kerak?", options: ['PNG', 'JPG', 'BMP', 'DOCX'], correct: 0 },
+          { text: "Bir joydagi rangni nusxalab boshqa joyga qo'yish uchun qaysi asbob?", options: ['Stamp', 'Crop', 'Zoom', 'Rotate'], correct: 0 }
+        ],
+        checkboxes: [
+          { text: "Quyidagilardan qaysilari rasm formatlari hisoblanadi?", options: ['JPG', 'PNG', 'GIF', 'MP3', 'DOCX', 'EXE'], correctSet: [0, 1, 2] },
+          { text: "Quyidagi asboblardan qaysilari rasmni tanlash uchun ishlatiladi?", options: ['Lasso', 'Wand', 'Rectangle', 'Eraser', 'Rotate', 'Fill'], correctSet: [0, 1, 2] },
+          { text: "Quyidagilardan qaysilari rasm tahrirlash dasturlari hisoblanadi?", options: ['Photoshop', 'GIMP', 'Canva', 'Excel', 'Word', 'Telegram'], correctSet: [0, 1, 2] },
+          { text: "Quyidagilardan qaysilari rangli rejimlar hisoblanadi?", options: ['RGB', 'CMYK', 'Grayscale', 'ZIP', 'PDF', 'HTML'], correctSet: [0, 1, 2] }
+        ],
+        reorder: [
+          { text: "Rasmni tahrirlash jarayonini to'g'ri tartibga joylang", items: ['Rasmni ochish', "Qismni tanlash", "Effekt qo'llash", 'Faylni saqlash'] },
+          { text: "Fonni olib tashlash jarayonini tartiblang", items: ['Rasmni ochish', 'Obyektni tanlash', "Fonni o'chirish", 'Eksport qilish'] },
+          { text: "Rasmni retush qilish bosqichlarini tartiblang", items: ['Nuqsonni topish', 'Stamp bilan tuzatish', 'Rangni moslash', 'Saqlash'] }
+        ],
+        type: [
+          { text: "Rasmning istalgan qismini erkin shaklda tanlaydigan asbob nomi?", answer: 'Lasso' },
+          { text: "Rasmdagi keraksiz qismni o'chiradigan asbob nomi?", answer: 'Eraser' },
+          { text: "Rasmga rang bilan chizadigan asbob nomi?", answer: 'Brush' },
+          { text: "Rasmni yaqinlashtirib ko'radigan asbob nomi?", answer: 'Zoom' },
+          { text: "Tanlangan maydonni rang bilan to'ldiradigan asbob nomi?", answer: 'Fill' },
+          { text: "Rasmni burish uchun ishlatiladigan buyruq nomi?", answer: 'Rotate' }
+        ],
+        match: [
+          { pairs: [{ left: 'Crop', right: 'Kesish' }, { left: 'Eraser', right: "O'chirish" }, { left: 'Brush', right: 'Chizish' }, { left: 'Zoom', right: 'Kattalashtirish' }] },
+          { pairs: [{ left: 'Lasso', right: 'Erkin tanlash' }, { left: 'Fill', right: 'Ranglash' }, { left: 'Rotate', right: 'Burish' }, { left: 'Stamp', right: 'Nusxalash' }] },
+          { pairs: [{ left: 'Picker', right: 'Rang tanlash' }, { left: 'Resize', right: "O'lchamini o'zgartirish" }, { left: 'Wand', right: 'Sehrli tanlash' }, { left: 'Flip', right: 'Oynalash' }] }
+        ]
+      }
+    }
+  };
+
+  function listTopics() {
+    return Object.keys(TOPICS).map((id) => ({ id: id, title: TOPICS[id].title }));
+  }
+
+  function shuffleIdx(n) {
+    const a = [];
+    for (let i = 0; i < n; i++) a.push(i);
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = (Math.random() * (i + 1)) | 0;
+      const t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    return a;
+  }
+
+  // Xona uchun bitta "deck": har slot turi bo'yicha aralashtirilgan navbat.
+  // Bank tugasa — avtomatik qayta aralashtiriladi (takrorlanish minimallashadi).
+  function createDeck(topicId) {
+    const topic = TOPICS[topicId];
+    if (!topic) return null;
+    const queues = {};
+    SLOT_TEMPLATE.forEach((type) => {
+      if (!queues[type]) queues[type] = { pool: topic.bank[type] || [], order: [] };
+    });
+    return { topicId: topicId, queues: queues };
+  }
+
+  function nextFromDeck(deck, type) {
+    const q = deck.queues[type];
+    if (!q || !q.pool.length) return null;
+    if (!q.order.length) q.order = shuffleIdx(q.pool.length);
+    return q.pool[q.order.pop()];
+  }
+
+  function buildQuestion(type, raw) {
+    const q = raw ? QT.normalize(Object.assign({}, raw, { type: type })) : QT.blank(type);
+    q.time = TIME_BY_TYPE[type] || q.time;
+    return q;
+  }
+
+  // Bitta o'quvchiga tegishli, SLOT_TEMPLATE tartibidagi 10 ta savol (deckdan iste'mol qiladi)
+  function buildPlayerSet(deck) {
+    return SLOT_TEMPLATE.map((type) => buildQuestion(type, nextFromDeck(deck, type)));
+  }
+
+  // Xo'jayin (host) ekrani uchun namuna to'plam — deckni sarflamaydi, faqat ko'rsatish uchun
+  function previewSet(topicId) {
+    const topic = TOPICS[topicId];
+    if (!topic) return null;
+    return SLOT_TEMPLATE.map((type) => {
+      const pool = topic.bank[type] || [];
+      const raw = pool.length ? pool[(Math.random() * pool.length) | 0] : null;
+      return buildQuestion(type, raw);
+    });
+  }
+
+  return {
+    SLOT_TEMPLATE: SLOT_TEMPLATE,
+    TIME_BY_TYPE: TIME_BY_TYPE,
+    TOPICS: TOPICS,
+    listTopics: listTopics,
+    createDeck: createDeck,
+    buildPlayerSet: buildPlayerSet,
+    previewSet: previewSet
+  };
+});
