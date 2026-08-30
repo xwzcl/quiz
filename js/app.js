@@ -491,11 +491,11 @@
 
   /* ------------------------------------------------------------ hodisalar */
   function wire() {
-    // tugma bosish tovushi — hamma joyda, delegatsiya orqali (har safar
-    // qayta generatsiya qilinmaydi, oldindan yuklangan tovush qayta ijro etiladi)
+    // Tugma bosish tovushi — faqat hostda (o'qituvchi ekranida). 20 ta
+    // o'quvchi kompyuterida bir vaqtda ovoz chiqishi shart emas.
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('button, .btn');
-      if (btn && !btn.disabled && window.SFX) SFX.click();
+      if (btn && !btn.disabled && window.SFX && state.role === 'host') SFX.click();
     });
 
     $('#langSwitch').addEventListener('click', (e) => {

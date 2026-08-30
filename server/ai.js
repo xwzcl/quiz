@@ -308,14 +308,19 @@ async function generate(opts) {
 // bir nechta AI so'rovi orqali savollar banki yig'iladi — har turdan
 // (buttons/checkboxes/type) va bir nechta moslashtirish (match)
 // varianti bo'lishi uchun. "reorder" (ketma-ketlik) ishlatilmaydi.
-const BANK_CALLS = 3;
-// Har o'quvchi turlicha savol olishi uchun bank ichida savollar takrorlanmasligi
-// kerak — parallel so'rovlar bir-biridan bexabar bo'lgani uchun har biriga
-// alohida "burchak" berilib, undan keyin bir xil/o'xshash savollar filtrlanadi.
+// 10 talik shablonda 7 slot "buttons" bo'lgani uchun (qolgani 1 checkbox,
+// 1 type, 1 match), sinfda ~20 ta har xil test bo'lishi uchun "buttons"
+// turidan kamida ~10-15 ta noyob savol kerak. Shuning uchun bank yig'ish
+// uchun bir nechta so'rov yuboriladi, har biriga alohida "burchak" berilib
+// (bir-biridan bexabar bo'lgani uchun), keyin bir xil/o'xshash savollar
+// filtrlanadi.
+const BANK_CALLS = 5;
 const BANK_ANGLES = [
   'Manbaning boshidagi faktlarga ko\'proq e\'tibor ber.',
   'Manbaning o\'rtasi va oxiridagi tafsilotlarga ko\'proq e\'tibor ber.',
-  'Manbadagi raqamlar, atamalar va aniq misollarga ko\'proq e\'tibor ber.'
+  'Manbadagi raqamlar, atamalar va aniq misollarga ko\'proq e\'tibor ber.',
+  'Manbadagi tushunchalar orasidagi farq va taqqoslashlarga e\'tibor ber.',
+  'Manbadagi amaliy misol va qo\'llanilishiga oid holatlarga e\'tibor ber.'
 ];
 function normQ(s) {
   return String(s || '')
@@ -323,23 +328,40 @@ function normQ(s) {
     .replace(/[^a-z0-9а-яёʻʼ']+/gi, ' ')
     .trim();
 }
+function delay(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+// Bitta so'rov: xato bo'lsa (masalan API tezlik chegarasiga tegib) — 1 marta
+// qayta urinadi, aks holda o'sha "burchak" butunlay yo'qolib, bank kambag'al
+// bo'lib qolardi.
+async function generateBankCall(opts) {
+  try {
+    return await generate(opts);
+  } catch (e) {
+    await delay(400 + Math.random() * 400);
+    return generate(opts);
+  }
+}
 async function generateIndividualBank(text, lang) {
-  const results = await Promise.allSettled(
-    BANK_ANGLES.slice(0, BANK_CALLS).map((angle, i) =>
-      generate({
-        mode: 'text',
-        text: text,
-        count: 8,
-        lang: lang || 'uz',
-        types: ['buttons', 'checkboxes', 'type'],
-        time: 20,
-        temperature: 0.75,
-        variantNote:
-          `Bu ${i + 1}-so'rov (${BANK_CALLS} tadan) — har xil o'quvchi uchun har xil savol banki tuzilyapti, ` +
-          'shuning uchun boshqa so\'rovlar bilan bir xil yoki juda o\'xshash savol yozma. ' + angle
-      })
-    )
-  );
+  const calls = BANK_ANGLES.slice(0, BANK_CALLS).map((angle, i) => {
+    const opts = {
+      mode: 'text',
+      text: text,
+      count: 12,
+      lang: lang || 'uz',
+      types: ['buttons', 'checkboxes', 'type'],
+      time: 20,
+      temperature: 0.75,
+      variantNote:
+        `Bu ${i + 1}-so'rov (${BANK_CALLS} tadan) — har xil o'quvchi uchun har xil savol banki tuzilyapti, ` +
+        'shuning uchun boshqa so\'rovlar bilan bir xil yoki juda o\'xshash savol yozma. ' + angle +
+        ' Savollarning kamida yarmi "buttons" turida bo\'lsin.'
+    };
+    // Bir vaqtda hammasi yuborilsa API tezlik chegarasiga tegib qolishi
+    // mumkin — so'rovlar bir oz siljitib yuboriladi.
+    return delay(i * 250).then(() => generateBankCall(opts));
+  });
+  const results = await Promise.allSettled(calls);
   const bank = { buttons: [], checkboxes: [], type: [], match: [] };
   const seen = new Set();
   results.forEach((r) => {
