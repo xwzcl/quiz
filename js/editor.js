@@ -652,7 +652,7 @@
   function addType(type) {
     closePicker();
     if (type === 'ai') {
-      switchTab('ai');
+      switchTab('topic');
       return;
     }
     if (type === 'match' && qs().some((q) => q.type === 'match')) {
@@ -674,13 +674,17 @@
   let aiSource = 'topic';
   let pdfFile = null; // {name, base64, text, pages}
 
+  const AI_TABS = ['topic', 'text', 'pdf', 'book'];
+
   function switchTab(name) {
-    const isBook = name === 'book';
+    const isAi = AI_TABS.indexOf(name) >= 0;
     $$('#dashTabs button').forEach((b) => b.classList.toggle('is-on', b.dataset.tab === name));
     $('#panel-manual').classList.toggle('is-on', name === 'manual');
-    $('#panel-ai').classList.toggle('is-on', name === 'ai' || isBook);
-    if (name === 'ai' || isBook) refreshAiState();
-    if (isBook) setSource('book');
+    $('#panel-ai').classList.toggle('is-on', isAi);
+    if (isAi) {
+      refreshAiState();
+      setSource(name);
+    }
   }
 
   function refreshAiState() {
@@ -691,7 +695,6 @@
 
   function setSource(src) {
     aiSource = src;
-    $$('#aiSourceTabs button').forEach((b) => b.classList.toggle('is-on', b.dataset.src === src));
     $('#aiTopicWrap').hidden = src !== 'topic';
     $('#aiTextWrap').hidden = src !== 'text';
     $('#aiPdfWrap').hidden = src !== 'pdf';
@@ -1049,10 +1052,6 @@
     });
 
     /* AI panel */
-    $('#aiSourceTabs').addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-src]');
-      if (b) setSource(b.dataset.src);
-    });
     $('#bookSubject').addEventListener('change', onBookSubjectChange);
     $('#bookGrade').addEventListener('change', onBookGradeChange);
     $('#bookTopic').addEventListener('change', onBookTopicChange);
