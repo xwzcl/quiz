@@ -590,6 +590,38 @@ function hostResume(room) {
   toPlayers(room, msg);
 }
 
+// Host qayta ulanganda (masalan qisqa tarmoq uzilishi) — agar savol jarayonida
+// bo'lsa, joriy savol/vaqt/javob berganlar sonini qayta yuboradi. Aks holda
+// host ekrani "muzlab" qoladi: taymer 0'da, "javob berdi" soni eski qiymatda.
+function resyncHost(room, sock) {
+  if (room.phase !== 'question') return;
+  const individual = room.mode === 'individual';
+  const sampleQ = individual ? room.hostSample && room.hostSample[room.index] : room.questions[room.index];
+  if (!sampleQ) return;
+  const total = totalQuestions(room);
+  send(sock, {
+    t: 'question',
+    index: room.index,
+    total: total,
+    serverNow: nowMs(),
+    endsAt: room.qEnd,
+    isLast: room.index === total - 1,
+    isFinal: sampleQ.type === 'match',
+    individual: individual,
+    q: QT.publicView(sampleQ)
+  });
+  let answered = 0;
+  let active = 0;
+  room.players.forEach((p) => {
+    if (!p.connected) return;
+    active++;
+    if (p.ans) answered++;
+  });
+  send(sock, { t: 'answered', n: answered, total: active });
+  if (sampleQ.type === 'type') pushTyped(room);
+  if (room.paused) send(sock, { t: 'paused' });
+}
+
 module.exports = {
   rooms,
   createRoom,
@@ -607,6 +639,7 @@ module.exports = {
   hostSkip,
   hostPause,
   hostResume,
+  resyncHost,
   finish,
   ranking,
   send,

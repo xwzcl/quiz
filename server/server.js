@@ -421,6 +421,9 @@ function handle(ctx, sock, m) {
         mine.hostSockets.add(sock);
         R.send(sock, { t: 'room_created', code: mine.code, resumed: true, phase: mine.phase });
         R.send(sock, R.lobbyMsg(mine));
+        // Savol jarayonida uzilib qolgan bo'lsa — ekran "muzlab" qolmasin,
+        // joriy savol/taymer/javob soni darhol qayta yuboriladi.
+        R.resyncHost(mine, sock);
       }
       return;
     }
