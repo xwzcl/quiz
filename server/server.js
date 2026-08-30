@@ -13,6 +13,7 @@ const config = require('./config');
 const auth = require('./auth');
 const ai = require('./ai');
 const R = require('./rooms');
+const books = require('./books');
 
 /* ------------------------------------------------------------ statik fayl */
 const MIME = {
@@ -101,6 +102,25 @@ async function api(req, res, url) {
       ai: ai.providerInfo(),
       maxPlayers: R.MAX_PLAYERS
     });
+  }
+
+  if (url === '/api/books/toc' && req.method === 'GET') {
+    try {
+      const toc = await books.getToc();
+      return json(res, 200, { ok: true, toc: toc });
+    } catch (e) {
+      return json(res, 502, { ok: false, error: 'books_unavailable' });
+    }
+  }
+
+  if (url === '/api/books/topic-text' && req.method === 'GET') {
+    const q = new URL(req.url, 'http://x').searchParams;
+    try {
+      const out = await books.getTopicText(q.get('file'), q.get('from'), q.get('to'));
+      return json(res, 200, { ok: true, title: out.title, text: out.text });
+    } catch (e) {
+      return json(res, 502, { ok: false, error: 'topic_text_unavailable' });
+    }
   }
 
   if (url === '/api/auth/google' && req.method === 'POST') {

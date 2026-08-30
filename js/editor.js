@@ -694,7 +694,108 @@
     $('#aiTopicWrap').hidden = src !== 'topic';
     $('#aiTextWrap').hidden = src !== 'text';
     $('#aiPdfWrap').hidden = src !== 'pdf';
+    $('#aiBookWrap').hidden = src !== 'book';
     $('#aiStrictNote').hidden = src === 'topic';
+    if (src === 'book') loadBookToc();
+  }
+
+  /* --- Kitob banki (navoiy-ai) --- */
+  let bookToc = null; // { subject: { grade: [ {file,title,chapters} ] } }
+  let bookTocLoaded = false;
+  let bookTopicData = null; // { file, title, text }
+
+  async function loadBookToc() {
+    if (bookTocLoaded) return;
+    const status = $('#bookStatus');
+    status.textContent = 'Yuklanmoqda...';
+    try {
+      const r = await fetch('/api/books/toc');
+      const d = await r.json();
+      if (!d.ok) throw new Error('bad');
+      bookToc = d.toc.subjects || d.toc;
+      bookTocLoaded = true;
+      status.textContent = '';
+      const subjSel = $('#bookSubject');
+      subjSel.innerHTML =
+        '<option value="">— tanlang —</option>' +
+        Object.keys(bookToc)
+          .map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>')
+          .join('');
+    } catch (e) {
+      status.textContent = 'Kitoblar ro‘yxatini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+    }
+  }
+
+  function onBookSubjectChange() {
+    const subject = $('#bookSubject').value;
+    const gradeSel = $('#bookGrade');
+    const topicSel = $('#bookTopic');
+    topicSel.innerHTML = '<option value="">— avval sinfni tanlang —</option>';
+    topicSel.disabled = true;
+    bookTopicData = null;
+    if (!subject || !bookToc[subject]) {
+      gradeSel.innerHTML = '<option value="">— avval fanni tanlang —</option>';
+      gradeSel.disabled = true;
+      return;
+    }
+    const grades = Object.keys(bookToc[subject]).sort((a, b) => Number(a) - Number(b));
+    gradeSel.innerHTML =
+      '<option value="">— tanlang —</option>' +
+      grades.map((g) => '<option value="' + esc(g) + '">' + esc(g) + '-sinf</option>').join('');
+    gradeSel.disabled = false;
+  }
+
+  function onBookGradeChange() {
+    const subject = $('#bookSubject').value;
+    const grade = $('#bookGrade').value;
+    const topicSel = $('#bookTopic');
+    bookTopicData = null;
+    if (!subject || !grade || !bookToc[subject][grade]) {
+      topicSel.innerHTML = '<option value="">— avval sinfni tanlang —</option>';
+      topicSel.disabled = true;
+      return;
+    }
+    const opts = ['<option value="">— tanlang —</option>'];
+    bookToc[subject][grade].forEach((book, bi) => {
+      (book.chapters || []).forEach((ch, ci) => {
+        const subs = ch.subtopics && ch.subtopics.length ? ch.subtopics : [ch];
+        subs.forEach((t, ti) => {
+          const val = [bi, ci, ti].join(':');
+          opts.push('<option value="' + esc(val) + '">' + esc(ch.title) + ' — ' + esc(t.title) + '</option>');
+        });
+      });
+    });
+    topicSel.innerHTML = opts.join('');
+    topicSel.disabled = false;
+  }
+
+  async function onBookTopicChange() {
+    const subject = $('#bookSubject').value;
+    const grade = $('#bookGrade').value;
+    const val = $('#bookTopic').value;
+    const status = $('#bookStatus');
+    bookTopicData = null;
+    if (!subject || !grade || !val) return;
+    const [bi, ci, ti] = val.split(':').map(Number);
+    const book = bookToc[subject][grade][bi];
+    const ch = book.chapters[ci];
+    const subs = ch.subtopics && ch.subtopics.length ? ch.subtopics : [ch];
+    const topic = subs[ti];
+    const nextTopic = subs[ti + 1];
+    const from = topic.page;
+    const to = nextTopic ? nextTopic.page : ch.page && book.chapters[ci + 1] ? book.chapters[ci + 1].page : null;
+
+    status.textContent = 'Mavzu matni yuklanmoqda...';
+    try {
+      const qs = 'file=' + encodeURIComponent(book.file) + '&from=' + from + (to ? '&to=' + to : '');
+      const r = await fetch('/api/books/topic-text?' + qs);
+      const d = await r.json();
+      if (!d.ok || !d.text) throw new Error('empty');
+      bookTopicData = { file: book.file, title: topic.title, text: d.text };
+      status.textContent = '“' + topic.title + '” mavzusi tayyor (' + Math.round(d.text.length / 1000) + 'k belgi).';
+    } catch (e) {
+      status.textContent = 'Mavzu matnini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+    }
   }
 
   /* --- PDF matnini brauzerda o'qish (ixtiyoriy, oldindan ko'rish uchun) --- */
@@ -783,6 +884,15 @@
         status.textContent = t('aiTextShort');
         return;
       }
+    } else if (aiSource === 'book') {
+      if (!bookTopicData || !bookTopicData.text) {
+        status.className = 'ai-status is-bad';
+        status.textContent = 'Avval kitobdan mavzu tanlang.';
+        return;
+      }
+      payload.mode = 'text';
+      payload.text = bookTopicData.text;
+      if (!($('#quizTitle').value || '').trim()) $('#quizTitle').value = bookTopicData.title;
     } else {
       if (!pdfFile) return $('#aiPdfPick').click();
       payload.pdf = pdfFile.base64;
@@ -924,6 +1034,9 @@
       const b = e.target.closest('button[data-src]');
       if (b) setSource(b.dataset.src);
     });
+    $('#bookSubject').addEventListener('change', onBookSubjectChange);
+    $('#bookGrade').addEventListener('change', onBookGradeChange);
+    $('#bookTopic').addEventListener('change', onBookTopicChange);
     $('#aiBtn').addEventListener('click', generate);
     $('#aiPdfPick').addEventListener('click', () => $('#aiPdfInput').click());
     $('#aiPdfInput').addEventListener('change', (e) => onPdfPicked(e.target.files[0]));

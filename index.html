@@ -162,6 +162,23 @@
               <button type="button" class="is-on" data-src="topic" data-i18n="aiSourceTopic">Mavzu</button>
               <button type="button" data-src="text" data-i18n="aiSourceText">Matn</button>
               <button type="button" data-src="pdf" data-i18n="aiSourcePdf">PDF</button>
+              <button type="button" data-src="book">Kitobdan</button>
+            </div>
+
+            <div class="ai-src" id="aiBookWrap" hidden>
+              <label class="field grow">
+                <span>Fan</span>
+                <select id="bookSubject"><option value="">— tanlang —</option></select>
+              </label>
+              <label class="field grow">
+                <span>Sinf</span>
+                <select id="bookGrade" disabled><option value="">— avval fanni tanlang —</option></select>
+              </label>
+              <label class="field grow">
+                <span>Mavzu</span>
+                <select id="bookTopic" disabled><option value="">— avval sinfni tanlang —</option></select>
+              </label>
+              <p class="hint" id="bookStatus"></p>
             </div>
 
             <div class="ai-src" id="aiTopicWrap">
