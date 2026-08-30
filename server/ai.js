@@ -96,7 +96,7 @@ Til: barcha matnlar ${lang} bo'lsin.
 Savollar soni: aniq ${count} ta (final savol bundan tashqari).
 Ruxsat etilgan turlar: ${types.join(', ')}. Turlarni aralashtir, lekin ${types.join('/')} doirasidan chiqma.
 ${TYPE_HELP}
-Qo'shimcha talablar:
+${opts.variantNote ? opts.variantNote + '\n' : ''}Qo'shimcha talablar:
 - Savol matni qisqa va tushunarli (120 belgidan oshmasin).
 - Variantlar bir-biriga yaqin uzunlikda, "hammasi to'g'ri" kabi variantlar bo'lmasin.
 - Noto'g'ri variantlar ham ishonarli bo'lsin.
@@ -109,7 +109,7 @@ Javobni FAQAT JSON obyekt sifatida qaytar, hech qanday izoh yoki markdown bo'lma
 
 /* ------------------------------------------------------------- provayderlar */
 
-async function callGemini(prompt, source) {
+async function callGemini(prompt, source, temperature) {
   const { key, model } = config.ai.gemini;
   const parts = [{ text: prompt }];
   if (source && source.text) parts.push({ text: '\n\n--- MANBA MATN BOSHI ---\n' + source.text + '\n--- MANBA MATN OXIRI ---' });
@@ -126,7 +126,7 @@ async function callGemini(prompt, source) {
       body: JSON.stringify({
         contents: [{ role: 'user', parts: parts }],
         generationConfig: {
-          temperature: source ? 0.35 : 0.8,
+          temperature: temperature != null ? temperature : (source ? 0.35 : 0.8),
           responseMimeType: 'application/json',
           responseSchema: SCHEMA
         }
@@ -143,7 +143,7 @@ async function callGemini(prompt, source) {
   return text;
 }
 
-async function callAnthropic(prompt, source) {
+async function callAnthropic(prompt, source, temperature) {
   const { key, model } = config.ai.anthropic;
   const content = [{ type: 'text', text: prompt }];
   if (source && source.text)
@@ -161,7 +161,7 @@ async function callAnthropic(prompt, source) {
     body: JSON.stringify({
       model: model,
       max_tokens: 8000,
-      temperature: source ? 0.3 : 0.8,
+      temperature: temperature != null ? temperature : (source ? 0.3 : 0.8),
       system: 'Sen faqat yaroqli JSON qaytaruvchi quiz generatorisan.',
       messages: [{ role: 'user', content: content }]
     })
@@ -171,7 +171,7 @@ async function callAnthropic(prompt, source) {
   return (data.content || []).map((c) => c.text || '').join('');
 }
 
-async function callOpenAI(prompt, source) {
+async function callOpenAI(prompt, source, temperature) {
   const { key, model, baseUrl } = config.ai.openai;
   let userText = prompt;
   if (source && source.text) userText += '\n\n--- MANBA MATN BOSHI ---\n' + source.text + '\n--- MANBA MATN OXIRI ---';
@@ -180,7 +180,7 @@ async function callOpenAI(prompt, source) {
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
     body: JSON.stringify({
       model: model,
-      temperature: source ? 0.3 : 0.8,
+      temperature: temperature != null ? temperature : (source ? 0.3 : 0.8),
       response_format: { type: 'json_object' },
       messages: [
         { role: 'system', content: 'Sen faqat yaroqli JSON qaytaruvchi quiz generatorisan.' },
@@ -295,9 +295,9 @@ async function generate(opts) {
 
   let raw;
   const p = config.ai.provider;
-  if (p === 'gemini') raw = await callGemini(prompt, source);
-  else if (p === 'anthropic') raw = await callAnthropic(prompt, source);
-  else if (p === 'openai') raw = await callOpenAI(prompt, source);
+  if (p === 'gemini') raw = await callGemini(prompt, source, opts.temperature);
+  else if (p === 'anthropic') raw = await callAnthropic(prompt, source, opts.temperature);
+  else if (p === 'openai') raw = await callOpenAI(prompt, source, opts.temperature);
   else throw new Error('ai_not_configured');
 
   return toQuestions(parseJson(raw), opts);
@@ -309,23 +309,54 @@ async function generate(opts) {
 // (buttons/checkboxes/type) va bir nechta moslashtirish (match)
 // varianti bo'lishi uchun. "reorder" (ketma-ketlik) ishlatilmaydi.
 const BANK_CALLS = 3;
+// Har o'quvchi turlicha savol olishi uchun bank ichida savollar takrorlanmasligi
+// kerak — parallel so'rovlar bir-biridan bexabar bo'lgani uchun har biriga
+// alohida "burchak" berilib, undan keyin bir xil/o'xshash savollar filtrlanadi.
+const BANK_ANGLES = [
+  'Manbaning boshidagi faktlarga ko\'proq e\'tibor ber.',
+  'Manbaning o\'rtasi va oxiridagi tafsilotlarga ko\'proq e\'tibor ber.',
+  'Manbadagi raqamlar, atamalar va aniq misollarga ko\'proq e\'tibor ber.'
+];
+function normQ(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9а-яёʻʼ']+/gi, ' ')
+    .trim();
+}
 async function generateIndividualBank(text, lang) {
-  const opts = {
-    mode: 'text',
-    text: text,
-    count: 8,
-    lang: lang || 'uz',
-    types: ['buttons', 'checkboxes', 'type'],
-    time: 20
-  };
-  const results = await Promise.allSettled(Array.from({ length: BANK_CALLS }, () => generate(opts)));
+  const results = await Promise.allSettled(
+    BANK_ANGLES.slice(0, BANK_CALLS).map((angle, i) =>
+      generate({
+        mode: 'text',
+        text: text,
+        count: 8,
+        lang: lang || 'uz',
+        types: ['buttons', 'checkboxes', 'type'],
+        time: 20,
+        temperature: 0.75,
+        variantNote:
+          `Bu ${i + 1}-so'rov (${BANK_CALLS} tadan) — har xil o'quvchi uchun har xil savol banki tuzilyapti, ` +
+          'shuning uchun boshqa so\'rovlar bilan bir xil yoki juda o\'xshash savol yozma. ' + angle
+      })
+    )
+  );
   const bank = { buttons: [], checkboxes: [], type: [], match: [] };
+  const seen = new Set();
   results.forEach((r) => {
     if (r.status !== 'fulfilled') return;
     r.value.questions.forEach((q) => {
+      const key = q.type + '|' + normQ(q.text);
+      if (seen.has(key)) return;
+      seen.add(key);
       if (bank[q.type]) bank[q.type].push(q);
     });
-    if (r.value.final) bank.match.push(r.value.final);
+    if (r.value.final) {
+      const key = 'match|' + normQ(r.value.final.text);
+      if (!seen.has(key)) {
+        seen.add(key);
+        bank.match.push(r.value.final);
+      }
+    }
   });
   const hasContent = Object.keys(bank).some((k) => bank[k].length);
   if (!hasContent) throw new Error('bank_empty');
