@@ -681,6 +681,7 @@
     $$('#dashTabs button').forEach((b) => b.classList.toggle('is-on', b.dataset.tab === name));
     $('#panel-manual').classList.toggle('is-on', name === 'manual');
     $('#panel-ai').classList.toggle('is-on', isAi);
+    $('#qCountPill').hidden = name !== 'manual';
     if (isAi) {
       refreshAiState();
       setSource(name);
