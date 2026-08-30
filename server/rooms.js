@@ -8,6 +8,7 @@
 const crypto = require('crypto');
 const QT = require('../js/qtypes');
 const QB = require('../js/qbank');
+const ai = require('./ai');
 
 const MAX_PLAYERS = 100;
 const ROOM_TTL = 6 * 3600e3;
@@ -34,9 +35,10 @@ function send(sock, msg) {
 }
 
 /* ------------------------------------------------------------------ xona */
-function createRoom(session, quizRaw) {
+async function createRoom(session, quizRaw) {
   const topicId = quizRaw && quizRaw.topicId;
   if (topicId) return createIndividualRoom(session, quizRaw);
+  if (quizRaw && quizRaw.bookTopic) return createIndividualRoomFromBook(session, quizRaw);
 
   const questions = (Array.isArray(quizRaw && quizRaw.questions) ? quizRaw.questions : [])
     .map(QT.normalize)
@@ -83,6 +85,42 @@ function createIndividualRoom(session, quizRaw) {
     hostName: session.name,
     hostSockets: new Set(),
     title: String((quizRaw && quizRaw.title) || topic.title || '').slice(0, 80) || topic.title,
+    mode: 'individual',
+    deck: deck,
+    slotTemplate: deck.template,
+    hostSample: null,
+    players: new Map(),
+    phase: 'lobby',
+    index: -1,
+    qStart: 0,
+    qEnd: 0,
+    timer: null,
+    createdAt: nowMs()
+  };
+  rooms.set(room.code, room);
+  return room;
+}
+
+// Individual xona, lekin mavzu bank o'rniga tanlangan kitob bo'limining
+// haqiqiy matnidan AI orqali generatsiya qilinadi.
+async function createIndividualRoomFromBook(session, quizRaw) {
+  const bt = quizRaw.bookTopic || {};
+  if (!bt.text) return null;
+  let bank;
+  try {
+    bank = await ai.generateIndividualBank(bt.text, quizRaw.lang);
+  } catch (e) {
+    return null;
+  }
+  const deck = QB.createDeckFromBank(bank, quizRaw.slotTemplate);
+  if (!deck) return null;
+
+  const room = {
+    code: newCode(),
+    hostSub: session.sub,
+    hostName: session.name,
+    hostSockets: new Set(),
+    title: String((quizRaw && quizRaw.title) || bt.title || '').slice(0, 80) || bt.title || 'Individual test',
     mode: 'individual',
     deck: deck,
     slotTemplate: deck.template,
@@ -189,7 +227,7 @@ function startGame(room) {
     p.last = null;
     if (room.mode === 'individual') p.questions = QB.buildPlayerSet(room.deck);
   });
-  if (room.mode === 'individual') room.hostSample = QB.previewSet(room.deck.topicId, room.deck.template);
+  if (room.mode === 'individual') room.hostSample = QB.previewSetFromBank(room.deck.bank, room.deck.template);
   room.index = -1;
   nextQuestion(room);
 }

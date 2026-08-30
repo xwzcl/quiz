@@ -294,4 +294,37 @@ async function generate(opts) {
   return toQuestions(parseJson(raw), opts);
 }
 
-module.exports = { generate, providerInfo: () => ({ provider: config.ai.provider, enabled: config.ai.enabled, pdfNative: config.ai.supportsPdfNative }) };
+/* --------------------------------------------- individual rejim uchun bank */
+// Individual (har o'quvchiga har xil) test uchun bitta kitob matnidan
+// bir nechta AI so'rovi orqali savollar banki yig'iladi — har turdan
+// (buttons/checkboxes/reorder/type) va bir nechta moslashtirish (match)
+// varianti bo'lishi uchun.
+const BANK_CALLS = 3;
+async function generateIndividualBank(text, lang) {
+  const opts = {
+    mode: 'text',
+    text: text,
+    count: 8,
+    lang: lang || 'uz',
+    types: ['buttons', 'checkboxes', 'reorder', 'type'],
+    time: 20
+  };
+  const results = await Promise.allSettled(Array.from({ length: BANK_CALLS }, () => generate(opts)));
+  const bank = { buttons: [], checkboxes: [], reorder: [], type: [], match: [] };
+  results.forEach((r) => {
+    if (r.status !== 'fulfilled') return;
+    r.value.questions.forEach((q) => {
+      if (bank[q.type]) bank[q.type].push(q);
+    });
+    if (r.value.final) bank.match.push(r.value.final);
+  });
+  const hasContent = Object.keys(bank).some((k) => bank[k].length);
+  if (!hasContent) throw new Error('bank_empty');
+  return bank;
+}
+
+module.exports = {
+  generate,
+  generateIndividualBank,
+  providerInfo: () => ({ provider: config.ai.provider, enabled: config.ai.enabled, pdfNative: config.ai.supportsPdfNative })
+};

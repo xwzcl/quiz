@@ -1076,19 +1076,38 @@
       if (f && /pdf$/i.test(f.name)) onPdfPicked(f);
     });
 
+    /* individual test uchun manba: "Matn" yoki "Kitobdan" bo'limidan olinadi */
+    function getIndividualSource() {
+      if (aiSource === 'book' && bookTopicData && bookTopicData.text) {
+        return {
+          text: bookTopicData.text,
+          title: bookTopicData.displayTitle || bookTopicData.title,
+          grade: bookTopicData.grade || '',
+          subject: $('#bookSubject') ? $('#bookSubject').value : '',
+          bookTitle: bookTopicData.file
+        };
+      }
+      const txt = ($('#aiText').value || '').trim();
+      if (aiSource === 'text' && txt.length >= 120) {
+        return { text: txt, title: ($('#quizTitle').value || '').trim() || 'Individual test', grade: '', subject: '', bookTitle: '' };
+      }
+      return null;
+    }
+
     /* havola bilan saqlash (Supabase) — oddiy/AI test yoki individual testni saqlaydi */
     $('#saveLinkBtn').addEventListener('click', async () => {
       const status = $('#saveLinkStatus');
-      const individualTopicId = $('#individualTopic') ? $('#individualTopic').value : '';
-      const isIndividual = !!individualTopicId;
+      const indiv = getIndividualSource();
+      const isIndividual = !!indiv;
 
       let body;
       if (isIndividual) {
         body = {
           mode: 'individual',
-          title: ($('#quizTitle').value || '').trim() || QBANK.TOPICS[individualTopicId].title,
-          grade: $('#individualGrade') ? $('#individualGrade').value : '',
-          topicId: individualTopicId,
+          title: ($('#quizTitle').value || '').trim() || indiv.title,
+          grade: indiv.grade,
+          subject: indiv.subject,
+          bookTopic: { text: indiv.text, title: indiv.title, file: indiv.bookTitle },
           slotTemplate: readIndividualSlotTemplate()
         };
       } else {
@@ -1159,21 +1178,14 @@
       return sels.length ? sels.map((s) => s.value) : QBANK.SLOT_TEMPLATE.slice();
     }
 
-    if (typeof QBANK !== 'undefined' && $('#individualTopic')) {
-      const sel = $('#individualTopic');
-      QBANK.listTopics().forEach((tp) => {
-        const opt = document.createElement('option');
-        opt.value = tp.id;
-        opt.textContent = tp.title;
-        sel.appendChild(opt);
-      });
+    if (typeof QBANK !== 'undefined' && $('#individualTypesGrid')) {
       buildIndividualTypesGrid();
 
       $('#startIndividualBtn').addEventListener('click', () => {
-        const topicId = sel.value;
+        const indiv = getIndividualSource();
         const err = $('#dashErr');
-        if (!topicId) {
-          err.textContent = 'Avval mavzuni tanlang';
+        if (!indiv) {
+          err.textContent = 'Avval "Matn" yoki "Kitobdan" bo‘limida manba tanlang';
           return;
         }
         err.textContent = '';
@@ -1193,9 +1205,10 @@
           t: 'host_create',
           token: state.session.token,
           quiz: {
-            title: ($('#quizTitle').value || '').trim(),
-            topicId: topicId,
-            slotTemplate: readIndividualSlotTemplate()
+            title: ($('#quizTitle').value || '').trim() || indiv.title,
+            bookTopic: { text: indiv.text, title: indiv.title, file: indiv.bookTitle },
+            slotTemplate: readIndividualSlotTemplate(),
+            lang: $('#aiLang') ? $('#aiLang').value : 'uz'
           }
         });
       });
@@ -1229,8 +1242,6 @@
     if ($('#quizTitle')) $('#quizTitle').value = data.title || '';
 
     if (data.mode === 'individual') {
-      if ($('#individualTopic')) $('#individualTopic').value = data.topic_id || '';
-      if ($('#individualGrade') && data.grade) $('#individualGrade').value = data.grade;
       if (Array.isArray(data.slot_template)) {
         const grid = $('#individualTypesGrid');
         if (grid) {
@@ -1241,6 +1252,8 @@
         }
       }
       switchTab('manual');
+      const status = $('#saveLinkStatus');
+      if (status) status.textContent = 'Bu individual test — boshlashdan oldin "Matn" yoki "Kitobdan" bo‘limida manbani qayta tanlang.';
       return;
     }
 

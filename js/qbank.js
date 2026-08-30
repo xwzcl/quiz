@@ -76,31 +76,41 @@
     return a;
   }
 
-  // Berilgan shablonni tekshiradi: faqat mavjud turlar va shu mavzu
-  // bankida kontenti bor turlar qoldiriladi; bo'sh/yaroqsiz bo'lsa standart
+  const TYPES_WITH_BANK = ['buttons', 'checkboxes', 'reorder', 'type', 'match'];
+
+  // Berilgan shablonni tekshiradi: faqat mavjud turlar va shu bankda
+  // kontenti bor turlar qoldiriladi; bo'sh/yaroqsiz bo'lsa standart
   // SLOT_TEMPLATE qaytariladi.
-  function normalizeTemplate(topicId, template) {
-    const topic = TOPICS[topicId];
-    if (!topic || !Array.isArray(template) || !template.length) return SLOT_TEMPLATE.slice();
-    const ok = template
-      .map((t) => String(t))
-      .filter((t) => TYPES_WITH_BANK.indexOf(t) >= 0 && topic.bank[t] && topic.bank[t].length);
+  function normalizeTemplateForBank(bank, template) {
+    if (!bank || !Array.isArray(template) || !template.length) return SLOT_TEMPLATE.slice();
+    const ok = template.map((t) => String(t)).filter((t) => TYPES_WITH_BANK.indexOf(t) >= 0 && bank[t] && bank[t].length);
     return ok.length ? ok.slice(0, 20) : SLOT_TEMPLATE.slice();
   }
 
-  const TYPES_WITH_BANK = ['buttons', 'checkboxes', 'reorder', 'type', 'match'];
+  function normalizeTemplate(topicId, template) {
+    const topic = TOPICS[topicId];
+    if (!topic) return SLOT_TEMPLATE.slice();
+    return normalizeTemplateForBank(topic.bank, template);
+  }
 
   // Xona uchun bitta "deck": har slot turi bo'yicha aralashtirilgan navbat.
   // Bank tugasa — avtomatik qayta aralashtiriladi (takrorlanish minimallashadi).
+  // `bank` — { buttons:[...], checkboxes:[...], reorder:[...], type:[...], match:[...] } —
+  // statik demo mavzudan yoki AI orqali kitob matnidan generatsiya qilingan bo'lishi mumkin.
+  function createDeckFromBank(bank, template) {
+    if (!bank) return null;
+    const tmpl = normalizeTemplateForBank(bank, template);
+    const queues = {};
+    tmpl.forEach((type) => {
+      if (!queues[type]) queues[type] = { pool: bank[type] || [], order: [] };
+    });
+    return { bank: bank, template: tmpl, queues: queues };
+  }
+
   function createDeck(topicId, template) {
     const topic = TOPICS[topicId];
     if (!topic) return null;
-    const tmpl = normalizeTemplate(topicId, template);
-    const queues = {};
-    tmpl.forEach((type) => {
-      if (!queues[type]) queues[type] = { pool: topic.bank[type] || [], order: [] };
-    });
-    return { topicId: topicId, template: tmpl, queues: queues };
+    return createDeckFromBank(topic.bank, template);
   }
 
   function nextFromDeck(deck, type) {
@@ -122,15 +132,20 @@
   }
 
   // Xo'jayin (host) ekrani uchun namuna to'plam — deckni sarflamaydi, faqat ko'rsatish uchun
-  function previewSet(topicId, template) {
-    const topic = TOPICS[topicId];
-    if (!topic) return null;
-    const tmpl = normalizeTemplate(topicId, template);
+  function previewSetFromBank(bank, template) {
+    if (!bank) return null;
+    const tmpl = normalizeTemplateForBank(bank, template);
     return tmpl.map((type) => {
-      const pool = topic.bank[type] || [];
+      const pool = bank[type] || [];
       const raw = pool.length ? pool[(Math.random() * pool.length) | 0] : null;
       return buildQuestion(type, raw);
     });
+  }
+
+  function previewSet(topicId, template) {
+    const topic = TOPICS[topicId];
+    if (!topic) return null;
+    return previewSetFromBank(topic.bank, template);
   }
 
   return {
@@ -140,8 +155,11 @@
     TOPICS: TOPICS,
     listTopics: listTopics,
     normalizeTemplate: normalizeTemplate,
+    normalizeTemplateForBank: normalizeTemplateForBank,
     createDeck: createDeck,
+    createDeckFromBank: createDeckFromBank,
     buildPlayerSet: buildPlayerSet,
-    previewSet: previewSet
+    previewSet: previewSet,
+    previewSetFromBank: previewSetFromBank
   };
 });
