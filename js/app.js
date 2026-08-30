@@ -98,7 +98,7 @@
     screen: 'home',
     role: null,
     session: null,
-    config: { googleClientId: '', allowDevLogin: false, ai: { enabled: false, provider: '' } },
+    config: { googleClientId: '', allowDevLogin: false, ai: { enabled: false, provider: '' }, tts: { enabled: false, provider: '', voice: '' } },
     code: null,
     quiz: { title: '', time: 20, questions: [] },
     you: null,
@@ -369,6 +369,7 @@
         state.code = m.code;
         state.role = 'host';
         if (QZ.play) QZ.play.renderReview(m.bank || null);
+        if (QZ.play) QZ.play.renderSavePanel(m.bank ? m : null);
         if (!m.resumed) show('hostlobby');
         break;
 
@@ -416,6 +417,10 @@
 
       case 'answered':
         QZ.play.onAnsweredCount(m);
+        break;
+
+      case 'typed':
+        QZ.play.onTyped(m);
         break;
 
       case 'reveal':

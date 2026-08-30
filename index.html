@@ -286,6 +286,23 @@
             <div id="reviewList" class="review-list"></div>
           </details>
 
+          <!-- Individual test: ko'rib chiqqandan keyin saqlash + ulashish havolasi.
+               Sinf / fan / mavzu boshida tanlangani uchun avtomat to'ldiriladi. -->
+          <div class="save-indiv" id="indivSaveWrap" hidden>
+            <p class="save-indiv-title">Testni saqlab qo‘yish (xohlagan vaqtda qayta ishlatasiz)</p>
+            <div class="save-indiv-grid">
+              <label class="field"><span>Sinf</span><input id="saveGrade" type="text" inputmode="numeric" placeholder="—" /></label>
+              <label class="field"><span>Fan</span><input id="saveSubject" type="text" placeholder="—" /></label>
+              <label class="field"><span>Mavzu / bet</span><input id="saveTopic" type="text" placeholder="—" /></label>
+              <label class="field"><span>Test nomi</span><input id="saveTitle" type="text" placeholder="—" /></label>
+            </div>
+            <div class="save-indiv-actions">
+              <button class="btn btn-ghost" id="saveIndivBtn" type="button">Saqlash va havola olish</button>
+              <button class="btn btn-quiet" id="copyIndivLinkBtn" type="button" hidden>Havolani nusxalash</button>
+            </div>
+            <p class="hint" id="indivSaveStatus"></p>
+          </div>
+
           <div class="lobby-actions">
             <button class="btn btn-primary btn-lg" id="startNowBtn" type="button" data-i18n="startNow">Boshlash</button>
             <button class="btn btn-quiet" id="closeRoomBtn" type="button" data-i18n="closeRoom">Xonani yopish</button>
@@ -439,6 +456,7 @@
           <div class="final-actions">
             <button class="btn btn-primary" id="newGameBtn" type="button" hidden data-i18n="newGame">Yangi o‘yin</button>
             <button class="btn btn-ghost" id="newQuizBtn" type="button" hidden data-i18n="newQuiz">Yangi quiz</button>
+            <button class="btn btn-ghost" id="ttsBtn" type="button" hidden>🔊 Ovoz yoniq</button>
             <button class="btn btn-ghost" data-nav="home" type="button" data-i18n="backHome">Bosh sahifa</button>
           </div>
         </div>
@@ -498,6 +516,7 @@
     <script src="js/avatars.js"></script>
     <script src="js/data.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/tts.js"></script>
     <script src="js/editor.js"></script>
     <script src="js/play.js"></script>
     <script type="importmap">

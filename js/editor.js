@@ -708,6 +708,8 @@
   let bookToc = null; // { subject: { grade: [ {file,title,chapters} ] } }
   let bookTocLoaded = false;
   let bookTopicData = null; // { file, title, text }
+  // Havola orqali ochilgan saqlangan individual test (AI qayta chaqirilmaydi)
+  let savedIndividual = null; // { slug, title, grade, subject, topic, bookTitle }
 
   async function loadBookToc() {
     if (bookTocLoaded) return;
@@ -1095,37 +1097,32 @@
       return null;
     }
 
-    /* havola bilan saqlash (Supabase) — oddiy/AI test yoki individual testni saqlaydi */
+    /* havola bilan saqlash — oddiy/AI test uchun.
+       Individual test esa savollar tayyor bo'lgach (host lobbisida, ko'rib
+       chiqqandan keyin) saqlanadi — shunda aynan o'sha savollar saqlanadi. */
     $('#saveLinkBtn').addEventListener('click', async () => {
       const status = $('#saveLinkStatus');
       const indiv = getIndividualSource();
-      const isIndividual = !!indiv;
 
-      let body;
-      if (isIndividual) {
-        body = {
-          mode: 'individual',
-          title: ($('#quizTitle').value || '').trim() || indiv.title,
-          grade: indiv.grade,
-          subject: indiv.subject,
-          bookTopic: { text: indiv.text, title: indiv.title, file: indiv.bookTitle },
-          slotTemplate: readIndividualSlotTemplate()
-        };
-      } else {
-        const list = qs().filter((q) => QT.isComplete(q));
-        if (!list.length) {
-          status.textContent = 'Avval savol qo‘shing yoki mavzu tanlang.';
-          return;
-        }
-        body = {
-          title: ($('#quizTitle').value || '').trim(),
-          grade: $('#bookGrade') ? $('#bookGrade').value : '',
-          subject: $('#bookSubject') ? $('#bookSubject').value : '',
-          topic: bookTopicData ? bookTopicData.title : '',
-          bookTitle: bookTopicData ? bookTopicData.file : '',
-          questions: list
-        };
+      if (indiv) {
+        status.textContent =
+          'Individual testni saqlash uchun avval “Individual test boshlash” tugmasini bosing — savollar tayyor bo‘lgach, ko‘rib chiqib saqlash tugmasi chiqadi.';
+        return;
       }
+
+      const list = qs().filter((q) => QT.isComplete(q));
+      if (!list.length) {
+        status.textContent = 'Avval savol qo‘shing yoki mavzu tanlang.';
+        return;
+      }
+      const body = {
+        title: ($('#quizTitle').value || '').trim(),
+        grade: $('#bookGrade') ? $('#bookGrade').value : '',
+        subject: $('#bookSubject') ? $('#bookSubject').value : '',
+        topic: bookTopicData ? bookTopicData.title : '',
+        bookTitle: bookTopicData ? bookTopicData.file : '',
+        questions: list
+      };
 
       if (!QZ.requireHost()) return;
       status.textContent = 'Saqlanmoqda...';
@@ -1185,7 +1182,7 @@
       $('#startIndividualBtn').addEventListener('click', () => {
         const indiv = getIndividualSource();
         const err = $('#dashErr');
-        if (!indiv) {
+        if (!indiv && !savedIndividual) {
           err.textContent = 'Avval "Matn" yoki "Kitobdan" bo‘limida manba tanlang';
           return;
         }
@@ -1202,16 +1199,41 @@
           btn.disabled = false;
           btn.textContent = origText;
         }, 60000);
-        QZ.send({
-          t: 'host_create',
-          token: state.session.token,
-          quiz: {
-            title: ($('#quizTitle').value || '').trim() || indiv.title,
-            bookTopic: { text: indiv.text, title: indiv.title, file: indiv.bookTitle },
-            slotTemplate: readIndividualSlotTemplate(),
-            lang: $('#aiLang') ? $('#aiLang').value : 'uz'
-          }
-        });
+
+        const title = ($('#quizTitle').value || '').trim() || (indiv ? indiv.title : savedIndividual.title);
+        const slotTemplate = readIndividualSlotTemplate();
+
+        // Saqlash oynasi uchun ma'lumot: sinf/fan/mavzu boshida tanlangani
+        // uchun avtomat to'ldiriladi.
+        state.indivMeta = indiv
+          ? {
+              title: title,
+              grade: indiv.grade || '',
+              subject: indiv.subject || '',
+              topic: indiv.title || '',
+              bookTitle: indiv.bookTitle || '',
+              slug: null
+            }
+          : {
+              title: title,
+              grade: savedIndividual.grade || '',
+              subject: savedIndividual.subject || '',
+              topic: savedIndividual.topic || '',
+              bookTitle: savedIndividual.bookTitle || '',
+              slug: savedIndividual.slug
+            };
+
+        // Saqlangan test bo'lsa — aynan o'sha bank ishlatiladi (AI chaqirilmaydi)
+        const quiz = indiv
+          ? {
+              title: title,
+              bookTopic: { text: indiv.text, title: indiv.title, file: indiv.bookTitle },
+              slotTemplate: slotTemplate,
+              lang: $('#aiLang') ? $('#aiLang').value : 'uz'
+            }
+          : { title: title, savedSlug: savedIndividual.slug, slotTemplate: slotTemplate };
+
+        QZ.send({ t: 'host_create', token: state.session.token, quiz: quiz });
       });
     }
 
@@ -1254,7 +1276,29 @@
       }
       switchTab('manual');
       const status = $('#saveLinkStatus');
-      if (status) status.textContent = 'Bu individual test — boshlashdan oldin "Matn" yoki "Kitobdan" bo‘limida manbani qayta tanlang.';
+      if (data.hasBank || data.topic_id) {
+        // Savollar serverda saqlangan — manbani qayta tanlash shart emas.
+        savedIndividual = {
+          slug: data.slug,
+          title: data.title || '',
+          grade: data.grade || '',
+          subject: data.subject || '',
+          topic: data.topic || '',
+          bookTitle: data.book_title || ''
+        };
+        const parts = [];
+        if (data.grade) parts.push(data.grade + '-sinf');
+        if (data.subject) parts.push(data.subject);
+        if (data.topic) parts.push(data.topic);
+        if (status)
+          status.textContent =
+            'Saqlangan individual test yuklandi' +
+            (parts.length ? ' (' + parts.join(' · ') + ')' : '') +
+            ' — “Individual test boshlash” tugmasini bosing.';
+      } else if (status) {
+        savedIndividual = null;
+        status.textContent = 'Bu individual test — boshlashdan oldin "Matn" yoki "Kitobdan" bo‘limida manbani qayta tanlang.';
+      }
       return;
     }
 

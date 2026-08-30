@@ -1,10 +1,22 @@
 'use strict';
 /* =========================================================================
-   Testlarni doimiy saqlash va havola orqali ulashish (Supabase REST API).
+   Testlarni doimiy saqlash va havola orqali ulashish.
+
+   Saqlash joyi:
+     • Supabase sozlangan bo'lsa (SUPABASE_URL + kalit) — Supabase REST API;
+     • sozlanmagan bo'lsa — serverning o'z diski (server/localdb.js).
+   Ikkalasida ham qatorlar bir xil ko'rinishda bo'ladi, shuning uchun
+   qolgan kod qayerda saqlanganini bilishi shart emas.
+
+   Individual (har o'quvchiga har xil savol) rejimida AI generatsiya qilgan
+   savollar banki ham saqlanadi: `questions` ustunida { bank: {...} } shaklida.
+   Shu sababli havola bo'yicha ochilgan test AI'ni qaytadan chaqirmaydi —
+   aynan saqlangan savollar bilan boshlanadi.
    ========================================================================= */
 
 const crypto = require('crypto');
 const config = require('./config');
+const local = require('./localdb');
 const QT = require('../js/qtypes');
 const QB = require('../js/qbank');
 
@@ -29,8 +41,33 @@ function newSlug() {
   return crypto.randomBytes(5).toString('base64url').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8);
 }
 
+/* Bankni tozalash: faqat mavjud turlar, faqat to'liq savollar.
+   Kelgan ma'lumot brauzerdan bo'lishi mumkin — shuning uchun ishonmaymiz. */
+function sanitizeBank(bank) {
+  if (!bank || typeof bank !== 'object') return null;
+  const out = {};
+  let total = 0;
+  QB.TYPES_WITH_BANK.forEach((type) => {
+    const pool = Array.isArray(bank[type]) ? bank[type] : [];
+    const clean = pool
+      .slice(0, 40)
+      .map((raw) => QT.normalize(Object.assign({}, raw, { type: type })))
+      .filter(QT.isComplete);
+    if (clean.length) {
+      out[type] = clean;
+      total += clean.length;
+    }
+  });
+  return total ? out : null;
+}
+
+// Saqlangan qatordan bankni ajratib olish (individual rejim uchun).
+function bankOf(row) {
+  if (!row || !row.questions || Array.isArray(row.questions)) return null;
+  return sanitizeBank(row.questions.bank);
+}
+
 async function saveQuiz(data) {
-  if (!config.supabase.enabled) throw new Error('supabase_not_configured');
   const individual = data.mode === 'individual';
 
   const row = {
@@ -45,21 +82,20 @@ async function saveQuiz(data) {
   };
 
   if (individual) {
-    // Yoki eski (demo) statik mavzu, yoki yangi kitobdan/matn AI banki —
-    // ikkalasi ham topic_id/topic/book_title orqali faqat ma'lumot uchun saqlanadi.
+    // Yoki eski (demo) statik mavzu, yoki kitobdan/matndan AI banki.
     if (data.topicId) {
       if (!QB.TOPICS[data.topicId]) throw new Error('bad_topic');
       row.topic_id = data.topicId;
       row.slot_template = QB.normalizeTemplate(data.topicId, data.slotTemplate);
+      row.questions = null;
     } else {
       row.topic_id = null;
-      row.slot_template = QB.normalizeTemplateForBank(null, null); // standart SLOT_TEMPLATE
-      if (Array.isArray(data.slotTemplate) && data.slotTemplate.length) {
-        const ok = data.slotTemplate.map(String).filter((t) => QB.TYPES_WITH_BANK.indexOf(t) >= 0);
-        if (ok.length) row.slot_template = ok.slice(0, 20);
-      }
+      // AI generatsiya qilgan bank — havola qayta ishlatilsin uchun saqlanadi.
+      const bank = sanitizeBank(data.bank);
+      if (!bank) throw new Error('no_questions');
+      row.slot_template = QB.normalizeTemplateForBank(bank, data.slotTemplate);
+      row.questions = { bank: bank };
     }
-    row.questions = null;
   } else {
     const questions = (Array.isArray(data.questions) ? data.questions : [])
       .map(QT.normalize)
@@ -68,6 +104,8 @@ async function saveQuiz(data) {
     if (!questions.length) throw new Error('no_questions');
     row.questions = questions;
   }
+
+  if (!config.supabase.enabled) return local.insert(row);
 
   const r = await fetch(restUrl(TABLE), {
     method: 'POST',
@@ -80,9 +118,10 @@ async function saveQuiz(data) {
 }
 
 async function getBySlug(slug) {
-  if (!config.supabase.enabled) throw new Error('supabase_not_configured');
   const safe = String(slug || '').replace(/[^a-z0-9]/g, '');
   if (!safe) throw new Error('bad_slug');
+
+  if (!config.supabase.enabled) return local.getBySlug(safe);
 
   const r = await fetch(restUrl(TABLE) + '?slug=eq.' + safe + '&select=*&limit=1', { headers: headers() });
   if (!r.ok) throw new Error('supabase_read_failed_' + r.status);
@@ -91,7 +130,8 @@ async function getBySlug(slug) {
 }
 
 async function listQuizzes(filter) {
-  if (!config.supabase.enabled) throw new Error('supabase_not_configured');
+  if (!config.supabase.enabled) return local.list(filter);
+
   const params = ['select=id,slug,title,grade,subject,topic,book_title,teacher_email,created_at', 'order=created_at.desc', 'limit=100'];
   if (filter && Number.isFinite(filter.grade)) params.push('grade=eq.' + filter.grade);
   if (filter && filter.subject) params.push('subject=eq.' + encodeURIComponent(filter.subject));
@@ -101,4 +141,4 @@ async function listQuizzes(filter) {
   return r.json();
 }
 
-module.exports = { saveQuiz, getBySlug, listQuizzes };
+module.exports = { saveQuiz, getBySlug, listQuizzes, sanitizeBank, bankOf };

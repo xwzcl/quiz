@@ -32,6 +32,13 @@ loadEnvFile(path.join(__dirname, '.env'));
 
 const env = process.env;
 const bool = (v) => v === '1' || v === 'true' || v === 'yes';
+// Qiymatni tozalash: bo'shliq va tasodifiy qo'shtirnoqlarni olib tashlaydi
+// (Render panelida qiymat "eastus" ko'rinishida yozilib qolsa ham ishlaydi).
+const envStr = (v) =>
+  String(v == null ? '' : v)
+    .trim()
+    .replace(/^["']|["']$/g, '')
+    .trim();
 const list = (v) =>
   String(v || '')
     .split(/[,\s]+/)
@@ -85,6 +92,25 @@ const config = {
       model: (env.OPENAI_MODEL || 'gpt-4o-mini').trim(),
       baseUrl: (env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '')
     }
+  },
+
+  // Ovoz (TTS) — natijalarni ovoz chiqarib e'lon qilish uchun.
+  // TTS_PROVIDER=azure  -> Azure Speech (o'zbekcha talaffuzi eng yaxshisi)
+  // TTS_PROVIDER=navoiy -> navoiy-ai.uz yoki boshqa mos endpoint
+  tts: {
+    provider: (env.TTS_PROVIDER || 'azure').trim().toLowerCase(),
+    azure: {
+      // Nom bir necha xil yozilishi mumkin — hammasini qabul qilamiz,
+      // qiymat atrofidagi qo'shtirnoq/bo'shliq ham tozalanadi.
+      key: envStr(env.AZURE_SPEECH_KEY || env.AZURE_KEY || env.SPEECH_KEY),
+      region: envStr(env.AZURE_SPEECH_REGION || env.AZURE_REGION || env.SPEECH_REGION) || 'westeurope',
+      voice: envStr(env.AZURE_TTS_VOICE || env.AZURE_SPEECH_VOICE || env.AZURE_VOICE) || 'uz-UZ-SardorNeural'
+    },
+    navoiy: {
+      url: (env.NAVOIY_TTS_URL || '').trim(),
+      key: (env.NAVOIY_TTS_KEY || '').trim(),
+      voice: (env.NAVOIY_TTS_VOICE || 'Sardornurali').trim()
+    }
   }
 };
 
@@ -99,5 +125,11 @@ config.ai.enabled = (function () {
 config.ai.supportsPdfNative = config.ai.provider === 'gemini' || config.ai.provider === 'anthropic';
 
 config.supabase.enabled = !!(config.supabase.url && config.supabase.serviceKey);
+
+config.tts.enabled = (function () {
+  if (config.tts.provider === 'azure') return !!config.tts.azure.key;
+  if (config.tts.provider === 'navoiy') return !!config.tts.navoiy.url;
+  return false;
+})();
 
 module.exports = config;

@@ -99,6 +99,87 @@
     wrap.hidden = false;
   }
 
+  /* Individual test: ko'rib chiqqandan keyin saqlash + ulashish havolasi.
+     Sinf / fan / mavzu boshida tanlangani uchun avtomat to'ldiriladi. */
+  function renderSavePanel(m) {
+    const wrap = $('#indivSaveWrap');
+    if (!wrap) return;
+    if (!m) {
+      wrap.hidden = true;
+      return;
+    }
+    const meta = state.indivMeta || {};
+    const set = (id, v) => {
+      const el = $(id);
+      if (el) el.value = v || '';
+    };
+    set('#saveGrade', meta.grade);
+    set('#saveSubject', meta.subject);
+    set('#saveTopic', meta.topic);
+    set('#saveTitle', meta.title || (state.lastLobby && state.lastLobby.title) || '');
+    wrap.hidden = false;
+
+    const slug = m.savedSlug || meta.slug || null;
+    if (slug) showSavedLink(slug, 'Bu test allaqachon saqlangan.');
+    else {
+      $('#indivSaveStatus').textContent = '';
+      $('#saveIndivBtn').hidden = false;
+      $('#saveIndivBtn').disabled = false;
+      $('#copyIndivLinkBtn').hidden = true;
+    }
+  }
+
+  let savedLink = '';
+
+  function showSavedLink(slug, note) {
+    savedLink = location.origin + '/?q=' + slug;
+    const st = $('#indivSaveStatus');
+    if (st)
+      st.innerHTML =
+        (note ? esc(note) + ' ' : '') +
+        'Havola: <a href="' + esc(savedLink) + '" target="_blank" rel="noopener">' + esc(savedLink) + '</a>';
+    const btn = $('#saveIndivBtn');
+    if (btn) btn.hidden = true;
+    const copy = $('#copyIndivLinkBtn');
+    if (copy) copy.hidden = false;
+    if (state.indivMeta) state.indivMeta.slug = slug;
+  }
+
+  async function saveIndividual() {
+    const btn = $('#saveIndivBtn');
+    const st = $('#indivSaveStatus');
+    if (!state.session || !state.code) return;
+    const meta = state.indivMeta || {};
+    btn.disabled = true;
+    st.textContent = 'Saqlanmoqda...';
+    try {
+      const r = await fetch('/api/quizzes/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          token: state.session.token,
+          code: state.code, // bank serverdagi xonadan olinadi
+          mode: 'individual',
+          title: ($('#saveTitle').value || '').trim() || meta.title || 'Individual test',
+          grade: ($('#saveGrade').value || '').trim(),
+          subject: ($('#saveSubject').value || '').trim(),
+          topic: ($('#saveTopic').value || '').trim(),
+          bookTitle: meta.bookTitle || ''
+        })
+      });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'fail');
+      showSavedLink(d.slug, 'Saqlandi.');
+      try {
+        await navigator.clipboard.writeText(savedLink);
+        st.innerHTML += ' (nusxalandi)';
+      } catch (e) {}
+    } catch (e) {
+      btn.disabled = false;
+      st.textContent = 'Saqlab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+    }
+  }
+
   function renderAvatarGrid() {
     $('#avatarGrid').innerHTML = QZ.avatars
       .map(
@@ -187,6 +268,7 @@
     state.lastReveal = null;
     state.answered = false;
     stopConfetti();
+    stopAutoNext();
     isPaused = false;
     const pauseBtn = $('#hPauseBtn');
     if (pauseBtn) {
@@ -202,6 +284,7 @@
     g.points = q.points;
     g.frozen = QT.TYPES[q.type].scored ? null : 0;
     g.draft = null;
+    g.sentText = null;
     g.isHost = state.role === 'host';
     if (g.map) {
       try {
@@ -246,6 +329,7 @@
       $('#pRevealBox').hidden = true;
       $('#pSubmit').hidden = !needsSubmit(q.type);
       $('#pSubmit').disabled = true;
+      $('#pSubmit').textContent = t('submit');
       mountInteractions(q);
     }
     startTicker();
@@ -288,7 +372,10 @@
       case 'pinpoint':
         return '<div class="pin-stage is-play"><img src="' + q.pinpoint.image + '" alt="" /></div>';
       case 'type':
-        return '<p class="host-note">' + esc(t('hostViewNote')) + '</p>';
+        return (
+          '<h4 class="mini-title">' + esc(t('typedLiveTitle')) + '</h4>' +
+          '<ol class="typed-live" data-typed><li class="empty-note">' + esc(t('hostViewNote')) + '</li></ol>'
+        );
       case 'info':
         return '<div class="info-slide">' + esc(q.note || '').replace(/\n/g, '<br />') + '</div>';
       case 'match':
@@ -365,7 +452,10 @@
           '<div class="pin-stage is-play" data-pin><img src="' + q.pinpoint.image + '" alt="" /></div>'
         );
       case 'type':
-        return '<div class="type-play"><input type="text" data-type-in placeholder="' + esc(t('yourAnswerPh')) + '" autocomplete="off" /></div>';
+        return (
+          '<p class="stage-hint">' + esc(t('oneWordHint')) + '</p>' +
+          '<div class="type-play"><input type="text" data-type-in placeholder="' + esc(t('yourAnswerPh')) + '" autocomplete="off" spellcheck="false" maxlength="60" /></div>'
+        );
       case 'info':
         return '<div class="info-slide">' + esc(q.note || '').replace(/\n/g, '<br />') + '</div>';
       case 'match':
@@ -501,12 +591,24 @@
 
       case 'type': {
         const inp = stage.querySelector('[data-type-in]');
+        // Javob bitta so'z: bo'shliq kiritilmaydi.
+        const clean = () => {
+          const one = inp.value.replace(/\s+/g, '');
+          if (one !== inp.value) inp.value = one;
+          return one;
+        };
         inp.addEventListener('input', () => {
-          g.draft = { text: inp.value };
-          submit.disabled = !inp.value.trim();
+          const v = clean();
+          g.draft = { text: v };
+          // yuborilgandan keyin ham tuzatish mumkin — matn o'zgarsa tugma yonadi
+          submit.disabled = !v || v === g.sentText;
         });
         inp.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' && inp.value.trim()) submitDraft();
+          if (e.key === ' ') e.preventDefault();
+          if (e.key === 'Enter') {
+            const v = clean();
+            if (v && v !== g.sentText) submitDraft();
+          }
         });
         setTimeout(() => inp.focus(), 120);
         break;
@@ -514,39 +616,66 @@
 
       case 'match': {
         const wrap = stage.querySelector('[data-match]');
-        wrap.addEventListener('change', () => {
+        // Bir marta tanlangan variant boshqa qatorlarda tanlanmaydi —
+        // o'sha variant qolgan selectlarda o'chirib qo'yiladi.
+        const sync = () => {
+          const selects = $$('select', wrap);
+          const used = selects.map((s) => s.value).filter(Boolean);
+          selects.forEach((s) => {
+            $$('option', s).forEach((o) => {
+              if (!o.value) return;
+              o.disabled = o.value !== s.value && used.indexOf(o.value) >= 0;
+            });
+          });
           const map = {};
-          $$('select', wrap).forEach((s) => {
+          selects.forEach((s) => {
             if (s.value) map[s.dataset.left] = s.value;
           });
           g.draft = { map: map };
           submit.disabled = Object.keys(map).length === 0;
-          // takroriy tanlovni belgilash
-          const used = {};
-          $$('select', wrap).forEach((s) => {
-            used[s.value] = (used[s.value] || 0) + 1;
-          });
-          $$('select', wrap).forEach((s) => s.classList.toggle('is-dupe', !!s.value && used[s.value] > 1));
+        };
+        wrap.addEventListener('change', () => {
+          if (state.answered) return;
+          sync();
         });
+        sync();
         break;
       }
     }
   }
 
   function submitDraft() {
-    if (state.answered || !g.draft) return;
+    if (!g.draft) return;
+    if (state.answered && !canRetry()) return;
     lockAnswer(g.draft);
   }
 
+  // Yozma javob (type): vaqt tugagunicha tuzatib qayta yuborish mumkin.
+  function canRetry() {
+    return !!(g.q && g.q.type === 'type');
+  }
+
   function lockAnswer(payload) {
-    if (state.answered) return;
+    const retry = canRetry();
+    if (state.answered && !retry) return;
     state.answered = true;
     g.frozen = QT.liveScore(g.points, QZ.now() - g.startAt, g.limitMs);
     QZ.send({ t: 'answer', a: payload });
-    $('#pSubmit').disabled = true;
-    $('#pSubmit').hidden = true;
-    $('#pStage').classList.add('is-locked');
+    const submit = $('#pSubmit');
     const s = $('#pStatus');
+    if (retry) {
+      g.sentText = payload && payload.text ? String(payload.text) : '';
+      submit.hidden = false;
+      submit.disabled = true;
+      submit.textContent = t('resendAnswer');
+      s.className = 'play-status is-sent';
+      s.textContent =
+        t('answerSent') + ': «' + g.sentText + '» · ' + g.frozen + ' ' + t('lockedAt') + ' — ' + t('canFixHint');
+      return;
+    }
+    submit.disabled = true;
+    submit.hidden = true;
+    $('#pStage').classList.add('is-locked');
     s.className = 'play-status is-locked';
     s.textContent = t('youAnswered') + ' · ' + g.frozen + ' ' + t('lockedAt');
   }
@@ -703,8 +832,62 @@
     }
 
     $('#hNextBtn').textContent = m.isLast ? t('showResults') : t('nextQ');
+    startAutoNext(m);
     $('#hRevealBox').hidden = false;
     $('#hSkipBtn').hidden = true;
+  }
+
+  /* Host hech narsa bosmaydi: keyingi savol (yoki natijalar) o'zi ochiladi.
+     Tugma faqat tezlatgich sifatida qoladi — unda qolgan sekundlar ko'rinadi. */
+  let autoTimer = null;
+  function stopAutoNext() {
+    if (autoTimer) clearInterval(autoTimer);
+    autoTimer = null;
+  }
+  function startAutoNext(m) {
+    stopAutoNext();
+    const btn = $('#hNextBtn');
+    const base = m.isLast ? t('showResults') : t('nextQ');
+    if (!btn) return;
+    if (!m.autoNextMs) {
+      btn.textContent = base;
+      return;
+    }
+    const until = Date.now() + m.autoNextMs;
+    const paint = () => {
+      const left = Math.ceil((until - Date.now()) / 1000);
+      if (left <= 0) {
+        btn.textContent = base;
+        stopAutoNext();
+        return;
+      }
+      btn.textContent = base + ' (' + left + ')';
+    };
+    paint();
+    autoTimer = setInterval(paint, 250);
+  }
+
+  /* Yozma javob — host kim nima yozganini jonli ko'rib turadi */
+  function onTyped(m) {
+    if (state.role !== 'host') return;
+    const ol = $('#hStage [data-typed]');
+    if (!ol) return;
+    if (!m.list || !m.list.length) {
+      ol.innerHTML = '<li class="empty-note">' + esc(t('hostViewNote')) + '</li>';
+      return;
+    }
+    ol.innerHTML = m.list
+      .map(
+        (p) =>
+          '<li class="' + (p.text ? 'is-typed' : 'is-empty') + '">' +
+          window.avatarBadge(p.avatar, 26) +
+          '<span class="pd-nick">' + esc(p.nick) + '</span>' +
+          (p.text
+            ? '<span class="pd-ans">' + esc(p.text) + '</span>'
+            : '<span class="pd-ans is-muted">' + esc(t('notTypedYet')) + '</span>') +
+          '</li>'
+      )
+      .join('');
   }
 
   function playerDetailsHtml(list) {
@@ -716,6 +899,11 @@
           window.avatarBadge(p.avatar, 26) +
           '<span class="pd-nick">' + esc(p.nick) + '</span>' +
           '<span class="pd-q">' + esc(p.questionText || '') + '</span>' +
+          (p.answerText
+            ? '<span class="pd-ans">' + esc(p.answerText) + '</span>'
+            : p.questionType === 'type'
+              ? '<span class="pd-ans is-muted">' + esc(t('notTypedYet')) + '</span>'
+              : '') +
           '<span class="pd-mark">' + (p.answered ? (p.correct ? '✓' : '✗') : '…') + '</span>' +
           '</li>'
       )
@@ -853,6 +1041,7 @@
   /* ================================================================= FINAL */
   function onFinal(m) {
     stopTicker();
+    stopAutoNext();
     state.lastFinal = m;
     renderFinal(m);
     QZ.show('final');
@@ -860,44 +1049,20 @@
     if (state.role === 'host') announceWinners(m.ranking);
   }
 
-  // Ko'p brauzerlarda o'zbekcha ovoz mavjud emas — shu bo'lgan ovozlar
-  // orasidan eng yaqinini (uz -> tr -> ru) tanlaymiz, aks holda standart
-  // ovoz ishlatiladi (talaffuzi 100% to'g'ri bo'lmasligi mumkin).
-  function pickVoice() {
-    const voices = window.speechSynthesis.getVoices() || [];
-    if (!voices.length) return null;
-    return (
-      voices.find((v) => /^uz/i.test(v.lang)) ||
-      voices.find((v) => /^tr/i.test(v.lang)) ||
-      voices.find((v) => /^ru/i.test(v.lang)) ||
-      null
-    );
-  }
-
+  // Natijalarni ovoz chiqarib e'lon qilish: uchinchi -> ikkinchi -> birinchi.
+  // Savollar o'qilmaydi, faqat shu e'lon.
   function announceWinners(ranking) {
-    if (!window.speechSynthesis || !Array.isArray(ranking) || !ranking.length) return;
-    const place = ['birinchi', 'ikkinchi', 'uchinchi'];
-    const lines = ranking
-      .slice(0, 3)
-      .map((p, i) => p.nick + ' ' + place[i] + ' o‘rinni egalladi')
-      .join('. ');
-    const speak = () => {
-      const utter = new SpeechSynthesisUtterance('Tabriklaymiz! ' + lines + '.');
-      const voice = pickVoice();
-      if (voice) {
-        utter.voice = voice;
-        utter.lang = voice.lang;
-      } else {
-        utter.lang = 'uz-UZ';
-      }
-      utter.rate = 0.92;
-      try {
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(utter);
-      } catch (e) {}
-    };
-    if (window.speechSynthesis.getVoices().length) speak();
-    else window.speechSynthesis.addEventListener('voiceschanged', speak, { once: true });
+    if (!QZ.tts || !Array.isArray(ranking) || !ranking.length) return;
+    const top = ranking.slice(0, 3);
+    const lines = ["Diqqat! O'yin yakunlandi. Natijalarni e'lon qilamiz."];
+    const place = ["Uchinchi o'rin", "Ikkinchi o'rin", "Va birinchi o'rin"];
+    // teskari tartibda: 3 -> 2 -> 1
+    for (let i = top.length - 1; i >= 0; i--) {
+      const p = top[i];
+      lines.push(place[i] + ' — ' + p.nick + '! ' + p.score + ' ball.');
+    }
+    lines.push('Tabriklaymiz!');
+    QZ.tts.sayLines(lines);
   }
 
   function renderFinal(m) {
@@ -941,6 +1106,15 @@
     $('#finalTitlePill').textContent = m.title || '';
     $('#newGameBtn').hidden = state.role !== 'host';
     $('#newQuizBtn').hidden = state.role !== 'host';
+    paintTtsBtn();
+  }
+
+  function paintTtsBtn() {
+    const b = $('#ttsBtn');
+    if (!b) return;
+    b.hidden = state.role !== 'host' || !QZ.tts;
+    if (b.hidden) return;
+    b.textContent = QZ.tts.isMuted() ? t('soundOff') : t('soundOn');
   }
 
   /* -------------------------------------------------------------- konfeti */
@@ -1060,11 +1234,24 @@
         .then(() => QZ.toast(t('copied'), 'ok'))
         .catch(() => {});
     });
-    $('#hSkipBtn').addEventListener('click', () => QZ.send({ t: 'host_skip' }));
-    $('#hPauseBtn').addEventListener('click', () => QZ.send({ t: isPaused ? 'host_resume' : 'host_pause' }));
+    /* individual testni saqlash + havolani nusxalash */
+    const saveIndivBtn = $('#saveIndivBtn');
+    if (saveIndivBtn) saveIndivBtn.addEventListener('click', saveIndividual);
+    const copyIndivBtn = $('#copyIndivLinkBtn');
+    if (copyIndivBtn)
+      copyIndivBtn.addEventListener('click', () => {
+        if (!savedLink) return;
+        navigator.clipboard
+          .writeText(savedLink)
+          .then(() => QZ.toast(t('copied'), 'ok'))
+          .catch(() => {});
+      });
+
+    $('#hSkipBtn').addEventListener('click', () => QZ.send({ t: 'host_skip' }));    $('#hPauseBtn').addEventListener('click', () => QZ.send({ t: isPaused ? 'host_resume' : 'host_pause' }));
     $('#hNextBtn').addEventListener('click', () => QZ.send({ t: 'host_next' }));
     $('#newGameBtn').addEventListener('click', () => {
       stopConfetti();
+      if (QZ.tts) QZ.tts.stop();
       QZ.send({ t: 'host_reset' });
       QZ.show('hostlobby');
     });
@@ -1073,8 +1260,18 @@
       state.code = null;
       state.lastLobby = null;
       stopConfetti();
+      if (QZ.tts) QZ.tts.stop();
       QZ.show('dash');
     });
+    const ttsBtn = $('#ttsBtn');
+    if (ttsBtn)
+      ttsBtn.addEventListener('click', () => {
+        if (!QZ.tts) return;
+        const off = QZ.tts.toggle();
+        paintTtsBtn();
+        // yoqilganda — natijalarni qaytadan e'lon qiladi
+        if (!off && state.lastFinal) announceWinners(state.lastFinal.ranking);
+      });
 
     /* o'yinchi javobni yuborish */
     $('#pSubmit').addEventListener('click', submitDraft);
@@ -1107,12 +1304,14 @@
     relang: relang,
     renderLobby: renderLobby,
     renderReview: renderReview,
+    renderSavePanel: renderSavePanel,
     renderAvatarGrid: renderAvatarGrid,
     renderNickPreview: renderNickPreview,
     renderYouCard: renderYouCard,
     onQuestion: onQuestion,
     onAnsOk: onAnsOk,
     onAnsweredCount: onAnsweredCount,
+    onTyped: onTyped,
     onReveal: onReveal,
     onFinal: onFinal,
     onPaused: onPaused,

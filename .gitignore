@@ -1,1 +1,8 @@
-node_modules 
+node_modules
+
+# maxfiy sozlamalar (kalitlar git'ga tushmasin)
+server/.env
+.env
+
+# server diskiga saqlangan testlar
+server/data/

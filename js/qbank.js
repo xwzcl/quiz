@@ -12,12 +12,13 @@
 })(typeof self !== 'undefined' ? self : this, function (QT) {
   'use strict';
 
-  // Har testning qat'iy tuzilishi: 1-2 buttons, 3-4 checkboxes, 5-6 reorder,
+  // Har testning qat'iy tuzilishi: 1-3 buttons, 4-6 checkboxes,
   // 7-8 type (bitta so'zli), 9-10 match — bu tartib hech qachon o'zgarmaydi.
-  const SLOT_TEMPLATE = ['buttons', 'buttons', 'checkboxes', 'checkboxes', 'reorder', 'reorder', 'type', 'type', 'match', 'match'];
+  // "reorder" (ketma-ketlik) 10 talik testdan olib tashlandi.
+  const SLOT_TEMPLATE = ['buttons', 'buttons', 'buttons', 'checkboxes', 'checkboxes', 'checkboxes', 'type', 'type', 'match', 'match'];
 
   // Har slot turi uchun bir xil, adolatli vaqt (hamma o'quvchida bir xil bo'lsin)
-  const TIME_BY_TYPE = { buttons: 20, checkboxes: 25, reorder: 25, type: 20, match: 40 };
+  const TIME_BY_TYPE = { buttons: 20, checkboxes: 25, type: 20, match: 40 };
 
   const TOPICS = {
     'rasm-tahrirlash': {
@@ -37,11 +38,6 @@
           { text: "Quyidagi asboblardan qaysilari rasmni tanlash uchun ishlatiladi?", options: ['Lasso', 'Wand', 'Rectangle', 'Eraser', 'Rotate', 'Fill'], correctSet: [0, 1, 2] },
           { text: "Quyidagilardan qaysilari rasm tahrirlash dasturlari hisoblanadi?", options: ['Photoshop', 'GIMP', 'Canva', 'Excel', 'Word', 'Telegram'], correctSet: [0, 1, 2] },
           { text: "Quyidagilardan qaysilari rangli rejimlar hisoblanadi?", options: ['RGB', 'CMYK', 'Grayscale', 'ZIP', 'PDF', 'HTML'], correctSet: [0, 1, 2] }
-        ],
-        reorder: [
-          { text: "Rasmni tahrirlash jarayonini to'g'ri tartibga joylang", items: ['Rasmni ochish', "Qismni tanlash", "Effekt qo'llash", 'Faylni saqlash'] },
-          { text: "Fonni olib tashlash jarayonini tartiblang", items: ['Rasmni ochish', 'Obyektni tanlash', "Fonni o'chirish", 'Eksport qilish'] },
-          { text: "Rasmni retush qilish bosqichlarini tartiblang", items: ['Nuqsonni topish', 'Stamp bilan tuzatish', 'Rangni moslash', 'Saqlash'] }
         ],
         type: [
           { text: "Rasmning istalgan qismini erkin shaklda tanlaydigan asbob nomi?", answer: 'Lasso' },
@@ -76,7 +72,9 @@
     return a;
   }
 
-  const TYPES_WITH_BANK = ['buttons', 'checkboxes', 'reorder', 'type', 'match'];
+  // "reorder" bu ro'yxatda yo'q — shu sababli eski saqlangan shablonlarda
+  // ketma-ketlik sloti bo'lsa ham avtomatik chiqarib tashlanadi.
+  const TYPES_WITH_BANK = ['buttons', 'checkboxes', 'type', 'match'];
 
   // Berilgan shablonni tekshiradi: faqat mavjud turlar va shu bankda
   // kontenti bor turlar qoldiriladi; bo'sh/yaroqsiz bo'lsa standart
@@ -95,7 +93,7 @@
 
   // Xona uchun bitta "deck": har slot turi bo'yicha aralashtirilgan navbat.
   // Bank tugasa — avtomatik qayta aralashtiriladi (takrorlanish minimallashadi).
-  // `bank` — { buttons:[...], checkboxes:[...], reorder:[...], type:[...], match:[...] } —
+  // `bank` — { buttons:[...], checkboxes:[...], type:[...], match:[...] } —
   // statik demo mavzudan yoki AI orqali kitob matnidan generatsiya qilingan bo'lishi mumkin.
   function createDeckFromBank(bank, template) {
     if (!bank) return null;

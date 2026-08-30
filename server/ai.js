@@ -20,7 +20,8 @@ Savol turlari (har biri uchun maydonlar):
 - "checkboxes"  : 4 ta variant, 2 yoki 3 tasi to'g'ri. -> options: string[4], correctSet: number[]
 - "reorder"     : 4 element, TO'G'RI TARTIBDA. -> items: string[4]
 - "range"       : son taxmin qilish. -> min, max, answer, tolerance (answer manbadagi aniq son bo'lsin)
-- "type"        : javobni yozish (1-3 so'z). -> answerText, accept: string[] (sinonim/imlo variantlari)
+- "type"        : javobni yozish. Javob AYNAN BITTA SO'Z bo'lishi shart (bo'shliqsiz, ikki so'zli javob bo'lmasin).
+                  -> answerText: bitta so'z, accept: string[] (shu bitta so'zning sinonim/imlo variantlari, ular ham bitta so'z)
 - "info"        : savol emas, qisqa ma'lumot slaydi. -> note
 `;
 
@@ -209,6 +210,14 @@ function parseJson(raw) {
 }
 
 /* ------------------------------------------------------- natijani moslashtirish */
+// "type" (yozma javob) turi uchun javob doim bitta so'z bo'lishi kerak —
+// model bir necha so'z qaytarsa, birinchi so'zni olamiz.
+function oneWord(v) {
+  const s = String(v == null ? '' : v).trim();
+  if (!s) return '';
+  return s.split(/[\s,;/]+/)[0].slice(0, 60);
+}
+
 function toQuestions(data, opts) {
   const out = [];
   const list = Array.isArray(data.questions) ? data.questions : [];
@@ -244,8 +253,8 @@ function toQuestions(data, opts) {
         tolerance: Number.isFinite(Number(r.tolerance)) ? Number(r.tolerance) : (hi - lo) * 0.05
       };
     } else if (type === 'type') {
-      q.answer = String(r.answerText || '').slice(0, 120);
-      q.accept = (r.accept || []).map(String).slice(0, 6);
+      q.answer = oneWord(r.answerText);
+      q.accept = (r.accept || []).map(oneWord).filter(Boolean).slice(0, 6);
       if (!q.answer) return;
     } else if (type === 'info') {
       q.note = String(r.note || r.text || '').slice(0, 800);
@@ -297,8 +306,8 @@ async function generate(opts) {
 /* --------------------------------------------- individual rejim uchun bank */
 // Individual (har o'quvchiga har xil) test uchun bitta kitob matnidan
 // bir nechta AI so'rovi orqali savollar banki yig'iladi — har turdan
-// (buttons/checkboxes/reorder/type) va bir nechta moslashtirish (match)
-// varianti bo'lishi uchun.
+// (buttons/checkboxes/type) va bir nechta moslashtirish (match)
+// varianti bo'lishi uchun. "reorder" (ketma-ketlik) ishlatilmaydi.
 const BANK_CALLS = 3;
 async function generateIndividualBank(text, lang) {
   const opts = {
@@ -306,11 +315,11 @@ async function generateIndividualBank(text, lang) {
     text: text,
     count: 8,
     lang: lang || 'uz',
-    types: ['buttons', 'checkboxes', 'reorder', 'type'],
+    types: ['buttons', 'checkboxes', 'type'],
     time: 20
   };
   const results = await Promise.allSettled(Array.from({ length: BANK_CALLS }, () => generate(opts)));
-  const bank = { buttons: [], checkboxes: [], reorder: [], type: [], match: [] };
+  const bank = { buttons: [], checkboxes: [], type: [], match: [] };
   results.forEach((r) => {
     if (r.status !== 'fulfilled') return;
     r.value.questions.forEach((q) => {

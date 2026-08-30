@@ -16,6 +16,7 @@ const R = require('./rooms');
 const books = require('./books');
 const quizzes = require('./quizzes');
 const users = require('./users');
+const tts = require('./tts');
 
 /* ------------------------------------------------------------ statik fayl */
 const MIME = {
@@ -102,8 +103,33 @@ async function api(req, res, url) {
       googleClientId: config.google.clientId,
       allowDevLogin: config.allowDevLogin,
       ai: ai.providerInfo(),
+      tts: tts.info(),
       maxPlayers: R.MAX_PLAYERS
     });
+  }
+
+  // Natijalarni ovoz chiqarib e'lon qilish uchun mp3.
+  // Kalitlar faqat serverda qoladi, brauzerga chiqmaydi.
+  if (url === '/api/tts' && req.method === 'POST') {
+    let body;
+    try {
+      body = await readBody(req, 20e3);
+    } catch (e) {
+      return json(res, 400, { ok: false, error: 'bad_request' });
+    }
+    if (!config.tts.enabled) return json(res, 503, { ok: false, error: 'tts_not_configured' });
+    try {
+      const buf = await tts.speak(body.text, body.voice);
+      res.writeHead(200, {
+        'Content-Type': 'audio/mpeg',
+        'Content-Length': buf.length,
+        'Cache-Control': 'no-store'
+      });
+      return res.end(buf);
+    } catch (e) {
+      console.error('[tts]', e.message);
+      return json(res, 502, { ok: false, error: 'tts_failed' });
+    }
   }
 
   if (url === '/api/books/toc' && req.method === 'GET') {
@@ -136,7 +162,20 @@ async function api(req, res, url) {
     }
     const session = auth.getSession(body.token);
     if (!session) return json(res, 401, { ok: false, error: 'no_session' });
-    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'storage_not_configured' });
+
+    // Individual test bankini brauzerdan olmaymiz — jonli xonadan olamiz,
+    // shunda faqat o'z xonasining egasi o'z testini saqlaydi.
+    let bank = null;
+    let slotTemplate = body.slotTemplate;
+    if (body.code) {
+      const room = R.getRoom(body.code);
+      if (!room || room.hostSub !== session.sub) return json(res, 403, { ok: false, error: 'not_your_room' });
+      if (room.savedSlug) return json(res, 200, { ok: true, slug: room.savedSlug, already: true });
+      if (room.deck && room.deck.bank) {
+        bank = room.deck.bank;
+        slotTemplate = room.slotTemplate;
+      }
+    }
 
     try {
       const row = await quizzes.saveQuiz({
@@ -149,8 +188,13 @@ async function api(req, res, url) {
         teacherEmail: session.email,
         questions: body.questions,
         topicId: body.topicId,
-        slotTemplate: body.slotTemplate
+        slotTemplate: slotTemplate,
+        bank: bank
       });
+      if (body.code) {
+        const room = R.getRoom(body.code);
+        if (room) room.savedSlug = row.slug; // ikki marta saqlanmasin
+      }
       return json(res, 200, { ok: true, slug: row.slug });
     } catch (e) {
       console.error('[quizzes.save]', e.message);
@@ -159,7 +203,6 @@ async function api(req, res, url) {
   }
 
   if (url === '/api/quizzes/list' && req.method === 'GET') {
-    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'storage_not_configured' });
     const q = new URL(req.url, 'http://x').searchParams;
     try {
       const grade = q.get('grade') ? parseInt(q.get('grade'), 10) : null;
@@ -171,12 +214,18 @@ async function api(req, res, url) {
   }
 
   if (url.indexOf('/api/quizzes/') === 0 && req.method === 'GET') {
-    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'storage_not_configured' });
     const slug = url.slice('/api/quizzes/'.length);
     try {
       const row = await quizzes.getBySlug(slug);
       if (!row) return json(res, 404, { ok: false, error: 'not_found' });
-      return json(res, 200, { ok: true, quiz: row });
+      // Savollar banki brauzerga yuborilmaydi (ko'chirib olinmasligi uchun) —
+      // faqat bank borligi haqidagi belgi ketadi.
+      const safe = Object.assign({}, row);
+      if (safe.questions && !Array.isArray(safe.questions)) {
+        safe.hasBank = !!quizzes.bankOf(row);
+        delete safe.questions;
+      }
+      return json(res, 200, { ok: true, quiz: safe });
     } catch (e) {
       return json(res, 502, { ok: false, error: 'load_failed' });
     }
@@ -344,7 +393,8 @@ async function handleHostCreate(ctx, sock, session, quiz) {
   R.send(sock, {
     t: 'room_created',
     code: room.code,
-    bank: room.mode === 'individual' ? room.deck.bank : null
+    bank: room.mode === 'individual' ? room.deck.bank : null,
+    savedSlug: room.savedSlug || null
   });
   R.send(sock, R.lobbyMsg(room));
 }
@@ -428,6 +478,7 @@ function handle(ctx, sock, m) {
 
     case 'host_reset':
       if (ctx.role !== 'host' || !ctx.room) return;
+      clearTimeout(ctx.room.timer);
       ctx.room.phase = 'lobby';
       ctx.room.index = -1;
       ctx.room.players.forEach((p) => {
@@ -479,6 +530,7 @@ function handle(ctx, sock, m) {
           isFinal: q.type === 'match',
           q: require('../js/qtypes').publicView(q)
         });
+        R.pushTyped(room);
       }
       return;
     }
@@ -518,6 +570,7 @@ function handle(ctx, sock, m) {
           isFinal: q.type === 'match',
           q: require('../js/qtypes').publicView(q)
         });
+        R.pushTyped(room);
       }
       return;
     }
@@ -555,6 +608,7 @@ server.listen(config.port, () => {
   line('http://localhost:' + config.port);
   line('Google OAuth : ' + (config.google.clientId ? '\x1b[32mсозланган\x1b[0m'.replace('созланган', 'sozlangan') : '\x1b[33mGOOGLE_CLIENT_ID yo\'q (.env)\x1b[0m'));
   line('AI provayder : ' + config.ai.provider + (config.ai.enabled ? ' \x1b[32m(tayyor)\x1b[0m' : " \x1b[33m(API kalit yo'q)\x1b[0m"));
+  line('Ovoz (TTS)   : ' + config.tts.provider + (config.tts.enabled ? ' \x1b[32m(tayyor)\x1b[0m' : " \x1b[33m(sozlanmagan — brauzer ovozi ishlatiladi)\x1b[0m"));
   if (config.allowDevLogin) line("\x1b[33mALLOW_DEV_LOGIN=1 — test kirishi yoqilgan, saytni e'lon qilishdan oldin 0 qiling\x1b[0m");
   if (!process.env.SESSION_SECRET)
     line("\x1b[33mSESSION_SECRET yo'q (.env) — standart qiymat ishlatilmoqda, production uchun o'zingizniki bilan almashtiring\x1b[0m");

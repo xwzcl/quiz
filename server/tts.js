@@ -1,0 +1,108 @@
+'use strict';
+/* =========================================================================
+   Ovoz (TTS) — matnni mp3 ga aylantiradi.
+   Faqat o'yin oxirida natijalarni e'lon qilish uchun ishlatiladi
+   (savollar ovoz chiqarib o'qilmaydi).
+
+   Ikki provayder:
+     azure  — Azure Speech, o'zbekcha ovoz (uz-UZ-SardorNeural / MadinaNeural)
+     navoiy — navoiy-ai.uz yoki shunga o'xshash endpoint (URL .env'da)
+   ========================================================================= */
+
+const config = require('./config');
+
+const MAX_CHARS = 600;
+
+function xmlEscape(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+/* --------------------------------------------------------------- Azure */
+async function azureSpeak(text, voiceOverride) {
+  const { key, region, voice } = config.tts.azure;
+  const v = (voiceOverride || voice).trim();
+  const lang = v.split('-').slice(0, 2).join('-') || 'uz-UZ';
+  // Natijalarni "baqirib" e'lon qilish uchun: ovoz balandroq va tantanavor
+  const ssml =
+    '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" ' +
+    'xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="' + lang + '">' +
+    '<voice name="' + xmlEscape(v) + '">' +
+    '<prosody rate="-4%" pitch="+6%" volume="+40%">' +
+    xmlEscape(text) +
+    '</prosody></voice></speak>';
+
+  const res = await fetch('https://' + region + '.tts.speech.microsoft.com/cognitiveservices/v1', {
+    method: 'POST',
+    headers: {
+      'Ocp-Apim-Subscription-Key': key,
+      'Content-Type': 'application/ssml+xml',
+      'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
+      'User-Agent': 'quizzy-live'
+    },
+    body: ssml
+  });
+  if (!res.ok) throw new Error('azure_' + res.status + '_' + (await res.text()).slice(0, 200));
+  return Buffer.from(await res.arrayBuffer());
+}
+
+/* -------------------------------------------------------------- navoiy */
+// navoiy-ai.uz API shakli har xil bo'lishi mumkin, shuning uchun javob
+// audio bo'lsa ham, JSON ({audio: base64} yoki {url: "..."}) bo'lsa ham
+// tushunadigan qilib yozilgan.
+async function navoiySpeak(text, voiceOverride) {
+  const { url, key, voice } = config.tts.navoiy;
+  const headers = { 'Content-Type': 'application/json' };
+  if (key) {
+    headers.Authorization = 'Bearer ' + key;
+    headers['X-API-KEY'] = key;
+  }
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: headers,
+    body: JSON.stringify({ text: text, voice: voiceOverride || voice, format: 'mp3' })
+  });
+  if (!res.ok) throw new Error('navoiy_' + res.status + '_' + (await res.text()).slice(0, 200));
+
+  const ctype = String(res.headers.get('content-type') || '');
+  if (ctype.indexOf('audio') === 0 || ctype.indexOf('octet-stream') >= 0) {
+    return Buffer.from(await res.arrayBuffer());
+  }
+  const data = await res.json().catch(() => null);
+  if (!data) throw new Error('navoiy_bad_response');
+  const b64 = data.audio || data.audioContent || data.data || (data.result && data.result.audio);
+  if (typeof b64 === 'string' && b64.length > 100) {
+    return Buffer.from(b64.replace(/^data:[^,]+,/, ''), 'base64');
+  }
+  const link = data.url || data.audio_url || (data.result && data.result.url);
+  if (typeof link === 'string' && /^https?:/.test(link)) {
+    const a = await fetch(link);
+    if (!a.ok) throw new Error('navoiy_audio_' + a.status);
+    return Buffer.from(await a.arrayBuffer());
+  }
+  throw new Error('navoiy_no_audio');
+}
+
+/* ----------------------------------------------------------------- API */
+async function speak(text, voice) {
+  if (!config.tts.enabled) throw new Error('tts_not_configured');
+  const clean = String(text || '').replace(/\s+/g, ' ').trim().slice(0, MAX_CHARS);
+  if (!clean) throw new Error('no_text');
+  if (config.tts.provider === 'azure') return azureSpeak(clean, voice);
+  if (config.tts.provider === 'navoiy') return navoiySpeak(clean, voice);
+  throw new Error('tts_not_configured');
+}
+
+function info() {
+  return {
+    enabled: config.tts.enabled,
+    provider: config.tts.provider,
+    voice: config.tts.provider === 'azure' ? config.tts.azure.voice : config.tts.navoiy.voice
+  };
+}
+
+module.exports = { speak, info };
