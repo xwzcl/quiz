@@ -45,9 +45,20 @@ async function saveQuiz(data) {
   };
 
   if (individual) {
-    if (!QB.TOPICS[data.topicId]) throw new Error('bad_topic');
-    row.topic_id = data.topicId;
-    row.slot_template = QB.normalizeTemplate(data.topicId, data.slotTemplate);
+    // Yoki eski (demo) statik mavzu, yoki yangi kitobdan/matn AI banki —
+    // ikkalasi ham topic_id/topic/book_title orqali faqat ma'lumot uchun saqlanadi.
+    if (data.topicId) {
+      if (!QB.TOPICS[data.topicId]) throw new Error('bad_topic');
+      row.topic_id = data.topicId;
+      row.slot_template = QB.normalizeTemplate(data.topicId, data.slotTemplate);
+    } else {
+      row.topic_id = null;
+      row.slot_template = QB.normalizeTemplateForBank(null, null); // standart SLOT_TEMPLATE
+      if (Array.isArray(data.slotTemplate) && data.slotTemplate.length) {
+        const ok = data.slotTemplate.map(String).filter((t) => QB.TYPES_WITH_BANK.indexOf(t) >= 0);
+        if (ok.length) row.slot_template = ok.slice(0, 20);
+      }
+    }
     row.questions = null;
   } else {
     const questions = (Array.isArray(data.questions) ? data.questions : [])

@@ -144,8 +144,8 @@ async function api(req, res, url) {
         title: body.title,
         grade: parseInt(body.grade, 10),
         subject: body.subject,
-        topic: body.topic,
-        bookTitle: body.bookTitle,
+        topic: body.bookTopic ? body.bookTopic.title : body.topic,
+        bookTitle: body.bookTopic ? body.bookTopic.file : body.bookTitle,
         teacherEmail: session.email,
         questions: body.questions,
         topicId: body.topicId,
@@ -336,6 +336,15 @@ function err(sock, code) {
   R.send(sock, { t: 'err', code: code });
 }
 
+async function handleHostCreate(ctx, sock, session, quiz) {
+  const room = await R.createRoom(session, quiz);
+  if (!room) return err(sock, 'empty_quiz');
+  ctx.room = room;
+  room.hostSockets.add(sock);
+  R.send(sock, { t: 'room_created', code: room.code });
+  R.send(sock, R.lobbyMsg(room));
+}
+
 function handle(ctx, sock, m) {
   switch (m.t) {
     case 'ping':
@@ -371,12 +380,10 @@ function handle(ctx, sock, m) {
       R.rooms.forEach((r) => {
         if (r.hostSub === s.sub) R.closeRoom(r, 'replaced');
       });
-      const room = R.createRoom(s, m.quiz);
-      if (!room) return err(sock, 'empty_quiz');
-      ctx.room = room;
-      room.hostSockets.add(sock);
-      R.send(sock, { t: 'room_created', code: room.code });
-      R.send(sock, R.lobbyMsg(room));
+      handleHostCreate(ctx, sock, s, m.quiz).catch((e) => {
+        console.error('[host_create]', e.message);
+        err(sock, 'create_failed');
+      });
       return;
     }
 
