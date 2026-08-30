@@ -527,6 +527,19 @@
       if (state.session) enterDash();
       else openLogin();
     });
+    $('#topCreateBtn').addEventListener('click', () => {
+      if (state.session) enterDash();
+      else openLogin();
+    });
+    $('#topSavedBtn').addEventListener('click', () => {
+      if (!state.session) return openLogin();
+      enterDash();
+      const wrap = document.getElementById('savedBrowseWrap');
+      if (wrap) {
+        wrap.open = true;
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
     $('#hostChipName').addEventListener('click', () => {
       if (!state.session) return;
       state.role = 'host';

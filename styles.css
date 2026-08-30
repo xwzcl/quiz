@@ -2487,6 +2487,10 @@ button.ans:hover:not(:disabled) {
   .host-btn span:not(.host-ico) {
     display: none;
   }
+  #topCreateBtn,
+  #topSavedBtn {
+    display: none;
+  }
   .answers {
     grid-template-columns: 1fr;
   }

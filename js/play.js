@@ -659,6 +659,7 @@
     const retry = canRetry();
     if (state.answered && !retry) return;
     state.answered = true;
+    if (window.SFX) SFX.select();
     g.frozen = QT.liveScore(g.points, QZ.now() - g.startAt, g.limitMs);
     QZ.send({ t: 'answer', a: payload });
     const submit = $('#pSubmit');
@@ -915,6 +916,10 @@
     const a = m.answer;
     const me = m.me || {};
     if (state.you) state.you.score = me.score || 0;
+    if (window.SFX && m.scored) {
+      if (me.answered && me.correct) SFX.correct();
+      else if (me.answered) SFX.wrong();
+    }
 
     if (q.type === 'buttons' || q.type === 'checkboxes') {
       const right = q.type === 'buttons' ? [a.correct] : a.correctSet;
@@ -1082,8 +1087,9 @@
       })
       .join('');
 
+    // Faqat top 10: 1-2-3 podiumda, 4-10 (yana 7 tasi) pastdagi ro'yxatda.
     $('#rankList').innerHTML = r
-      .slice(3)
+      .slice(3, 10)
       .map(
         (p) =>
           '<li' + (state.you && p.pid === state.you.pid ? ' class="is-you"' : '') + '>' +
