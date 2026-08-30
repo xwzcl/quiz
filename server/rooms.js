@@ -284,12 +284,8 @@ function submitAnswer(room, player, payload) {
     if (p.ans) answered++;
   });
   toHost(room, { t: 'answered', n: answered, total: active });
-
-  if (answered >= active && active > 0) {
-    clearTimeout(room.timer);
-    // hisoblagich 0 ga tushishi ko'rinishi uchun kichik pauza
-    room.timer = setTimeout(() => reveal(room), REVEAL_MIN_MS);
-  }
+  // Hamma javob bergan bo'lsa ham vaqt tugagunicha kutamiz — kim tez
+  // ishlagan bo'lsa ham, boshqalarga vaqt beriladi, natija birga chiqadi.
 }
 
 function reveal(room) {
