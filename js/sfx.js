@@ -38,5 +38,54 @@
     } catch (e) {}
   }
 
-  window.SFX = { click: click };
+  /* ------------------------------------------- javob/natija ovozlari
+     WAV emas, Web Audio API orqali oddiy signal — oldindan yuklash
+     shart emas, har qanday tovush balandligini generatsiya qiladi. */
+  var actx = null;
+  function ctx() {
+    if (!actx) {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      actx = new C();
+    }
+    if (actx.state === 'suspended') {
+      try {
+        actx.resume();
+      } catch (e) {}
+    }
+    return actx;
+  }
+  function tone(freq, dur, type, vol, delay) {
+    try {
+      var c = ctx();
+      if (!c) return;
+      var t0 = c.currentTime + (delay || 0);
+      var osc = c.createOscillator();
+      var gain = c.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0, t0);
+      gain.gain.linearRampToValueAtTime(vol || 0.2, t0 + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain).connect(c.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.03);
+    } catch (e) {}
+  }
+  // Javobni belgilash/yuborish — qisqa, sezilarli "pop"
+  function select() {
+    tone(523, 0.09, 'triangle', 0.22);
+    tone(784, 0.12, 'triangle', 0.16, 0.04);
+  }
+  // To'g'ri javob — ko'tarilib boruvchi quvnoq ohang
+  function correct() {
+    tone(659, 0.11, 'sine', 0.24);
+    tone(880, 0.16, 'sine', 0.22, 0.09);
+  }
+  // Noto'g'ri javob — past, xira signal
+  function wrong() {
+    tone(220, 0.22, 'sawtooth', 0.16);
+  }
+
+  window.SFX = { click: click, select: select, correct: correct, wrong: wrong };
 })();
