@@ -53,6 +53,23 @@ const config = {
     serviceKey: (env.SUPABASE_SERVICE_KEY || '').trim()
   },
 
+  github: {
+    // navoiy-ai kitoblar repo'si shaxsiy (private) bo'lgani uchun
+    // raw.githubusercontent.com'dan o'qish uchun token kerak
+    // (fine-grained PAT, faqat shu repo uchun, "Contents: Read-only")
+    token: (env.GITHUB_TOKEN || '').trim()
+  },
+
+  session: {
+    // Login tokenlarini imzolash uchun maxfiy kalit. .env'da SESSION_SECRET
+    // o'rnatilmasa, server har qayta ishga tushganda hammani chiqarib
+    // yuboradigan tasodifiy kalitdan foydalanmaslik uchun barqaror
+    // (lekin ishlab chiqarish uchun yetarlicha xavfsiz bo'lmagan) standart
+    // qiymat ishlatiladi — production'da albatta o'z SESSION_SECRET'ingizni
+    // o'rnating.
+    secret: (env.SESSION_SECRET || '').trim() || 'quizzy-live-dev-secret-o‘zgartiring'
+  },
+
   ai: {
     provider: (env.AI_PROVIDER || 'gemini').trim().toLowerCase(),
     gemini: {

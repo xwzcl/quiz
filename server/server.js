@@ -513,5 +513,7 @@ server.listen(config.port, () => {
   line('Google OAuth : ' + (config.google.clientId ? '\x1b[32mсозланган\x1b[0m'.replace('созланган', 'sozlangan') : '\x1b[33mGOOGLE_CLIENT_ID yo\'q (.env)\x1b[0m'));
   line('AI provayder : ' + config.ai.provider + (config.ai.enabled ? ' \x1b[32m(tayyor)\x1b[0m' : " \x1b[33m(API kalit yo'q)\x1b[0m"));
   if (config.allowDevLogin) line("\x1b[33mALLOW_DEV_LOGIN=1 — test kirishi yoqilgan, saytni e'lon qilishdan oldin 0 qiling\x1b[0m");
+  if (!process.env.SESSION_SECRET)
+    line("\x1b[33mSESSION_SECRET yo'q (.env) — standart qiymat ishlatilmoqda, production uchun o'zingizniki bilan almashtiring\x1b[0m");
   console.log('');
 });
