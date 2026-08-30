@@ -105,6 +105,28 @@
     else g.raf = null;
   }
 
+  /* ================================================================= PAUZA */
+  let isPaused = false;
+  function onPaused() {
+    isPaused = true;
+    stopTicker();
+    const btn = $('#hPauseBtn');
+    if (btn) {
+      btn.textContent = '▶ Davom ettirish';
+      btn.classList.add('is-active');
+    }
+  }
+  function onResumed(m) {
+    isPaused = false;
+    g.endsAt = m.endsAt;
+    startTicker();
+    const btn = $('#hPauseBtn');
+    if (btn) {
+      btn.textContent = '⏸ Pauza';
+      btn.classList.remove('is-active');
+    }
+  }
+
   /* =============================================================== QUESTION */
   function onQuestion(m) {
     state.clockOffset = m.serverNow - Date.now();
@@ -112,6 +134,12 @@
     state.lastReveal = null;
     state.answered = false;
     stopConfetti();
+    isPaused = false;
+    const pauseBtn = $('#hPauseBtn');
+    if (pauseBtn) {
+      pauseBtn.textContent = '⏸ Pauza';
+      pauseBtn.classList.remove('is-active');
+    }
 
     const q = m.q;
     g.q = q;
@@ -779,6 +807,20 @@
     if (state.role === 'host') announceWinners(m.ranking);
   }
 
+  // Ko'p brauzerlarda o'zbekcha ovoz mavjud emas — shu bo'lgan ovozlar
+  // orasidan eng yaqinini (uz -> tr -> ru) tanlaymiz, aks holda standart
+  // ovoz ishlatiladi (talaffuzi 100% to'g'ri bo'lmasligi mumkin).
+  function pickVoice() {
+    const voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return null;
+    return (
+      voices.find((v) => /^uz/i.test(v.lang)) ||
+      voices.find((v) => /^tr/i.test(v.lang)) ||
+      voices.find((v) => /^ru/i.test(v.lang)) ||
+      null
+    );
+  }
+
   function announceWinners(ranking) {
     if (!window.speechSynthesis || !Array.isArray(ranking) || !ranking.length) return;
     const place = ['birinchi', 'ikkinchi', 'uchinchi'];
@@ -786,13 +828,23 @@
       .slice(0, 3)
       .map((p, i) => p.nick + ' ' + place[i] + ' o‘rinni egalladi')
       .join('. ');
-    const utter = new SpeechSynthesisUtterance('Tabriklaymiz! ' + lines + '.');
-    utter.lang = 'uz-UZ';
-    utter.rate = 0.95;
-    try {
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(utter);
-    } catch (e) {}
+    const speak = () => {
+      const utter = new SpeechSynthesisUtterance('Tabriklaymiz! ' + lines + '.');
+      const voice = pickVoice();
+      if (voice) {
+        utter.voice = voice;
+        utter.lang = voice.lang;
+      } else {
+        utter.lang = 'uz-UZ';
+      }
+      utter.rate = 0.92;
+      try {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    };
+    if (window.speechSynthesis.getVoices().length) speak();
+    else window.speechSynthesis.addEventListener('voiceschanged', speak, { once: true });
   }
 
   function renderFinal(m) {
@@ -956,6 +1008,7 @@
         .catch(() => {});
     });
     $('#hSkipBtn').addEventListener('click', () => QZ.send({ t: 'host_skip' }));
+    $('#hPauseBtn').addEventListener('click', () => QZ.send({ t: isPaused ? 'host_resume' : 'host_pause' }));
     $('#hNextBtn').addEventListener('click', () => QZ.send({ t: 'host_next' }));
     $('#newGameBtn').addEventListener('click', () => {
       stopConfetti();
@@ -1008,6 +1061,8 @@
     onAnsweredCount: onAnsweredCount,
     onReveal: onReveal,
     onFinal: onFinal,
+    onPaused: onPaused,
+    onResumed: onResumed,
     stopConfetti: stopConfetti
   };
 })();

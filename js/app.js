@@ -421,6 +421,14 @@
         QZ.play.onReveal(m);
         break;
 
+      case 'paused':
+        QZ.play.onPaused(m);
+        break;
+
+      case 'resumed':
+        QZ.play.onResumed(m);
+        break;
+
       case 'final':
         QZ.play.onFinal(m);
         break;

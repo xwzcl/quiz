@@ -170,6 +170,11 @@ function addPlayer(room, sock) {
     ans: null,
     last: null
   };
+  // O'yin allaqachon boshlangan bo'lsa (kechikib qo'shilgan o'yinchi) —
+  // individual rejimda unga ham darhol o'z savollar to'plami tayinlanadi
+  if (room.mode === 'individual' && room.deck && room.phase !== 'lobby') {
+    p.questions = QB.buildPlayerSet(room.deck);
+  }
   room.players.set(pid, p);
   return p;
 }
@@ -284,12 +289,8 @@ function submitAnswer(room, player, payload) {
     if (p.ans) answered++;
   });
   toHost(room, { t: 'answered', n: answered, total: active });
-
-  if (answered >= active && active > 0) {
-    clearTimeout(room.timer);
-    // hisoblagich 0 ga tushishi ko'rinishi uchun kichik pauza
-    room.timer = setTimeout(() => reveal(room), REVEAL_MIN_MS);
-  }
+  // Hamma javob bergan bo'lsa ham vaqt tugagunicha kutamiz — kim tez
+  // ishlagan bo'lsa ham, boshqalarga vaqt beriladi, natija birga chiqadi.
 }
 
 function reveal(room) {
@@ -442,6 +443,29 @@ function hostSkip(room) {
   if (room.phase === 'question') reveal(room);
 }
 
+function hostPause(room) {
+  if (room.phase !== 'question' || room.paused) return;
+  clearTimeout(room.timer);
+  room.paused = true;
+  room.pausedAt = nowMs();
+  const msg = { t: 'paused' };
+  toHost(room, msg);
+  toPlayers(room, msg);
+}
+
+function hostResume(room) {
+  if (room.phase !== 'question' || !room.paused) return;
+  const pausedMs = nowMs() - room.pausedAt;
+  room.qEnd += pausedMs;
+  room.paused = false;
+  room.pausedAt = 0;
+  const remaining = Math.max(0, room.qEnd - nowMs());
+  room.timer = setTimeout(() => reveal(room), remaining + 120);
+  const msg = { t: 'resumed', endsAt: room.qEnd };
+  toHost(room, msg);
+  toPlayers(room, msg);
+}
+
 module.exports = {
   rooms,
   createRoom,
@@ -456,6 +480,8 @@ module.exports = {
   reveal,
   hostNext,
   hostSkip,
+  hostPause,
+  hostResume,
   finish,
   ranking,
   send,
