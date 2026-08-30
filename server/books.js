@@ -5,8 +5,10 @@
    xotirada keshlab turadi. navoiy-ai kodiga hech qanday yozuv qilinmaydi.
    ========================================================================= */
 
+const config = require('./config');
+
 const TOC_URL = 'https://navoiy-ai.uz/api/books/toc';
-const RAW_BASE = 'https://raw.githubusercontent.com/xwzcl/navoiy-ai/main/books/';
+const RAW_BASE = 'https://raw.githubusercontent.com/xwzcl/Navoiy-ai/main/books/';
 
 const TOC_TTL = 60 * 60e3; // 1 soat
 const BOOK_TTL = 24 * 60 * 60e3; // 1 kun (kitob matni deyarli o'zgarmaydi)
@@ -15,8 +17,8 @@ const MAX_TOPIC_TEXT = 12000; // AI promptga uzatiladigan matn chegarasi
 let tocCache = null; // { at, data }
 const bookCache = new Map(); // file -> { at, data }
 
-function fetchJson(url) {
-  return fetch(url, { headers: { accept: 'application/json' } }).then((r) => {
+function fetchJson(url, headers) {
+  return fetch(url, { headers: Object.assign({ accept: 'application/json' }, headers || {}) }).then((r) => {
     if (!r.ok) throw new Error('http_' + r.status);
     return r.json();
   });
@@ -34,7 +36,9 @@ async function getBookPages(file) {
   if (!safe || !safe.endsWith('.json')) throw new Error('bad_file');
   const cached = bookCache.get(safe);
   if (cached && Date.now() - cached.at < BOOK_TTL) return cached.data;
-  const data = await fetchJson(RAW_BASE + safe);
+  // navoiy-ai repo shaxsiy (private) — token bo'lmasa GitHub 404 qaytaradi
+  const headers = config.github.token ? { Authorization: 'Bearer ' + config.github.token } : {};
+  const data = await fetchJson(RAW_BASE + safe, headers);
   bookCache.set(safe, { at: Date.now(), data: data });
   return data;
 }

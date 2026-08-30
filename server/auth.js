@@ -78,44 +78,60 @@ function isAllowed(email) {
   return list.indexOf(String(email || '').toLowerCase()) >= 0;
 }
 
-/* --------------------------------------------------------------- sessiyalar */
-const sessions = new Map(); // token -> {token,sub,name,email,picture,at}
-const TTL = 12 * 3600e3;
+/* -----------------------------------------------------------------------
+   Sessiyalar — o'zini o'zi tasdiqlaydigan (imzolangan) token.
+   Xotirada saqlanmaydi, shuning uchun server qayta ishga tushsa
+   (masalan Render bepul tarifi uxlab-uyg'onganda) ham login o'chib
+   ketmaydi — faqat token muddati tugaganda yoki foydalanuvchi
+   "Chiqish"ni bosganda (brauzerdan token o'chirilganda) chiqadi.
+   ----------------------------------------------------------------------- */
+const TTL = 30 * 24 * 3600e3; // 30 kun
+
+function b64uJson(obj) {
+  return Buffer.from(JSON.stringify(obj)).toString('base64url');
+}
+
+function sign(payload) {
+  const body = b64uJson(payload);
+  const sig = crypto.createHmac('sha256', config.session.secret).update(body).digest('base64url');
+  return body + '.' + sig;
+}
+
+function verify(token) {
+  const parts = String(token || '').split('.');
+  if (parts.length !== 2) return null;
+  const [body, sig] = parts;
+  const expected = crypto.createHmac('sha256', config.session.secret).update(body).digest('base64url');
+  const a = Buffer.from(sig);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+  try {
+    return JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
+  } catch (e) {
+    return null;
+  }
+}
 
 function createSession(profile) {
-  const token = crypto.randomBytes(24).toString('base64url');
-  const s = {
-    token: token,
+  const payload = {
     sub: profile.sub,
     name: profile.name,
     email: profile.email,
     picture: profile.picture || '',
-    at: Date.now()
+    exp: Date.now() + TTL
   };
-  sessions.set(token, s);
-  return s;
+  return Object.assign({ token: sign(payload) }, payload);
 }
 
 function getSession(token) {
-  const s = sessions.get(String(token || ''));
-  if (!s) return null;
-  if (Date.now() - s.at > TTL) {
-    sessions.delete(s.token);
-    return null;
-  }
-  s.at = Date.now();
-  return s;
+  const payload = verify(token);
+  if (!payload) return null;
+  if (payload.exp && Date.now() > payload.exp) return null;
+  return Object.assign({ token: token }, payload);
 }
 
-function dropSession(token) {
-  sessions.delete(String(token || ''));
-}
-
-setInterval(() => {
-  const now = Date.now();
-  sessions.forEach((s, k) => {
-    if (now - s.at > TTL) sessions.delete(k);
-  });
-}, 30 * 60e3).unref();
+// Stateless token — serverda o'chiriladigan narsa yo'q, brauzer tokenni
+// o'zi tashlab yuboradi ("Chiqish" bosilganda).
+function dropSession() {}
 
 module.exports = { verifyGoogleIdToken, isAllowed, createSession, getSession, dropSession };
