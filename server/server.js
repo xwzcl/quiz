@@ -403,6 +403,14 @@ function handle(ctx, sock, m) {
       if (ctx.role !== 'host' || !ctx.room) return;
       return R.hostSkip(ctx.room);
 
+    case 'host_pause':
+      if (ctx.role !== 'host' || !ctx.room) return;
+      return R.hostPause(ctx.room);
+
+    case 'host_resume':
+      if (ctx.role !== 'host' || !ctx.room) return;
+      return R.hostResume(ctx.room);
+
     case 'host_next':
       if (ctx.role !== 'host' || !ctx.room) return;
       return R.hostNext(ctx.room);
@@ -429,14 +437,38 @@ function handle(ctx, sock, m) {
     case 'join': {
       const room = R.getRoom(m.code);
       if (!room) return err(sock, 'bad_code');
-      if (room.phase !== 'lobby') return err(sock, 'in_progress');
+      if (room.phase === 'final') return err(sock, 'in_progress');
       const p = R.addPlayer(room, sock);
       if (!p) return err(sock, 'room_full');
       ctx.role = 'player';
       ctx.room = room;
       ctx.player = p;
-      R.send(sock, { t: 'joined', pid: p.pid, nick: p.nick, avatar: p.avatar, code: room.code, title: room.title });
+      R.send(sock, {
+        t: 'joined',
+        pid: p.pid,
+        nick: p.nick,
+        avatar: p.avatar,
+        code: room.code,
+        title: room.title,
+        phase: room.phase
+      });
       R.pushLobby(room);
+      // Kechikib qo'shilgan o'yinchi — joriy savolni darhol yuboramiz,
+      // qolgan joyidan davom etaveradi
+      if (room.phase === 'question') {
+        const q = room.mode === 'individual' ? p.questions[room.index] : room.questions[room.index];
+        const total = R.totalQuestions(room);
+        R.send(sock, {
+          t: 'question',
+          index: room.index,
+          total: total,
+          serverNow: Date.now(),
+          endsAt: room.qEnd,
+          isLast: room.index === total - 1,
+          isFinal: q.type === 'match',
+          q: require('../js/qtypes').publicView(q)
+        });
+      }
       return;
     }
 
