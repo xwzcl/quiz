@@ -467,6 +467,13 @@
 
   /* ------------------------------------------------------------ hodisalar */
   function wire() {
+    // tugma bosish tovushi — hamma joyda, delegatsiya orqali (har safar
+    // qayta generatsiya qilinmaydi, oldindan yuklangan tovush qayta ijro etiladi)
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button, .btn');
+      if (btn && !btn.disabled && window.SFX) SFX.click();
+    });
+
     $('#langSwitch').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-lang]');
       if (!b) return;
