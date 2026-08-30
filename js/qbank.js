@@ -76,16 +76,31 @@
     return a;
   }
 
+  // Berilgan shablonni tekshiradi: faqat mavjud turlar va shu mavzu
+  // bankida kontenti bor turlar qoldiriladi; bo'sh/yaroqsiz bo'lsa standart
+  // SLOT_TEMPLATE qaytariladi.
+  function normalizeTemplate(topicId, template) {
+    const topic = TOPICS[topicId];
+    if (!topic || !Array.isArray(template) || !template.length) return SLOT_TEMPLATE.slice();
+    const ok = template
+      .map((t) => String(t))
+      .filter((t) => TYPES_WITH_BANK.indexOf(t) >= 0 && topic.bank[t] && topic.bank[t].length);
+    return ok.length ? ok.slice(0, 20) : SLOT_TEMPLATE.slice();
+  }
+
+  const TYPES_WITH_BANK = ['buttons', 'checkboxes', 'reorder', 'type', 'match'];
+
   // Xona uchun bitta "deck": har slot turi bo'yicha aralashtirilgan navbat.
   // Bank tugasa — avtomatik qayta aralashtiriladi (takrorlanish minimallashadi).
-  function createDeck(topicId) {
+  function createDeck(topicId, template) {
     const topic = TOPICS[topicId];
     if (!topic) return null;
+    const tmpl = normalizeTemplate(topicId, template);
     const queues = {};
-    SLOT_TEMPLATE.forEach((type) => {
+    tmpl.forEach((type) => {
       if (!queues[type]) queues[type] = { pool: topic.bank[type] || [], order: [] };
     });
-    return { topicId: topicId, queues: queues };
+    return { topicId: topicId, template: tmpl, queues: queues };
   }
 
   function nextFromDeck(deck, type) {
@@ -101,16 +116,17 @@
     return q;
   }
 
-  // Bitta o'quvchiga tegishli, SLOT_TEMPLATE tartibidagi 10 ta savol (deckdan iste'mol qiladi)
+  // Bitta o'quvchiga tegishli, deck.template tartibidagi savollar (deckdan iste'mol qiladi)
   function buildPlayerSet(deck) {
-    return SLOT_TEMPLATE.map((type) => buildQuestion(type, nextFromDeck(deck, type)));
+    return deck.template.map((type) => buildQuestion(type, nextFromDeck(deck, type)));
   }
 
   // Xo'jayin (host) ekrani uchun namuna to'plam — deckni sarflamaydi, faqat ko'rsatish uchun
-  function previewSet(topicId) {
+  function previewSet(topicId, template) {
     const topic = TOPICS[topicId];
     if (!topic) return null;
-    return SLOT_TEMPLATE.map((type) => {
+    const tmpl = normalizeTemplate(topicId, template);
+    return tmpl.map((type) => {
       const pool = topic.bank[type] || [];
       const raw = pool.length ? pool[(Math.random() * pool.length) | 0] : null;
       return buildQuestion(type, raw);
@@ -119,9 +135,11 @@
 
   return {
     SLOT_TEMPLATE: SLOT_TEMPLATE,
+    TYPES_WITH_BANK: TYPES_WITH_BANK,
     TIME_BY_TYPE: TIME_BY_TYPE,
     TOPICS: TOPICS,
     listTopics: listTopics,
+    normalizeTemplate: normalizeTemplate,
     createDeck: createDeck,
     buildPlayerSet: buildPlayerSet,
     previewSet: previewSet

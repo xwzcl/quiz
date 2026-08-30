@@ -675,10 +675,12 @@
   let pdfFile = null; // {name, base64, text, pages}
 
   function switchTab(name) {
+    const isBook = name === 'book';
     $$('#dashTabs button').forEach((b) => b.classList.toggle('is-on', b.dataset.tab === name));
     $('#panel-manual').classList.toggle('is-on', name === 'manual');
-    $('#panel-ai').classList.toggle('is-on', name === 'ai');
-    if (name === 'ai') refreshAiState();
+    $('#panel-ai').classList.toggle('is-on', name === 'ai' || isBook);
+    if (name === 'ai' || isBook) refreshAiState();
+    if (isBook) setSource('book');
   }
 
   function refreshAiState() {
@@ -759,10 +761,17 @@
     bookToc[subject][grade].forEach((book, bi) => {
       (book.chapters || []).forEach((ch, ci) => {
         const subs = ch.subtopics && ch.subtopics.length ? ch.subtopics : [ch];
+        const bobNo = ci + 1;
+        opts.push('<optgroup label="' + bobNo + '-bob: ' + esc(ch.title) + '">');
         subs.forEach((t, ti) => {
           const val = [bi, ci, ti].join(':');
-          opts.push('<option value="' + esc(val) + '">' + esc(ch.title) + ' — ' + esc(t.title) + '</option>');
+          const bandNo = bobNo + '.' + (ti + 1);
+          const pageTxt = t.page ? ' (' + t.page + '-bet)' : '';
+          opts.push(
+            '<option value="' + esc(val) + '">' + bandNo + '-band: ' + esc(t.title) + pageTxt + '</option>'
+          );
         });
+        opts.push('</optgroup>');
       });
     });
     topicSel.innerHTML = opts.join('');
@@ -784,6 +793,9 @@
     const nextTopic = subs[ti + 1];
     const from = topic.page;
     const to = nextTopic ? nextTopic.page : ch.page && book.chapters[ci + 1] ? book.chapters[ci + 1].page : null;
+    const bobNo = ci + 1;
+    const bandNo = bobNo + '.' + (ti + 1);
+    const fullLabel = bobNo + '-bob (' + ch.title + '), ' + bandNo + '-band: ' + topic.title + (topic.page ? ' — ' + topic.page + '-bet' : '');
 
     status.textContent = 'Mavzu matni yuklanmoqda...';
     try {
@@ -791,8 +803,8 @@
       const r = await fetch('/api/books/topic-text?' + qs);
       const d = await r.json();
       if (!d.ok || !d.text) throw new Error('empty');
-      bookTopicData = { file: book.file, title: topic.title, text: d.text };
-      status.textContent = '“' + topic.title + '” mavzusi tayyor (' + Math.round(d.text.length / 1000) + 'k belgi).';
+      bookTopicData = { file: book.file, title: topic.title, fullLabel: fullLabel, text: d.text };
+      status.textContent = '“' + fullLabel + '” tayyor (' + Math.round(d.text.length / 1000) + 'k belgi).';
     } catch (e) {
       status.textContent = 'Mavzu matnini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
     }
@@ -1096,6 +1108,36 @@
     });
 
     /* individual (mavzu banki) rejim */
+    const INDIVIDUAL_TYPE_LABELS = {
+      buttons: 'Tugmalar (bitta javob)',
+      checkboxes: 'Katakchalar (ko‘p javob)',
+      reorder: 'Ketma-ketlik',
+      type: 'Yozma javob',
+      match: 'Moslashtirish'
+    };
+
+    function buildIndividualTypesGrid() {
+      const grid = $('#individualTypesGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      QBANK.SLOT_TEMPLATE.forEach((defType, i) => {
+        const label = document.createElement('label');
+        label.className = 'field';
+        const optsHtml = QBANK.TYPES_WITH_BANK.map(
+          (ty) => '<option value="' + ty + '"' + (ty === defType ? ' selected' : '') + '>' + esc(INDIVIDUAL_TYPE_LABELS[ty] || ty) + '</option>'
+        ).join('');
+        label.innerHTML = '<span>' + (i + 1) + '-savol</span><select data-slot="' + i + '">' + optsHtml + '</select>';
+        grid.appendChild(label);
+      });
+    }
+
+    function readIndividualSlotTemplate() {
+      const grid = $('#individualTypesGrid');
+      if (!grid) return QBANK.SLOT_TEMPLATE.slice();
+      const sels = $$('select[data-slot]', grid).sort((a, b) => Number(a.dataset.slot) - Number(b.dataset.slot));
+      return sels.length ? sels.map((s) => s.value) : QBANK.SLOT_TEMPLATE.slice();
+    }
+
     if (typeof QBANK !== 'undefined' && $('#individualTopic')) {
       const sel = $('#individualTopic');
       QBANK.listTopics().forEach((tp) => {
@@ -1104,6 +1146,8 @@
         opt.textContent = tp.title;
         sel.appendChild(opt);
       });
+      buildIndividualTypesGrid();
+
       $('#startIndividualBtn').addEventListener('click', () => {
         const topicId = sel.value;
         const err = $('#dashErr');
@@ -1114,11 +1158,60 @@
         err.textContent = '';
         if (!QZ.requireHost()) return;
         state.role = 'host';
+        const btn = $('#startIndividualBtn');
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Yaratilmoqda...';
+        // server uxlab qolgan bo'lsa (Render bepul tarifi) uyg'onishi uzoq
+        // cho'zilishi mumkin — tugma abadiy "muzlab" qolmasin
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }, 60000);
         QZ.send({
           t: 'host_create',
           token: state.session.token,
-          quiz: { title: ($('#quizTitle').value || '').trim(), topicId: topicId }
+          quiz: {
+            title: ($('#quizTitle').value || '').trim(),
+            topicId: topicId,
+            slotTemplate: readIndividualSlotTemplate()
+          }
         });
+      });
+
+      $('#individualSaveLinkBtn').addEventListener('click', async () => {
+        const topicId = sel.value;
+        const status = $('#individualSaveLinkStatus');
+        if (!topicId) {
+          status.textContent = 'Avval mavzuni tanlang.';
+          return;
+        }
+        if (!QZ.requireHost()) return;
+        status.textContent = 'Saqlanmoqda...';
+        try {
+          const r = await fetch('/api/quizzes/save', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              token: state.session.token,
+              mode: 'individual',
+              title: ($('#quizTitle').value || '').trim() || QBANK.TOPICS[topicId].title,
+              grade: $('#individualGrade').value,
+              topicId: topicId,
+              slotTemplate: readIndividualSlotTemplate()
+            })
+          });
+          const d = await r.json();
+          if (!d.ok) throw new Error(d.error || 'fail');
+          const link = location.origin + '/?q=' + d.slug;
+          status.innerHTML = 'Havola tayyor: <a href="' + esc(link) + '" target="_blank">' + esc(link) + '</a>';
+          try {
+            await navigator.clipboard.writeText(link);
+            status.innerHTML += ' (nusxalandi)';
+          } catch (e) {}
+        } catch (e) {
+          status.textContent = 'Saqlab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+        }
       });
     }
 
@@ -1147,10 +1240,27 @@
   }
 
   function loadSaved(data) {
+    if ($('#quizTitle')) $('#quizTitle').value = data.title || '';
+
+    if (data.mode === 'individual') {
+      if ($('#individualTopic')) $('#individualTopic').value = data.topic_id || '';
+      if ($('#individualGrade') && data.grade) $('#individualGrade').value = data.grade;
+      if (Array.isArray(data.slot_template)) {
+        const grid = $('#individualTypesGrid');
+        if (grid) {
+          data.slot_template.forEach((ty, i) => {
+            const s = grid.querySelector('select[data-slot="' + i + '"]');
+            if (s) s.value = ty;
+          });
+        }
+      }
+      switchTab('manual');
+      return;
+    }
+
     state.quiz.title = data.title || '';
     state.quiz.questions = (Array.isArray(data.questions) ? data.questions : []).map(QT.normalize);
     openId = null;
-    if ($('#quizTitle')) $('#quizTitle').value = state.quiz.title;
     switchTab('manual');
     render();
   }

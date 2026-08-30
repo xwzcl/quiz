@@ -614,9 +614,31 @@
     $('#hExplain').textContent = a.explain || '';
     $('#hExplain').hidden = !a.explain;
     $('#hMiniBoard').innerHTML = miniBoard(m.top);
+
+    const detWrap = $('#hPlayerDetailsWrap');
+    if (detWrap) {
+      detWrap.hidden = !m.playerDetails;
+      if (m.playerDetails) $('#hPlayerDetails').innerHTML = playerDetailsHtml(m.playerDetails);
+    }
+
     $('#hNextBtn').textContent = m.isLast ? t('showResults') : t('nextQ');
     $('#hRevealBox').hidden = false;
     $('#hSkipBtn').hidden = true;
+  }
+
+  function playerDetailsHtml(list) {
+    if (!list || !list.length) return '<li class="empty-note">—</li>';
+    return list
+      .map(
+        (p) =>
+          '<li class="' + (p.correct ? 'is-correct' : p.answered ? 'is-wrong' : 'is-empty') + '">' +
+          window.avatarBadge(p.avatar, 26) +
+          '<span class="pd-nick">' + esc(p.nick) + '</span>' +
+          '<span class="pd-q">' + esc(p.questionText || '') + '</span>' +
+          '<span class="pd-mark">' + (p.answered ? (p.correct ? '✓' : '✗') : '…') + '</span>' +
+          '</li>'
+      )
+      .join('');
   }
 
   function revealPlayer(m) {
@@ -754,6 +776,23 @@
     renderFinal(m);
     QZ.show('final');
     startConfetti();
+    if (state.role === 'host') announceWinners(m.ranking);
+  }
+
+  function announceWinners(ranking) {
+    if (!window.speechSynthesis || !Array.isArray(ranking) || !ranking.length) return;
+    const place = ['birinchi', 'ikkinchi', 'uchinchi'];
+    const lines = ranking
+      .slice(0, 3)
+      .map((p, i) => p.nick + ' ' + place[i] + ' o‘rinni egalladi')
+      .join('. ');
+    const utter = new SpeechSynthesisUtterance('Tabriklaymiz! ' + lines + '.');
+    utter.lang = 'uz-UZ';
+    utter.rate = 0.95;
+    try {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+    } catch (e) {}
   }
 
   function renderFinal(m) {

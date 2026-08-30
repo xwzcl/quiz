@@ -1945,6 +1945,45 @@ button.ans:hover:not(:disabled) {
   text-align: center;
   font-size: 13.5px;
 }
+.player-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.player-details li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  font-size: 13.5px;
+}
+.player-details li.is-correct {
+  border-color: var(--ok);
+}
+.player-details li.is-wrong {
+  border-color: var(--bad, #e05252);
+}
+.pd-nick {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pd-q {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.pd-mark {
+  font-weight: 700;
+}
 .host-foot {
   display: flex;
   justify-content: center;
@@ -2027,15 +2066,24 @@ button.ans:hover:not(:disabled) {
 }
 .pod-1 .pod-block {
   height: 130px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 20%, var(--surface)), var(--surface));
-  border-color: var(--brand);
-  color: var(--brand);
+  background: linear-gradient(180deg, color-mix(in srgb, #f5b100 32%, var(--surface)), var(--surface));
+  border-color: #f5b100;
+  color: #b87b00;
 }
 .pod-2 .pod-block {
   height: 100px;
+  background: linear-gradient(180deg, color-mix(in srgb, #9aa5b1 32%, var(--surface)), var(--surface));
+  border-color: #9aa5b1;
+  color: #64707c;
 }
 .pod-3 .pod-block {
   height: 76px;
+  background: linear-gradient(180deg, color-mix(in srgb, #c98a4b 32%, var(--surface)), var(--surface));
+  border-color: #c98a4b;
+  color: #8a5a2b;
+}
+.pod-1 .pod-av {
+  filter: drop-shadow(0 0 10px color-mix(in srgb, #f5b100 55%, transparent));
 }
 .pod.is-you .pod-nick {
   color: var(--brand);

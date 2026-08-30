@@ -73,7 +73,7 @@ function createRoom(session, quizRaw) {
 // Har o'quvchiga bitta mavzudan, bir xil tartibda (QB.SLOT_TEMPLATE),
 // lekin har xil mazmunli savol beriladigan xona — ko'chirib bo'lmaydi.
 function createIndividualRoom(session, quizRaw) {
-  const deck = QB.createDeck(quizRaw.topicId);
+  const deck = QB.createDeck(quizRaw.topicId, quizRaw.slotTemplate);
   if (!deck) return null;
   const topic = QB.TOPICS[quizRaw.topicId];
 
@@ -85,7 +85,7 @@ function createIndividualRoom(session, quizRaw) {
     title: String((quizRaw && quizRaw.title) || topic.title || '').slice(0, 80) || topic.title,
     mode: 'individual',
     deck: deck,
-    slotTemplate: QB.SLOT_TEMPLATE,
+    slotTemplate: deck.template,
     hostSample: null,
     players: new Map(),
     phase: 'lobby',
@@ -184,7 +184,7 @@ function startGame(room) {
     p.last = null;
     if (room.mode === 'individual') p.questions = QB.buildPlayerSet(room.deck);
   });
-  if (room.mode === 'individual') room.hostSample = QB.previewSet(room.deck.topicId);
+  if (room.mode === 'individual') room.hostSample = QB.previewSet(room.deck.topicId, room.deck.template);
   room.index = -1;
   nextQuestion(room);
 }
@@ -338,7 +338,7 @@ function reveal(room) {
   });
 
   const board = ranking(room);
-  const top = board.slice(0, 5);
+  const top = board.slice(0, 10);
   let answered = 0;
   let active = 0;
   room.players.forEach((p) => {
@@ -346,6 +346,27 @@ function reveal(room) {
     active++;
     if (p.ans) answered++;
   });
+
+  // individual rejimda host har o'quvchining aynan qaysi savoli va natijasi
+  // bo'lganini ko'rishi uchun — o'quvchi ekraniga yubormaymiz, faqat hostga
+  const playerDetails = individual
+    ? board.map((b) => {
+        const p = room.players.get(b.pid);
+        const q = p && p.questions[room.index];
+        return {
+          pid: b.pid,
+          nick: b.nick,
+          avatar: b.avatar,
+          rank: b.rank,
+          score: b.score,
+          questionType: q ? q.type : null,
+          questionText: q ? q.text : '',
+          answered: p ? p.last.answered : false,
+          correct: p ? p.last.correct : false,
+          gain: p ? p.last.gain : 0
+        };
+      })
+    : null;
 
   toHost(room, {
     t: 'reveal',
@@ -357,7 +378,8 @@ function reveal(room) {
     tally: tally,
     answered: answered,
     players: active,
-    top: top
+    top: top,
+    playerDetails: playerDetails
   });
 
   room.players.forEach((p) => {
