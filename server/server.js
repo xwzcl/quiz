@@ -15,6 +15,7 @@ const ai = require('./ai');
 const R = require('./rooms');
 const books = require('./books');
 const quizzes = require('./quizzes');
+const users = require('./users');
 
 /* ------------------------------------------------------------ statik fayl */
 const MIME = {
@@ -187,6 +188,7 @@ async function api(req, res, url) {
       const profile = await auth.verifyGoogleIdToken(body.idToken);
       if (!auth.isAllowed(profile.email)) return json(res, 403, { ok: false, error: 'not_allowed' });
       const s = auth.createSession(profile);
+      users.upsertUser(profile); // fon rejimida, kirishni to'sib qo'ymaydi
       return json(res, 200, {
         ok: true,
         session: { token: s.token, name: s.name, email: s.email, picture: s.picture }
