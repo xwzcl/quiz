@@ -48,6 +48,11 @@ const config = {
   },
   allowDevLogin: bool(env.ALLOW_DEV_LOGIN),
 
+  supabase: {
+    url: (env.SUPABASE_URL || '').trim().replace(/\/+$/, ''),
+    serviceKey: (env.SUPABASE_SERVICE_KEY || '').trim()
+  },
+
   ai: {
     provider: (env.AI_PROVIDER || 'gemini').trim().toLowerCase(),
     gemini: {
@@ -75,5 +80,7 @@ config.ai.enabled = (function () {
 })();
 
 config.ai.supportsPdfNative = config.ai.provider === 'gemini' || config.ai.provider === 'anthropic';
+
+config.supabase.enabled = !!(config.supabase.url && config.supabase.serviceKey);
 
 module.exports = config;

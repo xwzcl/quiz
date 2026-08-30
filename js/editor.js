@@ -1058,6 +1058,43 @@
       if (f && /pdf$/i.test(f.name)) onPdfPicked(f);
     });
 
+    /* havola bilan saqlash (Supabase) */
+    $('#saveLinkBtn').addEventListener('click', async () => {
+      const list = qs().filter((q) => QT.isComplete(q));
+      const status = $('#saveLinkStatus');
+      if (!list.length) {
+        status.textContent = 'Avval savol qo‘shing.';
+        return;
+      }
+      if (!QZ.requireHost()) return;
+      status.textContent = 'Saqlanmoqda...';
+      try {
+        const r = await fetch('/api/quizzes/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            token: state.session.token,
+            title: ($('#quizTitle').value || '').trim(),
+            grade: $('#bookGrade') ? $('#bookGrade').value : '',
+            subject: $('#bookSubject') ? $('#bookSubject').value : '',
+            topic: bookTopicData ? bookTopicData.title : '',
+            bookTitle: bookTopicData ? bookTopicData.file : '',
+            questions: list
+          })
+        });
+        const d = await r.json();
+        if (!d.ok) throw new Error(d.error || 'fail');
+        const link = location.origin + '/?q=' + d.slug;
+        status.innerHTML = 'Havola tayyor: <a href="' + esc(link) + '" target="_blank">' + esc(link) + '</a>';
+        try {
+          await navigator.clipboard.writeText(link);
+          status.innerHTML += ' (nusxalandi)';
+        } catch (e) {}
+      } catch (e) {
+        status.textContent = 'Saqlab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+      }
+    });
+
     /* individual (mavzu banki) rejim */
     if (typeof QBANK !== 'undefined' && $('#individualTopic')) {
       const sel = $('#individualTopic');
@@ -1109,5 +1146,14 @@
     render();
   }
 
-  QZ.editor = { init: init, render: render, seed: seed, icon: icon, addType: addType };
+  function loadSaved(data) {
+    state.quiz.title = data.title || '';
+    state.quiz.questions = (Array.isArray(data.questions) ? data.questions : []).map(QT.normalize);
+    openId = null;
+    if ($('#quizTitle')) $('#quizTitle').value = state.quiz.title;
+    switchTab('manual');
+    render();
+  }
+
+  QZ.editor = { init: init, render: render, seed: seed, icon: icon, addType: addType, loadSaved: loadSaved };
 })();

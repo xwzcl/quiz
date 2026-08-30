@@ -14,6 +14,7 @@ const auth = require('./auth');
 const ai = require('./ai');
 const R = require('./rooms');
 const books = require('./books');
+const quizzes = require('./quizzes');
 
 /* ------------------------------------------------------------ statik fayl */
 const MIME = {
@@ -120,6 +121,58 @@ async function api(req, res, url) {
       return json(res, 200, { ok: true, title: out.title, text: out.text });
     } catch (e) {
       return json(res, 502, { ok: false, error: 'topic_text_unavailable' });
+    }
+  }
+
+  if (url === '/api/quizzes/save' && req.method === 'POST') {
+    let body;
+    try {
+      body = await readBody(req, 2e6);
+    } catch (e) {
+      return json(res, 413, { ok: false, error: 'bad_request' });
+    }
+    const session = auth.getSession(body.token);
+    if (!session) return json(res, 401, { ok: false, error: 'no_session' });
+    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'storage_not_configured' });
+
+    try {
+      const row = await quizzes.saveQuiz({
+        title: body.title,
+        grade: parseInt(body.grade, 10),
+        subject: body.subject,
+        topic: body.topic,
+        bookTitle: body.bookTitle,
+        teacherEmail: session.email,
+        questions: body.questions
+      });
+      return json(res, 200, { ok: true, slug: row.slug });
+    } catch (e) {
+      console.error('[quizzes.save]', e.message);
+      return json(res, 502, { ok: false, error: 'save_failed' });
+    }
+  }
+
+  if (url === '/api/quizzes/list' && req.method === 'GET') {
+    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'storage_not_configured' });
+    const q = new URL(req.url, 'http://x').searchParams;
+    try {
+      const grade = q.get('grade') ? parseInt(q.get('grade'), 10) : null;
+      const rows = await quizzes.listQuizzes({ grade: grade, subject: q.get('subject') });
+      return json(res, 200, { ok: true, quizzes: rows });
+    } catch (e) {
+      return json(res, 502, { ok: false, error: 'list_failed' });
+    }
+  }
+
+  if (url.indexOf('/api/quizzes/') === 0 && req.method === 'GET') {
+    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'storage_not_configured' });
+    const slug = url.slice('/api/quizzes/'.length);
+    try {
+      const row = await quizzes.getBySlug(slug);
+      if (!row) return json(res, 404, { ok: false, error: 'not_found' });
+      return json(res, 200, { ok: true, quiz: row });
+    } catch (e) {
+      return json(res, 502, { ok: false, error: 'load_failed' });
     }
   }
 
