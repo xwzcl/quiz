@@ -368,6 +368,7 @@
       case 'room_created':
         state.code = m.code;
         state.role = 'host';
+        if (QZ.play) QZ.play.renderReview(m.bank || null);
         if (!m.resumed) show('hostlobby');
         break;
 

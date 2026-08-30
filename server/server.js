@@ -341,7 +341,11 @@ async function handleHostCreate(ctx, sock, session, quiz) {
   if (!room) return err(sock, 'empty_quiz');
   ctx.room = room;
   room.hostSockets.add(sock);
-  R.send(sock, { t: 'room_created', code: room.code });
+  R.send(sock, {
+    t: 'room_created',
+    code: room.code,
+    bank: room.mode === 'individual' ? room.deck.bank : null
+  });
   R.send(sock, R.lobbyMsg(room));
 }
 

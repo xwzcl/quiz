@@ -46,6 +46,59 @@
     $('#waitNote').textContent = m.players.length ? '' : t('waitingPlayers');
   }
 
+  const REVIEW_TYPE_LABEL = {
+    buttons: 'Tugmalar',
+    checkboxes: 'Katakchalar',
+    reorder: 'Ketma-ketlik',
+    type: 'Yozma javob',
+    match: 'Moslashtirish'
+  };
+
+  function reviewQuestionHtml(q) {
+    switch (q.type) {
+      case 'buttons':
+        return q.options.map((o, i) => (i === q.correct ? '<b>' + esc(o) + '</b>' : esc(o))).join(' · ');
+      case 'checkboxes':
+        return q.options.map((o, i) => (q.correctSet.indexOf(i) >= 0 ? '<b>' + esc(o) + '</b>' : esc(o))).join(' · ');
+      case 'reorder':
+        return q.items.map((o, i) => i + 1 + '. ' + esc(o)).join('  ');
+      case 'type':
+        return 'Javob: <b>' + esc(q.answer) + '</b>';
+      case 'match':
+        return q.pairs.map((p) => esc(p.left) + ' → ' + esc(p.right)).join(' · ');
+      default:
+        return '';
+    }
+  }
+
+  // Individual test yaratilganda: o'qituvchi o'quvchilarga berishdan oldin
+  // AI generatsiya qilgan barcha savol variantlarini ko'rib chiqishi uchun.
+  function renderReview(bank) {
+    const wrap = $('#reviewWrap');
+    if (!wrap) return;
+    if (!bank) {
+      wrap.hidden = true;
+      return;
+    }
+    const parts = [];
+    Object.keys(bank).forEach((type) => {
+      const list = bank[type];
+      if (!list || !list.length) return;
+      parts.push('<h4>' + esc(REVIEW_TYPE_LABEL[type] || type) + ' (' + list.length + ' variant)</h4>');
+      parts.push(
+        '<ol>' +
+          list.map((q) => '<li><b>' + esc(q.text) + '</b><br>' + reviewQuestionHtml(q) + '</li>').join('') +
+          '</ol>'
+      );
+    });
+    if (!parts.length) {
+      wrap.hidden = true;
+      return;
+    }
+    $('#reviewList').innerHTML = parts.join('');
+    wrap.hidden = false;
+  }
+
   function renderAvatarGrid() {
     $('#avatarGrid').innerHTML = QZ.avatars
       .map(
@@ -1053,6 +1106,7 @@
     init: init,
     relang: relang,
     renderLobby: renderLobby,
+    renderReview: renderReview,
     renderAvatarGrid: renderAvatarGrid,
     renderNickPreview: renderNickPreview,
     renderYouCard: renderYouCard,
