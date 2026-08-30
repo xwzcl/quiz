@@ -1297,11 +1297,43 @@
     const wrap = $('#savedBrowseWrap');
     if (!wrap) return;
     const subjSel = $('#savedBrowseSubject');
+    const gradeSel = $('#savedBrowseGrade');
+    const topicSel = $('#savedBrowseTopic');
     const listEl = $('#savedBrowseList');
     const status = $('#savedBrowseStatus');
-    let all = null; // butun ro'yxat (subject filtri shundan olinadi)
+    let all = null; // butun ro'yxat (filtrlar shundan olinadi)
 
-    function renderList(rows) {
+    function filtered() {
+      if (!all) return [];
+      const s = subjSel.value;
+      const g = gradeSel.value;
+      const tp = topicSel.value;
+      return all.filter(
+        (r) => (!s || r.subject === s) && (!g || String(r.grade || '') === g) && (!tp || r.topic === tp)
+      );
+    }
+
+    function fillSelect(sel, values, suffix) {
+      const cur = sel.value;
+      sel.innerHTML =
+        '<option value="">— barchasi —</option>' +
+        values.map((v) => '<option value="' + esc(v) + '">' + esc(v) + (suffix || '') + '</option>').join('');
+      if (values.indexOf(cur) >= 0) sel.value = cur;
+    }
+
+    // Filtrlar bir-biriga qarab yangilanadi: fan tanlansa, faqat o'sha fandagi
+    // sinf/mavzular ko'rsatiladi va h.k.
+    function refreshFilterOptions() {
+      const bySubject = all.filter((r) => !subjSel.value || r.subject === subjSel.value);
+      const grades = Array.from(new Set(bySubject.map((r) => r.grade).filter((g) => g != null))).sort((a, b) => a - b);
+      fillSelect(gradeSel, grades.map(String), '-sinf');
+      const byGrade = bySubject.filter((r) => !gradeSel.value || String(r.grade || '') === gradeSel.value);
+      const topics = Array.from(new Set(byGrade.map((r) => r.topic).filter(Boolean))).sort();
+      fillSelect(topicSel, topics);
+    }
+
+    function renderList() {
+      const rows = filtered();
       if (!rows.length) {
         listEl.innerHTML = '';
         status.textContent = 'Saqlangan test topilmadi.';
@@ -1333,10 +1365,9 @@
         if (!d.ok) throw new Error('bad');
         all = Array.isArray(d.quizzes) ? d.quizzes : [];
         const subjects = Array.from(new Set(all.map((r2) => r2.subject).filter(Boolean))).sort();
-        subjSel.innerHTML =
-          '<option value="">— barchasi —</option>' +
-          subjects.map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
-        renderList(all);
+        fillSelect(subjSel, subjects);
+        refreshFilterOptions();
+        renderList();
       } catch (e) {
         status.textContent = 'Ro‘yxatni yuklab bo‘lmadi.';
         all = null;
@@ -1348,8 +1379,20 @@
     });
     subjSel.addEventListener('change', () => {
       if (!all) return;
-      const s = subjSel.value;
-      renderList(s ? all.filter((r) => r.subject === s) : all);
+      gradeSel.value = '';
+      topicSel.value = '';
+      refreshFilterOptions();
+      renderList();
+    });
+    gradeSel.addEventListener('change', () => {
+      if (!all) return;
+      topicSel.value = '';
+      refreshFilterOptions();
+      renderList();
+    });
+    topicSel.addEventListener('change', () => {
+      if (!all) return;
+      renderList();
     });
     listEl.addEventListener('click', (e) => {
       const b = e.target.closest('.saved-item');
@@ -1358,19 +1401,45 @@
     });
   }
 
-  function loadSaved(data) {
-    if ($('#quizTitle')) $('#quizTitle').value = data.title || '';
-
-    // Havola orqali ochilganda — "Quiz nomi" va bo'lim tanlash tugmalarini
-    // yashiramiz, faqat testni ko'rib chiqish/boshlash qoladi.
+  // Havola orqali ochilgan/saqlangan testni ko'rsatishda kerak bo'lmagan
+  // qismlarni (mavzu tanlash, boshqa tab'lar, yaratish bo'limlari) yashiradi
+  // — faqat "o'ynashga tayyor" ko'rinish (savollar/tanlov + boshlash tugmasi) qoladi.
+  function hideCreateUi() {
     if ($('.dash-top')) $('.dash-top').hidden = true;
     if ($('#dashTabs')) $('#dashTabs').hidden = true;
+    if ($('#panel-ai')) $('#panel-ai').hidden = true;
+    if ($('#savedBrowseWrap')) $('#savedBrowseWrap').hidden = true;
+  }
+
+  // "Test yaratish" bosilganda — yuklangan testdan qolgan yashirin holatlar
+  // bo'lsa, dashboardni yana to'liq (yaratish) ko'rinishiga qaytaradi.
+  function resetView() {
+    ['.dash', '.dash-top', '#dashTabs', '#panel-manual', '#panel-ai', '#individualBlock', '#individualTypesWrap', '.dash-foot', '#savedBrowseWrap', '#saveLinkBtn'].forEach(
+      (sel) => {
+        const el = $(sel);
+        if (el) el.hidden = false;
+      }
+    );
+    savedIndividual = null;
+    if (QZ.applyLang) QZ.applyLang();
+    setSource('topic');
+    switchTab('manual');
+  }
+
+  function loadSaved(data) {
+    if ($('#quizTitle')) $('#quizTitle').value = data.title || '';
+    hideCreateUi();
     if (data.title) {
       const heading = document.querySelector('.screen-title');
       if (heading) heading.textContent = data.title;
     }
 
     if (data.mode === 'individual') {
+      // Savollar ro'yxati/AI yaratish bo'limlari kerak emas — faqat
+      // "Individual boshlash" tugmasi bilan tayyor holat ko'rsatiladi.
+      if ($('#panel-manual')) $('#panel-manual').hidden = true;
+      if ($('#individualTypesWrap')) $('#individualTypesWrap').hidden = true;
+      if ($('.dash-foot')) $('.dash-foot').hidden = true;
       if (Array.isArray(data.slot_template)) {
         const grid = $('#individualTypesGrid');
         if (grid) {
@@ -1380,7 +1449,6 @@
           });
         }
       }
-      switchTab('manual');
       const status = $('#saveLinkStatus');
       if (data.hasBank || data.topic_id) {
         // Savollar serverda saqlangan — manbani qayta tanlash shart emas.
@@ -1402,12 +1470,24 @@
             (parts.length ? ' (' + parts.join(' · ') + ')' : '') +
             ' — “Individual test boshlash” tugmasini bosing.';
       } else if (status) {
+        // Bank saqlanmagan (kamdan-kam holat) — manbani qayta tanlash uchun
+        // tab'lar/AI bo'limi kerak, shuning uchun ular qayta ko'rsatiladi.
         savedIndividual = null;
+        if ($('#dashTabs')) $('#dashTabs').hidden = false;
+        if ($('#panel-ai')) $('#panel-ai').hidden = false;
+        if ($('#individualTypesWrap')) $('#individualTypesWrap').hidden = false;
+        switchTab('book');
         status.textContent = 'Bu individual test — boshlashdan oldin "Matn" yoki "Kitobdan" bo‘limida manbani qayta tanlang.';
       }
       return;
     }
 
+    // Oddiy (fixed) test — savollar ro'yxati o'zi "tayyor holat": ko'rib
+    // chiqish + "O'yinni boshlash" tugmasi. "Havola bilan saqlash" kerak
+    // emas (allaqachon saqlangan).
+    if ($('#saveLinkBtn')) $('#saveLinkBtn').hidden = true;
+    if ($('#individualBlock')) $('#individualBlock').hidden = true;
+    if ($('#individualTypesWrap')) $('#individualTypesWrap').hidden = true;
     state.quiz.title = data.title || '';
     state.quiz.questions = (Array.isArray(data.questions) ? data.questions : []).map(QT.normalize);
     openId = null;
@@ -1415,5 +1495,5 @@
     render();
   }
 
-  QZ.editor = { init: init, render: render, seed: seed, icon: icon, addType: addType, loadSaved: loadSaved };
+  QZ.editor = { init: init, render: render, seed: seed, icon: icon, addType: addType, loadSaved: loadSaved, resetView: resetView };
 })();

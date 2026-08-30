@@ -338,6 +338,7 @@
 
   function enterDash() {
     state.role = 'host';
+    if (QZ.editor && QZ.editor.resetView) QZ.editor.resetView();
     if (!state.quiz.questions.length && QZ.editor) QZ.editor.seed();
     if (QZ.editor) QZ.editor.render();
     show('dash');
@@ -534,11 +535,11 @@
     $('#topSavedBtn').addEventListener('click', () => {
       if (!state.session) return openLogin();
       enterDash();
-      const wrap = document.getElementById('savedBrowseWrap');
-      if (wrap) {
-        wrap.open = true;
-        wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      // Faqat saqlangan testlar ro'yxati ko'rinsin — yaratish bo'limi
+      // (Savollar/Mavzu/... va h.k.) shu payt kerak emas.
+      if ($('.dash')) $('.dash').hidden = true;
+      const wrap = $('#savedBrowseWrap');
+      if (wrap) wrap.open = true;
     });
     $('#hostChipName').addEventListener('click', () => {
       if (!state.session) return;
