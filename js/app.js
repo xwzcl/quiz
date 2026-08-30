@@ -338,10 +338,15 @@
 
   function enterDash() {
     state.role = 'host';
-    if (QZ.editor && QZ.editor.resetView) QZ.editor.resetView();
-    if (!state.quiz.questions.length && QZ.editor) QZ.editor.seed();
     if (QZ.editor) QZ.editor.render();
     show('dash');
+  }
+
+  // "Test yaratish" — hozirgi (yuklangan/qoralama) testdan qat'i nazar,
+  // chinakam bo'sh, yangi test yaratish oynasiga o'tadi.
+  function newDash() {
+    if (QZ.editor && QZ.editor.resetView) QZ.editor.resetView();
+    enterDash();
   }
 
   function requireHost() {
@@ -529,7 +534,7 @@
       else openLogin();
     });
     $('#topCreateBtn').addEventListener('click', () => {
-      if (state.session) enterDash();
+      if (state.session) newDash();
       else openLogin();
     });
     $('#topSavedBtn').addEventListener('click', () => {

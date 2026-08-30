@@ -1421,9 +1421,21 @@
       }
     );
     savedIndividual = null;
+    // Saqlangan testlar paneli avval ochilgan bo'lishi mumkin — endi
+    // "Test yaratish" bosilganda yopiladi, aks holda ro'yxat va yaratish
+    // bo'limi bir vaqtda ko'rinib, chalkash bo'lib qolardi.
+    const browseWrap = $('#savedBrowseWrap');
+    if (browseWrap) browseWrap.open = false;
+    // Avval ochilgan (saqlangan yoki qoralama) testdan qolgan savollar
+    // "Test yaratish" bosilganda olib tashlanadi — chinakam bo'sh boshlanadi.
+    state.quiz.questions = [];
+    state.quiz.title = '';
+    if ($('#quizTitle')) $('#quizTitle').value = '';
+    openId = null;
     if (QZ.applyLang) QZ.applyLang();
     setSource('topic');
     switchTab('manual');
+    render();
   }
 
   function loadSaved(data) {
