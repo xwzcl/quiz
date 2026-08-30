@@ -111,6 +111,7 @@ async function api(req, res, url) {
       const toc = await books.getToc();
       return json(res, 200, { ok: true, toc: toc });
     } catch (e) {
+      console.error('[books.toc]', e.message);
       return json(res, 502, { ok: false, error: 'books_unavailable' });
     }
   }
@@ -121,6 +122,7 @@ async function api(req, res, url) {
       const out = await books.getTopicText(q.get('file'), q.get('from'), q.get('to'));
       return json(res, 200, { ok: true, title: out.title, text: out.text });
     } catch (e) {
+      console.error('[books.topicText]', q.get('file'), q.get('from'), q.get('to'), '->', e.message);
       return json(res, 502, { ok: false, error: 'topic_text_unavailable' });
     }
   }
