@@ -67,8 +67,9 @@
         } else {
           u.lang = 'uz-UZ';
         }
-        u.rate = 0.95;
-        u.pitch = 1.05;
+        // Hayajon bilan, yo'g'onroq ovozda o'qilsin (pitch pasaytirilgan).
+        u.rate = 1;
+        u.pitch = 0.8;
         u.volume = 1;
         u.onend = () => resolve(true);
         u.onerror = () => resolve(false);
