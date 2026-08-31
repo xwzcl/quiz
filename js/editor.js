@@ -1420,6 +1420,12 @@
         if (el) el.hidden = false;
       }
     );
+    // loadSaved() individual holatida #panel-ai ichidagi ba'zi qismlarni
+    // alohida yashirgan edi (faqat "Individual qilish" tugmasi qolishi
+    // uchun) — endi ularni ham qaytaramiz.
+    $$('#panel-ai > *').forEach((el) => (el.hidden = el.id === 'aiBookWrap' || el.id === 'aiTextWrap' || el.id === 'aiPdfWrap'));
+    if ($('#aiBtn')) $('#aiBtn').hidden = false;
+    if ($('#aiStatus')) $('#aiStatus').hidden = false;
     savedIndividual = null;
     // Saqlangan testlar paneli "Test yaratish"da endi umuman ko'rinmaydi —
     // u faqat alohida "Saqlangan testlar" tugmasi orqali ochiladi.
@@ -1450,10 +1456,18 @@
 
     if (data.mode === 'individual') {
       // Savollar ro'yxati/AI yaratish bo'limlari kerak emas — faqat
-      // "Individual boshlash" tugmasi bilan tayyor holat ko'rsatiladi.
+      // "Individual qilish" tugmasi bilan tayyor holat ko'rsatiladi. Bu tugma
+      // "Generatsiya qilish" bilan bir qatorda (#panel-ai ichida) turgani
+      // uchun butun panelni emas, faqat kerak bo'lmagan qismlarini yashiramiz.
       if ($('#panel-manual')) $('#panel-manual').hidden = true;
       if ($('#individualTypesWrap')) $('#individualTypesWrap').hidden = true;
       if ($('.dash-foot')) $('.dash-foot').hidden = true;
+      if ($('#panel-ai')) $('#panel-ai').hidden = false;
+      $$('#panel-ai > *').forEach((el) => {
+        if (!el.classList.contains('ai-run')) el.hidden = true;
+      });
+      if ($('#aiBtn')) $('#aiBtn').hidden = true;
+      if ($('#aiStatus')) $('#aiStatus').hidden = true;
       if (Array.isArray(data.slot_template)) {
         const grid = $('#individualTypesGrid');
         if (grid) {
