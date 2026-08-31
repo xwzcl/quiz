@@ -94,7 +94,14 @@
       parts.push('<h4>' + esc(REVIEW_TYPE_LABEL[type] || type) + ' (' + list.length + ' variant)</h4>');
       parts.push(
         '<ol>' +
-          list.map((q) => '<li><b>' + esc(q.text) + '</b><br>' + reviewQuestionHtml(q) + '</li>').join('') +
+          list
+            .map(
+              (q) =>
+                '<li data-type="' + esc(type) + '" data-id="' + esc(q.id) + '">' +
+                '<button type="button" class="review-del" title="Bu savolni o‘chirish">✕</button>' +
+                '<b>' + esc(q.text) + '</b><br>' + reviewQuestionHtml(q) + '</li>'
+            )
+            .join('') +
           '</ol>'
       );
     });
@@ -1200,6 +1207,18 @@
 
   /* ================================================================== INIT */
   function init() {
+    /* individual bank: maqul kelmagan savolni o'chirish (host, lobbi bosqichida) */
+    const reviewListEl = $('#reviewList');
+    if (reviewListEl) {
+      reviewListEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.review-del');
+        if (!btn) return;
+        const li = btn.closest('li[data-id]');
+        if (!li) return;
+        QZ.send({ t: 'host_remove_bank_q', qtype: li.dataset.type, qid: li.dataset.id });
+      });
+    }
+
     /* profil */
     $('#avatarGrid').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-av]');

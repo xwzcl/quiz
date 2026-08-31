@@ -218,6 +218,26 @@ function oneWord(v) {
   return s.split(/[\s,;/]+/)[0].slice(0, 60);
 }
 
+// Model ko'pincha to'g'ri javobni doim birinchi (A) variantga qo'yadi —
+// bu taxmin qilishni osonlashtirib, testni buzadi. Variantlar aralashtirib,
+// to'g'ri javob indeksi (correct/correctSet) shunga mos yangilanadi.
+function shuffleOptions(q) {
+  const idx = q.options.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = idx[i];
+    idx[i] = idx[j];
+    idx[j] = t;
+  }
+  const newOptions = idx.map((i) => q.options[i]);
+  if (q.type === 'buttons') {
+    q.correct = idx.indexOf(q.correct);
+  } else if (q.type === 'checkboxes') {
+    q.correctSet = q.correctSet.map((c) => idx.indexOf(c));
+  }
+  q.options = newOptions;
+}
+
 function toQuestions(data, opts) {
   const out = [];
   const list = Array.isArray(data.questions) ? data.questions : [];
@@ -231,11 +251,13 @@ function toQuestions(data, opts) {
       q.options = (r.options || []).map(String).slice(0, 4);
       while (q.options.length < 4) q.options.push('—');
       q.correct = Math.max(0, Math.min(3, parseInt(r.correct, 10) || 0));
+      shuffleOptions(q);
     } else if (type === 'checkboxes') {
       q.options = (r.options || []).map(String).slice(0, 4);
       while (q.options.length < 4) q.options.push('—');
       const set = (r.correctSet || []).map((n) => parseInt(n, 10)).filter((n) => n >= 0 && n < q.options.length);
       q.correctSet = set.length ? Array.from(new Set(set)) : [0];
+      shuffleOptions(q);
     } else if (type === 'reorder') {
       q.items = (r.items || []).map(String).slice(0, 5);
       while (q.items.length < 3) q.items.push('—');

@@ -10,7 +10,7 @@
       signOut: 'Chiqish',
       themeToggle: 'Mavzuni almashtirish',
       skipToMain: 'Asosiy qismga o‘tish',
-      footer: '© 2026 Quizzy Live',
+      footer: '© 2026 Quizai.uz · Obidbek Qobilov',
       footer2: 'Jonli bilim o‘yini',
 
       heroEyebrow: 'Jonli ko‘p o‘yinchili quiz',
@@ -240,7 +240,7 @@
       signOut: 'Выйти',
       themeToggle: 'Сменить тему',
       skipToMain: 'Перейти к содержимому',
-      footer: '© 2026 Quizzy Live',
+      footer: '© 2026 Quizai.uz · Obidbek Qobilov',
       footer2: 'Живая викторина',
 
       heroEyebrow: 'Живая многопользовательская викторина',
@@ -460,7 +460,7 @@
       signOut: 'Sign out',
       themeToggle: 'Toggle theme',
       skipToMain: 'Skip to main content',
-      footer: '© 2026 Quizzy Live',
+      footer: '© 2026 Quizai.uz · Obidbek Qobilov',
       footer2: 'Live knowledge game',
 
       heroEyebrow: 'Live multiplayer quiz',

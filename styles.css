@@ -1361,6 +1361,24 @@ input[type='range']::-moz-range-thumb {
 .review-list li {
   margin-bottom: 8px;
   line-height: 1.4;
+  position: relative;
+}
+.review-del {
+  float: right;
+  margin-left: 8px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  width: 22px;
+  height: 22px;
+  line-height: 1;
+  color: var(--bad, #e35d5d);
+  cursor: pointer;
+  font-size: 13px;
+}
+.review-del:hover {
+  background: var(--bad, #e35d5d);
+  color: #fff;
 }
 .review-list b {
   color: var(--ok);

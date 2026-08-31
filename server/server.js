@@ -479,6 +479,22 @@ function handle(ctx, sock, m) {
       if (ctx.role !== 'host' || !ctx.room) return;
       return R.hostNext(ctx.room);
 
+    // Individual test bankidan mos kelmagan bitta savolni o'chirish —
+    // faqat o'yin boshlanmasdan oldin (lobbi bosqichida).
+    case 'host_remove_bank_q': {
+      if (ctx.role !== 'host' || !ctx.room) return;
+      const room = ctx.room;
+      if (room.phase !== 'lobby' || room.mode !== 'individual' || !room.deck || !room.deck.bank) return;
+      const type = String(m.qtype || '');
+      const list = room.deck.bank[type];
+      if (!Array.isArray(list)) return;
+      const i = list.findIndex((q) => q.id === m.qid);
+      if (i < 0) return;
+      list.splice(i, 1);
+      R.send(sock, { t: 'bank_updated', bank: room.deck.bank });
+      return;
+    }
+
     case 'host_reset':
       if (ctx.role !== 'host' || !ctx.room) return;
       clearTimeout(ctx.room.timer);
