@@ -378,11 +378,15 @@ async function generateBankCall(opts) {
     return generate(opts);
   }
 }
-async function generateIndividualBank(text, lang) {
+// `source` — { mode: 'text', text } (kitob/matn — faqat shu matndan) yoki
+// { mode: 'topic', topic } (erkin mavzu — model o'z bilimidan foydalanadi).
+async function generateIndividualBank(source, lang) {
+  const src = typeof source === 'string' ? { mode: 'text', text: source } : source || {};
   const calls = BANK_ANGLES.slice(0, BANK_CALLS).map((angle, i) => {
     const opts = {
-      mode: 'text',
-      text: text,
+      mode: src.mode,
+      text: src.text,
+      topic: src.topic,
       count: 10,
       lang: lang || 'uz',
       types: ['buttons', 'checkboxes', 'type'],

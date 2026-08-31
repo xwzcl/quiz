@@ -1093,6 +1093,7 @@
     function getIndividualSource() {
       if (aiSource === 'book' && bookTopicData && bookTopicData.text) {
         return {
+          mode: 'text',
           text: bookTopicData.text,
           title: bookTopicData.displayTitle || bookTopicData.title,
           grade: bookTopicData.grade || '',
@@ -1102,7 +1103,18 @@
       }
       const txt = ($('#aiText').value || '').trim();
       if (aiSource === 'text' && txt.length >= 120) {
-        return { text: txt, title: ($('#quizTitle').value || '').trim() || 'Individual test', grade: '', subject: '', bookTitle: '' };
+        return {
+          mode: 'text',
+          text: txt,
+          title: ($('#quizTitle').value || '').trim() || 'Individual test',
+          grade: '',
+          subject: '',
+          bookTitle: ''
+        };
+      }
+      const topicVal = ($('#aiTopic').value || '').trim();
+      if (aiSource === 'topic' && topicVal) {
+        return { mode: 'topic', topic: topicVal, title: topicVal, grade: '', subject: '', bookTitle: '' };
       }
       return null;
     }
@@ -1204,7 +1216,7 @@
         const indiv = getIndividualSource();
         const err = $('#dashErr');
         if (!indiv && !savedIndividual) {
-          err.textContent = 'Avval "Matn" yoki "Kitobdan" bo‘limida manba tanlang';
+          err.textContent = 'Avval "Mavzu", "Matn" yoki "Kitobdan" bo‘limida manba tanlang';
           return;
         }
         err.textContent = '';
@@ -1252,7 +1264,7 @@
         const quiz = indiv
           ? {
               title: title,
-              bookTopic: { text: indiv.text, title: indiv.title, file: indiv.bookTitle },
+              bookTopic: { mode: indiv.mode, text: indiv.text, topic: indiv.topic, title: indiv.title, file: indiv.bookTitle },
               slotTemplate: slotTemplate,
               lang: $('#aiLang') ? $('#aiLang').value : 'uz'
             }
