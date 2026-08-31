@@ -1,5 +1,5 @@
 /* =========================================================================
-   Quizzy Live — quiz muharriri (barcha savol turlari + AI generatsiya)
+   Quizzy Live вЂ” quiz muharriri (barcha savol turlari + AI generatsiya)
    ========================================================================= */
 (function () {
   'use strict';
@@ -118,12 +118,12 @@
     return (
       '<article class="qcard' + (open ? ' is-open' : '') + (isFinal ? ' is-final' : '') + '" data-id="' + q.id + '">' +
       '<header class="qcard-head" data-act="toggle">' +
-      '<span class="qcard-num">' + (isFinal ? '★' : i + 1) + '</span>' +
+      '<span class="qcard-num">' + (isFinal ? 'в…' : i + 1) + '</span>' +
       '<span class="qtype-chip">' + icon(q.type) + '<span>' + esc(t('t_' + q.type)) + '</span></span>' +
       '<span class="qcard-title">' + esc(String(title).slice(0, 90)) + '</span>' +
       (isFinal ? '<span class="final-badge">' + esc(t('finalBadge')) + '</span>' : '') +
       (complete ? '' : '<span class="warn-chip">' + esc(t('incompleteQ')) + '</span>') +
-      '<span class="qcard-meta">' + q.time + t('secShort') + ' · ' + q.points + '</span>' +
+      '<span class="qcard-meta">' + q.time + t('secShort') + ' В· ' + q.points + '</span>' +
       '<span class="qcard-tools">' +
       (isFinal
         ? ''
@@ -259,7 +259,7 @@
       case 'type':
         h +=
           field(t('typeAnswer'), '<input type="text" data-act="answer" value="' + esc(q.answer) + '" />') +
-          field(t('typeAccept'), '<input type="text" data-act="accept" value="' + esc(q.accept.join(', ')) + '" placeholder="…, …" />');
+          field(t('typeAccept'), '<input type="text" data-act="accept" value="' + esc(q.accept.join(', ')) + '" placeholder="вЂ¦, вЂ¦" />');
         break;
 
       case 'match':
@@ -272,7 +272,7 @@
                 '<div class="pair-row">' +
                 '<span class="opt-key">' + (j + 1) + '</span>' +
                 '<input type="text" data-act="pair-l" data-j="' + j + '" value="' + esc(p.left) + '" />' +
-                '<span class="pair-link">→</span>' +
+                '<span class="pair-link">в†’</span>' +
                 '<input type="text" data-act="pair-r" data-j="' + j + '" value="' + esc(p.right) + '" />' +
                 (q.pairs.length > 2
                   ? '<button type="button" class="opt-del" data-act="pairdel" data-j="' + j + '" aria-label="' + esc(t('del')) + '">' + xIco() + '</button>'
@@ -415,7 +415,7 @@
       }
     });
 
-    /* matn kiritish — qayta chizmasdan */
+    /* matn kiritish вЂ” qayta chizmasdan */
     list.addEventListener('input', (e) => {
       const box = e.target.closest('.qcard');
       if (!box) return;
@@ -457,11 +457,11 @@
           break;
         case 'time':
           q.time = Math.max(5, Math.min(300, parseInt(v, 10) || 20));
-          box.querySelector('.qcard-meta').textContent = q.time + t('secShort') + ' · ' + q.points;
+          box.querySelector('.qcard-meta').textContent = q.time + t('secShort') + ' В· ' + q.points;
           break;
         case 'points':
           q.points = Math.max(0, Math.min(5000, parseInt(v, 10) || 0));
-          box.querySelector('.qcard-meta').textContent = q.time + t('secShort') + ' · ' + q.points;
+          box.querySelector('.qcard-meta').textContent = q.time + t('secShort') + ' В· ' + q.points;
           break;
         case 'r-min':
           q.range.min = parseFloat(v) || 0;
@@ -577,7 +577,7 @@
   function baseLayer(L) {
     return L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
-      attribution: '© OpenStreetMap'
+      attribution: 'В© OpenStreetMap'
     });
   }
 
@@ -713,8 +713,8 @@
   let savedIndividual = null; // { slug, title, grade, subject, topic, bookTitle }
 
   // "1-amaliy ko'nikma", "Mashg'ulot", "Mashq" kabi amaliy/mashq bo'limlaridan
-  // test tuzilmasin — bular nazariy mavzu emas, faqat mustaqil bajarish uchun.
-  const PRACTICE_TITLE_RE = /amaliy\s*ko[o'‘’]nikma|mashg[o'‘’]?ulot|mashq/i;
+  // test tuzilmasin вЂ” bular nazariy mavzu emas, faqat mustaqil bajarish uchun.
+  const PRACTICE_TITLE_RE = /amaliy\s*ko[o'вЂвЂ™]nikma|mashg[o'вЂвЂ™]?ulot|mashq/i;
   function bookSubtopics(ch) {
     const subs = ch.subtopics && ch.subtopics.length ? ch.subtopics : [ch];
     return subs.filter((t) => !PRACTICE_TITLE_RE.test(t.title || ''));
@@ -733,12 +733,12 @@
       status.textContent = '';
       const subjSel = $('#bookSubject');
       subjSel.innerHTML =
-        '<option value="">— tanlang —</option>' +
+        '<option value="">вЂ” tanlang вЂ”</option>' +
         Object.keys(bookToc)
           .map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>')
           .join('');
     } catch (e) {
-      status.textContent = 'Kitoblar ro‘yxatini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+      status.textContent = 'Kitoblar roвЂyxatini yuklab boвЂlmadi. Birozdan keyin qayta urinib koвЂring.';
     }
   }
 
@@ -746,17 +746,17 @@
     const subject = $('#bookSubject').value;
     const gradeSel = $('#bookGrade');
     const topicSel = $('#bookTopic');
-    topicSel.innerHTML = '<option value="">— avval sinfni tanlang —</option>';
+    topicSel.innerHTML = '<option value="">вЂ” avval sinfni tanlang вЂ”</option>';
     topicSel.disabled = true;
     bookTopicData = null;
     if (!subject || !bookToc[subject]) {
-      gradeSel.innerHTML = '<option value="">— avval fanni tanlang —</option>';
+      gradeSel.innerHTML = '<option value="">вЂ” avval fanni tanlang вЂ”</option>';
       gradeSel.disabled = true;
       return;
     }
     const grades = Object.keys(bookToc[subject]).sort((a, b) => Number(a) - Number(b));
     gradeSel.innerHTML =
-      '<option value="">— tanlang —</option>' +
+      '<option value="">вЂ” tanlang вЂ”</option>' +
       grades.map((g) => '<option value="' + esc(g) + '">' + esc(g) + '-sinf</option>').join('');
     gradeSel.disabled = false;
   }
@@ -767,11 +767,11 @@
     const topicSel = $('#bookTopic');
     bookTopicData = null;
     if (!subject || !grade || !bookToc[subject][grade]) {
-      topicSel.innerHTML = '<option value="">— avval sinfni tanlang —</option>';
+      topicSel.innerHTML = '<option value="">вЂ” avval sinfni tanlang вЂ”</option>';
       topicSel.disabled = true;
       return;
     }
-    const opts = ['<option value="">— tanlang —</option>'];
+    const opts = ['<option value="">вЂ” tanlang вЂ”</option>'];
     bookToc[subject][grade].forEach((book, bi) => {
       (book.chapters || []).forEach((ch, ci) => {
         const subs = bookSubtopics(ch);
@@ -810,7 +810,7 @@
     const to = nextTopic ? nextTopic.page : ch.page && book.chapters[ci + 1] ? book.chapters[ci + 1].page : null;
     const bobNo = ci + 1;
     const bandNo = bobNo + '.' + (ti + 1);
-    const fullLabel = bobNo + '-bob (' + ch.title + '), ' + bandNo + '-band: ' + topic.title + (topic.page ? ' — ' + topic.page + '-bet' : '');
+    const fullLabel = bobNo + '-bob (' + ch.title + '), ' + bandNo + '-band: ' + topic.title + (topic.page ? ' вЂ” ' + topic.page + '-bet' : '');
 
     status.textContent = 'Mavzu matni yuklanmoqda...';
     try {
@@ -827,9 +827,9 @@
         page: from,
         displayTitle: grade + '-sinf: ' + topic.title + ' (' + from + '-bet)'
       };
-      status.textContent = '“' + fullLabel + '” tayyor (' + Math.round(d.text.length / 1000) + 'k belgi).';
+      status.textContent = 'вЂњ' + fullLabel + 'вЂќ tayyor (' + Math.round(d.text.length / 1000) + 'k belgi).';
     } catch (e) {
-      status.textContent = 'Mavzu matnini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+      status.textContent = 'Mavzu matnini yuklab boвЂlmadi. Birozdan keyin qayta urinib koвЂring.';
     }
   }
 
@@ -886,8 +886,8 @@
       pdfFile = await readPdf(file);
       info.textContent =
         pdfFile.name +
-        (pdfFile.pages ? ' · ' + pdfFile.pages + ' ' + t('aiPdfPages') : '') +
-        (pdfFile.text ? ' · ' + Math.round(pdfFile.text.length / 1000) + 'k' : '');
+        (pdfFile.pages ? ' В· ' + pdfFile.pages + ' ' + t('aiPdfPages') : '') +
+        (pdfFile.text ? ' В· ' + Math.round(pdfFile.text.length / 1000) + 'k' : '');
       $('#aiPdfDrop').classList.add('is-filled');
     } catch (e) {
       pdfFile = null;
@@ -1119,22 +1119,22 @@
       return null;
     }
 
-    /* havola bilan saqlash — oddiy/AI test uchun.
+    /* havola bilan saqlash вЂ” oddiy/AI test uchun.
        Individual test esa savollar tayyor bo'lgach (host lobbisida, ko'rib
-       chiqqandan keyin) saqlanadi — shunda aynan o'sha savollar saqlanadi. */
+       chiqqandan keyin) saqlanadi вЂ” shunda aynan o'sha savollar saqlanadi. */
     $('#saveLinkBtn').addEventListener('click', async () => {
       const status = $('#saveLinkStatus');
       const indiv = getIndividualSource();
 
       if (indiv) {
         status.textContent =
-          'Individual testni saqlash uchun avval “Individual test boshlash” tugmasini bosing — savollar tayyor bo‘lgach, ko‘rib chiqib saqlash tugmasi chiqadi.';
+          'Individual testni saqlash uchun avval вЂњIndividual test boshlashвЂќ tugmasini bosing вЂ” savollar tayyor boвЂlgach, koвЂrib chiqib saqlash tugmasi chiqadi.';
         return;
       }
 
       const list = qs().filter((q) => QT.isComplete(q));
       if (!list.length) {
-        status.textContent = 'Avval savol qo‘shing yoki mavzu tanlang.';
+        status.textContent = 'Avval savol qoвЂshing yoki mavzu tanlang.';
         return;
       }
       const body = {
@@ -1163,21 +1163,21 @@
           status.innerHTML += ' (nusxalandi)';
         } catch (e) {}
       } catch (e) {
-        status.textContent = 'Saqlab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+        status.textContent = 'Saqlab boвЂlmadi. Birozdan keyin qayta urinib koвЂring.';
       }
     });
 
     /* individual (mavzu banki) rejim */
     const INDIVIDUAL_TYPE_LABELS = {
       buttons: 'Tugmalar (bitta javob)',
-      checkboxes: 'Katakchalar (ko‘p javob)',
+      checkboxes: 'Katakchalar (koвЂp javob)',
       reorder: 'Ketma-ketlik',
       type: 'Yozma javob',
       match: 'Moslashtirish'
     };
 
     // Savollar soni ("#aiCount") nechta bo'lsa, pastdagi turlar ro'yxati
-    // ham shuncha qatordan iborat bo'lsin — aks holda masalan 15 ta savol
+    // ham shuncha qatordan iborat bo'lsin вЂ” aks holda masalan 15 ta savol
     // so'ralib, faqat 10 tasi tuzilib qolardi.
     function individualSlotCount() {
       const n = parseInt($('#aiCount') ? $('#aiCount').value : '', 10);
@@ -1187,6 +1187,8 @@
     function buildIndividualTypesGrid() {
       const grid = $('#individualTypesGrid');
       if (!grid) return;
+      const previousTimes = {};
+      $$('input[data-slot-time]', grid).forEach((input) => (previousTimes[input.dataset.slotTime] = input.value));
       const count = individualSlotCount();
       grid.innerHTML = '';
       for (let i = 0; i < count; i++) {
@@ -1196,7 +1198,8 @@
         const optsHtml = QBANK.TYPES_WITH_BANK.map(
           (ty) => '<option value="' + ty + '"' + (ty === defType ? ' selected' : '') + '>' + esc(INDIVIDUAL_TYPE_LABELS[ty] || ty) + '</option>'
         ).join('');
-        label.innerHTML = '<span>' + (i + 1) + '-savol</span><select data-slot="' + i + '">' + optsHtml + '</select>';
+        const seconds = previousTimes[i] || (i < 7 ? 25 : 40);
+        label.innerHTML = '<span>' + (i + 1) + '-savol</span><div class="slot-row"><select data-slot="' + i + '">' + optsHtml + '</select><input data-slot-time="' + i + '" type="number" min="5" max="300" value="' + seconds + '" aria-label="Sekund" /><small>s</small></div>';
         grid.appendChild(label);
       }
     }
@@ -1207,6 +1210,11 @@
       const sels = $$('select[data-slot]', grid).sort((a, b) => Number(a.dataset.slot) - Number(b.dataset.slot));
       return sels.length ? sels.map((s) => s.value) : QBANK.SLOT_TEMPLATE.slice();
     }
+    function readIndividualSlotTimes() {
+      const grid = $('#individualTypesGrid');
+      if (!grid) return [];
+      return $$('input[data-slot-time]', grid).sort((a, b) => Number(a.dataset.slotTime) - Number(b.dataset.slotTime)).map((input, i) => Math.max(5, Math.min(300, parseInt(input.value, 10) || (i < 7 ? 25 : 40))));
+    }
 
     if (typeof QBANK !== 'undefined' && $('#individualTypesGrid')) {
       buildIndividualTypesGrid();
@@ -1216,7 +1224,7 @@
         const indiv = getIndividualSource();
         const err = $('#dashErr');
         if (!indiv && !savedIndividual) {
-          err.textContent = 'Avval "Mavzu", "Matn" yoki "Kitobdan" bo‘limida manba tanlang';
+          err.textContent = 'Avval "Mavzu", "Matn" yoki "Kitobdan" boвЂlimida manba tanlang';
           return;
         }
         err.textContent = '';
@@ -1227,7 +1235,7 @@
         btn.disabled = true;
         btn.textContent = 'Yaratilmoqda...';
         // server uxlab qolgan bo'lsa (Render bepul tarifi) uyg'onishi uzoq
-        // cho'zilishi mumkin — tugma abadiy "muzlab" qolmasin
+        // cho'zilishi mumkin вЂ” tugma abadiy "muzlab" qolmasin
         setTimeout(() => {
           btn.disabled = false;
           btn.textContent = origText;
@@ -1235,10 +1243,11 @@
 
         const title = ($('#quizTitle').value || '').trim() || (indiv ? indiv.title : savedIndividual.title);
         const slotTemplate = readIndividualSlotTemplate();
+        const slotTimes = readIndividualSlotTimes();
 
         // Saqlash oynasi uchun ma'lumot: sinf/fan/mavzu boshida tanlangani
         // uchun avtomat to'ldiriladi. "Test nomi" ham shulardan avtomat
-        // yasaladi — eski "Quiz nomi" qoralamasi (boshqa maqsad uchun
+        // yasaladi вЂ” eski "Quiz nomi" qoralamasi (boshqa maqsad uchun
         // yozilgan bo'lishi mumkin) bu yerga aralashmasin.
         const meta = indiv
           ? {
@@ -1257,18 +1266,19 @@
             };
         meta.title = [meta.subject, meta.grade ? meta.grade + '-sinf' : '', meta.topic]
           .filter(Boolean)
-          .join(' · ') || (indiv ? indiv.title : savedIndividual.title) || 'Individual test';
+          .join(' В· ') || (indiv ? indiv.title : savedIndividual.title) || 'Individual test';
         state.indivMeta = meta;
 
-        // Saqlangan test bo'lsa — aynan o'sha bank ishlatiladi (AI chaqirilmaydi)
+        // Saqlangan test bo'lsa вЂ” aynan o'sha bank ishlatiladi (AI chaqirilmaydi)
         const quiz = indiv
           ? {
               title: title,
               bookTopic: { mode: indiv.mode, text: indiv.text, topic: indiv.topic, title: indiv.title, file: indiv.bookTitle },
               slotTemplate: slotTemplate,
+              slotTimes: slotTimes,
               lang: $('#aiLang') ? $('#aiLang').value : 'uz'
             }
-          : { title: title, savedSlug: savedIndividual.slug, slotTemplate: slotTemplate };
+          : { title: title, savedSlug: savedIndividual.slug, slotTemplate: slotTemplate, slotTimes: slotTimes };
 
         QZ.send({ t: 'host_create', token: state.session.token, quiz: quiz });
       });
@@ -1296,8 +1306,8 @@
 
     setSource('topic');
     switchTab('topic');
-    // Havola orqali (?q=...) ochilganda eski qoralamani yuklamaymiz — aks
-    // holda haqiqiy saqlangan test kelguncha eski (bошqa) qoralama ko'rinib,
+    // Havola orqali (?q=...) ochilganda eski qoralamani yuklamaymiz вЂ” aks
+    // holda haqiqiy saqlangan test kelguncha eski (bРѕС€qa) qoralama ko'rinib,
     // keyin "Quiz nomi"/tab panellari noto'g'ri ochilib qolishi mumkin edi.
     const skipDraft = opts && opts.skipDraft;
     if (!qs().length && !skipDraft) loadDraft();
@@ -1328,7 +1338,7 @@
     function fillSelect(sel, values, suffix) {
       const cur = sel.value;
       sel.innerHTML =
-        '<option value="">— barchasi —</option>' +
+        '<option value="">вЂ” barchasi вЂ”</option>' +
         values.map((v) => '<option value="' + esc(v) + '">' + esc(v) + (suffix || '') + '</option>').join('');
       if (values.indexOf(cur) >= 0) sel.value = cur;
     }
@@ -1361,7 +1371,7 @@
           return (
             '<button type="button" class="saved-item" data-slug="' + esc(r.slug) + '">' +
             '<b>' + esc(r.title || 'Test') + '</b>' +
-            (parts.length ? '<span>' + parts.join(' · ') + '</span>' : '') +
+            (parts.length ? '<span>' + parts.join(' В· ') + '</span>' : '') +
             '</button>'
           );
         })
@@ -1381,7 +1391,7 @@
         refreshFilterOptions();
         renderList();
       } catch (e) {
-        status.textContent = 'Ro‘yxatni yuklab bo‘lmadi.';
+        status.textContent = 'RoвЂyxatni yuklab boвЂlmadi.';
         all = null;
       }
     }
@@ -1415,7 +1425,7 @@
 
   // Havola orqali ochilgan/saqlangan testni ko'rsatishda kerak bo'lmagan
   // qismlarni (mavzu tanlash, boshqa tab'lar, yaratish bo'limlari) yashiradi
-  // — faqat "o'ynashga tayyor" ko'rinish (savollar/tanlov + boshlash tugmasi) qoladi.
+  // вЂ” faqat "o'ynashga tayyor" ko'rinish (savollar/tanlov + boshlash tugmasi) qoladi.
   function hideCreateUi() {
     if ($('.dash-top')) $('.dash-top').hidden = true;
     if ($('#dashTabs')) $('#dashTabs').hidden = true;
@@ -1423,7 +1433,7 @@
     if ($('#savedBrowseWrap')) $('#savedBrowseWrap').hidden = true;
   }
 
-  // "Test yaratish" bosilganda — yuklangan testdan qolgan yashirin holatlar
+  // "Test yaratish" bosilganda вЂ” yuklangan testdan qolgan yashirin holatlar
   // bo'lsa, dashboardni yana to'liq (yaratish) ko'rinishiga qaytaradi.
   function resetView() {
     ['.dash', '#dashTabs', '#panel-manual', '#panel-ai', '#individualBlock', '#individualTypesWrap', '.dash-foot', '#saveLinkBtn'].forEach(
@@ -1434,12 +1444,12 @@
     );
     // loadSaved() individual holatida #panel-ai ichidagi ba'zi qismlarni
     // alohida yashirgan edi (faqat "Individual qilish" tugmasi qolishi
-    // uchun) — endi ularni ham qaytaramiz.
+    // uchun) вЂ” endi ularni ham qaytaramiz.
     $$('#panel-ai > *').forEach((el) => (el.hidden = el.id === 'aiBookWrap' || el.id === 'aiTextWrap' || el.id === 'aiPdfWrap'));
     if ($('#aiBtn')) $('#aiBtn').hidden = false;
     if ($('#aiStatus')) $('#aiStatus').hidden = false;
     savedIndividual = null;
-    // Saqlangan testlar paneli "Test yaratish"da endi umuman ko'rinmaydi —
+    // Saqlangan testlar paneli "Test yaratish"da endi umuman ko'rinmaydi вЂ”
     // u faqat alohida "Saqlangan testlar" tugmasi orqali ochiladi.
     const browseWrap = $('#savedBrowseWrap');
     if (browseWrap) {
@@ -1447,7 +1457,7 @@
       browseWrap.hidden = true;
     }
     // Avval ochilgan (saqlangan yoki qoralama) testdan qolgan savollar
-    // "Test yaratish" bosilganda olib tashlanadi — chinakam bo'sh boshlanadi.
+    // "Test yaratish" bosilganda olib tashlanadi вЂ” chinakam bo'sh boshlanadi.
     state.quiz.questions = [];
     state.quiz.title = '';
     if ($('#quizTitle')) $('#quizTitle').value = '';
@@ -1467,7 +1477,7 @@
     }
 
     if (data.mode === 'individual') {
-      // Savollar ro'yxati/AI yaratish bo'limlari kerak emas — faqat
+      // Savollar ro'yxati/AI yaratish bo'limlari kerak emas вЂ” faqat
       // "Individual qilish" tugmasi bilan tayyor holat ko'rsatiladi. Bu tugma
       // "Generatsiya qilish" bilan bir qatorda (#panel-ai ichida) turgani
       // uchun butun panelni emas, faqat kerak bo'lmagan qismlarini yashiramiz.
@@ -1491,7 +1501,7 @@
       }
       // saveQuiz() bank bo'lmasa saqlashning o'ziga yo'l qo'ymaydi (server/quizzes.js),
       // shuning uchun mode==='individual' bo'lgan har qanday saqlangan test
-      // aynan o'sha bank bilan tayyor hisoblanadi — qayta AI chaqirish shart emas.
+      // aynan o'sha bank bilan tayyor hisoblanadi вЂ” qayta AI chaqirish shart emas.
       const status = $('#saveLinkStatus');
       savedIndividual = {
         slug: data.slug,
@@ -1508,12 +1518,12 @@
       if (status)
         status.textContent =
           'Saqlangan individual test yuklandi' +
-          (parts.length ? ' (' + parts.join(' · ') + ')' : '') +
-          ' — “Individual test boshlash” tugmasini bosing.';
+          (parts.length ? ' (' + parts.join(' В· ') + ')' : '') +
+          ' вЂ” вЂњIndividual test boshlashвЂќ tugmasini bosing.';
       return;
     }
 
-    // Oddiy (fixed) test — savollar ro'yxati o'zi "tayyor holat": ko'rib
+    // Oddiy (fixed) test вЂ” savollar ro'yxati o'zi "tayyor holat": ko'rib
     // chiqish + "O'yinni boshlash" tugmasi. "Havola bilan saqlash" kerak
     // emas (allaqachon saqlangan).
     if ($('#saveLinkBtn')) $('#saveLinkBtn').hidden = true;
@@ -1528,3 +1538,4 @@
 
   QZ.editor = { init: init, render: render, seed: seed, icon: icon, addType: addType, loadSaved: loadSaved, resetView: resetView };
 })();
+
