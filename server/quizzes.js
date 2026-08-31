@@ -3,14 +3,14 @@
    Testlarni doimiy saqlash va havola orqali ulashish.
 
    Saqlash joyi:
-     • Supabase sozlangan bo'lsa (SUPABASE_URL + kalit) — Supabase REST API;
-     • sozlanmagan bo'lsa — serverning o'z diski (server/localdb.js).
+     вЂў Supabase sozlangan bo'lsa (SUPABASE_URL + kalit) вЂ” Supabase REST API;
+     вЂў sozlanmagan bo'lsa вЂ” serverning o'z diski (server/localdb.js).
    Ikkalasida ham qatorlar bir xil ko'rinishda bo'ladi, shuning uchun
    qolgan kod qayerda saqlanganini bilishi shart emas.
 
    Individual (har o'quvchiga har xil savol) rejimida AI generatsiya qilgan
    savollar banki ham saqlanadi: `questions` ustunida { bank: {...} } shaklida.
-   Shu sababli havola bo'yicha ochilgan test AI'ni qaytadan chaqirmaydi —
+   Shu sababli havola bo'yicha ochilgan test AI'ni qaytadan chaqirmaydi вЂ”
    aynan saqlangan savollar bilan boshlanadi.
    ========================================================================= */
 
@@ -42,7 +42,7 @@ function newSlug() {
 }
 
 /* Bankni tozalash: faqat mavjud turlar, faqat to'liq savollar.
-   Kelgan ma'lumot brauzerdan bo'lishi mumkin — shuning uchun ishonmaymiz. */
+   Kelgan ma'lumot brauzerdan bo'lishi mumkin вЂ” shuning uchun ishonmaymiz. */
 function sanitizeBank(bank) {
   if (!bank || typeof bank !== 'object') return null;
   const out = {};
@@ -90,7 +90,7 @@ async function saveQuiz(data) {
       row.questions = null;
     } else {
       row.topic_id = null;
-      // AI generatsiya qilgan bank — havola qayta ishlatilsin uchun saqlanadi.
+      // AI generatsiya qilgan bank вЂ” havola qayta ishlatilsin uchun saqlanadi.
       const bank = sanitizeBank(data.bank);
       if (!bank) throw new Error('no_questions');
       row.slot_template = QB.normalizeTemplateForBank(bank, data.slotTemplate);
@@ -141,4 +141,14 @@ async function listQuizzes(filter) {
   return r.json();
 }
 
-module.exports = { saveQuiz, getBySlug, listQuizzes, sanitizeBank, bankOf };
+async function removeQuiz(slug) {
+  const safe = String(slug || '').replace(/[^a-z0-9]/g, '');
+  if (!safe) throw new Error('bad_slug');
+  if (!config.supabase.enabled) return local.remove(safe);
+  const r = await fetch(restUrl(TABLE) + '?slug=eq.' + safe, { method: 'DELETE', headers: headers({ Prefer: 'return=minimal' }) });
+  if (!r.ok) throw new Error('supabase_delete_failed_' + r.status);
+  return true;
+}
+
+module.exports = { saveQuiz, getBySlug, listQuizzes, removeQuiz, sanitizeBank, bankOf };
+
