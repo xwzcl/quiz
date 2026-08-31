@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Quizai.uz — Jonli Quiz Platformasi</title>
+    <title>Quizai.uz вЂ” Jonli Quiz Platformasi</title>
     <meta
       name="description"
-      content="Quizzy Live — jonli ko‘p o‘yinchili quiz platformasi. 9 xil savol turi, AI yordamida matn va PDF dan test tuzish, 1000 ballik tezlik tizimi."
+      content="Quizzy Live вЂ” jonli koвЂp oвЂyinchili quiz platformasi. 9 xil savol turi, AI yordamida matn va PDF dan test tuzish, 1000 ballik tezlik tizimi."
     />
     <meta name="theme-color" content="#0d9488" />
     <link
@@ -20,7 +20,7 @@
     />
   </head>
   <body>
-    <a class="skip" href="#main" data-i18n="skipToMain">Asosiy qismga o‘tish</a>
+    <a class="skip" href="#main" data-i18n="skipToMain">Asosiy qismga oвЂtish</a>
 
     <header class="site-header">
       <a class="brand" href="#" data-nav="home" aria-label="Quizai.uz">
@@ -36,7 +36,7 @@
       </a>
 
       <div class="header-right">
-        <div class="lang-switch" id="langSwitch" role="group" aria-label="Til / Язык / Language">
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Til / РЇР·С‹Рє / Language">
           <button type="button" data-lang="uz" class="is-on">UZ</button>
           <button type="button" data-lang="ru">RU</button>
           <button type="button" data-lang="en">EN</button>
@@ -84,12 +84,12 @@
             <p class="hero-sub" data-i18n="heroSub"></p>
 
             <form class="join-box" id="joinForm" autocomplete="off">
-              <label class="join-label" for="codeInput" data-i18n="codeLabel">O‘yin kodini kiriting</label>
+              <label class="join-label" for="codeInput" data-i18n="codeLabel">OвЂyin kodini kiriting</label>
               <div class="join-row">
                 <input class="code-input" id="codeInput" inputmode="numeric" maxlength="6" pattern="[0-9]*"
                   placeholder="000000" data-i18n-ph="codePlaceholder" aria-describedby="joinErr" />
                 <button class="btn btn-primary" id="joinBtn" type="submit">
-                  <span data-i18n="joinBtn">Qo‘shilish</span>
+                  <span data-i18n="joinBtn">QoвЂshilish</span>
                   <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="btn-arrow">
                     <path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
@@ -99,7 +99,7 @@
             </form>
 
             <dl class="stats">
-              <div><dt>100</dt><dd data-i18n="statPlayers">o‘yinchi</dd></div>
+              <div><dt>100</dt><dd data-i18n="statPlayers">oвЂyinchi</dd></div>
               <div><dt>1000</dt><dd data-i18n="statPoints">maks. ball</dd></div>
               <div><dt>9</dt><dd data-i18n="statTypes">savol turi</dd></div>
             </dl>
@@ -132,19 +132,19 @@
             <label class="field">
               <span>Fan</span>
               <select id="savedBrowseSubject">
-                <option value="">— barchasi —</option>
+                <option value="">вЂ” barchasi вЂ”</option>
               </select>
             </label>
             <label class="field">
               <span>Sinf</span>
               <select id="savedBrowseGrade">
-                <option value="">— barchasi —</option>
+                <option value="">вЂ” barchasi вЂ”</option>
               </select>
             </label>
             <label class="field grow">
               <span>Mavzu</span>
               <select id="savedBrowseTopic">
-                <option value="">— barchasi —</option>
+                <option value="">вЂ” barchasi вЂ”</option>
               </select>
             </label>
           </div>
@@ -173,7 +173,7 @@
             <button type="button" class="is-on" data-tab="topic" data-i18n="aiSourceTopic">Mavzu</button>
             <button type="button" data-tab="text" data-i18n="aiSourceText">Matn</button>
             <button type="button" data-tab="pdf" data-i18n="aiSourcePdf">PDF</button>
-            <button type="button" data-tab="book">📚 Kitobdan</button>
+            <button type="button" data-tab="book">рџ“љ Kitobdan</button>
           </div>
 
           <!-- ---- qo'lda (faqat saqlangan testni ko'rib chiqishda ishlatiladi) ---- -->
@@ -181,7 +181,7 @@
             <div id="qList" class="q-list"></div>
             <div class="dash-actions">
               <button class="btn btn-primary" id="addQBtn" type="button">
-                <span class="plus">+</span><span data-i18n="addQ">Savol qo‘shish</span>
+                <span class="plus">+</span><span data-i18n="addQ">Savol qoвЂshish</span>
               </button>
               <button class="btn btn-ghost" id="addFinalBtn" type="button" data-i18n="addFinal">Final savol</button>
               <button class="btn btn-quiet" id="demoBtn" type="button" data-i18n="loadDemo">Namuna</button>
@@ -196,15 +196,15 @@
             <div class="ai-src" id="aiBookWrap" hidden>
               <label class="field grow">
                 <span>Fan</span>
-                <select id="bookSubject"><option value="">— tanlang —</option></select>
+                <select id="bookSubject"><option value="">вЂ” tanlang вЂ”</option></select>
               </label>
               <label class="field grow">
                 <span>Sinf</span>
-                <select id="bookGrade" disabled><option value="">— avval fanni tanlang —</option></select>
+                <select id="bookGrade" disabled><option value="">вЂ” avval fanni tanlang вЂ”</option></select>
               </label>
               <label class="field grow">
                 <span>Mavzu</span>
-                <select id="bookTopic" disabled><option value="">— avval sinfni tanlang —</option></select>
+                <select id="bookTopic" disabled><option value="">вЂ” avval sinfni tanlang вЂ”</option></select>
               </label>
               <p class="hint" id="bookStatus"></p>
             </div>
@@ -247,8 +247,8 @@
               <label class="field">
                 <span data-i18n="aiLang">Savollar tili</span>
                 <select id="aiLang">
-                  <option value="uz">O‘zbek</option>
-                  <option value="ru">Русский</option>
+                  <option value="uz">OвЂzbek</option>
+                  <option value="ru">Р СѓСЃСЃРєРёР№</option>
                   <option value="en">English</option>
                 </select>
               </label>
@@ -260,7 +260,7 @@
                   <label><input type="checkbox" value="reorder" /><span data-i18n="t_reorder">Ketma-ketlik</span></label>
                   <label><input type="checkbox" value="range" /><span data-i18n="t_range">Oraliq</span></label>
                   <label><input type="checkbox" value="type" /><span data-i18n="t_type">Javobni yozish</span></label>
-                  <label><input type="checkbox" value="info" /><span data-i18n="t_info">Ma’lumot</span></label>
+                  <label><input type="checkbox" value="info" /><span data-i18n="t_info">MaвЂ™lumot</span></label>
                 </div>
               </div>
             </div>
@@ -273,11 +273,11 @@
           </div>
 
           <div class="ai-form" id="individualBlock">
-            <p class="hint">Individual test (har o‘quvchiga har xil savol) — yuqorida "Matn" yoki "Kitobdan" orqali manba tanlangan bo‘lsa, shundan tuziladi.</p>
+            <p class="hint">Individual test (har oвЂquvchiga har xil savol) вЂ” yuqorida "Matn" yoki "Kitobdan" orqali manba tanlangan boвЂlsa, shundan tuziladi.</p>
           </div>
 
           <details id="individualTypesWrap">
-            <summary>Savol turlari tartibini o‘zgartirish (ixtiyoriy)</summary>
+            <summary>Savol turlari tartibini oвЂzgartirish (ixtiyoriy)</summary>
             <div class="ai-form" id="individualTypesGrid"></div>
           </details>
 
@@ -285,7 +285,7 @@
             <span class="pill" id="qCountPill">0</span>
             <p class="err-line" id="dashErr" role="alert"></p>
             <button class="btn btn-ghost" id="saveLinkBtn" type="button">Havola bilan saqlash</button>
-            <button class="btn btn-primary btn-lg" id="startGameBtn" type="button" data-i18n="startGame">O‘yinni boshlash</button>
+            <button class="btn btn-primary btn-lg" id="startGameBtn" type="button" data-i18n="startGame">OвЂyinni boshlash</button>
           </div>
           <p class="hint" id="saveLinkStatus"></p>
         </div>
@@ -294,7 +294,7 @@
       <!-- ==================== HOST LOBBY ==================== -->
       <section class="screen" id="screen-hostlobby">
         <div class="lobby-host">
-          <p class="eyebrow"><span class="dot"></span> <span data-i18n="lobbyHostTitle">O‘yin kodi</span></p>
+          <p class="eyebrow"><span class="dot"></span> <span data-i18n="lobbyHostTitle">OвЂyin kodi</span></p>
           <div class="code-row">
             <div class="code-big" id="codeBig">000000</div>
             <button class="icon-btn" id="copyCodeBtn" type="button" data-i18n-aria="copyCode" aria-label="copy">
@@ -308,25 +308,25 @@
           <div class="lobby-meta">
             <span class="pill" id="lobbyTitlePill"></span>
             <span class="pill" id="lobbyQPill"></span>
-            <span class="pill"><b id="lobbyCount">0</b> <span data-i18n="playersJoined">qo‘shildi</span></span>
+            <span class="pill"><b id="lobbyCount">0</b> <span data-i18n="playersJoined">qoвЂshildi</span></span>
           </div>
           <div class="player-grid" id="lobbyGrid"></div>
           <p class="waiting-note" id="waitNote" data-i18n="waitingPlayers"></p>
 
           <details id="reviewWrap" hidden>
-            <summary>Savollarni ko‘rib chiqish (o‘quvchilarga berishdan oldin tekshiring)</summary>
+            <summary>Savollarni koвЂrib chiqish (oвЂquvchilarga berishdan oldin tekshiring)</summary>
             <div id="reviewList" class="review-list"></div>
           </details>
 
           <!-- Individual test: ko'rib chiqqandan keyin saqlash + ulashish havolasi.
                Sinf / fan / mavzu boshida tanlangani uchun avtomat to'ldiriladi. -->
           <div class="save-indiv" id="indivSaveWrap" hidden>
-            <p class="save-indiv-title">Testni saqlab qo‘yish (xohlagan vaqtda qayta ishlatasiz)</p>
+            <p class="save-indiv-title">Testni saqlab qoвЂyish (xohlagan vaqtda qayta ishlatasiz)</p>
             <div class="save-indiv-grid">
-              <label class="field"><span>Sinf</span><input id="saveGrade" type="text" inputmode="numeric" placeholder="—" /></label>
-              <label class="field"><span>Fan</span><input id="saveSubject" type="text" placeholder="—" /></label>
-              <label class="field"><span>Mavzu / bet</span><input id="saveTopic" type="text" placeholder="—" /></label>
-              <label class="field"><span>Test nomi</span><input id="saveTitle" type="text" placeholder="—" /></label>
+              <label class="field"><span>Sinf</span><input id="saveGrade" type="text" inputmode="numeric" placeholder="вЂ”" /></label>
+              <label class="field"><span>Fan</span><input id="saveSubject" type="text" placeholder="вЂ”" /></label>
+              <label class="field"><span>Mavzu / bet</span><input id="saveTopic" type="text" placeholder="вЂ”" /></label>
+              <label class="field"><span>Test nomi</span><input id="saveTitle" type="text" placeholder="вЂ”" /></label>
             </div>
             <div class="save-indiv-actions">
               <button class="btn btn-ghost" id="saveIndivBtn" type="button">Saqlash va havola olish</button>
@@ -336,6 +336,7 @@
           </div>
 
           <div class="lobby-actions">
+            <div class="music-controls" id="musicControls" hidden><button class="icon-btn" id="musicToggleBtn" type="button" aria-label="Musiqa">рџ”Љ</button><input id="musicVolume" type="range" min="0" max="100" value="45" aria-label="Musiqa ovozi" /></div>
             <button class="btn btn-primary btn-lg" id="startNowBtn" type="button" data-i18n="startNow">Boshlash</button>
             <button class="btn btn-quiet" id="closeRoomBtn" type="button" data-i18n="closeRoom">Xonani yopish</button>
           </div>
@@ -386,7 +387,7 @@
             <button class="btn btn-primary btn-lg" id="hNextBtn" type="button" data-i18n="nextQ">Keyingi savol</button>
           </div>
           <div class="host-foot">
-            <button class="btn btn-quiet" id="hPauseBtn" type="button">⏸ Pauza</button>
+            <button class="btn btn-quiet" id="hPauseBtn" type="button">вЏё Pauza</button>
             <button class="btn btn-quiet" id="hSkipBtn" type="button" data-i18n="skipQ">Vaqtni tugatish</button>
           </div>
         </div>
@@ -422,7 +423,7 @@
           <div class="lobby-meta">
             <span class="pill" id="pLobbyTitlePill" hidden></span>
             <span class="pill"><span data-i18n="inRoom">Xona</span> <b id="pLobbyCode"></b></span>
-            <span class="pill"><b id="pLobbyCount">0</b> <span data-i18n="playersJoined">qo‘shildi</span></span>
+            <span class="pill"><b id="pLobbyCount">0</b> <span data-i18n="playersJoined">qoвЂshildi</span></span>
           </div>
           <div class="player-grid" id="pLobbyGrid"></div>
           <button class="btn btn-quiet" id="pEditBtn" type="button" data-i18n="nickTitle">Profil</button>
@@ -483,13 +484,13 @@
           <h2 class="final-msg" id="finalMsg"></h2>
           <div class="podium" id="podium"></div>
           <div id="rankWrap" hidden>
-            <h3 class="mini-title" data-i18n="fullRanking">To‘liq reyting</h3>
+            <h3 class="mini-title" data-i18n="fullRanking">ToвЂliq reyting</h3>
             <ol class="rank-list" id="rankList"></ol>
           </div>
           <div class="final-actions">
-            <button class="btn btn-primary" id="newGameBtn" type="button" hidden data-i18n="newGame">Yangi o‘yin</button>
+            <button class="btn btn-primary" id="newGameBtn" type="button" hidden data-i18n="newGame">Yangi oвЂyin</button>
             <button class="btn btn-ghost" id="newQuizBtn" type="button" hidden data-i18n="newQuiz">Yangi quiz</button>
-            <button class="btn btn-ghost" id="ttsBtn" type="button" hidden>🔊 Ovoz yoniq</button>
+            <button class="btn btn-ghost" id="ttsBtn" type="button" hidden>рџ”Љ Ovoz yoniq</button>
             <button class="btn btn-ghost" data-nav="home" type="button" data-i18n="backHome">Bosh sahifa</button>
           </div>
         </div>
@@ -497,10 +498,10 @@
     </main>
 
     <footer class="site-footer">
-      <span data-i18n="footer">© 2026 Quizzy Live</span>
-      <span class="foot-dot">•</span>
+      <span data-i18n="footer">В© 2026 Quizzy Live</span>
+      <span class="foot-dot">вЂў</span>
       <span data-i18n="footer2"></span>
-      <span class="foot-dot">•</span>
+      <span class="foot-dot">вЂў</span>
       <span class="conn" id="connDot" title="server"></span>
     </footer>
 
@@ -547,8 +548,8 @@
 
         <h3>Platforma maqsadi</h3>
         <p>
-          Quizai.uz — o'qituvchi va o'quvchilar uchun jonli, ko'p ishtirokchili bilim
-          o'yini platformasi. Maqsad — darslarni qiziqarli, tezkor va adolatli tarzda
+          Quizai.uz вЂ” o'qituvchi va o'quvchilar uchun jonli, ko'p ishtirokchili bilim
+          o'yini platformasi. Maqsad вЂ” darslarni qiziqarli, tezkor va adolatli tarzda
           mustahkamlash: har bir o'quvchi o'z darajasida sinaladi, natija darhol ko'rinadi.
         </p>
 
@@ -556,7 +557,7 @@
         <ul>
           <li>Savollarni qo'lda yozish yoki mavzu/matn/PDF/kitobdan AI yordamida avtomatik tuzish;</li>
           <li>9 xil savol turi (tugmali, ko'p javobli, ketma-ketlik, yozma javob, moslashtirish va h.k.);</li>
-          <li><b>Individual test</b> — bir xonadagi har bir o'quvchiga tuzilishi bir xil, mazmuni har xil savollar
+          <li><b>Individual test</b> вЂ” bir xonadagi har bir o'quvchiga tuzilishi bir xil, mazmuni har xil savollar
             beriladi (ko'chirib javob berish qiyinlashadi);</li>
           <li>Testni havola bilan saqlab, xohlagan vaqtda qayta ishlatish;</li>
           <li>Jonli natija taxtasi, top 10 reyting, ovozli e'lon (host ekranida).</li>
@@ -565,7 +566,7 @@
         <h3>Kitoblarga tayanib test tuzish</h3>
         <p>
           "Kitobdan" bo'limida darslik bo'limi (bob/band) tanlansa, savollar FAQAT o'sha
-          matn asosida tuziladi — AI o'zidan fakt to'qimaydi. Hozircha bir nechta fan va
+          matn asosida tuziladi вЂ” AI o'zidan fakt to'qimaydi. Hozircha bir nechta fan va
           sinf darsliklari ulangan, ro'yxat bosqichma-bosqich kengaytirilmoqda.
         </p>
 
@@ -579,16 +580,16 @@
 
         <h3>Foydalanish qoidalari</h3>
         <ul>
-          <li>Xizmat asosan ta'lim maqsadida — o'qituvchilar va o'quvchilar uchun bepul;</li>
+          <li>Xizmat asosan ta'lim maqsadida вЂ” o'qituvchilar va o'quvchilar uchun bepul;</li>
           <li>Hostlik faqat Google hisobi orqali, tekshirilgan foydalanuvchilarga beriladi;</li>
           <li>Boshqa foydalanuvchiga tegishli test/materialni ruxsatsiz nusxalash tavsiya etilmaydi;</li>
-          <li>Platforma rivojlanish jarayonida — vaqti-vaqti bilan yangilanadi, ba'zan qisqa uzilishlar bo'lishi mumkin.</li>
+          <li>Platforma rivojlanish jarayonida вЂ” vaqti-vaqti bilan yangilanadi, ba'zan qisqa uzilishlar bo'lishi mumkin.</li>
         </ul>
 
         <h3>Taklif va shikoyatlar</h3>
         <p>
           Xatolik topsangiz yoki taklifingiz bo'lsa, to'g'ridan-to'g'ri yozing:
-          Telegram — <a href="https://t.me/obidbek1988" target="_blank" rel="noopener">@obidbek1988</a>
+          Telegram вЂ” <a href="https://t.me/obidbek1988" target="_blank" rel="noopener">@obidbek1988</a>
           (Obidbek Qobilov).
         </p>
 
@@ -608,6 +609,7 @@
     <script src="js/data.js"></script>
     <script src="js/app.js"></script>
     <script src="js/tts.js"></script>
+    <script src="js/music.js"></script>
     <script src="js/editor.js"></script>
     <script src="js/play.js"></script>
     <script type="importmap">
@@ -616,3 +618,4 @@
     <script type="module" src="js/hero3d.js"></script>
   </body>
 </html>
+
