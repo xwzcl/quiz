@@ -1,6 +1,6 @@
 'use strict';
 /* =========================================================================
-   Host autentifikatsiyasi — FAQAT Google orqali.
+   Host autentifikatsiyasi вЂ” FAQAT Google orqali.
    Google Identity Services brauzerda ID token (JWT) beradi, server esa uni
    Google'ning ochiq kalitlari bilan tekshiradi.
    ========================================================================= */
@@ -78,11 +78,15 @@ function isAllowed(email) {
   return list.indexOf(String(email || '').toLowerCase()) >= 0;
 }
 
+function isAdmin(email) {
+  return config.admins.indexOf(String(email || '').toLowerCase()) >= 0;
+}
+
 /* -----------------------------------------------------------------------
-   Sessiyalar — o'zini o'zi tasdiqlaydigan (imzolangan) token.
+   Sessiyalar вЂ” o'zini o'zi tasdiqlaydigan (imzolangan) token.
    Xotirada saqlanmaydi, shuning uchun server qayta ishga tushsa
    (masalan Render bepul tarifi uxlab-uyg'onganda) ham login o'chib
-   ketmaydi — faqat token muddati tugaganda yoki foydalanuvchi
+   ketmaydi вЂ” faqat token muddati tugaganda yoki foydalanuvchi
    "Chiqish"ni bosganda (brauzerdan token o'chirilganda) chiqadi.
    ----------------------------------------------------------------------- */
 const TTL = 30 * 24 * 3600e3; // 30 kun
@@ -130,8 +134,9 @@ function getSession(token) {
   return Object.assign({ token: token }, payload);
 }
 
-// Stateless token — serverda o'chiriladigan narsa yo'q, brauzer tokenni
+// Stateless token вЂ” serverda o'chiriladigan narsa yo'q, brauzer tokenni
 // o'zi tashlab yuboradi ("Chiqish" bosilganda).
 function dropSession() {}
 
-module.exports = { verifyGoogleIdToken, isAllowed, createSession, getSession, dropSession };
+module.exports = { verifyGoogleIdToken, isAllowed, isAdmin, createSession, getSession, dropSession };
+
