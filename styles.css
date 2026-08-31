@@ -1,8 +1,8 @@
 /* =========================================================================
-   Quizzy Live вЂ” ko'k-yashil minimalistik uslub
+   Quizzy Live — ko'k-yashil minimalistik uslub
    ========================================================================= */
 
-/* `hidden` atributi har doim ustun bo'lsin вЂ” aks holda display: flex/grid
+/* `hidden` atributi har doim ustun bo'lsin — aks holda display: flex/grid
    kabi qoidalar bilan tenglashib, elementlar yashirilmay qolib qoladi. */
 [hidden] {
   display: none !important;
@@ -1496,11 +1496,6 @@ input[type='range']::-moz-range-thumb {
   font-size: 12.5px;
   color: var(--muted);
 }
-.music-controls { display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
-.music-controls input { width: 92px; accent-color: var(--brand); }
-.slot-row { display: flex; align-items: center; gap: 7px; }
-.slot-row select { flex: 1; min-width: 0; }
-.slot-row input { width: 58px; }
 .dots-loader {
   display: flex;
   gap: 6px;
@@ -2158,7 +2153,7 @@ button.ans:hover:not(:disabled) {
 .pd-mark {
   font-weight: 700;
 }
-/* yozma javob вЂ” kim nima yozdi */
+/* yozma javob — kim nima yozdi */
 .pd-ans {
   font-weight: 700;
   padding: 2px 8px;
@@ -2593,3 +2588,8 @@ button.ans:hover:not(:disabled) {
   background: var(--surface-2);
 }
 
+.music-controls { display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
+.music-controls input { width: 92px; accent-color: var(--brand); }
+.slot-row { display: flex; align-items: center; gap: 7px; }
+.slot-row select { flex: 1; min-width: 0; }
+.slot-row input { width: 58px; }
