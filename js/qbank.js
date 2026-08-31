@@ -119,25 +119,30 @@
     return q.pool[q.order.pop()];
   }
 
-  function buildQuestion(type, raw) {
+  // Oxirgi 3 savol (8, 9, 10) qiyinroq/muhimroq hisoblanadi — ko'proq ball beradi.
+  // Kalit — slot indeksi (0 asosli), qolganlari standart (1000) balda qoladi.
+  const POINTS_BY_SLOT = { 7: 2000, 8: 3000, 9: 4000 };
+
+  function buildQuestion(type, raw, slotIndex) {
     const q = raw ? QT.normalize(Object.assign({}, raw, { type: type })) : QT.blank(type);
     q.time = TIME_BY_TYPE[type] || q.time;
+    if (Number.isInteger(slotIndex) && POINTS_BY_SLOT[slotIndex] != null) q.points = POINTS_BY_SLOT[slotIndex];
     return q;
   }
 
   // Bitta o'quvchiga tegishli, deck.template tartibidagi savollar (deckdan iste'mol qiladi)
   function buildPlayerSet(deck) {
-    return deck.template.map((type) => buildQuestion(type, nextFromDeck(deck, type)));
+    return deck.template.map((type, i) => buildQuestion(type, nextFromDeck(deck, type), i));
   }
 
   // Xo'jayin (host) ekrani uchun namuna to'plam — deckni sarflamaydi, faqat ko'rsatish uchun
   function previewSetFromBank(bank, template) {
     if (!bank) return null;
     const tmpl = normalizeTemplateForBank(bank, template);
-    return tmpl.map((type) => {
+    return tmpl.map((type, i) => {
       const pool = bank[type] || [];
       const raw = pool.length ? pool[(Math.random() * pool.length) | 0] : null;
-      return buildQuestion(type, raw);
+      return buildQuestion(type, raw, i);
     });
   }
 
