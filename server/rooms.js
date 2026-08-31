@@ -118,10 +118,12 @@ function createIndividualRoom(session, quizRaw) {
 // haqiqiy matnidan AI orqali generatsiya qilinadi.
 async function createIndividualRoomFromBook(session, quizRaw) {
   const bt = quizRaw.bookTopic || {};
-  if (!bt.text) return null;
+  const isTopic = bt.mode === 'topic' && bt.topic;
+  if (!bt.text && !isTopic) return null;
   let bank;
   try {
-    bank = await ai.generateIndividualBank(bt.text, quizRaw.lang);
+    const source = isTopic ? { mode: 'topic', topic: bt.topic } : { mode: 'text', text: bt.text };
+    bank = await ai.generateIndividualBank(source, quizRaw.lang);
   } catch (e) {
     console.error('[createIndividualRoomFromBook]', e.message);
     return null;
