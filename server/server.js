@@ -385,9 +385,14 @@ function err(sock, code) {
   R.send(sock, { t: 'err', code: code });
 }
 
-async function handleHostCreate(ctx, sock, session, quiz) {
-  const room = await R.createRoom(session, quiz);
-  if (!room) return err(sock, 'empty_quiz');
+async function handleHostCreate(ctx, sock, session, quiz, existingRoom) {
+  const fresh = await R.createRoom(session, quiz);
+  if (!fresh) return err(sock, 'empty_quiz');
+  // Host boshqa test tanlasa/takrorlasa, agar eski xonasida odam bo'lsa —
+  // o'sha xonani (kod, o'yinchilar) saqlab, faqat mazmunini yangilaymiz,
+  // hech kim chiqib ketmasin. Odam bo'lmasa oddiy yangi xona ochilaveradi.
+  const room = existingRoom && existingRoom.players.size ? R.restartRoom(existingRoom, fresh) : fresh;
+  if (existingRoom && room !== existingRoom) R.closeRoom(existingRoom, 'replaced');
   ctx.room = room;
   room.hostSockets.add(sock);
   R.send(sock, {
@@ -396,7 +401,7 @@ async function handleHostCreate(ctx, sock, session, quiz) {
     bank: room.mode === 'individual' ? room.deck.bank : null,
     savedSlug: room.savedSlug || null
   });
-  R.send(sock, R.lobbyMsg(room));
+  R.pushLobby(room);
 }
 
 function handle(ctx, sock, m) {
@@ -433,11 +438,17 @@ function handle(ctx, sock, m) {
       if (!s) return err(sock, 'no_session');
       ctx.role = 'host';
       ctx.session = s;
-      // eski xonani yopamiz
+      // Eski xonasi bo'lsa: odam bo'lsa saqlanadi (handleHostCreate ichida
+      // qayta ishlatiladi), bo'lmasa shu yerda tinch yopiladi.
+      let mine = null;
       R.rooms.forEach((r) => {
-        if (r.hostSub === s.sub) R.closeRoom(r, 'replaced');
+        if (r.hostSub === s.sub) mine = r;
       });
-      handleHostCreate(ctx, sock, s, m.quiz).catch((e) => {
+      if (mine && !mine.players.size) {
+        R.closeRoom(mine, 'replaced');
+        mine = null;
+      }
+      handleHostCreate(ctx, sock, s, m.quiz, mine).catch((e) => {
         console.error('[host_create]', e.message);
         err(sock, 'create_failed');
       });
