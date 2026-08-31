@@ -194,6 +194,40 @@ ul {
 .brand-live {
   color: var(--brand);
 }
+.brand-col {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.brand-credit {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.about-modal h3 {
+  margin: 16px 0 6px;
+  font-size: 14px;
+}
+.about-modal h3:first-of-type {
+  margin-top: 4px;
+}
+.about-modal p,
+.about-modal li {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.about-modal ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.about-modal li {
+  margin-bottom: 4px;
+}
+.about-modal a {
+  color: var(--brand);
+}
 .header-right {
   display: flex;
   align-items: center;

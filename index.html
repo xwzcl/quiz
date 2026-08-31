@@ -29,7 +29,10 @@
           <path d="M14 16.2a6 6 0 1 1 7.2 5.9v2.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
           <circle cx="21.2" cy="29.2" r="1.9" fill="currentColor" />
         </svg>
-        <span class="brand-name">Quizai<span class="brand-live">.uz</span></span>
+        <span class="brand-col">
+          <span class="brand-name">Quizai<span class="brand-live">.uz</span></span>
+          <span class="brand-credit">g'oyasi: Obidbek Qobilov</span>
+        </span>
       </a>
 
       <div class="header-right">
@@ -41,6 +44,7 @@
 
         <button class="btn btn-quiet" id="topCreateBtn" type="button">Test yaratish</button>
         <button class="btn btn-quiet" id="topSavedBtn" type="button">Saqlangan testlar</button>
+        <button class="btn btn-quiet" id="aboutBtn" type="button">Biz haqimizda</button>
 
         <button class="btn btn-quiet host-btn" id="hostBtn" type="button">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="host-ico">
@@ -532,6 +536,64 @@
         <div class="type-grid" id="typeGrid"></div>
         <div class="modal-actions">
           <button class="btn btn-quiet" type="button" data-close data-i18n="cancel">Bekor qilish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== BIZ HAQIMIZDA ==================== -->
+    <div class="modal-back" id="aboutModal" hidden>
+      <div class="modal modal-wide about-modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+        <h2 class="modal-title" id="aboutTitle">Quizai.uz haqida</h2>
+
+        <h3>Platforma maqsadi</h3>
+        <p>
+          Quizai.uz — o'qituvchi va o'quvchilar uchun jonli, ko'p ishtirokchili bilim
+          o'yini platformasi. Maqsad — darslarni qiziqarli, tezkor va adolatli tarzda
+          mustahkamlash: har bir o'quvchi o'z darajasida sinaladi, natija darhol ko'rinadi.
+        </p>
+
+        <h3>Imkoniyatlari</h3>
+        <ul>
+          <li>Savollarni qo'lda yozish yoki mavzu/matn/PDF/kitobdan AI yordamida avtomatik tuzish;</li>
+          <li>9 xil savol turi (tugmali, ko'p javobli, ketma-ketlik, yozma javob, moslashtirish va h.k.);</li>
+          <li><b>Individual test</b> — bir xonadagi har bir o'quvchiga tuzilishi bir xil, mazmuni har xil savollar
+            beriladi (ko'chirib javob berish qiyinlashadi);</li>
+          <li>Testni havola bilan saqlab, xohlagan vaqtda qayta ishlatish;</li>
+          <li>Jonli natija taxtasi, top 10 reyting, ovozli e'lon (host ekranida).</li>
+        </ul>
+
+        <h3>Kitoblarga tayanib test tuzish</h3>
+        <p>
+          "Kitobdan" bo'limida darslik bo'limi (bob/band) tanlansa, savollar FAQAT o'sha
+          matn asosida tuziladi — AI o'zidan fakt to'qimaydi. Hozircha bir nechta fan va
+          sinf darsliklari ulangan, ro'yxat bosqichma-bosqich kengaytirilmoqda.
+        </p>
+
+        <h3>Xatolik ehtimoli</h3>
+        <p>
+          Savollar sun'iy intellekt (AI) yordamida avtomatik tuziladi. Har bir savol
+          tekshiriladi, lekin <b>kamdan-kam holatda (taxminan 5-10%) </b> noaniq yoki
+          takroriy savol chiqishi mumkin. Shu sababli o'yinni boshlashdan oldin savollarni
+          ko'rib chiqib, mos kelmaganini o'chirib tashlash tavsiya etiladi.
+        </p>
+
+        <h3>Foydalanish qoidalari</h3>
+        <ul>
+          <li>Xizmat asosan ta'lim maqsadida — o'qituvchilar va o'quvchilar uchun bepul;</li>
+          <li>Hostlik faqat Google hisobi orqali, tekshirilgan foydalanuvchilarga beriladi;</li>
+          <li>Boshqa foydalanuvchiga tegishli test/materialni ruxsatsiz nusxalash tavsiya etilmaydi;</li>
+          <li>Platforma rivojlanish jarayonida — vaqti-vaqti bilan yangilanadi, ba'zan qisqa uzilishlar bo'lishi mumkin.</li>
+        </ul>
+
+        <h3>Taklif va shikoyatlar</h3>
+        <p>
+          Xatolik topsangiz yoki taklifingiz bo'lsa, to'g'ridan-to'g'ri yozing:
+          Telegram — <a href="https://t.me/obidbek1988" target="_blank" rel="noopener">@obidbek1988</a>
+          (Obidbek Qobilov).
+        </p>
+
+        <div class="modal-actions">
+          <button class="btn btn-primary" type="button" data-close-about>Tushunarli</button>
         </div>
       </div>
     </div>
