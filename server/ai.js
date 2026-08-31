@@ -364,16 +364,34 @@ async function generateIndividualBank(text, lang) {
   const results = await Promise.allSettled(calls);
   const bank = { buttons: [], checkboxes: [], type: [], match: [] };
   const seen = new Set();
+  // Model bir xil faktni har xil so'z bilan qayta so'rasa ham (masalan
+  // "Atamalarni moslashtiring" / "Atamalar va ta'riflarini moslashtiring")
+  // savol matni farq qilib, oddiy matn taqqoslash buni ushlab qololmaydi —
+  // shuning uchun asosiy MAZMUN (javob/juftliklar) bo'yicha taqqoslanadi.
+  function dedupeKey(q) {
+    if (q.type === 'match') {
+      const pairs = (q.pairs || [])
+        .map((p) => normQ(p.left) + '=' + normQ(p.right))
+        .sort()
+        .join(',');
+      return 'match|' + pairs;
+    }
+    if (q.type === 'type') return 'type|' + normQ(q.answer);
+    if (q.type === 'buttons') return 'buttons|' + normQ((q.options || [])[q.correct]);
+    if (q.type === 'checkboxes')
+      return 'checkboxes|' + (q.correctSet || []).map((i) => normQ((q.options || [])[i])).sort().join(',');
+    return q.type + '|' + normQ(q.text);
+  }
   results.forEach((r) => {
     if (r.status !== 'fulfilled') return;
     r.value.questions.forEach((q) => {
-      const key = q.type + '|' + normQ(q.text);
+      const key = dedupeKey(q);
       if (seen.has(key)) return;
       seen.add(key);
       if (bank[q.type]) bank[q.type].push(q);
     });
     if (r.value.final) {
-      const key = 'match|' + normQ(r.value.final.text);
+      const key = dedupeKey(r.value.final);
       if (!seen.has(key)) {
         seen.add(key);
         bank.match.push(r.value.final);
