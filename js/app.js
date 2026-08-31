@@ -371,6 +371,10 @@
         }
         break;
 
+      case 'bank_updated':
+        if (QZ.play) QZ.play.renderReview(m.bank || null);
+        break;
+
       case 'room_created':
         state.code = m.code;
         state.role = 'host';
