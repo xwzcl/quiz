@@ -1209,7 +1209,11 @@
     });
     $('#readyBtn').addEventListener('click', () => {
       if (!state.you) return;
-      const nick = ($('#nickInput').value || '').trim().slice(0, 16) || state.you.nick;
+      const nick = ($('#nickInput').value || '').trim().slice(0, 16);
+      if (!nick) {
+        $('#nickInput').focus();
+        return;
+      }
       state.you.nick = nick;
       QZ.send({ t: 'profile', nick: nick, avatar: state.you.avatar });
       QZ.show('plobby');

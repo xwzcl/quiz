@@ -394,7 +394,8 @@
         state.you = { pid: m.pid, nick: m.nick, avatar: m.avatar, score: m.score || 0 };
         state.code = m.code;
         store.set('quizzy_player', JSON.stringify({ pid: m.pid, code: m.code }));
-        $('#nickInput').value = m.nick;
+        // Nik maydoni avtomat to'ldirilmaydi — o'quvchi o'zi yozadi.
+        $('#nickInput').value = '';
         $('#nickCode').textContent = m.code;
         QZ.play.renderAvatarGrid();
         QZ.play.renderNickPreview();
@@ -544,7 +545,10 @@
       // (Savollar/Mavzu/... va h.k.) shu payt kerak emas.
       if ($('.dash')) $('.dash').hidden = true;
       const wrap = $('#savedBrowseWrap');
-      if (wrap) wrap.open = true;
+      if (wrap) {
+        wrap.hidden = false;
+        wrap.open = true;
+      }
     });
     $('#hostChipName').addEventListener('click', () => {
       if (!state.session) return;

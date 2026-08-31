@@ -1414,18 +1414,20 @@
   // "Test yaratish" bosilganda — yuklangan testdan qolgan yashirin holatlar
   // bo'lsa, dashboardni yana to'liq (yaratish) ko'rinishiga qaytaradi.
   function resetView() {
-    ['.dash', '#dashTabs', '#panel-manual', '#panel-ai', '#individualBlock', '#individualTypesWrap', '.dash-foot', '#savedBrowseWrap', '#saveLinkBtn'].forEach(
+    ['.dash', '#dashTabs', '#panel-manual', '#panel-ai', '#individualBlock', '#individualTypesWrap', '.dash-foot', '#saveLinkBtn'].forEach(
       (sel) => {
         const el = $(sel);
         if (el) el.hidden = false;
       }
     );
     savedIndividual = null;
-    // Saqlangan testlar paneli avval ochilgan bo'lishi mumkin — endi
-    // "Test yaratish" bosilganda yopiladi, aks holda ro'yxat va yaratish
-    // bo'limi bir vaqtda ko'rinib, chalkash bo'lib qolardi.
+    // Saqlangan testlar paneli "Test yaratish"da endi umuman ko'rinmaydi —
+    // u faqat alohida "Saqlangan testlar" tugmasi orqali ochiladi.
     const browseWrap = $('#savedBrowseWrap');
-    if (browseWrap) browseWrap.open = false;
+    if (browseWrap) {
+      browseWrap.open = false;
+      browseWrap.hidden = true;
+    }
     // Avval ochilgan (saqlangan yoki qoralama) testdan qolgan savollar
     // "Test yaratish" bosilganda olib tashlanadi — chinakam bo'sh boshlanadi.
     state.quiz.questions = [];
