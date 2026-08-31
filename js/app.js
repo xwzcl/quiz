@@ -568,8 +568,26 @@
     loginModal.addEventListener('click', (e) => {
       if (e.target === loginModal) closeLogin();
     });
+
+    /* "Biz haqimizda" oynasi */
+    const aboutModal = $('#aboutModal');
+    function openAbout() {
+      aboutModal.hidden = false;
+      document.body.classList.add('modal-open');
+    }
+    function closeAbout() {
+      aboutModal.hidden = true;
+      document.body.classList.remove('modal-open');
+    }
+    $('#aboutBtn').addEventListener('click', openAbout);
+    aboutModal.addEventListener('click', (e) => {
+      if (e.target === aboutModal || e.target.closest('[data-close-about]')) closeAbout();
+    });
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !loginModal.hidden) closeLogin();
+      if (e.key !== 'Escape') return;
+      if (!loginModal.hidden) closeLogin();
+      if (!aboutModal.hidden) closeAbout();
     });
 
     /* join */
