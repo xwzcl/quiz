@@ -1074,14 +1074,16 @@
   function announceWinners(ranking) {
     if (!QZ.tts || !Array.isArray(ranking) || !ranking.length) return;
     const top = ranking.slice(0, 3);
-    const lines = ["Diqqat! O'yin yakunlandi. Natijalarni e'lon qilamiz."];
-    const place = ["Uchinchi o'rin", "Ikkinchi o'rin", "Va birinchi o'rin"];
-    // teskari tartibda: 3 -> 2 -> 1
+    const lines = ["Diqqat! O'yin yakunlandi. Natijalarni e'lon qilamiz!"];
+    // place[i] — top[i] (rank i+1) uchun to'g'ri unvon. Avval bu teskari
+    // ishlatilib, 1-o'rin "uchinchi", 3-o'rin "birinchi" deb aytilardi.
+    const place = ["Va birinchi o'rin", "Ikkinchi o'rin", "Uchinchi o'rin"];
+    // teskari tartibda e'lon qilinadi: 3 -> 2 -> 1
     for (let i = top.length - 1; i >= 0; i--) {
       const p = top[i];
-      lines.push(place[i] + ' — ' + p.nick + '! ' + p.score + ' ball.');
+      lines.push(place[i] + ' — ' + p.nick + '! ' + p.score + ' ball!');
     }
-    lines.push('Tabriklaymiz!');
+    lines.push("Barchangizni tabriklaymiz!");
     QZ.tts.sayLines(lines);
   }
 

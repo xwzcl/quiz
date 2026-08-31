@@ -27,12 +27,13 @@ async function azureSpeak(text, voiceOverride) {
   const { key, region, voice } = config.tts.azure;
   const v = (voiceOverride || voice).trim();
   const lang = v.split('-').slice(0, 2).join('-') || 'uz-UZ';
-  // Natijalarni "baqirib" e'lon qilish uchun: ovoz balandroq va tantanavor
+  // Natijalarni "baqirib", hayajon bilan e'lon qilish uchun: ovoz baland,
+  // pastroq (yo'g'onroq) va tantanavor bo'lsin.
   const ssml =
     '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" ' +
     'xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="' + lang + '">' +
     '<voice name="' + xmlEscape(v) + '">' +
-    '<prosody rate="-4%" pitch="+6%" volume="+40%">' +
+    '<prosody rate="+2%" pitch="-12%" volume="+60%">' +
     xmlEscape(text) +
     '</prosody></voice></speak>';
 
