@@ -1,9 +1,9 @@
 'use strict';
 /* =========================================================================
-   Supabase sozlanmagan bo'lsa — testlarni serverning o'z diskiga saqlash.
+   Supabase sozlanmagan bo'lsa вЂ” testlarni serverning o'z diskiga saqlash.
    server/data/quizzes/<slug>.json ko'rinishida.
    Eslatma: Render/Heroku kabi bepul tariflarda disk vaqtinchalik bo'lishi
-   mumkin (qayta ishga tushganda tozalanadi) — uzoq muddatli saqlash uchun
+   mumkin (qayta ishga tushganda tozalanadi) вЂ” uzoq muddatli saqlash uchun
    Supabase sozlangani yaxshi.
    ========================================================================= */
 
@@ -71,4 +71,16 @@ function list(filter) {
   return rows.slice(0, 100);
 }
 
-module.exports = { insert, getBySlug, list };
+function remove(slug) {
+  const file = fileFor(slug);
+  try {
+    fs.unlinkSync(file);
+    return true;
+  } catch (e) {
+    if (e && e.code === 'ENOENT') return false;
+    throw e;
+  }
+}
+
+module.exports = { insert, getBySlug, list, remove };
+

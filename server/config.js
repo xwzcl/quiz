@@ -1,5 +1,5 @@
 'use strict';
-/* Minimal .env loader — hech qanday tashqi kutubxona kerak emas. */
+/* Minimal .env loader вЂ” hech qanday tashqi kutubxona kerak emas. */
 
 const fs = require('fs');
 const path = require('path');
@@ -53,6 +53,10 @@ const config = {
     clientId: (env.GOOGLE_CLIENT_ID || '').trim(),
     allowlist: list(env.HOST_ALLOWLIST)
   },
+  // Adminlar .env dagi ro'yxatdan olinadi. Birinchi ishga tushishda loyiha
+  // egasi admin bo'lib turadi; keyinchalik ADMIN_EMAILS ga boshqalarni ham
+  // vergul bilan qo'shish mumkin.
+  admins: list(env.ADMIN_EMAILS || 'obidbekqobilov@gmail.com'),
   allowDevLogin: bool(env.ALLOW_DEV_LOGIN),
 
   supabase: {
@@ -72,9 +76,9 @@ const config = {
     // o'rnatilmasa, server har qayta ishga tushganda hammani chiqarib
     // yuboradigan tasodifiy kalitdan foydalanmaslik uchun barqaror
     // (lekin ishlab chiqarish uchun yetarlicha xavfsiz bo'lmagan) standart
-    // qiymat ishlatiladi — production'da albatta o'z SESSION_SECRET'ingizni
+    // qiymat ishlatiladi вЂ” production'da albatta o'z SESSION_SECRET'ingizni
     // o'rnating.
-    secret: (env.SESSION_SECRET || '').trim() || 'quizzy-live-dev-secret-o‘zgartiring'
+    secret: (env.SESSION_SECRET || '').trim() || 'quizzy-live-dev-secret-oвЂzgartiring'
   },
 
   ai: {
@@ -94,13 +98,13 @@ const config = {
     }
   },
 
-  // Ovoz (TTS) — natijalarni ovoz chiqarib e'lon qilish uchun.
+  // Ovoz (TTS) вЂ” natijalarni ovoz chiqarib e'lon qilish uchun.
   // TTS_PROVIDER=azure  -> Azure Speech (o'zbekcha talaffuzi eng yaxshisi)
   // TTS_PROVIDER=navoiy -> navoiy-ai.uz yoki boshqa mos endpoint
   tts: {
     provider: (env.TTS_PROVIDER || 'azure').trim().toLowerCase(),
     azure: {
-      // Nom bir necha xil yozilishi mumkin — hammasini qabul qilamiz,
+      // Nom bir necha xil yozilishi mumkin вЂ” hammasini qabul qilamiz,
       // qiymat atrofidagi qo'shtirnoq/bo'shliq ham tozalanadi.
       key: envStr(env.AZURE_SPEECH_KEY || env.AZURE_KEY || env.SPEECH_KEY),
       region: envStr(env.AZURE_SPEECH_REGION || env.AZURE_REGION || env.SPEECH_REGION) || 'westeurope',
@@ -133,3 +137,4 @@ config.tts.enabled = (function () {
 })();
 
 module.exports = config;
+

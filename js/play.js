@@ -1,5 +1,5 @@
 /* =========================================================================
-   Quizzy Live — o'yin ekranlari (host + o'yinchi), barcha savol turlari
+   Quizzy Live вЂ” o'yin ekranlari (host + o'yinchi), barcha savol turlari
    ========================================================================= */
 (function () {
   'use strict';
@@ -40,7 +40,7 @@
     $('#pLobbyCount').textContent = m.players.length;
     $('#lobbyTitlePill').textContent = m.title || t('dashTitle');
     $('#lobbyQPill').textContent = (m.total || 0) + ' ' + t('qCount');
-    // O'quvchilar ham testning manbasini (fan/sinf/mavzu yoki nomi) ko'rsin —
+    // O'quvchilar ham testning manbasini (fan/sinf/mavzu yoki nomi) ko'rsin вЂ”
     // avval faqat hostga ko'rinardi.
     const pTitlePill = $('#pLobbyTitlePill');
     if (pTitlePill) {
@@ -64,15 +64,15 @@
   function reviewQuestionHtml(q) {
     switch (q.type) {
       case 'buttons':
-        return q.options.map((o, i) => (i === q.correct ? '<b>' + esc(o) + '</b>' : esc(o))).join(' · ');
+        return q.options.map((o, i) => (i === q.correct ? '<b>' + esc(o) + '</b>' : esc(o))).join(' В· ');
       case 'checkboxes':
-        return q.options.map((o, i) => (q.correctSet.indexOf(i) >= 0 ? '<b>' + esc(o) + '</b>' : esc(o))).join(' · ');
+        return q.options.map((o, i) => (q.correctSet.indexOf(i) >= 0 ? '<b>' + esc(o) + '</b>' : esc(o))).join(' В· ');
       case 'reorder':
         return q.items.map((o, i) => i + 1 + '. ' + esc(o)).join('  ');
       case 'type':
         return 'Javob: <b>' + esc(q.answer) + '</b>';
       case 'match':
-        return q.pairs.map((p) => esc(p.left) + ' → ' + esc(p.right)).join(' · ');
+        return q.pairs.map((p) => esc(p.left) + ' в†’ ' + esc(p.right)).join(' В· ');
       default:
         return '';
     }
@@ -98,7 +98,7 @@
             .map(
               (q) =>
                 '<li data-type="' + esc(type) + '" data-id="' + esc(q.id) + '">' +
-                '<button type="button" class="review-del" title="Bu savolni o‘chirish">✕</button>' +
+                '<button type="button" class="review-del" title="Bu savolni oвЂchirish">вњ•</button>' +
                 '<b>' + esc(q.text) + '</b><br>' + reviewQuestionHtml(q) + '</li>'
             )
             .join('') +
@@ -190,7 +190,7 @@
       } catch (e) {}
     } catch (e) {
       btn.disabled = false;
-      st.textContent = 'Saqlab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+      st.textContent = 'Saqlab boвЂlmadi. Birozdan keyin qayta urinib koвЂring.';
     }
   }
 
@@ -260,7 +260,7 @@
     stopTicker();
     const btn = $('#hPauseBtn');
     if (btn) {
-      btn.textContent = '▶ Davom ettirish';
+      btn.textContent = 'в–¶ Davom ettirish';
       btn.classList.add('is-active');
     }
   }
@@ -270,7 +270,7 @@
     startTicker();
     const btn = $('#hPauseBtn');
     if (btn) {
-      btn.textContent = '⏸ Pauza';
+      btn.textContent = 'вЏё Pauza';
       btn.classList.remove('is-active');
     }
   }
@@ -287,7 +287,7 @@
     isPaused = false;
     const pauseBtn = $('#hPauseBtn');
     if (pauseBtn) {
-      pauseBtn.textContent = '⏸ Pauza';
+      pauseBtn.textContent = 'вЏё Pauza';
       pauseBtn.classList.remove('is-active');
     }
 
@@ -423,7 +423,7 @@
         );
       case 'checkboxes':
         return (
-          '<p class="stage-hint">' + esc(t('correctHintMulti')) + (q.pick ? ' — ' + q.pick : '') + '</p>' +
+          '<p class="stage-hint">' + esc(t('correctHintMulti')) + (q.pick ? ' вЂ” ' + q.pick : '') + '</p>' +
           '<div class="answers play-answers is-multi">' +
           q.options
             .map(
@@ -443,8 +443,8 @@
               (o, i) =>
                 '<li draggable="true" data-v="' + esc(o) + '"><span class="ord-num">' + (i + 1) + '</span>' +
                 '<span class="ans-text">' + esc(o) + '</span>' +
-                '<span class="ord-tools"><button type="button" data-move="up" aria-label="' + esc(t('up')) + '">↑</button>' +
-                '<button type="button" data-move="down" aria-label="' + esc(t('down')) + '">↓</button></span></li>'
+                '<span class="ord-tools"><button type="button" data-move="up" aria-label="' + esc(t('up')) + '">в†‘</button>' +
+                '<button type="button" data-move="down" aria-label="' + esc(t('down')) + '">в†“</button></span></li>'
             )
             .join('') +
           '</ol>'
@@ -481,7 +481,7 @@
             .map(
               (l, i) =>
                 '<div class="match-row"><span class="match-left">' + esc(l) + '</span>' +
-                '<select data-left="' + esc(l) + '"><option value="">—</option>' +
+                '<select data-left="' + esc(l) + '"><option value="">вЂ”</option>' +
                 q.right.map((r) => '<option value="' + esc(r) + '">' + esc(r) + '</option>').join('') +
                 '</select></div>'
             )
@@ -615,7 +615,7 @@
         inp.addEventListener('input', () => {
           const v = clean();
           g.draft = { text: v };
-          // yuborilgandan keyin ham tuzatish mumkin — matn o'zgarsa tugma yonadi
+          // yuborilgandan keyin ham tuzatish mumkin вЂ” matn o'zgarsa tugma yonadi
           submit.disabled = !v || v === g.sentText;
         });
         inp.addEventListener('keydown', (e) => {
@@ -631,7 +631,7 @@
 
       case 'match': {
         const wrap = stage.querySelector('[data-match]');
-        // Bir marta tanlangan variant boshqa qatorlarda tanlanmaydi —
+        // Bir marta tanlangan variant boshqa qatorlarda tanlanmaydi вЂ”
         // o'sha variant qolgan selectlarda o'chirib qo'yiladi.
         const sync = () => {
           const selects = $$('select', wrap);
@@ -685,14 +685,14 @@
       submit.textContent = t('resendAnswer');
       s.className = 'play-status is-sent';
       s.textContent =
-        t('answerSent') + ': «' + g.sentText + '» · ' + g.frozen + ' ' + t('lockedAt') + ' — ' + t('canFixHint');
+        t('answerSent') + ': В«' + g.sentText + 'В» В· ' + g.frozen + ' ' + t('lockedAt') + ' вЂ” ' + t('canFixHint');
       return;
     }
     submit.disabled = true;
     submit.hidden = true;
     $('#pStage').classList.add('is-locked');
     s.className = 'play-status is-locked';
-    s.textContent = t('youAnswered') + ' · ' + g.frozen + ' ' + t('lockedAt');
+    s.textContent = t('youAnswered') + ' В· ' + g.frozen + ' ' + t('lockedAt');
   }
 
   function onAnsOk(m) {
@@ -733,7 +733,7 @@
         const map = L.map(el, { attributionControl: true, worldCopyJump: true }).setView([25, 20], 2);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 18,
-          attribution: '© OpenStreetMap'
+          attribution: 'В© OpenStreetMap'
         }).addTo(map);
         g.map = map;
         let mine = null;
@@ -779,19 +779,19 @@
       case 'buttons':
         return esc(q.options[a.correct]);
       case 'checkboxes':
-        return a.correctSet.map((i) => esc(q.options[i])).join(' · ');
+        return a.correctSet.map((i) => esc(q.options[i])).join(' В· ');
       case 'reorder':
         return a.order.map((o, i) => i + 1 + '. ' + esc(o)).join('  ');
       case 'range':
-        return fmt(a.answer) + (a.tolerance ? ' (±' + fmt(a.tolerance) + ')' : '');
+        return fmt(a.answer) + (a.tolerance ? ' (В±' + fmt(a.tolerance) + ')' : '');
       case 'location':
         return a.lat.toFixed(3) + ', ' + a.lng.toFixed(3);
       case 'pinpoint':
-        return '✓';
+        return 'вњ“';
       case 'type':
         return esc(a.answer);
       case 'match':
-        return a.pairs.map((p) => esc(p.left) + ' → ' + esc(p.right)).join(' · ');
+        return a.pairs.map((p) => esc(p.left) + ' в†’ ' + esc(p.right)).join(' В· ');
       default:
         return '';
     }
@@ -858,7 +858,7 @@
   }
 
   /* Host hech narsa bosmaydi: keyingi savol (yoki natijalar) o'zi ochiladi.
-     Tugma faqat tezlatgich sifatida qoladi — unda qolgan sekundlar ko'rinadi. */
+     Tugma faqat tezlatgich sifatida qoladi вЂ” unda qolgan sekundlar ko'rinadi. */
   let autoTimer = null;
   function stopAutoNext() {
     if (autoTimer) clearInterval(autoTimer);
@@ -887,7 +887,7 @@
     autoTimer = setInterval(paint, 250);
   }
 
-  /* Yozma javob — host kim nima yozganini jonli ko'rib turadi */
+  /* Yozma javob вЂ” host kim nima yozganini jonli ko'rib turadi */
   function onTyped(m) {
     if (state.role !== 'host') return;
     const ol = $('#hStage [data-typed]');
@@ -911,7 +911,7 @@
   }
 
   function playerDetailsHtml(list) {
-    if (!list || !list.length) return '<li class="empty-note">—</li>';
+    if (!list || !list.length) return '<li class="empty-note">вЂ”</li>';
     return list
       .map(
         (p) =>
@@ -924,7 +924,7 @@
             : p.questionType === 'type'
               ? '<span class="pd-ans is-muted">' + esc(t('notTypedYet')) + '</span>'
               : '') +
-          '<span class="pd-mark">' + (p.answered ? (p.correct ? '✓' : '✗') : '…') + '</span>' +
+          '<span class="pd-mark">' + (p.answered ? (p.correct ? 'вњ“' : 'вњ—') : 'вЂ¦') + '</span>' +
           '</li>'
       )
       .join('');
@@ -956,7 +956,7 @@
       const inp = $('#pStage [data-range]');
       if (inp) inp.disabled = true;
       const out = $('#pStage [data-out]');
-      if (out) out.textContent = fmt(a.answer) + ' ← ' + t('correctIs');
+      if (out) out.textContent = fmt(a.answer) + ' в†ђ ' + t('correctIs');
     } else if (q.type === 'location' && g.map && window.L) {
       const L = window.L;
       L.circle([a.lat, a.lng], { radius: a.radiusKm * 1000, color: '#0d9488', fillColor: '#14b8a6', fillOpacity: 0.2 }).addTo(g.map);
@@ -1033,7 +1033,7 @@
       '<span class="pill">' + (me.rank || '-') + ' / ' + (me.players || 1) + ' ' + esc(t('place')) + '</span>' +
       '<span class="pill">' + (me.score || 0) + ' ' + esc(t('points')) + '</span>' +
       (me.detail && Number.isFinite(me.detail.distKm) ? '<span class="pill">' + esc(t('distance')) + ': ' + me.detail.distKm + ' km</span>' : '') +
-      (me.streak >= 2 ? '<span class="pill pill-streak">🔥 ' + me.streak + ' ' + esc(t('streak')) + '</span>' : '');
+      (me.streak >= 2 ? '<span class="pill pill-streak">рџ”Ґ ' + me.streak + ' ' + esc(t('streak')) + '</span>' : '');
     $('#pMiniBoard').innerHTML = miniBoard(m.top);
     $('#pRevealBox').hidden = false;
     setTimeout(() => {
@@ -1044,7 +1044,7 @@
   }
 
   function miniBoard(top) {
-    if (!top || !top.length) return '<li class="empty-note">—</li>';
+    if (!top || !top.length) return '<li class="empty-note">вЂ”</li>';
     return top
       .map(
         (p) =>
@@ -1075,19 +1075,20 @@
     if (!QZ.tts || !Array.isArray(ranking) || !ranking.length) return;
     const top = ranking.slice(0, 3);
     const lines = ["Diqqat! O'yin yakunlandi. Natijalarni e'lon qilamiz!"];
-    // place[i] — top[i] (rank i+1) uchun to'g'ri unvon. Avval bu teskari
+    // place[i] вЂ” top[i] (rank i+1) uchun to'g'ri unvon. Avval bu teskari
     // ishlatilib, 1-o'rin "uchinchi", 3-o'rin "birinchi" deb aytilardi.
     const place = ["Va birinchi o'rin", "Ikkinchi o'rin", "Uchinchi o'rin"];
     // teskari tartibda e'lon qilinadi: 3 -> 2 -> 1
     for (let i = top.length - 1; i >= 0; i--) {
       const p = top[i];
-      lines.push(place[i] + ' — ' + p.nick + '! ' + p.score + ' ball!');
+      lines.push(place[i] + ' вЂ” ' + p.nick + '! ' + p.score + ' ball!');
     }
     lines.push("Barchangizni tabriklaymiz!");
     QZ.tts.sayLines(lines);
   }
 
   function renderFinal(m) {
+    if (state.role === 'host' && QZ.music) QZ.music.duck();
     const r = m.ranking || [];
     const order = [1, 0, 2];
     $('#podium').innerHTML = order
@@ -1121,9 +1122,9 @@
     let msg = t('thanks');
     if (state.role === 'player' && state.you) {
       const me = r.find((x) => x.pid === state.you.pid);
-      if (me) msg = t('youFinished') + ': ' + me.rank + ' ' + t('place') + ' · ' + me.score + ' ' + t('points');
+      if (me) msg = t('youFinished') + ': ' + me.rank + ' ' + t('place') + ' В· ' + me.score + ' ' + t('points');
     } else if (r[0]) {
-      msg = '🏆 ' + r[0].nick + ' — ' + r[0].score + ' ' + t('points');
+      msg = 'рџЏ† ' + r[0].nick + ' вЂ” ' + r[0].score + ' ' + t('points');
     }
     $('#finalMsg').textContent = msg;
     $('#finalTitlePill').textContent = m.title || '';
@@ -1259,8 +1260,13 @@
         $('#waitNote').textContent = t('needPlayers');
         return;
       }
+      if (QZ.music) QZ.music.start();
       QZ.send({ t: 'host_start' });
     });
+    const musicToggle = $('#musicToggleBtn');
+    if (musicToggle) musicToggle.addEventListener('click', () => QZ.music && QZ.music.toggle());
+    const musicVolume = $('#musicVolume');
+    if (musicVolume) musicVolume.addEventListener('input', () => QZ.music && QZ.music.setVolume(Number(musicVolume.value) / 100));
     $('#closeRoomBtn').addEventListener('click', () => {
       QZ.send({ t: 'host_close' });
       state.code = null;
@@ -1308,7 +1314,7 @@
         if (!QZ.tts) return;
         const off = QZ.tts.toggle();
         paintTtsBtn();
-        // yoqilganda — natijalarni qaytadan e'lon qiladi
+        // yoqilganda вЂ” natijalarni qaytadan e'lon qiladi
         if (!off && state.lastFinal) announceWinners(state.lastFinal.ranking);
       });
 
@@ -1358,3 +1364,4 @@
     stopConfetti: stopConfetti
   };
 })();
+

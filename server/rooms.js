@@ -1,6 +1,6 @@
 'use strict';
 /* =========================================================================
-   O'yin xonalari — jonli quiz dvigateli.
+   O'yin xonalari вЂ” jonli quiz dvigateli.
    Har savol: 1000 balldan 0 gacha tushadigan hisoblagich.
    Javob belgilangan lahzada ball muzlatiladi; to'g'riligi vaqt tugagach ochiladi.
    ========================================================================= */
@@ -19,9 +19,9 @@ const REVEAL_MIN_MS = 600; // hisoblagich 0 ga tushishi ko'rinsin
 // Hamma javob bergach natijani ko'rsatishdan oldingi kichik pauza:
 // o'yinchi o'z ballining muzlaganini ko'rib qolsin.
 const ALL_ANSWERED_MS = 900;
-// Natija ekranida turish vaqti — keyin keyingi savol o'zi ochiladi.
+// Natija ekranida turish vaqti вЂ” keyin keyingi savol o'zi ochiladi.
 const AUTO_NEXT_MS = 6000;
-// Oxirgi savoldan keyin — natijalar deyarli darhol chiqadi.
+// Oxirgi savoldan keyin вЂ” natijalar deyarli darhol chiqadi.
 const AUTO_FINAL_MS = 2500;
 // Vaqt tugagunicha javobni qayta yozish mumkin bo'lgan turlar.
 const RETRY_TYPES = { type: true };
@@ -49,7 +49,7 @@ function send(sock, msg) {
 /* ------------------------------------------------------------------ xona */
 async function createRoom(session, quizRaw) {
   const q = quizRaw || {};
-  // Saqlangan test (ulashish havolasi) — AI qaytadan chaqirilmaydi.
+  // Saqlangan test (ulashish havolasi) вЂ” AI qaytadan chaqirilmaydi.
   if (q.savedSlug) return createRoomFromSaved(session, q);
   if (q.topicId) return createIndividualRoom(session, q);
   if (q.bookTopic) return createIndividualRoomFromBook(session, q);
@@ -80,7 +80,7 @@ function createFixedRoom(session, quizRaw) {
     .slice(0, 60);
   if (!questions.length) return null;
 
-  // final (moslashtirish) savoli bo'lsa — doim oxiriga
+  // final (moslashtirish) savoli bo'lsa вЂ” doim oxiriga
   const finals = questions.filter((q) => q.type === 'match');
   const rest = questions.filter((q) => q.type !== 'match');
   const ordered = finals.length ? rest.concat([finals[finals.length - 1]]) : rest;
@@ -99,19 +99,32 @@ function registerIndividualRoom(session, deck, title, fallbackTitle, savedSlug) 
   room.mode = 'individual';
   room.deck = deck;
   room.slotTemplate = deck.template;
+  room.slotTimes = normalizeSlotTimes(arguments[5], deck.template.length);
   room.hostSample = null;
   room.savedSlug = savedSlug || null;
   rooms.set(room.code, room);
   return room;
 }
 
+function normalizeSlotTimes(raw, count) {
+  const values = Array.isArray(raw) ? raw : [];
+  return Array.from({ length: count }, (_, i) => {
+    const n = parseInt(values[i], 10);
+    return Number.isFinite(n) ? Math.max(5, Math.min(300, n)) : (i < 7 ? 25 : 40);
+  });
+}
+function applySlotTimes(set, times) {
+  (set || []).forEach((q, i) => { if (q) q.time = times[i] || (i < 7 ? 25 : 40); });
+  return set;
+}
+
 // Har o'quvchiga bitta mavzudan, bir xil tartibda (QB.SLOT_TEMPLATE),
-// lekin har xil mazmunli savol beriladigan xona — ko'chirib bo'lmaydi.
+// lekin har xil mazmunli savol beriladigan xona вЂ” ko'chirib bo'lmaydi.
 function createIndividualRoom(session, quizRaw) {
   const deck = QB.createDeck(quizRaw.topicId, quizRaw.slotTemplate);
   if (!deck) return null;
   const topic = QB.TOPICS[quizRaw.topicId];
-  return registerIndividualRoom(session, deck, quizRaw.title || topic.title, topic.title, quizRaw.savedSlug);
+  return registerIndividualRoom(session, deck, quizRaw.title || topic.title, topic.title, quizRaw.savedSlug, quizRaw.slotTimes);
 }
 
 // Individual xona, lekin mavzu bank o'rniga tanlangan kitob bo'limining
@@ -130,7 +143,7 @@ async function createIndividualRoomFromBook(session, quizRaw) {
   }
   const deck = QB.createDeckFromBank(bank, quizRaw.slotTemplate);
   if (!deck) return null;
-  return registerIndividualRoom(session, deck, quizRaw.title || bt.title, bt.title);
+  return registerIndividualRoom(session, deck, quizRaw.title || bt.title, bt.title, null, quizRaw.slotTimes);
 }
 
 // Saqlangan testdan xona: individual bo'lsa saqlangan bank ishlatiladi,
@@ -149,7 +162,7 @@ async function createRoomFromSaved(session, quizRaw) {
     if (bank) {
       const deck = QB.createDeckFromBank(bank, quizRaw.slotTemplate || row.slot_template);
       if (!deck) return null;
-      return registerIndividualRoom(session, deck, quizRaw.title || row.title, row.title, row.slug);
+      return registerIndividualRoom(session, deck, quizRaw.title || row.title, row.title, row.slug, quizRaw.slotTimes);
     }
     if (row.topic_id) {
       return createIndividualRoom(session, {
@@ -164,11 +177,11 @@ async function createRoomFromSaved(session, quizRaw) {
   return createFixedRoom(session, { title: quizRaw.title || row.title, questions: row.questions });
 }
 
-// Host boshqa test tanlasa yoki shu testni takrorlasa — o'yinchilarni
+// Host boshqa test tanlasa yoki shu testni takrorlasa вЂ” o'yinchilarni
 // chiqarib yubormaymiz. Xona kodi, ulangan o'yinchilar va socketlar
-// SAQLANIB qoladi (obyekt bir xil turadi — ctx.room referensi buzilmasin),
+// SAQLANIB qoladi (obyekt bir xil turadi вЂ” ctx.room referensi buzilmasin),
 // faqat mazmuni (savollar/bank) va holati (lobbi, 0 ball) yangilanadi.
-// `newRoom` — createRoom() orqali yasalgan, hali hech kimga ulanmagan xona;
+// `newRoom` вЂ” createRoom() orqali yasalgan, hali hech kimga ulanmagan xona;
 // undan faqat kontent olib, o'zi keyin bekor qilinadi (koddan chiqarib tashlanadi).
 function restartRoom(oldRoom, newRoom) {
   clearTimeout(oldRoom.timer);
@@ -176,6 +189,7 @@ function restartRoom(oldRoom, newRoom) {
   oldRoom.questions = newRoom.questions;
   oldRoom.deck = newRoom.deck;
   oldRoom.slotTemplate = newRoom.slotTemplate;
+  oldRoom.slotTimes = newRoom.slotTimes;
   oldRoom.hostSample = newRoom.hostSample;
   oldRoom.title = newRoom.title;
   oldRoom.savedSlug = newRoom.savedSlug;
@@ -268,10 +282,10 @@ function addPlayer(room, sock) {
     ans: null,
     last: null
   };
-  // O'yin allaqachon boshlangan bo'lsa (kechikib qo'shilgan o'yinchi) —
+  // O'yin allaqachon boshlangan bo'lsa (kechikib qo'shilgan o'yinchi) вЂ”
   // individual rejimda unga ham darhol o'z savollar to'plami tayinlanadi
   if (room.mode === 'individual' && room.deck && room.phase !== 'lobby') {
-    p.questions = QB.buildPlayerSet(room.deck);
+    p.questions = applySlotTimes(QB.buildPlayerSet(room.deck), room.slotTimes);
   }
   room.players.set(pid, p);
   return p;
@@ -285,9 +299,9 @@ function startGame(room) {
     p.streak = 0;
     p.ans = null;
     p.last = null;
-    if (room.mode === 'individual') p.questions = QB.buildPlayerSet(room.deck);
+    if (room.mode === 'individual') p.questions = applySlotTimes(QB.buildPlayerSet(room.deck), room.slotTimes);
   });
-  if (room.mode === 'individual') room.hostSample = QB.previewSetFromBank(room.deck.bank, room.deck.template);
+  if (room.mode === 'individual') room.hostSample = applySlotTimes(QB.previewSetFromBank(room.deck.bank, room.deck.template), room.slotTimes);
   room.index = -1;
   nextQuestion(room);
 }
@@ -328,7 +342,7 @@ function nextQuestion(room) {
   room.timer = setTimeout(() => reveal(room), q.time * 1000 + 120);
 }
 
-// Har o'quvchiga xuddi shu bosqichda (index) o'z savoli yuboriladi — hammada
+// Har o'quvchiga xuddi shu bosqichda (index) o'z savoli yuboriladi вЂ” hammada
 // tuzilish (savol turi va tartib) bir xil, lekin mazmun har xil.
 function nextQuestionIndividual(room, total) {
   const sample = room.hostSample[room.index];
@@ -374,7 +388,7 @@ function activeCount(room) {
   return n;
 }
 
-// Yozma javob (type) — javob AYNAN bitta so'z bo'lishi kerak.
+// Yozma javob (type) вЂ” javob AYNAN bitta so'z bo'lishi kerak.
 function cleanPayload(q, payload) {
   const p = payload && typeof payload === 'object' ? payload : {};
   if (q.type !== 'type') return p;
@@ -427,7 +441,7 @@ function submitAnswer(room, player, payload) {
   toHost(room, { t: 'answered', n: answered, total: active });
   if (retryable) pushTyped(room);
 
-  // Hamma javob bergan bo'lsa — 20 sekundni oxirigacha kutmaymiz, darhol
+  // Hamma javob bergan bo'lsa вЂ” 20 sekundni oxirigacha kutmaymiz, darhol
   // natijaga o'tamiz. Yozma javob bundan mustasno: sekin yozadiganlar va
   // xatoni tuzatmoqchi bo'lganlar uchun vaqt oxirigacha ochiq qoladi.
   if (!retryable && !room.paused && active > 0 && answered >= active) {
@@ -447,7 +461,7 @@ function reveal(room) {
   const scored = QT.TYPES[sampleQ.type].scored;
 
   // individual rejimda har o'quvchining savoli boshqa bo'lgani uchun
-  // variant bo'yicha umumiy tally (kim nechta X tanladi) ma'nosiz — o'chiriladi
+  // variant bo'yicha umumiy tally (kim nechta X tanladi) ma'nosiz вЂ” o'chiriladi
   const tally = !individual && (sampleQ.type === 'buttons' || sampleQ.type === 'checkboxes') ? sampleQ.options.map(() => 0) : null;
 
   room.players.forEach((p) => {
@@ -492,7 +506,7 @@ function reveal(room) {
   });
 
   // Host har o'quvchining nima javob berganini ko'rishi uchun ro'yxat:
-  // individual rejimda — har kimning o'z savoli bilan, yozma javobda —
+  // individual rejimda вЂ” har kimning o'z savoli bilan, yozma javobda вЂ”
   // kim aynan qanday so'z yozgani bilan. O'quvchi ekraniga yuborilmaydi.
   const wantDetails = individual || sampleQ.type === 'type';
   const playerDetails = wantDetails
@@ -516,7 +530,7 @@ function reveal(room) {
       })
     : null;
 
-  // Host hech narsa bosmasligi uchun — keyingi savol (yoki natijalar) o'zi ochiladi
+  // Host hech narsa bosmasligi uchun вЂ” keyingi savol (yoki natijalar) o'zi ochiladi
   const autoMs = isLast ? AUTO_FINAL_MS : AUTO_NEXT_MS;
 
   toHost(room, {
@@ -625,7 +639,7 @@ function hostResume(room) {
   toPlayers(room, msg);
 }
 
-// Host qayta ulanganda (masalan qisqa tarmoq uzilishi) — agar savol jarayonida
+// Host qayta ulanganda (masalan qisqa tarmoq uzilishi) вЂ” agar savol jarayonida
 // bo'lsa, joriy savol/vaqt/javob berganlar sonini qayta yuboradi. Aks holda
 // host ekrani "muzlab" qoladi: taymer 0'da, "javob berdi" soni eski qiymatda.
 function resyncHost(room, sock) {
@@ -683,3 +697,4 @@ module.exports = {
   totalQuestions,
   MAX_PLAYERS
 };
+
