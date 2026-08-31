@@ -40,6 +40,13 @@
     $('#pLobbyCount').textContent = m.players.length;
     $('#lobbyTitlePill').textContent = m.title || t('dashTitle');
     $('#lobbyQPill').textContent = (m.total || 0) + ' ' + t('qCount');
+    // O'quvchilar ham testning manbasini (fan/sinf/mavzu yoki nomi) ko'rsin —
+    // avval faqat hostga ko'rinardi.
+    const pTitlePill = $('#pLobbyTitlePill');
+    if (pTitlePill) {
+      pTitlePill.textContent = m.title || '';
+      pTitlePill.hidden = !m.title;
+    }
     $('#codeBig').textContent = m.code;
     $('#pLobbyCode').textContent = m.code;
     $('#nickCode').textContent = m.code;
