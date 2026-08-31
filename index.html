@@ -149,7 +149,7 @@
         </details>
 
         <div class="dash">
-          <div class="dash-top">
+          <div class="dash-top" hidden>
             <label class="field grow">
               <span data-i18n="quizTitleLabel">Quiz nomi</span>
               <input id="quizTitle" type="text" data-i18n-ph="quizTitlePh" />
@@ -166,15 +166,14 @@
           </div>
 
           <div class="tabs" id="dashTabs" role="tablist">
-            <button type="button" class="is-on" data-tab="manual" data-i18n="tabManual">Savollar</button>
-            <button type="button" data-tab="topic" data-i18n="aiSourceTopic">Mavzu</button>
+            <button type="button" class="is-on" data-tab="topic" data-i18n="aiSourceTopic">Mavzu</button>
             <button type="button" data-tab="text" data-i18n="aiSourceText">Matn</button>
             <button type="button" data-tab="pdf" data-i18n="aiSourcePdf">PDF</button>
             <button type="button" data-tab="book">📚 Kitobdan</button>
           </div>
 
-          <!-- ---- qo'lda ---- -->
-          <div class="tab-panel is-on" id="panel-manual">
+          <!-- ---- qo'lda (faqat saqlangan testni ko'rib chiqishda ishlatiladi) ---- -->
+          <div class="tab-panel" id="panel-manual">
             <div id="qList" class="q-list"></div>
             <div class="dash-actions">
               <button class="btn btn-primary" id="addQBtn" type="button">
@@ -187,7 +186,7 @@
           </div>
 
           <!-- ---- AI ---- -->
-          <div class="tab-panel" id="panel-ai">
+          <div class="tab-panel is-on" id="panel-ai">
             <p class="ai-warn" id="aiNoKey" hidden data-i18n="aiNoKey"></p>
 
             <div class="ai-src" id="aiBookWrap" hidden>

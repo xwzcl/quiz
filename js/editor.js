@@ -1283,7 +1283,7 @@
     initSavedBrowse();
 
     setSource('topic');
-    switchTab('manual');
+    switchTab('topic');
     // Havola orqali (?q=...) ochilganda eski qoralamani yuklamaymiz — aks
     // holda haqiqiy saqlangan test kelguncha eski (bошqa) qoralama ko'rinib,
     // keyin "Quiz nomi"/tab panellari noto'g'ri ochilib qolishi mumkin edi.
@@ -1414,7 +1414,7 @@
   // "Test yaratish" bosilganda — yuklangan testdan qolgan yashirin holatlar
   // bo'lsa, dashboardni yana to'liq (yaratish) ko'rinishiga qaytaradi.
   function resetView() {
-    ['.dash', '.dash-top', '#dashTabs', '#panel-manual', '#panel-ai', '#individualBlock', '#individualTypesWrap', '.dash-foot', '#savedBrowseWrap', '#saveLinkBtn'].forEach(
+    ['.dash', '#dashTabs', '#panel-manual', '#panel-ai', '#individualBlock', '#individualTypesWrap', '.dash-foot', '#savedBrowseWrap', '#saveLinkBtn'].forEach(
       (sel) => {
         const el = $(sel);
         if (el) el.hidden = false;
@@ -1434,7 +1434,7 @@
     openId = null;
     if (QZ.applyLang) QZ.applyLang();
     setSource('topic');
-    switchTab('manual');
+    switchTab('topic');
     render();
   }
 
