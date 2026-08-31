@@ -336,13 +336,15 @@ async function generate(opts) {
 // uchun bir nechta so'rov yuboriladi, har biriga alohida "burchak" berilib
 // (bir-biridan bexabar bo'lgani uchun), keyin bir xil/o'xshash savollar
 // filtrlanadi.
-const BANK_CALLS = 5;
+// 5 ta so'rov tezlik chegarasiga (rate limit) tez-tez tegib, bank butunlay
+// bo'sh chiqib ketishiga (yoki juda sekinlashishiga) sabab bo'lgan edi.
+// 3 ta so'rov — tezroq va ishonchliroq, mazmun bo'yicha dedup hali ham
+// takrorlanishning oldini oladi.
+const BANK_CALLS = 3;
 const BANK_ANGLES = [
   'Manbaning boshidagi faktlarga ko\'proq e\'tibor ber.',
   'Manbaning o\'rtasi va oxiridagi tafsilotlarga ko\'proq e\'tibor ber.',
-  'Manbadagi raqamlar, atamalar va aniq misollarga ko\'proq e\'tibor ber.',
-  'Manbadagi tushunchalar orasidagi farq va taqqoslashlarga e\'tibor ber.',
-  'Manbadagi amaliy misol va qo\'llanilishiga oid holatlarga e\'tibor ber.'
+  'Manbadagi raqamlar, atamalar va aniq misollarga ko\'proq e\'tibor ber.'
 ];
 function normQ(s) {
   return String(s || '')
@@ -369,7 +371,7 @@ async function generateIndividualBank(text, lang) {
     const opts = {
       mode: 'text',
       text: text,
-      count: 12,
+      count: 10,
       lang: lang || 'uz',
       types: ['buttons', 'checkboxes', 'type'],
       time: 20,
