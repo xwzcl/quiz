@@ -20,7 +20,8 @@ Savol turlari (har biri uchun maydonlar):
 - "checkboxes"  : 4 ta variant, 2 yoki 3 tasi to'g'ri. -> options: string[4], correctSet: number[]
 - "reorder"     : 4 element, TO'G'RI TARTIBDA. -> items: string[4]
 - "range"       : son taxmin qilish. -> min, max, answer, tolerance (answer manbadagi aniq son bo'lsin)
-- "type"        : javobni yozish. Javob AYNAN BITTA SO'Z bo'lishi shart (bo'shliqsiz, ikki so'zli javob bo'lmasin).
+- "type"        : javobni yozish. Javob AYNAN BITTA SO'Z bo'lishi shart: bo'shliqsiz, tire (-) belgisisiz,
+                  ikki so'zli yoki qo'shma so'z bo'lmasin (masalan "audio-video" emas, "audio" yoki "video").
                   -> answerText: bitta so'z, accept: string[] (shu bitta so'zning sinonim/imlo variantlari, ular ham bitta so'z)
 - "info"        : savol emas, qisqa ma'lumot slaydi. -> note
 `;
@@ -86,7 +87,14 @@ function buildPrompt(opts) {
       : `QAT'IY QOIDA: savollarni FAQAT quyida berilgan manba matnidan tuz.
 Manbada YO'Q bo'lgan hech qanday fakt, son, ism yoki sanani ishlatma va o'zingdan to'qima.
 Har bir savolning javobi manba matnida so'zma-so'z yoki bevosita mavjud bo'lishi shart.
-Agar manba qisqa bo'lsa — so'ralganidan kam savol tuz, lekin hech narsani o'ylab topma.`;
+Agar manba qisqa bo'lsa — so'ralganidan kam savol tuz, lekin hech narsani o'ylab topma.
+
+MUHIM: manba ichida "1-mashg'ulot", "1-amaliy mashg'ulot", "Mashq", "Topshiriq" kabi
+amaliy/mashq bo'limlari uchrasa — ularning sarlavhasini yoki topshiriq matnini
+o'zgartirmasdan savol sifatida ko'chirib yozma (masalan "1-mashg'ulot" degan savol
+yaratma). Bular haqiqiy bilim savoli emas, mustaqil bajarish uchun topshiriqlar.
+Faqat NAZARIY/tushuntirish qismidagi faktlar, ta'riflar va tushunchalar asosida,
+o'zing yozgan haqiqiy savol matni bilan savol tuz.`;
 
   return `Sen tajribali o'qituvchi va quiz muallifisan. Interaktiv jonli quiz uchun savollar tayyorlaysan.
 
@@ -97,8 +105,10 @@ Savollar soni: aniq ${count} ta (final savol bundan tashqari).
 Ruxsat etilgan turlar: ${types.join(', ')}. Turlarni aralashtir, lekin ${types.join('/')} doirasidan chiqma.
 ${TYPE_HELP}
 ${opts.variantNote ? opts.variantNote + '\n' : ''}Qo'shimcha talablar:
-- Savol matni qisqa va tushunarli (120 belgidan oshmasin).
-- Variantlar bir-biriga yaqin uzunlikda, "hammasi to'g'ri" kabi variantlar bo'lmasin.
+- Savol matni qisqa va tushunarli (120 belgidan oshmasin), haqiqiy savol shaklida (nima? qachon? qaysi? kabi) —
+  manbadagi bo'lim sarlavhasi yoki topshiriq matnini aynan ko'chirib yozma.
+- Bitta savol ichidagi barcha variantlar (options) bir-biriga YAQIN UZUNLIKDA bo'lsin — to'g'ri javob
+  boshqalardan sezilarli uzun yoki qisqa bo'lib, o'zini fosh qilmasin. "hammasi to'g'ri" kabi variantlar bo'lmasin.
 - Noto'g'ri variantlar ham ishonarli bo'lsin.
 - "explain" maydoniga to'g'ri javob nega to'g'riligini bir jumlada yoz.
 - Oxirida MAJBURIY: "final" obyekti — aynan 4 ta juftlik (pairs) bo'lgan moslashtirish savoli.
@@ -215,7 +225,9 @@ function parseJson(raw) {
 function oneWord(v) {
   const s = String(v == null ? '' : v).trim();
   if (!s) return '';
-  return s.split(/[\s,;/]+/)[0].slice(0, 60);
+  // Bo'shliq/vergul/qiyshiq chiziq bilan ajratilgan bo'lsa — birinchi so'z olinadi,
+  // tire (-) esa so'z ichida ham qoldirilmaydi (masalan "audio-video" -> "audio").
+  return s.split(/[\s,;/-]+/)[0].slice(0, 60);
 }
 
 // Model ko'pincha to'g'ri javobni doim birinchi (A) variantga qo'yadi —
