@@ -162,6 +162,39 @@ async function createRoomFromSaved(session, quizRaw) {
   return createFixedRoom(session, { title: quizRaw.title || row.title, questions: row.questions });
 }
 
+// Host boshqa test tanlasa yoki shu testni takrorlasa — o'yinchilarni
+// chiqarib yubormaymiz. Xona kodi, ulangan o'yinchilar va socketlar
+// SAQLANIB qoladi (obyekt bir xil turadi — ctx.room referensi buzilmasin),
+// faqat mazmuni (savollar/bank) va holati (lobbi, 0 ball) yangilanadi.
+// `newRoom` — createRoom() orqali yasalgan, hali hech kimga ulanmagan xona;
+// undan faqat kontent olib, o'zi keyin bekor qilinadi (koddan chiqarib tashlanadi).
+function restartRoom(oldRoom, newRoom) {
+  clearTimeout(oldRoom.timer);
+  oldRoom.mode = newRoom.mode;
+  oldRoom.questions = newRoom.questions;
+  oldRoom.deck = newRoom.deck;
+  oldRoom.slotTemplate = newRoom.slotTemplate;
+  oldRoom.hostSample = newRoom.hostSample;
+  oldRoom.title = newRoom.title;
+  oldRoom.savedSlug = newRoom.savedSlug;
+  oldRoom.phase = 'lobby';
+  oldRoom.index = -1;
+  oldRoom.qStart = 0;
+  oldRoom.qEnd = 0;
+  oldRoom.timer = null;
+  oldRoom.paused = false;
+  oldRoom.pausedAt = 0;
+  oldRoom.players.forEach((p) => {
+    p.score = 0;
+    p.streak = 0;
+    p.ans = null;
+    p.last = null;
+    p.questions = null;
+  });
+  rooms.delete(newRoom.code);
+  return oldRoom;
+}
+
 function totalQuestions(room) {
   return room.mode === 'individual' ? room.slotTemplate.length : room.questions.length;
 }
@@ -640,6 +673,7 @@ module.exports = {
   hostPause,
   hostResume,
   resyncHost,
+  restartRoom,
   finish,
   ranking,
   send,

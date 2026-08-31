@@ -386,7 +386,10 @@
       case 'lobby':
         state.code = m.code;
         QZ.play.renderLobby(m);
-        if (state.role === 'player' && state.screen === 'final') {
+        // Host o'yinchilarni chiqarib yubormay boshqa test tanlagan/
+        // takrorlagan bo'lishi mumkin — o'yinchi qaysi ekranda bo'lmasin
+        // (final, savol jarayonida va h.k.), yangi lobbiga qaytariladi.
+        if (state.role === 'player' && state.screen !== 'plobby' && state.screen !== 'nick') {
           QZ.play.stopConfetti();
           if (state.you) state.you.score = 0;
           show('plobby');
