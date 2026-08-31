@@ -1461,36 +1461,27 @@
           });
         }
       }
+      // saveQuiz() bank bo'lmasa saqlashning o'ziga yo'l qo'ymaydi (server/quizzes.js),
+      // shuning uchun mode==='individual' bo'lgan har qanday saqlangan test
+      // aynan o'sha bank bilan tayyor hisoblanadi — qayta AI chaqirish shart emas.
       const status = $('#saveLinkStatus');
-      if (data.hasBank || data.topic_id) {
-        // Savollar serverda saqlangan — manbani qayta tanlash shart emas.
-        savedIndividual = {
-          slug: data.slug,
-          title: data.title || '',
-          grade: data.grade || '',
-          subject: data.subject || '',
-          topic: data.topic || '',
-          bookTitle: data.book_title || ''
-        };
-        const parts = [];
-        if (data.grade) parts.push(data.grade + '-sinf');
-        if (data.subject) parts.push(data.subject);
-        if (data.topic) parts.push(data.topic);
-        if (status)
-          status.textContent =
-            'Saqlangan individual test yuklandi' +
-            (parts.length ? ' (' + parts.join(' · ') + ')' : '') +
-            ' — “Individual test boshlash” tugmasini bosing.';
-      } else if (status) {
-        // Bank saqlanmagan (kamdan-kam holat) — manbani qayta tanlash uchun
-        // tab'lar/AI bo'limi kerak, shuning uchun ular qayta ko'rsatiladi.
-        savedIndividual = null;
-        if ($('#dashTabs')) $('#dashTabs').hidden = false;
-        if ($('#panel-ai')) $('#panel-ai').hidden = false;
-        if ($('#individualTypesWrap')) $('#individualTypesWrap').hidden = false;
-        switchTab('book');
-        status.textContent = 'Bu individual test — boshlashdan oldin "Matn" yoki "Kitobdan" bo‘limida manbani qayta tanlang.';
-      }
+      savedIndividual = {
+        slug: data.slug,
+        title: data.title || '',
+        grade: data.grade || '',
+        subject: data.subject || '',
+        topic: data.topic || '',
+        bookTitle: data.book_title || ''
+      };
+      const parts = [];
+      if (data.grade) parts.push(data.grade + '-sinf');
+      if (data.subject) parts.push(data.subject);
+      if (data.topic) parts.push(data.topic);
+      if (status)
+        status.textContent =
+          'Saqlangan individual test yuklandi' +
+          (parts.length ? ' (' + parts.join(' · ') + ')' : '') +
+          ' — “Individual test boshlash” tugmasini bosing.';
       return;
     }
 
