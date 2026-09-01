@@ -117,13 +117,35 @@
 
   function goHome() {
     if (QZ.play) QZ.play.stopConfetti();
+    // Ovoz va musiqa bosh sahifada davom etmasin.
+    if (QZ.tts) QZ.tts.stop();
+    if (QZ.music) {
+      if (QZ.music.cancelStopAfter) QZ.music.cancelStopAfter();
+      QZ.music.stop();
+    }
     if (state.role === 'player' && sock && sock.readyState === 1) send({ t: 'leave' });
+    // O'yinchi butunlay chiqadi: xona kodi va ro'yxat ham tozalanadi.
+    // Host uchun kodni saqlab qolamiz — u bosh sahifadan xonasiga qaytishi
+    // mumkin (o'quvchilar xonada turgan bo'ladi).
+    if (state.role !== 'host') {
+      state.code = null;
+      state.lastLobby = null;
+    }
     state.role = null;
     state.you = null;
+    state.lastQuestion = null;
     state.lastReveal = null;
     state.lastFinal = null;
+    state.answered = false;
     store.del('quizzy_player');
     show('home');
+  }
+
+  /** O'quvchi "Sessiyadan chiqish" tugmasini bosdi: tasdiqlab, xonadan
+      chiqadi (server ro'yxatdan ham o'chiradi) va bosh sahifaga qaytadi. */
+  function leaveSession() {
+    if (state.role === 'player' && !window.confirm(t('leaveSessionAsk'))) return;
+    goHome();
   }
 
   /* -------------------------------------------------------------- holat */
@@ -569,11 +591,21 @@
         break;
 
       case 'closed':
+        // Host sessiyani tugatdi (yoki xona muddati o'tdi): o'yinchi qaysi
+        // ekranda bo'lsa ham darhol bosh sahifaga chiqariladi va saqlangan
+        // pid o'chiriladi — endi `rejoin` bilan qaytib kirmaydi.
         if (state.role === 'player') {
           $('#joinErr').textContent = t('roomClosed');
           goHome();
+          toast(t('roomClosed'), 'bad');
         } else {
           state.code = null;
+          state.lastLobby = null;
+          if (QZ.tts) QZ.tts.stop();
+          if (QZ.music) {
+            if (QZ.music.cancelStopAfter) QZ.music.cancelStopAfter();
+            QZ.music.stop();
+          }
           show('dash');
         }
         break;
@@ -671,6 +703,15 @@
       })
     );
 
+    /* O'quvchi "Sessiyadan chiqish" — lobbi, o'yin va natijalar ekranida.
+       Delegatsiya: tugmalar bir nechta ekranda turadi. */
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-leave]');
+      if (!b) return;
+      e.preventDefault();
+      leaveSession();
+    });
+
     $('#hostBtn').addEventListener('click', () => {
       if (state.session) enterDash();
       else openLogin();
@@ -757,6 +798,7 @@
     send: send,
     show: show,
     goHome: goHome,
+    leaveSession: leaveSession,
     toast: toast,
     requireHost: requireHost,
     openLogin: openLogin,

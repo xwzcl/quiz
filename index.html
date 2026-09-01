@@ -468,6 +468,7 @@
           <div class="host-foot">
             <button class="btn btn-quiet" id="hPauseBtn" type="button">⏸ Pauza</button>
             <button class="btn btn-quiet" id="hSkipBtn" type="button" data-i18n="skipQ">Vaqtni tugatish</button>
+            <button class="btn btn-danger btn-sm" id="hEndBtn" type="button" data-i18n="endSession">Sessiyani tugatish</button>
             <!-- O'yin davomida musiqani o'chirish / ovozini o'zgartirish -->
             <div class="music-controls" data-music hidden><button class="icon-btn" data-music-toggle type="button" aria-label="Musiqa">🔊</button><input data-music-volume type="range" min="0" max="100" value="45" aria-label="Musiqa ovozi" /></div>
           </div>
@@ -507,7 +508,11 @@
             <span class="pill"><b id="pLobbyCount">0</b> <span data-i18n="playersJoined">qo‘shildi</span></span>
           </div>
           <div class="player-grid" id="pLobbyGrid"></div>
-          <button class="btn btn-quiet" id="pEditBtn" type="button" data-i18n="nickTitle">Profil</button>
+          <div class="plobby-actions">
+            <button class="btn btn-quiet" id="pEditBtn" type="button" data-i18n="nickTitle">Profil</button>
+            <!-- O'quvchi o'zi sessiyadan chiqadi (xonadan ham chiqariladi). -->
+            <button class="btn btn-ghost btn-sm" type="button" data-leave data-i18n="leaveSession">Sessiyadan chiqish</button>
+          </div>
         </div>
       </section>
 
@@ -551,6 +556,10 @@
             <h3 class="mini-title" data-i18n="miniBoard">Yetakchilar</h3>
             <ol class="mini-board" id="pMiniBoard"></ol>
           </div>
+
+          <div class="play-foot">
+            <button class="btn btn-ghost btn-sm" type="button" data-leave data-i18n="leaveSession">Sessiyadan chiqish</button>
+          </div>
         </div>
       </section>
 
@@ -572,6 +581,10 @@
             <button class="btn btn-primary" id="newGameBtn" type="button" hidden data-i18n="newGame">Yangi o‘yin</button>
             <button class="btn btn-ghost" id="newQuizBtn" type="button" hidden data-i18n="newQuiz">Yangi quiz</button>
             <button class="btn btn-ghost" id="ttsBtn" type="button" hidden>🔊 Ovoz yoniq</button>
+            <!-- Host: sessiyani tugatadi — hamma o'quvchi xonadan chiqariladi. -->
+            <button class="btn btn-danger" id="endSessionBtn" type="button" hidden data-i18n="endSession">Sessiyani tugatish</button>
+            <!-- O'quvchi: o'zi chiqib ketadi. -->
+            <button class="btn btn-ghost" id="pLeaveFinalBtn" type="button" hidden data-leave data-i18n="leaveSession">Sessiyadan chiqish</button>
             <button class="btn btn-ghost" data-nav="home" type="button" data-i18n="backHome">Bosh sahifa</button>
           </div>
           <!-- O'quvchi ekranida: test tugagach xonadan chiqib ketmasin —
@@ -683,6 +696,17 @@
       </div>
     </div>
 
+    <!-- ==================== AVATARNI KATTA KO'RISH ====================
+         Har qanday avatar (o'quvchi, host, admin ro'yxati) bosilganda shu
+         oyna ochiladi va rasm kattalashtirib ko'rsatiladi. -->
+    <div class="avzoom" id="avZoom" hidden>
+      <button class="avzoom-x" id="avZoomClose" type="button" aria-label="Yopish">✕</button>
+      <figure class="avzoom-card">
+        <div class="avzoom-img" id="avZoomImg"></div>
+        <figcaption class="avzoom-name" id="avZoomName"></figcaption>
+      </figure>
+    </div>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <!-- Yo'llar "/" bilan boshlanadi: /t/<havola> manzilida ochilganda ham
@@ -692,6 +716,7 @@
     <script src="/js/sfx.js"></script>
     <script src="/js/i18n.js"></script>
     <script src="/js/avatars.js"></script>
+    <script src="/js/avzoom.js"></script>
     <script src="/js/data.js"></script>
     <script src="/js/app.js"></script>
     <script src="/js/tts.js"></script>

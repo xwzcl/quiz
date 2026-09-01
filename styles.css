@@ -1599,6 +1599,95 @@ input[type='range']::-moz-range-thumb {
   display: block;
   border-radius: inherit;
 }
+/* Avatarni bosib katta ko'rish — kursor shu imkoniyatni bildiradi. */
+.av-badge,
+.admin-av,
+.host-av {
+  cursor: zoom-in;
+}
+#avatarGrid .av-badge {
+  cursor: pointer;
+}
+.avzoom {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, #04121a 78%, transparent);
+  backdrop-filter: blur(6px);
+  animation: avzoomIn 0.16s ease-out;
+}
+.avzoom[hidden] {
+  display: none;
+}
+@keyframes avzoomIn {
+  from {
+    opacity: 0;
+  }
+}
+.avzoom-card {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  max-width: min(92vw, 460px);
+}
+.avzoom-img {
+  width: min(78vw, 360px);
+  height: min(78vw, 360px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.avzoom-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.avzoom-svg {
+  width: 74%;
+  height: 74%;
+  display: grid;
+  place-items: center;
+}
+.avzoom-svg svg {
+  width: 100%;
+  height: 100%;
+}
+.avzoom-letter {
+  font-size: clamp(64px, 22vw, 150px);
+  font-weight: 800;
+  color: var(--brand);
+}
+.avzoom-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+}
+.avzoom-x {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+.avzoom-x:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
 .nick-warn {
   color: var(--brand);
   font-weight: 600;
@@ -2838,5 +2927,25 @@ button.ans:hover:not(:disabled) {
   .admin-bar .field {
     min-width: 100%;
   }
+}
+
+/* ---- Sessiyadan chiqish tugmalari (o'quvchi ekranlari) ---- */
+.plobby-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+.play-foot {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+.play-foot .btn {
+  opacity: 0.75;
+}
+.play-foot .btn:hover {
+  opacity: 1;
 }
 

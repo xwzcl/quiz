@@ -1189,11 +1189,33 @@
     $('#finalTitlePill').textContent = m.title || '';
     $('#newGameBtn').hidden = state.role !== 'host';
     $('#newQuizBtn').hidden = state.role !== 'host';
+    // Sessiyani tugatish — faqat hostda; sessiyadan chiqish — faqat o'quvchida.
+    const endBtn = $('#endSessionBtn');
+    if (endBtn) endBtn.hidden = state.role !== 'host';
+    const leaveBtn = $('#pLeaveFinalBtn');
+    if (leaveBtn) leaveBtn.hidden = state.role !== 'player';
     // O'quvchiga eslatma: xonadan chiqmasin, host keyingi testni shu kodda
     // boshlaydi (host ekranida bu eslatma keraksiz).
     const stay = $('#finalStayNote');
     if (stay) stay.hidden = state.role !== 'player';
     paintTtsBtn();
+  }
+
+  /* Host: sessiyani tugatadi. Server `closeRoom` orqali hamma o'yinchiga
+     `closed` yuboradi — ular bosh sahifaga chiqariladi. */
+  function endSession() {
+    if (!window.confirm(t('endSessionAsk'))) return;
+    stopConfetti();
+    if (QZ.tts) QZ.tts.stop();
+    if (QZ.music) {
+      if (QZ.music.cancelStopAfter) QZ.music.cancelStopAfter();
+      QZ.music.stop();
+    }
+    QZ.send({ t: 'host_close' });
+    state.code = null;
+    state.lastLobby = null;
+    QZ.show('dash');
+    QZ.toast(t('sessionEnded'), 'ok');
   }
 
   function paintTtsBtn() {
@@ -1345,9 +1367,7 @@
       QZ.music.load();
     }
     $('#closeRoomBtn').addEventListener('click', () => {
-      QZ.send({ t: 'host_close' });
-      state.code = null;
-      QZ.show('dash');
+      endSession();
     });
     $('#copyCodeBtn').addEventListener('click', () => {
       const code = $('#codeBig').textContent;
@@ -1370,6 +1390,10 @@
       });
 
     $('#hSkipBtn').addEventListener('click', () => QZ.send({ t: 'host_skip' }));
+    const hEnd = $('#hEndBtn');
+    if (hEnd) hEnd.addEventListener('click', endSession);
+    const endBtn = $('#endSessionBtn');
+    if (endBtn) endBtn.addEventListener('click', endSession);
     $('#hPauseBtn').addEventListener('click', () => QZ.send({ t: isPaused ? 'host_resume' : 'host_pause' }));
     $('#hNextBtn').addEventListener('click', () => QZ.send({ t: 'host_next' }));
     $('#newGameBtn').addEventListener('click', () => {

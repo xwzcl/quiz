@@ -608,6 +608,13 @@ async function handleHostCreate(ctx, sock, session, quiz, existingRoom) {
 }
 
 function handle(ctx, sock, m) {
+  // Xona yopilgan bo'lsa (host sessiyani tugatdi) eski havolani tashlaymiz:
+  // aks holda o'yinchi/host o'chirilgan xonaga javob yuborishda davom etardi.
+  if (ctx.room && ctx.room.closed) {
+    ctx.room = null;
+    ctx.player = null;
+    if (ctx.role === 'player') ctx.role = null;
+  }
   switch (m.t) {
     case 'ping':
       return R.send(sock, { t: 'pong', serverNow: Date.now() });

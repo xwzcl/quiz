@@ -241,8 +241,23 @@ function getRoom(code) {
 function closeRoom(room, reason) {
   if (!room) return;
   clearTimeout(room.timer);
-  room.players.forEach((p) => send(p.sock, { t: 'closed', reason: reason || 'host' }));
+  room.timer = null;
+  // Xona yopildi: `closed` xabari hammaga ketadi va o'yinchilar ro'yxati
+  // tozalanadi. Shundan keyin saqlangan pid bilan `rejoin` ham ishlamaydi
+  // (xona koddan olib tashlanadi) — o'quvchi bosh sahifada qoladi.
+  room.closed = true;
+  room.phase = 'closed';
+  room.players.forEach((p) => {
+    p.connected = false;
+    if (p.dropTimer) {
+      clearTimeout(p.dropTimer);
+      p.dropTimer = null;
+    }
+    send(p.sock, { t: 'closed', reason: reason || 'host' });
+  });
   room.hostSockets.forEach((s) => send(s, { t: 'closed', reason: reason || 'host' }));
+  room.players.clear();
+  room.hostSockets.clear();
   rooms.delete(room.code);
 }
 
