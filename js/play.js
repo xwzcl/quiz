@@ -1151,6 +1151,58 @@
     }
   }
 
+  /* Oxirgi savolning javobi YAKUNIY natija ekranida ko'rsatiladi: shu savol
+     uchun alohida "javob" ekrani ochilmaydi. `last` faqat o'yin ayni shu
+     paytda tugaganda keladi — qayta ulanishda (rejoin/resync) bo'lmaydi,
+     shunda blok yashiriladi. */
+  function renderFinalLast(last) {
+    const box = $('#finalLast');
+    if (!box) return;
+    const q = state.lastQuestion ? state.lastQuestion.q : null;
+    if (!last || !last.scored || !last.answer || !q) {
+      box.hidden = true;
+      return;
+    }
+    $('#finalLastAns').innerHTML =
+      '<span class="lbl">' + esc(t('correctIs')) + '</span> <b>' + correctHtml(q, last.answer) + '</b>';
+    const ex = $('#finalLastExplain');
+    ex.textContent = last.answer.explain || '';
+    ex.hidden = !last.answer.explain;
+
+    // O'quvchiga shu savolda nima olganini ham aytamiz (host ekranida kerak emas).
+    const st = $('#finalLastStatus');
+    const me = last.me;
+    if (state.role === 'player' && me) {
+      st.hidden = false;
+      if (!me.answered) {
+        st.className = 'play-status is-late';
+        st.textContent = t('lateMsg');
+      } else if (me.correct) {
+        st.className = 'play-status is-good';
+        st.textContent = t('correctMsg') + ' +' + me.gain + ' ' + t('points');
+      } else if (me.gain > 0) {
+        st.className = 'play-status is-part';
+        st.textContent = t('partialMsg') + ' +' + me.gain + ' ' + t('points');
+      } else {
+        st.className = 'play-status is-bad';
+        st.textContent = t('wrongMsg');
+      }
+    } else {
+      st.hidden = true;
+      st.textContent = '';
+    }
+
+    // Host: oxirgi savolda kim nima javob berganini shu yerda ko'radi
+    // (avval bu reveal ekranida chiqardi).
+    const dw = $('#finalLastDetailsWrap');
+    if (dw) {
+      const show = state.role === 'host' && !!last.playerDetails;
+      dw.hidden = !show;
+      if (show) $('#finalLastDetails').innerHTML = playerDetailsHtml(last.playerDetails);
+    }
+    box.hidden = false;
+  }
+
   function renderFinal(m) {
     const r = m.ranking || [];
     const order = [1, 0, 2];
@@ -1181,6 +1233,7 @@
       )
       .join('');
     $('#rankWrap').hidden = r.length <= 3;
+    renderFinalLast(m.last);
 
     let msg = t('thanks');
     if (state.role === 'player' && state.you) {

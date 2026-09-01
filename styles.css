@@ -2442,6 +2442,42 @@ button.ans:hover:not(:disabled) {
   flex-wrap: wrap;
   margin-top: 24px;
 }
+/* Oxirgi savolning javobi — yakuniy natija ekranida (alohida javob ekrani yo'q) */
+.final-last {
+  margin: 22px auto 0;
+  max-width: 640px;
+  text-align: center;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r);
+  padding: 14px 16px;
+}
+.final-last .player-details {
+  text-align: left;
+  margin-top: 8px;
+}
+.final-last .mini-title {
+  margin: 0 0 8px;
+}
+.final-last-ans {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.final-last-ans .lbl {
+  color: var(--muted);
+  font-size: 13px;
+  margin-right: 4px;
+}
+.final-last-explain {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.final-last .play-status {
+  margin: 0 0 10px;
+}
 /* Test tugagach o'quvchiga: xonadan chiqmasin, host keyingi testni boshlaydi */
 .final-stay {
   margin: 16px auto 0;

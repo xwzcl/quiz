@@ -25,8 +25,8 @@ const ALL_ANSWERED_MS = 900;
 const ALL_ANSWERED_TYPE_MS = 2600;
 // Natija ekranida turish vaqti вЂ” keyin keyingi savol o'zi ochiladi.
 const AUTO_NEXT_MS = 6000;
-// Oxirgi savoldan keyin вЂ” natijalar deyarli darhol chiqadi.
-const AUTO_FINAL_MS = 2500;
+// Oxirgi savoldan keyin natija ekrani ochilmaydi: javob va reyting darhol
+// YAKUNIY natijada ko'rsatiladi (`finish` ga `lastReveal` bilan o'tadi).
 // Vaqt tugagunicha javobni qayta yozish mumkin bo'lgan turlar.
 const RETRY_TYPES = { type: true };
 
@@ -706,8 +706,48 @@ function reveal(room) {
       })
     : null;
 
-  // Host hech narsa bosmasligi uchun вЂ” keyingi savol (yoki natijalar) o'zi ochiladi
-  const autoMs = isLast ? AUTO_FINAL_MS : AUTO_NEXT_MS;
+  // Oxirgi savol uchun alohida "javob" ekrani KO'RSATILMAYDI: javob, izoh va
+  // o'quvchining shu savoldagi natijasi to'g'ridan-to'g'ri YAKUNIY natija
+  // ekranida chiqadi (host ekranida ham, o'quvchida ham).
+  if (isLast) {
+    finish(room, {
+      host: {
+        index: room.index,
+        scored: scored,
+        individual: individual,
+        answer: QT.answerView(sampleQ),
+        tally: tally,
+        answered: answered,
+        players: active,
+        playerDetails: playerDetails
+      },
+      player: function (p) {
+        const q = questionFor(room, p) || sampleQ;
+        const mine = board.find((b) => b.pid === p.pid) || { rank: 0, score: p.score };
+        return {
+          index: room.index,
+          scored: scored,
+          answer: QT.answerView(q),
+          me: {
+            answered: p.last.answered,
+            correct: p.last.correct,
+            ratio: p.last.ratio,
+            gain: p.last.gain,
+            frozen: p.last.frozen,
+            detail: p.last.detail,
+            score: p.score,
+            streak: p.streak,
+            rank: mine.rank,
+            players: board.length
+          }
+        };
+      }
+    });
+    return;
+  }
+
+  // Host hech narsa bosmasligi uchun вЂ” keyingi savol o'zi ochiladi
+  const autoMs = AUTO_NEXT_MS;
 
   toHost(room, {
     t: 'reveal',
@@ -753,8 +793,7 @@ function reveal(room) {
   const idx = room.index;
   room.timer = setTimeout(() => {
     if (room.phase !== 'reveal' || room.index !== idx) return;
-    if (isLast) finish(room);
-    else nextQuestion(room);
+    nextQuestion(room);
   }, autoMs);
 }
 
@@ -775,13 +814,25 @@ function ranking(room) {
   return list;
 }
 
-function finish(room) {
+/* O'yin tugadi.
+   `lastReveal` — oxirgi savolning javobi (`{ host, player(p) }`). Oxirgi
+   savoldan keyin reveal ekrani ko'rsatilmaydi, shuning uchun javob shu
+   xabar bilan ketadi va yakuniy natija ekranida chiqadi. Qayta ulanish
+   (`rejoin`, `resyncHost`) da bu ma'lumot yuborilmaydi — o'sha payt faqat
+   reyting kerak. */
+function finish(room, lastReveal) {
   clearTimeout(room.timer);
   room.phase = 'final';
   const board = ranking(room);
   const msg = { t: 'final', ranking: board, title: room.title, total: totalQuestions(room) };
-  toHost(room, msg);
-  toPlayers(room, msg);
+  toHost(room, lastReveal && lastReveal.host ? Object.assign({ last: lastReveal.host }, msg) : msg);
+  if (!lastReveal || typeof lastReveal.player !== 'function') {
+    toPlayers(room, msg);
+    return;
+  }
+  room.players.forEach((p) => {
+    send(p.sock, Object.assign({ last: lastReveal.player(p) }, msg));
+  });
 }
 
 function hostNext(room) {

@@ -221,6 +221,7 @@
       /* --- final --- */
       finalTitle: 'Yakuniy natijalar',
       fullRanking: 'To‘liq reyting',
+      lastQuestion: 'Oxirgi savol javobi',
       newGame: 'Yangi o‘yin',
       newQuiz: 'Yangi quiz',
       backHome: 'Bosh sahifa',
@@ -449,6 +450,7 @@
 
       finalTitle: 'Итоговые результаты',
       fullRanking: 'Полный рейтинг',
+      lastQuestion: 'Ответ на последний вопрос',
       newGame: 'Новая игра',
       newQuiz: 'Новая викторина',
       backHome: 'На главную',
@@ -676,6 +678,7 @@
 
       finalTitle: 'Final results',
       fullRanking: 'Full ranking',
+      lastQuestion: 'Last question answer',
       newGame: 'New game',
       newQuiz: 'New quiz',
       backHome: 'Home',

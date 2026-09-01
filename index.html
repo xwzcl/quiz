@@ -577,6 +577,19 @@
             <h3 class="mini-title" data-i18n="fullRanking">To‘liq reyting</h3>
             <ol class="rank-list" id="rankList"></ol>
           </div>
+          <!-- Oxirgi savol uchun alohida "javob" ekrani ochilmaydi — uning
+               to'g'ri javobi va izohi shu yerda ko'rsatiladi. -->
+          <div class="final-last" id="finalLast" hidden>
+            <h3 class="mini-title" data-i18n="lastQuestion">Oxirgi savol javobi</h3>
+            <p class="final-last-status" id="finalLastStatus" hidden></p>
+            <p class="final-last-ans" id="finalLastAns"></p>
+            <p class="final-last-explain" id="finalLastExplain" hidden></p>
+            <!-- Host uchun: oxirgi savolda kim nima javob berdi (o'quvchida yo'q). -->
+            <div id="finalLastDetailsWrap" hidden>
+              <h3 class="mini-title">Kim qaysi savolga javob berdi</h3>
+              <ol class="player-details" id="finalLastDetails"></ol>
+            </div>
+          </div>
           <div class="final-actions">
             <button class="btn btn-primary" id="newGameBtn" type="button" hidden data-i18n="newGame">Yangi o‘yin</button>
             <button class="btn btn-ghost" id="newQuizBtn" type="button" hidden data-i18n="newQuiz">Yangi quiz</button>
