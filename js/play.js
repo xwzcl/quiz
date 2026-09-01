@@ -323,6 +323,10 @@
 
   /* =============================================================== QUESTION */
   function onQuestion(m) {
+    // Ismi hali yo'q o'quvchi (o'yin paytida kirgan) — savol ekrani ism/avatar
+    // ekranini bosib ketmasin. Server ham `profile` kelmaguncha savol yubormaydi;
+    // bu qo'shimcha himoya.
+    if (state.role === 'player' && (!state.you || !state.you.nick)) return;
     state.clockOffset = m.serverNow - Date.now();
     state.lastQuestion = m;
     state.lastReveal = null;

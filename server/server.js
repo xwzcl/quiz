@@ -607,6 +607,38 @@ async function handleHostCreate(ctx, sock, session, quiz, existingRoom) {
   R.pushLobby(room);
 }
 
+/* O'yinchini xonaning JORIY holatiga qo'shadi: savol jarayonida bo'lsa joriy
+   savolni, natijalar ekranida bo'lsa yakunni yuboradi.
+   MUHIM: bu faqat NOMI BOR o'yinchiga yuboriladi. Aks holda o'yin paytida
+   kirgan o'quvchining ekranida savol darhol ochilib, ism/avatar ekrani
+   yopilib ketardi — natijada undan ism so'ralmasdi. */
+function sendCurrentState(room, p, sock) {
+  if (!room || !p || !p.nick) return;
+  if (room.phase === 'question') {
+    const q = R.questionFor(room, p);
+    const total = R.totalQuestions(room);
+    if (q)
+      R.send(sock, {
+        t: 'question',
+        index: room.index,
+        total: total,
+        serverNow: Date.now(),
+        endsAt: room.qEnd,
+        isLast: room.index === total - 1,
+        isFinal: q.type === 'match',
+        q: require('../js/qtypes').publicView(q)
+      });
+    R.pushTyped(room);
+  } else if (room.phase === 'final') {
+    R.send(sock, {
+      t: 'final',
+      ranking: R.ranking(room),
+      title: room.title,
+      total: R.totalQuestions(room)
+    });
+  }
+}
+
 function handle(ctx, sock, m) {
   // Xona yopilgan bo'lsa (host sessiyani tugatdi) eski havolani tashlaymiz:
   // aks holda o'yinchi/host o'chirilgan xonaga javob yuborishda davom etardi.
@@ -763,24 +795,9 @@ function handle(ctx, sock, m) {
         phase: room.phase
       });
       R.pushLobby(room);
-      // Kechikib qo'shilgan o'yinchi вЂ” joriy savolni darhol yuboramiz,
-      // qolgan joyidan davom etaveradi
-      if (room.phase === 'question') {
-        const q = R.questionFor(room, p);
-        const total = R.totalQuestions(room);
-        if (q)
-          R.send(sock, {
-            t: 'question',
-            index: room.index,
-            total: total,
-            serverNow: Date.now(),
-            endsAt: room.qEnd,
-            isLast: room.index === total - 1,
-            isFinal: q.type === 'match',
-            q: require('../js/qtypes').publicView(q)
-          });
-        R.pushTyped(room);
-      }
+      // Kech qolgan o'quvchidan avval ISM va AVATAR so'raladi (mijozda 'nick'
+      // ekrani ochiladi). Joriy savol `profile` kelgandan keyin yuboriladi —
+      // aks holda savol ekrani ism ekranini bosib ketardi.
       return;
     }
 
@@ -831,41 +848,23 @@ function handle(ctx, sock, m) {
         phase: room.phase
       });
       R.pushLobby(room);
-      if (room.phase === 'question') {
-        const q = R.questionFor(room, p);
-        const total = R.totalQuestions(room);
-        if (q)
-          R.send(sock, {
-            t: 'question',
-            index: room.index,
-            total: total,
-            serverNow: Date.now(),
-            endsAt: room.qEnd,
-            isLast: room.index === total - 1,
-            isFinal: q.type === 'match',
-            q: require('../js/qtypes').publicView(q)
-          });
-        R.pushTyped(room);
-      }
-      // Natijalar ekranida yangilangan bo'lsa — yakunni qaytadan yuboramiz,
-      // aks holda o'quvchi bosh sahifada qolib ketardi.
-      if (room.phase === 'final')
-        R.send(sock, {
-          t: 'final',
-          ranking: R.ranking(room),
-          title: room.title,
-          total: R.totalQuestions(room)
-        });
+      // Joriy holat (savol yoki yakuniy natija) — faqat nomi bor o'yinchiga.
+      // Nomsiz qaytgan bo'lsa avval ism/avatar ekranidan o'tadi.
+      sendCurrentState(room, p, sock);
       return;
     }
 
     case 'profile': {
       if (ctx.role !== 'player' || !ctx.player) return;
+      const had = !!ctx.player.nick;
       const nick = String(m.nick || '').trim().slice(0, 28);
       if (nick) ctx.player.nick = nick;
       if (typeof m.avatar === 'string' && m.avatar.length < 24) ctx.player.avatar = m.avatar;
       R.send(sock, { t: 'profile_ok', nick: ctx.player.nick, avatar: ctx.player.avatar });
       R.pushLobby(ctx.room);
+      // Ism BIRINCHI marta kiritildi va o'yin allaqachon ketayotgan bo'lsa —
+      // o'quvchi shu yerda joriy savolga (yoki yakuniy natijaga) qo'shiladi.
+      if (!had && ctx.player.nick) sendCurrentState(ctx.room, ctx.player, sock);
       return;
     }
 
