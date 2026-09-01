@@ -81,18 +81,9 @@ function buildPrompt(opts) {
   const types = (opts.types && opts.types.length ? opts.types : ['buttons', 'checkboxes', 'reorder', 'type'])
     .filter((t) => ['buttons', 'checkboxes', 'reorder', 'range', 'type', 'info'].indexOf(t) >= 0);
 
-  const grounding =
-    opts.mode === 'topic'
-      ? `Mavzu: "${opts.topic}". Shu mavzu bo'yicha aniq, tekshirilgan faktlarga asoslangan savollar tuz.`
-      : `QAT'IY QOIDA: savollarni FAQAT quyida berilgan manba matnidan tuz.
-Manbada YO'Q bo'lgan hech qanday fakt, son, ism yoki sanani ishlatma va o'zingdan to'qima.
-Har bir savolning javobi manba matnida so'zma-so'z yoki bevosita mavjud bo'lishi shart.
-So'ralgan sonni to'ldirish uchun manbani MAYDA bo'laklarga bo'lib chiq: har bir ta'rif,
-atama, raqam, ism, sana, sabab-natija va misol alohida savolga aylanishi mumkin — bitta
-faktdan turli tomondan (nima? qaysi? nima uchun?) so'rasang ham bo'ladi. Faqat manbada
-BUTUNLAY yo'q narsani o'ylab topma. Manba juda qisqa bo'lsagina kam savol qaytar.
-
-MUHIM: manba ichida "1-mashg'ulot", "2.1-mashg'ulot", "1-amaliy mashg'ulot", "Mashq",
+  // Manba matnida uchraydigan amaliy/mashq bo'limlari haqidagi qoida — ikkala
+  // rejimda ham (qat'iy va "kengaytirilgan") bir xil amal qiladi.
+  const practiceRule = `MUHIM: manba ichida "1-mashg'ulot", "2.1-mashg'ulot", "1-amaliy mashg'ulot", "Mashq",
 "Topshiriq" kabi amaliy/mashq bo'limlari uchrasa — ularni butunlay E'TIBORSIZ qoldir:
 ularning sarlavhasi ham, topshiriq matni ham, ichidagi qadamlar ham savolga aylanmasin
 (masalan "2.1-mashg'ulot nima haqida?" degan savol yaratma). Bular haqiqiy bilim savoli
@@ -100,8 +91,36 @@ emas, mustaqil bajarish uchun topshiriqlar.
 Faqat NAZARIY/tushuntirish qismidagi faktlar, ta'riflar va tushunchalar asosida,
 o'zing yozgan haqiqiy savol matni bilan savol tuz.
 Har bir savolni yuborishdan oldin o'zingga savol ber: "buni bilmagan o'quvchi bilganidan
-ajralib turadimi?" — javob "yo'q" bo'lsa, o'sha savolni tashlab yubor. Manbada faqat
-topshiriqlar bo'lib, nazariy qism bo'lmasa — savol tuzmagan ma'qul, kam savol qaytar.`;
+ajralib turadimi?" — javob "yo'q" bo'lsa, o'sha savolni tashlab yubor.`;
+
+  // opts.allowBeyond — manba juda qisqa bo'lib, so'ralgan son undan chiqmasa:
+  // matn ASOSIY manba bo'lib qoladi, lekin yetmagan qismini shu matn mavzusi
+  // doirasida (darslik darajasida) to'ldirishga ruxsat beriladi. Aks holda
+  // qisqa bo'limda test butunlay tuzilmay qolardi.
+  const grounding =
+    opts.mode === 'topic'
+      ? `Mavzu: "${opts.topic}". Shu mavzu bo'yicha aniq, tekshirilgan faktlarga asoslangan savollar tuz.`
+      : opts.allowBeyond
+        ? `ASOSIY MANBA — pastda berilgan matn. Tartib qat'iy:
+1) Avval manbadan MAKSIMAL darajada savol tuz: har bir ta'rif, atama, raqam, ism, sana,
+   sabab-natija va misol alohida savol bo'lishi mumkin. Manbadan chiqadigan savollar
+   ro'yxatning boshida turishi kerak.
+2) Shundan keyin ham so'ralgan son to'lmasa — SHU matnning mavzusi va undagi atamalar
+   doirasida, maktab darsligi darajasidagi qo'shimcha savollar tuzishga ruxsat.
+   Mavzudan chetga chiqma, manbadagi ma'lumotga qarama-qarshi hech narsa yozma,
+   o'ylab topilgan raqam/ism/sana ishlatma.
+
+${practiceRule}`
+        : `QAT'IY QOIDA: savollarni FAQAT quyida berilgan manba matnidan tuz.
+Manbada YO'Q bo'lgan hech qanday fakt, son, ism yoki sanani ishlatma va o'zingdan to'qima.
+Har bir savolning javobi manba matnida so'zma-so'z yoki bevosita mavjud bo'lishi shart.
+So'ralgan sonni to'ldirish uchun manbani MAYDA bo'laklarga bo'lib chiq: har bir ta'rif,
+atama, raqam, ism, sana, sabab-natija va misol alohida savolga aylanishi mumkin — bitta
+faktdan turli tomondan (nima? qaysi? nima uchun?) so'rasang ham bo'ladi. Faqat manbada
+BUTUNLAY yo'q narsani o'ylab topma. Manba juda qisqa bo'lsagina kam savol qaytar.
+
+${practiceRule} Manbada faqat topshiriqlar bo'lib, nazariy qism bo'lmasa — savol
+tuzmagan ma'qul, kam savol qaytar.`;
 
   return `Sen tajribali o'qituvchi va quiz muallifisan. Interaktiv jonli quiz uchun savollar tayyorlaysan.
 
@@ -319,38 +338,64 @@ async function withRetry(fn) {
 
 /**
  * `generate`, lekin model so'ralgandan sezilarli kam savol qaytarsa (masalan
- * 10 so'raganda 2 ta) — yetmagan qismini ikkinchi so'rov bilan to'ldiradi.
+ * 10 so'raganda 2 ta) — yetmagan qismini qo'shimcha so'rov bilan to'ldiradi.
  * Ikkinchi so'rovda birinchi to'plamdagi savol matnlari "takrorlama" deb
  * beriladi, keyin mazmun bo'yicha dedup qilinadi.
+ * Manba matn qisqa bo'lib, undan ko'proq savol chiqmasa — uchinchi so'rov
+ * `allowBeyond` bilan yuboriladi: matn asos bo'lib qoladi, yetmagan qismi
+ * shu mavzu doirasida to'ldiriladi (aks holda 10 ta so'ralganda 3 ta savollik
+ * test chiqib qolardi).
  */
 async function generateFilled(opts) {
   const out = await generate(opts);
   const want = opts.count || 0;
   if (out.questions.length >= want) return out;
 
-  const missing = want - out.questions.length;
-  const asked = out.questions.map((q) => '- ' + q.text).join('\n');
-  let extra = null;
-  try {
-    extra = await generate(Object.assign({}, opts, {
-      count: missing,
-      temperature: 0.6,
-      variantNote:
-        'Quyidagi savollar allaqachon tuzilgan — ularni TAKRORLAMA, manbaning boshqa ' +
-        'joylaridan va boshqa faktlardan yana ' + missing + ' ta savol tuz:\n' + asked
-    }));
-  } catch (e) {
-    return out; // to'ldirish imkoni bo'lmadi — bori bilan davom etamiz
-  }
+  const merge = (extra) => {
+    const seen = new Set(out.questions.map((q) => normQ(q.text)));
+    (extra.questions || []).forEach((q) => {
+      const k = normQ(q.text);
+      if (seen.has(k) || out.questions.length >= want) return;
+      seen.add(k);
+      out.questions.push(q);
+    });
+    if (!out.final && extra.final) out.final = extra.final;
+  };
 
-  const seen = new Set(out.questions.map((q) => normQ(q.text)));
-  extra.questions.forEach((q) => {
-    const k = normQ(q.text);
-    if (seen.has(k) || out.questions.length >= want) return;
-    seen.add(k);
-    out.questions.push(q);
-  });
-  if (!out.final && extra.final) out.final = extra.final;
+  // 1-urinish: yana manbadan (qat'iy rejim), boshqa joylaridan.
+  try {
+    merge(
+      await generate(
+        Object.assign({}, opts, {
+          count: want - out.questions.length,
+          temperature: 0.6,
+          variantNote:
+            'Quyidagi savollar allaqachon tuzilgan — ularni TAKRORLAMA, manbaning boshqa ' +
+            'joylaridan va boshqa faktlardan yana savol tuz:\n' +
+            out.questions.map((q) => '- ' + q.text).join('\n')
+        })
+      )
+    );
+  } catch (e) {}
+
+  // 2-urinish: manba tugagan bo'lsa — mavzu doirasida to'ldirish.
+  if (out.questions.length < want && opts.mode !== 'topic') {
+    try {
+      merge(
+        await generate(
+          Object.assign({}, opts, {
+            count: want - out.questions.length,
+            temperature: 0.7,
+            allowBeyond: true,
+            variantNote:
+              'Manbadan chiqadigan savollar allaqachon tuzilgan (pastda). Ularni TAKRORLAMA. ' +
+              'Yetmagan savollarni shu manba MAVZUSI doirasida, darslik darajasida tuz:\n' +
+              out.questions.map((q) => '- ' + q.text).join('\n')
+          })
+        )
+      );
+    } catch (e) {}
+  }
   return out;
 }
 
@@ -372,6 +417,9 @@ async function generateFilled(opts) {
 // 2 variantga bo'linadi (qarang js/qbank.js — VARIANT_COUNT).
 const BANK_CALLS = 2;
 const BANK_COUNT = 12;
+// Individual testda 10 talik shablonning 7 sloti "buttons" — bankda shundan
+// kamida shuncha noyob savol bo'lmasa qo'shimcha so'rov yuboriladi.
+const MIN_BUTTONS = 8;
 const BANK_ANGLES = [
   'Manbaning boshi va o\'rtasidagi asosiy faktlarga e\'tibor ber.',
   'Manbaning oxiri, undagi raqamlar, atamalar va aniq misollarga e\'tibor ber.'
@@ -396,29 +444,42 @@ async function generateBankCall(opts) {
 // { mode: 'topic', topic } (erkin mavzu — model o'z bilimidan foydalanadi).
 async function generateIndividualBank(source, lang) {
   const src = typeof source === 'string' ? { mode: 'text', text: source } : source || {};
-  const calls = BANK_ANGLES.slice(0, BANK_CALLS).map((angle, i) => {
-    const opts = {
-      mode: src.mode,
-      text: src.text,
-      topic: src.topic,
-      count: BANK_COUNT,
-      lang: lang || 'uz',
-      types: ['buttons', 'checkboxes', 'type'],
-      time: 20,
-      temperature: 0.75,
-      variantNote:
-        `Bu ${i + 1}-so'rov (${BANK_CALLS} tadan) — bitta mavzudan 2 xil variant tuzish uchun ` +
-        'savollar banki yig\'ilyapti, shuning uchun boshqa so\'rov bilan bir xil yoki juda ' +
-        'o\'xshash savol yozma. ' + angle +
-        ' Savol turlari aralash bo\'lsin: kamida yarmi "buttons", qolganida "checkboxes" va "type" bo\'lsin.'
-    };
+  // Matn qisqa bo'lsa (masalan bir bandda 2-3 paragraf) 24 ta boshqa-boshqa
+  // savol faqat undan chiqmaydi. Shunday holda birinchi so'rovdan boshlab
+  // `allowBeyond` yoqiladi: matn ASOS bo'lib qoladi, undan maksimal savol
+  // olinadi, yetmagani shu mavzu doirasida to'ldiriladi.
+  const srcLen = src.mode === 'topic' ? 0 : String(src.text || '').trim().length;
+  const shortSrc = src.mode !== 'topic' && srcLen < 1500;
+  function bankOpts(i, extra) {
+    return Object.assign(
+      {
+        mode: src.mode,
+        text: src.text,
+        topic: src.topic,
+        count: BANK_COUNT,
+        lang: lang || 'uz',
+        types: ['buttons', 'checkboxes', 'type'],
+        time: 20,
+        temperature: 0.75,
+        allowBeyond: shortSrc,
+        variantNote:
+          `Bu ${i + 1}-so'rov (${BANK_CALLS} tadan) — bitta mavzudan 2 xil variant tuzish uchun ` +
+          'savollar banki yig\'ilyapti, shuning uchun boshqa so\'rov bilan bir xil yoki juda ' +
+          'o\'xshash savol yozma. ' + (BANK_ANGLES[i] || '') +
+          ' Savol turlari aralash bo\'lsin: kamida yarmi "buttons", qolganida "checkboxes" va "type" bo\'lsin.'
+      },
+      extra || {}
+    );
+  }
+  const calls = BANK_ANGLES.slice(0, BANK_CALLS).map((angle, i) =>
     // Bir vaqtda hammasi yuborilsa API tezlik chegarasiga tegib qolishi
     // mumkin — so'rovlar bir oz siljitib yuboriladi.
-    return delay(i * 250).then(() => generateBankCall(opts));
-  });
+    delay(i * 250).then(() => generateBankCall(bankOpts(i)))
+  );
   const results = await Promise.allSettled(calls);
   const bank = { buttons: [], checkboxes: [], type: [], match: [] };
   const seen = new Set();
+  const errors = [];
   // Model bir xil faktni har xil so'z bilan qayta so'rasa ham (masalan
   // "Atamalarni moslashtiring" / "Atamalar va ta'riflarini moslashtiring")
   // savol matni farq qilib, oddiy matn taqqoslash buni ushlab qololmaydi —
@@ -437,24 +498,69 @@ async function generateIndividualBank(source, lang) {
       return 'checkboxes|' + (q.correctSet || []).map((i) => normQ((q.options || [])[i])).sort().join(',');
     return q.type + '|' + normQ(q.text);
   }
-  results.forEach((r) => {
-    if (r.status !== 'fulfilled') return;
-    r.value.questions.forEach((q) => {
+  function collect(value) {
+    let added = 0;
+    (value.questions || []).forEach((q) => {
       const key = dedupeKey(q);
       if (seen.has(key)) return;
       seen.add(key);
-      if (bank[q.type]) bank[q.type].push(q);
+      if (bank[q.type]) {
+        bank[q.type].push(q);
+        added++;
+      }
     });
-    if (r.value.final) {
-      const key = dedupeKey(r.value.final);
+    if (value.final) {
+      const key = dedupeKey(value.final);
       if (!seen.has(key)) {
         seen.add(key);
-        bank.match.push(r.value.final);
+        bank.match.push(value.final);
+        added++;
       }
     }
+    return added;
+  }
+  results.forEach((r) => {
+    if (r.status !== 'fulfilled') {
+      errors.push(String((r.reason && r.reason.message) || 'xato').slice(0, 120));
+      return;
+    }
+    collect(r.value);
   });
+
+  // Manba qisqa bo'lsa (yoki AI kam savol qaytarsa) bank individual test uchun
+  // yetmaydi: 10 talik shablonda 7 slot "buttons". Bunday holda testni bekor
+  // qilmaymiz — matnni ASOS qilib, yetmagan savollarni shu mavzu doirasida
+  // to'ldiramiz (allowBeyond). Manbadan chiqqan savollar bankda qoladi.
+  const asked = []
+    .concat(bank.buttons, bank.checkboxes, bank.type)
+    .map((q) => '- ' + q.text)
+    .join('\n');
+  if (bank.buttons.length < MIN_BUTTONS || !bank.type.length || !bank.checkboxes.length) {
+    try {
+      const more = await generateBankCall(
+        bankOpts(0, {
+          count: BANK_COUNT,
+          temperature: 0.8,
+          allowBeyond: src.mode !== 'topic',
+          variantNote:
+            'Savollar banki to\'ldirilyapti. Quyidagi savollar allaqachon bor — ularni ' +
+            'TAKRORLAMA:\n' + asked +
+            '\nAvval manbadagi qolgan faktlardan, keyin shu mavzu doirasida (darslik ' +
+            'darajasida) yana savol tuz. Kamida yarmi "buttons", qolganida "checkboxes" va "type".'
+        })
+      );
+      collect(more);
+    } catch (e) {
+      errors.push(String(e.message || 'xato').slice(0, 120));
+    }
+  }
+
   const hasContent = Object.keys(bank).some((k) => bank[k].length);
-  if (!hasContent) throw new Error('bank_empty');
+  if (!hasContent) {
+    const err = new Error('bank_empty');
+    err.detail = errors.length ? errors.join(' | ') : 'AI savol qaytarmadi';
+    throw err;
+  }
   return bank;
 }
 

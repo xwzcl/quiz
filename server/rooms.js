@@ -137,12 +137,12 @@ async function createIndividualRoomFromBook(session, quizRaw) {
   const bt = quizRaw.bookTopic || {};
   const isTopic = bt.mode === 'topic' && bt.topic;
   if (!bt.text && !isTopic) return null;
-  // Matn juda qisqa bo'lsa AI ni bekorga chaqirmaymiz: bank bo'sh chiqadi va
-  // host "ai_bank_empty" degan tushunarsiz xatoni ko'radi. Sababni darhol
-  // aytamiz (masalan sahifada faqat rasm/jadval bo'lgan holat).
-  if (!isTopic && String(bt.text).trim().length < 400) {
+  // Matn qisqa bo'lsa ham testni to'xtatmaymiz: matn ASOS bo'lib qoladi,
+  // undan maksimal savol olinadi, yetmagani shu mavzu doirasida to'ldiriladi
+  // (server/ai.js -> allowBeyond). Faqat matn butunlay bo'sh bo'lsa xato.
+  if (!isTopic && String(bt.text).trim().length < 40) {
     const short = new Error('ai_bank_empty');
-    short.detail = 'matn juda qisqa (' + String(bt.text).trim().length + ' belgi)';
+    short.detail = 'matn bo\'sh (' + String(bt.text).trim().length + ' belgi)';
     throw short;
   }
   let bank;

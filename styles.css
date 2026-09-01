@@ -2325,6 +2325,19 @@ button.ans:hover:not(:disabled) {
   flex-wrap: wrap;
   margin-top: 24px;
 }
+/* Test tugagach o'quvchiga: xonadan chiqmasin, host keyingi testni boshlaydi */
+.final-stay {
+  margin: 16px auto 0;
+  max-width: 420px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
 
 /* ----------------------------------------------------------------- footer */
 .site-footer {

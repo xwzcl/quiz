@@ -220,6 +220,7 @@
       backHome: 'Bosh sahifa',
       youFinished: 'Siz',
       thanks: 'O‘yin uchun rahmat!',
+      stayNote: 'Chiqmay turing — o‘qituvchi keyingi testga o‘tkazadi.',
       winner: 'G‘olib',
 
       /* --- xatolar --- */
@@ -441,6 +442,7 @@
       backHome: 'На главную',
       youFinished: 'Вы',
       thanks: 'Спасибо за игру!',
+      stayNote: 'Не выходите — учитель переведёт вас к следующему тесту.',
       winner: 'Победитель',
 
       errBadCode: 'Код не найден.',
@@ -661,6 +663,7 @@
       backHome: 'Home',
       youFinished: 'You',
       thanks: 'Thanks for playing!',
+      stayNote: 'Please stay here — your teacher will move you to the next quiz.',
       winner: 'Winner',
 
       errBadCode: 'No room with that code.',

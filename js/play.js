@@ -1151,6 +1151,10 @@
     $('#finalTitlePill').textContent = m.title || '';
     $('#newGameBtn').hidden = state.role !== 'host';
     $('#newQuizBtn').hidden = state.role !== 'host';
+    // O'quvchiga eslatma: xonadan chiqmasin, host keyingi testni shu kodda
+    // boshlaydi (host ekranida bu eslatma keraksiz).
+    const stay = $('#finalStayNote');
+    if (stay) stay.hidden = state.role !== 'player';
     paintTtsBtn();
   }
 

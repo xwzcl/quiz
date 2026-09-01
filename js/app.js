@@ -559,7 +559,7 @@
     // AI xatolari — sababi bilan (detail: gemini_429 = tezlik chegarasi va h.k.)
     const AI_ERR = {
       ai_failed: 'AI savol tuzib bermadi. Bir daqiqadan keyin qayta urinib ko‘ring.',
-      ai_bank_empty: 'Bu bo‘limdan savol chiqmadi — matn juda qisqa bo‘lishi mumkin. Boshqa bo‘lim tanlang.'
+      ai_bank_empty: 'Savol tuzilmadi — AI javob qaytarmadi. Bir daqiqadan keyin qayta urinib ko‘ring.'
     };
     const msg = AI_ERR[m.code]
       ? AI_ERR[m.code] + (m.detail ? ' [' + m.detail + ']' : '')
