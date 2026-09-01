@@ -16,8 +16,10 @@ function ensureDir() {
   fs.mkdirSync(DIR, { recursive: true });
 }
 
+// Havolalar o'qiladigan bo'lgani uchun ("7-sinf-informatika-...") chiziqcha
+// ham ruxsat etiladi. Nuqta va "/" tashlab yuboriladi — fayl nomi xavfsiz bo'lsin.
 function fileFor(slug) {
-  const safe = String(slug || '').replace(/[^a-z0-9]/g, '');
+  const safe = String(slug || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 90);
   if (!safe) throw new Error('bad_slug');
   return path.join(DIR, safe + '.json');
 }

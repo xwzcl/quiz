@@ -13,7 +13,7 @@
       href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=clash-display@500,600,700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/styles.css" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230D9488'/%3E%3Cpath d='M11 13a5 5 0 1 1 6 4.9V20' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='24' r='1.6' fill='white'/%3E%3C/svg%3E"
@@ -387,7 +387,7 @@
           </div>
 
           <div class="lobby-actions">
-            <div class="music-controls" id="musicControls" hidden><button class="icon-btn" id="musicToggleBtn" type="button" aria-label="Musiqa">🔊</button><input id="musicVolume" type="range" min="0" max="100" value="45" aria-label="Musiqa ovozi" /></div>
+            <div class="music-controls" id="musicControls" data-music hidden><button class="icon-btn" data-music-toggle type="button" aria-label="Musiqa">🔊</button><input data-music-volume type="range" min="0" max="100" value="45" aria-label="Musiqa ovozi" /></div>
             <button class="btn btn-primary btn-lg" id="startNowBtn" type="button" data-i18n="startNow">Boshlash</button>
             <button class="btn btn-quiet" id="closeRoomBtn" type="button" data-i18n="closeRoom">Xonani yopish</button>
           </div>
@@ -440,6 +440,8 @@
           <div class="host-foot">
             <button class="btn btn-quiet" id="hPauseBtn" type="button">⏸ Pauza</button>
             <button class="btn btn-quiet" id="hSkipBtn" type="button" data-i18n="skipQ">Vaqtni tugatish</button>
+            <!-- O'yin davomida musiqani o'chirish / ovozini o'zgartirish -->
+            <div class="music-controls" data-music hidden><button class="icon-btn" data-music-toggle type="button" aria-label="Musiqa">🔊</button><input data-music-volume type="range" min="0" max="100" value="45" aria-label="Musiqa ovozi" /></div>
           </div>
         </div>
       </section>
@@ -652,21 +654,23 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="js/qtypes.js"></script>
-    <script src="js/qbank.js"></script>
-    <script src="js/sfx.js"></script>
-    <script src="js/i18n.js"></script>
-    <script src="js/avatars.js"></script>
-    <script src="js/data.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/tts.js"></script>
-    <script src="js/music.js"></script>
-    <script src="js/editor.js"></script>
-    <script src="js/admin.js"></script>
-    <script src="js/play.js"></script>
+    <!-- Yo'llar "/" bilan boshlanadi: /t/<havola> manzilida ochilganda ham
+         fayllar saytning ildizidan to'g'ri yuklanishi uchun. -->
+    <script src="/js/qtypes.js"></script>
+    <script src="/js/qbank.js"></script>
+    <script src="/js/sfx.js"></script>
+    <script src="/js/i18n.js"></script>
+    <script src="/js/avatars.js"></script>
+    <script src="/js/data.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/tts.js"></script>
+    <script src="/js/music.js"></script>
+    <script src="/js/editor.js"></script>
+    <script src="/js/admin.js"></script>
+    <script src="/js/play.js"></script>
     <script type="importmap">
       { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.js" } }
     </script>
-    <script type="module" src="js/hero3d.js"></script>
+    <script type="module" src="/js/hero3d.js"></script>
   </body>
 </html>

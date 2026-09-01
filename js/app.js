@@ -727,7 +727,7 @@
       if (cfg && cfg.ok) state.config = cfg;
     } catch (e) {}
 
-    const slug = new URLSearchParams(location.search).get('q');
+    const slug = linkSlug();
 
     if (QZ.editor) QZ.editor.init({ skipDraft: !!slug });
     if (QZ.play) QZ.play.init();
@@ -752,7 +752,34 @@
       } catch (e) {
         toast('Testni yuklab bo‘lmadi. Sahifani qayta yuklab ko‘ring.', 'bad');
       }
+      // Havola bir marta ishlatildi — manzil satridan ?q=... ni olib
+      // tashlaymiz. Aks holda sayt bo'ylab yurganda ham brauzerda o'sha
+      // havola turib qolardi, sahifa yangilanganda esa yana shu test
+      // qayta yuklanib, bosh sahifaga qaytib bo'lmasdi.
+      clearLinkParam();
     }
+  }
+
+  /* Saqlangan test havolasi ikki ko'rinishda bo'lishi mumkin:
+       - yangi, o'qiladigan:  /t/7-sinf-informatika-rasm-tahrirlash-k3n8p
+       - eski, savol bilan:   /?q=08aoqau
+     Ikkalasi ham qabul qilinadi. */
+  function linkSlug() {
+    const m = location.pathname.match(/^\/t\/([a-z0-9-]{1,90})\/?$/i);
+    if (m) return m[1].toLowerCase();
+    return new URLSearchParams(location.search).get('q');
+  }
+
+  /** Havola ishlatilgach manzilni bosh sahifaga qaytaradi (tarixni buzmasdan). */
+  function clearLinkParam() {
+    try {
+      const u = new URL(location.href);
+      const pretty = /^\/t\//i.test(u.pathname);
+      if (!pretty && !u.searchParams.has('q')) return;
+      u.searchParams.delete('q');
+      u.hash = '';
+      history.replaceState(null, '', (pretty ? '/' : u.pathname) + (u.search || ''));
+    } catch (e) {}
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

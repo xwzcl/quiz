@@ -37,8 +37,57 @@ function restUrl(path) {
   return config.supabase.url + '/rest/v1/' + path;
 }
 
-function newSlug() {
-  return crypto.randomBytes(5).toString('base64url').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8);
+/* -------------------------------------------------------------- slug (havola)
+   Havola o'qiladigan bo'lsin: sinf, fan va mavzu nomidan yasaladi, oxiriga
+   qisqa tasodifiy qism qo'shiladi (bir xil mavzudan ikki test saqlansa
+   to'qnashmasligi uchun). Masalan:
+     7-sinf-informatika-rasm-tahrirlash-k3n8p
+   Faqat a-z, 0-9 va "-" ishlatiladi — manzilda muammo bo'lmasin. */
+
+// Uzbek lotin va kirill harflarini manzilga yaroqli ko'rinishga o'tkazadi.
+const TRANSLIT = {
+  'ʻ': '', 'ʼ': '', '‘': '', '’': '', '`': '', "'": '',
+  а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'j', з: 'z',
+  и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r',
+  с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sh',
+  ъ: '', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya', ў: 'o', қ: 'q', ғ: 'g', ҳ: 'h'
+};
+
+function slugify(text, maxLen) {
+  const s = String(text || '')
+    .toLowerCase()
+    .replace(/[\s\S]/g, (ch) => (TRANSLIT[ch] != null ? TRANSLIT[ch] : ch))
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  if (!maxLen || s.length <= maxLen) return s;
+  // So'zning o'rtasidan kesmaymiz — oxirgi to'liq so'zgacha qirqamiz.
+  const cut = s.slice(0, maxLen);
+  const last = cut.lastIndexOf('-');
+  return (last > 8 ? cut.slice(0, last) : cut).replace(/-+$/, '');
+}
+
+function randomTail() {
+  return crypto.randomBytes(4).toString('base64url').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'q1';
+}
+
+/** @param {{grade?:number, subject?:string, topic?:string, title?:string}} data */
+function newSlug(data) {
+  const d = data || {};
+  const parts = [];
+  if (Number.isFinite(d.grade)) parts.push(d.grade + '-sinf');
+  const subject = slugify(d.subject, 24);
+  if (subject) parts.push(subject);
+  const topic = slugify(d.topic || d.title, 40);
+  if (topic) parts.push(topic);
+  parts.push(randomTail());
+  const slug = parts.join('-').slice(0, 90).replace(/-+$/, '');
+  // Hamma maydon bo'sh bo'lsa ham bo'sh slug qaytmasin.
+  return slug || randomTail() + randomTail();
+}
+
+/** Manzildan kelgan slugni tozalaydi (harf, raqam va "-" qoldiriladi). */
+function safeSlug(slug) {
+  return String(slug || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 90);
 }
 
 /* Bankni tozalash: faqat mavjud turlar, faqat to'liq savollar.
@@ -71,7 +120,6 @@ async function saveQuiz(data) {
   const individual = data.mode === 'individual';
 
   const row = {
-    slug: newSlug(),
     mode: individual ? 'individual' : 'fixed',
     title: String(data.title || '').slice(0, 80) || 'Quiz',
     grade: Number.isFinite(data.grade) ? data.grade : null,
@@ -80,6 +128,9 @@ async function saveQuiz(data) {
     book_title: data.bookTitle ? String(data.bookTitle).slice(0, 200) : null,
     teacher_email: data.teacherEmail ? String(data.teacherEmail).slice(0, 160) : null
   };
+  // Havola sinf/fan/mavzu nomidan yasaladi — o'qituvchi havolaga qarab
+  // qaysi test ekanini darhol tushunadi.
+  row.slug = newSlug({ grade: row.grade, subject: row.subject, topic: row.topic, title: row.title });
 
   if (individual) {
     // Yoki eski (demo) statik mavzu, yoki kitobdan/matndan AI banki.
@@ -107,23 +158,32 @@ async function saveQuiz(data) {
 
   if (!config.supabase.enabled) return local.insert(row);
 
-  const r = await fetch(restUrl(TABLE), {
-    method: 'POST',
-    headers: headers({ Prefer: 'return=representation' }),
-    body: JSON.stringify(row)
-  });
-  if (!r.ok) throw new Error('supabase_insert_failed_' + r.status);
-  const out = await r.json();
-  return out[0];
+  // Bir xil slug (juda kam ehtimol) bo'lsa — oxirini yangilab qayta uriniladi.
+  for (let attempt = 0; ; attempt++) {
+    const r = await fetch(restUrl(TABLE), {
+      method: 'POST',
+      headers: headers({ Prefer: 'return=representation' }),
+      body: JSON.stringify(row)
+    });
+    if (r.ok) {
+      const out = await r.json();
+      return out[0];
+    }
+    if (r.status === 409 && attempt < 3) {
+      row.slug = newSlug({ grade: row.grade, subject: row.subject, topic: row.topic, title: row.title });
+      continue;
+    }
+    throw new Error('supabase_insert_failed_' + r.status);
+  }
 }
 
 async function getBySlug(slug) {
-  const safe = String(slug || '').replace(/[^a-z0-9]/g, '');
+  const safe = safeSlug(slug);
   if (!safe) throw new Error('bad_slug');
 
   if (!config.supabase.enabled) return local.getBySlug(safe);
 
-  const r = await fetch(restUrl(TABLE) + '?slug=eq.' + safe + '&select=*&limit=1', { headers: headers() });
+  const r = await fetch(restUrl(TABLE) + '?slug=eq.' + encodeURIComponent(safe) + '&select=*&limit=1', { headers: headers() });
   if (!r.ok) throw new Error('supabase_read_failed_' + r.status);
   const rows = await r.json();
   return rows[0] || null;
@@ -142,10 +202,10 @@ async function listQuizzes(filter) {
 }
 
 async function removeQuiz(slug) {
-  const safe = String(slug || '').replace(/[^a-z0-9]/g, '');
+  const safe = safeSlug(slug);
   if (!safe) throw new Error('bad_slug');
   if (!config.supabase.enabled) return local.remove(safe);
-  const r = await fetch(restUrl(TABLE) + '?slug=eq.' + safe, { method: 'DELETE', headers: headers({ Prefer: 'return=minimal' }) });
+  const r = await fetch(restUrl(TABLE) + '?slug=eq.' + encodeURIComponent(safe), { method: 'DELETE', headers: headers({ Prefer: 'return=minimal' }) });
   if (!r.ok) throw new Error('supabase_delete_failed_' + r.status);
   return true;
 }

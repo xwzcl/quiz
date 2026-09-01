@@ -2209,7 +2209,15 @@ button.ans:hover:not(:disabled) {
 .host-foot {
   display: flex;
   justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-top: 18px;
+}
+/* O'yin ekranidagi musiqa boshqaruvi kichikroq bo'lsin — asosiy
+   tugmalarni (Pauza / Vaqtni tugatish) ko'zdan chalg'itmasin. */
+.host-foot .music-controls input {
+  width: 76px;
 }
 
 /* ------------------------------------------------------------------ final */

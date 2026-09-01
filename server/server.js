@@ -551,6 +551,9 @@ wss.on('connection', (sock) => {
         R.pushLobby(ctx.room);
       } else {
         R.pushLobby(ctx.room);
+        // Chiqib ketgan o'yinchi kutilmasin: qolganlar javob bergan bo'lsa
+        // savol shu zahoti yopiladi.
+        R.maybeRevealEarly(ctx.room);
       }
     }
   });

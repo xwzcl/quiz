@@ -19,6 +19,9 @@ const REVEAL_MIN_MS = 600; // hisoblagich 0 ga tushishi ko'rinsin
 // Hamma javob bergach natijani ko'rsatishdan oldingi kichik pauza:
 // o'yinchi o'z ballining muzlaganini ko'rib qolsin.
 const ALL_ANSWERED_MS = 900;
+// Yozma javob (type) ham hammada tugagan bo'lsa: xatoni tuzatib qayta
+// yuborishga ulguradigan qisqa muhlat beriladi, lekin 20 sekund kutilmaydi.
+const ALL_ANSWERED_TYPE_MS = 2600;
 // Natija ekranida turish vaqti вЂ” keyin keyingi savol o'zi ochiladi.
 const AUTO_NEXT_MS = 6000;
 // Oxirgi savoldan keyin вЂ” natijalar deyarli darhol chiqadi.
@@ -456,13 +459,41 @@ function submitAnswer(room, player, payload) {
   toHost(room, { t: 'answered', n: answered, total: active });
   if (retryable) pushTyped(room);
 
-  // Hamma javob bergan bo'lsa вЂ” 20 sekundni oxirigacha kutmaymiz, darhol
-  // natijaga o'tamiz. Yozma javob bundan mustasno: sekin yozadiganlar va
-  // xatoni tuzatmoqchi bo'lganlar uchun vaqt oxirigacha ochiq qoladi.
-  if (!retryable && !room.paused && active > 0 && answered >= active) {
-    clearTimeout(room.timer);
-    room.timer = setTimeout(() => reveal(room), ALL_ANSWERED_MS);
-  }
+  maybeRevealEarly(room);
+}
+
+/* Ulangan o'yinchining shu qadamdagi savoli (individual rejimda har kimda
+   boshqa savol turadi — shuning uchun alohida olinadi). */
+function questionFor(room, player) {
+  return room.mode === 'individual' ? (player.questions || [])[room.index] : room.questions[room.index];
+}
+
+/* Hamma javob bergan bo'lsa — 20 sekundni oxirigacha kutmaymiz.
+   Avval bu tekshiruv faqat javob yuborgan o'yinchining savol turiga qarardi:
+   individual rejimda savollar aralash bo'lgani uchun (kimda tugma, kimda
+   yozma) tez o'tish ko'pincha ishlamay qolardi. Endi butun xona bo'yicha
+   hisoblanadi: kimdir yozma savolda bo'lsa faqat muhlat uzunroq bo'ladi. */
+function maybeRevealEarly(room) {
+  if (room.phase !== 'question' || room.paused) return;
+  let active = 0;
+  let answered = 0;
+  let anyRetry = false;
+  room.players.forEach((p) => {
+    if (!p.connected) return;
+    const q = questionFor(room, p);
+    // Ball berilmaydigan (info) savolda javob kutilmaydi — hisobga olinmaydi.
+    if (!q || !QT.TYPES[q.type].scored) return;
+    active++;
+    if (p.ans) answered++;
+    if (RETRY_TYPES[q.type]) anyRetry = true;
+  });
+  if (!active || answered < active) return;
+  const wait = anyRetry ? ALL_ANSWERED_TYPE_MS : ALL_ANSWERED_MS;
+  const idx = room.index;
+  clearTimeout(room.timer);
+  room.timer = setTimeout(() => {
+    if (room.phase === 'question' && room.index === idx) reveal(room);
+  }, wait);
 }
 
 function reveal(room) {
@@ -697,6 +728,7 @@ module.exports = {
   startGame,
   nextQuestion,
   submitAnswer,
+  maybeRevealEarly,
   pushTyped,
   reveal,
   hostNext,

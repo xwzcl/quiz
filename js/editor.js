@@ -1170,7 +1170,7 @@
         });
         const d = await r.json();
         if (!d.ok) throw new Error(d.error || 'fail');
-        const link = location.origin + '/?q=' + d.slug;
+        const link = location.origin + '/t/' + d.slug;
         status.innerHTML = 'Havola tayyor: <a href="' + esc(link) + '" target="_blank">' + esc(link) + '</a>';
         try {
           await navigator.clipboard.writeText(link);
@@ -1446,10 +1446,29 @@
       if (!all) return;
       renderList();
     });
-    listEl.addEventListener('click', (e) => {
+    listEl.addEventListener('click', async (e) => {
       const b = e.target.closest('.saved-item');
       if (!b) return;
-      location.href = '/?q=' + encodeURIComponent(b.dataset.slug);
+      // Avval sahifa `location.href = '/?q=...'` bilan butunlay qayta
+      // yuklanardi: bu sekin edi va manzil satrida havola turib qolib,
+      // boshqa bo'limlarga o'tganda ham ketmasdi. Endi test joyida
+      // yuklanadi, manzil o'zgarmaydi.
+      const slug = b.dataset.slug;
+      if (!slug) return;
+      b.classList.add('is-loading');
+      try {
+        const r = await fetch('/api/quizzes/' + encodeURIComponent(slug));
+        const d = await r.json();
+        if (!d.ok || !d.quiz) throw new Error(d.error || 'not_found');
+        resetView();
+        loadSaved(d.quiz);
+        QZ.show('dash');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        QZ.toast('Testni ochib bo‘lmadi. Qayta urinib ko‘ring.', 'bad');
+      } finally {
+        b.classList.remove('is-loading');
+      }
     });
   }
 

@@ -146,7 +146,7 @@
   let savedLink = '';
 
   function showSavedLink(slug, note) {
-    savedLink = location.origin + '/?q=' + slug;
+    savedLink = location.origin + '/t/' + slug;
     const st = $('#indivSaveStatus');
     if (st)
       st.innerHTML =
@@ -258,6 +258,10 @@
   function onPaused() {
     isPaused = true;
     stopTicker();
+    // Pauza — musiqa ham to'xtaydi (host ekranida). Savol o'qilayotgan bo'lsa
+    // uni ham to'xtatamiz, aks holda pauzada ovoz gapirib turardi.
+    if (QZ.music) QZ.music.pause();
+    if (QZ.tts) QZ.tts.stop();
     const btn = $('#hPauseBtn');
     if (btn) {
       btn.textContent = '▶ Davom ettirish';
@@ -268,6 +272,7 @@
     isPaused = false;
     g.endsAt = m.endsAt;
     startTicker();
+    if (QZ.music) QZ.music.resume();
     const btn = $('#hPauseBtn');
     if (btn) {
       btn.textContent = '⏸ Pauza';
@@ -1264,10 +1269,12 @@
       if (QZ.music) QZ.music.start();
       QZ.send({ t: 'host_start' });
     });
-    const musicToggle = $('#musicToggleBtn');
-    if (musicToggle) musicToggle.addEventListener('click', () => QZ.music && QZ.music.toggle());
-    const musicVolume = $('#musicVolume');
-    if (musicVolume) musicVolume.addEventListener('input', () => QZ.music && QZ.music.setVolume(Number(musicVolume.value) / 100));
+    // Musiqa boshqaruvi bir nechta ekranda (lobbi + o'yin) turadi — barchasi
+    // shu yerda bir marta ulanadi va treklar ro'yxati oldindan yuklanadi.
+    if (QZ.music) {
+      QZ.music.wire();
+      QZ.music.load();
+    }
     $('#closeRoomBtn').addEventListener('click', () => {
       QZ.send({ t: 'host_close' });
       state.code = null;
