@@ -712,12 +712,20 @@
   // Havola orqali ochilgan saqlangan individual test (AI qayta chaqirilmaydi)
   let savedIndividual = null; // { slug, title, grade, subject, topic, bookTitle }
 
-  // "1-amaliy ko'nikma", "Mashg'ulot", "Mashq" kabi amaliy/mashq bo'limlaridan
-  // test tuzilmasin — bular nazariy mavzu emas, faqat mustaqil bajarish uchun.
-  const PRACTICE_TITLE_RE = /amaliy\s*ko[o'‘’]nikma|mashg[o'‘’]?ulot|mashq/i;
+  // "1-amaliy ko'nikma", "2.1-Mashg'ulot", "Mashq", "Topshiriq" kabi amaliy
+  // bo'limlardan test tuzilmasin — bular nazariy mavzu emas, faqat mustaqil
+  // bajarish uchun. Apostrof har xil yozilishi mumkin (' ‘ ’ ʻ ʼ yoki umuman
+  // yo'q) — shuning uchun "g" dan keyin 0-2 belgi qabul qilinadi.
+  const PRACTICE_TITLE_RE = /amaliy\s*ko.{0,2}nikma|mashg.{0,2}ulot|mashq|topshiriq|amaliy\s+ish/i;
+  function isPractice(t) {
+    return PRACTICE_TITLE_RE.test((t && t.title) || '');
+  }
+  /* Bobning BARCHA bandlari (amaliy bo'limlar ham) — ro'yxatdagi o'rni
+     saqlanadi. Amaliy bandlar ro'yxatda ko'rsatilmaydi, lekin ular ham
+     mavzuning sahifa chegarasini belgilaydi: aks holda nazariy mavzuning
+     matniga mashg'ulot sahifalari qo'shilib ketardi. */
   function bookSubtopics(ch) {
-    const subs = ch.subtopics && ch.subtopics.length ? ch.subtopics : [ch];
-    return subs.filter((t) => !PRACTICE_TITLE_RE.test(t.title || ''));
+    return ch.subtopics && ch.subtopics.length ? ch.subtopics : [ch];
   }
 
   async function loadBookToc() {
@@ -775,10 +783,14 @@
     bookToc[subject][grade].forEach((book, bi) => {
       (book.chapters || []).forEach((ch, ci) => {
         const subs = bookSubtopics(ch);
-        if (!subs.length) return;
+        // Ro'yxatda faqat nazariy bandlar ko'rinadi; band raqami esa
+        // kitobdagi haqiqiy o'rni bo'yicha yoziladi.
+        const shown = subs.filter((t) => !isPractice(t));
+        if (!shown.length) return;
         const bobNo = ci + 1;
         opts.push('<optgroup label="' + bobNo + '-bob: ' + esc(ch.title) + '">');
         subs.forEach((t, ti) => {
+          if (isPractice(t)) return;
           const val = [bi, ci, ti].join(':');
           const bandNo = bobNo + '.' + (ti + 1);
           const pageTxt = t.page ? ' (' + t.page + '-bet)' : '';

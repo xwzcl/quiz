@@ -43,6 +43,25 @@ async function getBookPages(file) {
   return data;
 }
 
+/* Amaliy/mashq bo'limlari ("2.1-mashg'ulot", "Mashq", "Topshiriq",
+   "Amaliy ko'nikma"...) test uchun yaramaydi: ular topshiriq matni, bilim
+   emas. Mundarija bandlari bir-biriga tegib turgani uchun nazariy mavzu
+   matnining oxiriga shu bo'limlar qo'shilib ketishi mumkin — shuning uchun
+   birinchi shunday sarlavhadan keyingi qismni kesib tashlaymiz.
+   Ehtiyot shart: agar kesilgandan keyin matnning yarmidan kami qolsa,
+   demak sarlavha o'rtada oddiy eslatma sifatida uchragan — hech narsa
+   kesilmaydi. */
+const PRACTICE_HEADING_RE =
+  /^[^\S\n]{0,6}(?:\d+(?:[.,]\d+)*[-.\s]*)?(?:amaliy\s+)?(?:mashg.{0,2}ulot|mashq|topshiriq|amaliy\s+ko.{0,2}nikma|amaliy\s+ish)\b/im;
+
+function stripPractice(text) {
+  const m = PRACTICE_HEADING_RE.exec(text);
+  if (!m) return text;
+  const cut = text.slice(0, m.index).trim();
+  if (cut.length < text.length * 0.5) return text;
+  return cut;
+}
+
 // [fromPage, toPage) oralig'idagi sahifalar matnini birlashtirib qaytaradi
 async function getTopicText(file, fromPage, toPage) {
   const book = await getBookPages(file);
@@ -53,9 +72,9 @@ async function getTopicText(file, fromPage, toPage) {
     .filter((p) => p.page >= from && p.page < to)
     .sort((a, b) => a.page - b.page)
     .map((p) => String(p.text || ''));
-  let text = chunks.join('\n\n').trim();
+  let text = stripPractice(chunks.join('\n\n').trim());
   if (text.length > MAX_TOPIC_TEXT) text = text.slice(0, MAX_TOPIC_TEXT);
   return { title: book.title || file, text: text };
 }
 
-module.exports = { getToc, getTopicText };
+module.exports = { getToc, getTopicText, stripPractice };

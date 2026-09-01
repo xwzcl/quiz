@@ -1076,21 +1076,25 @@
   }
 
   // Natijalarni ovoz chiqarib e'lon qilish: uchinchi -> ikkinchi -> birinchi.
-  // Savollar o'qilmaydi, faqat shu e'lon.
-  function announceWinners(ranking) {
-    if (!QZ.tts || !Array.isArray(ranking) || !ranking.length) return;
-    const top = ranking.slice(0, 3);
-    const lines = ["Diqqat! O'yin yakunlandi. Natijalarni e'lon qilamiz!"];
-    // place[i] — top[i] (rank i+1) uchun to'g'ri unvon. Avval bu teskari
-    // ishlatilib, 1-o'rin "uchinchi", 3-o'rin "birinchi" deb aytilardi.
-    const place = ["Va birinchi o'rin", "Ikkinchi o'rin", "Uchinchi o'rin"];
-    // teskari tartibda e'lon qilinadi: 3 -> 2 -> 1
-    for (let i = top.length - 1; i >= 0; i--) {
-      const p = top[i];
-      lines.push(place[i] + ' — ' + p.nick + '! ' + p.score + ' ball!');
+  // Savollar o'qilmaydi, faqat shu e'lon. E'lon tugagach fon musiqasi ham
+  // o'chadi — "Boshlash" bosilganda qaytadan yonadi.
+  async function announceWinners(ranking) {
+    if (QZ.tts && Array.isArray(ranking) && ranking.length) {
+      const top = ranking.slice(0, 3);
+      const lines = ["Diqqat! O'yin yakunlandi. Natijalarni e'lon qilamiz!"];
+      // place[i] — top[i] (rank i+1) uchun to'g'ri unvon. Avval bu teskari
+      // ishlatilib, 1-o'rin "uchinchi", 3-o'rin "birinchi" deb aytilardi.
+      const place = ["Va birinchi o'rin", "Ikkinchi o'rin", "Uchinchi o'rin"];
+      // teskari tartibda e'lon qilinadi: 3 -> 2 -> 1
+      for (let i = top.length - 1; i >= 0; i--) {
+        const p = top[i];
+        lines.push(place[i] + ' — ' + p.nick + '! ' + p.score + ' ball!');
+      }
+      lines.push('Barchangizni tabriklaymiz!');
+      await QZ.tts.sayLines(lines);
     }
-    lines.push("Barchangizni tabriklaymiz!");
-    QZ.tts.sayLines(lines);
+    // O'yin tugadi: musiqa cho'zilib turmasin.
+    if (state.screen === 'final' && QZ.music) QZ.music.stop();
   }
 
   function renderFinal(m) {
@@ -1300,7 +1304,8 @@
           .catch(() => {});
       });
 
-    $('#hSkipBtn').addEventListener('click', () => QZ.send({ t: 'host_skip' }));    $('#hPauseBtn').addEventListener('click', () => QZ.send({ t: isPaused ? 'host_resume' : 'host_pause' }));
+    $('#hSkipBtn').addEventListener('click', () => QZ.send({ t: 'host_skip' }));
+    $('#hPauseBtn').addEventListener('click', () => QZ.send({ t: isPaused ? 'host_resume' : 'host_pause' }));
     $('#hNextBtn').addEventListener('click', () => QZ.send({ t: 'host_next' }));
     $('#newGameBtn').addEventListener('click', () => {
       stopConfetti();
@@ -1309,12 +1314,22 @@
       QZ.show('hostlobby');
     });
     $('#newQuizBtn').addEventListener('click', () => {
-      QZ.send({ t: 'host_close' });
-      state.code = null;
-      state.lastLobby = null;
       stopConfetti();
       if (QZ.tts) QZ.tts.stop();
+      if (QZ.music) QZ.music.stop();
+      // Xonani YOPMAYMIZ. Avval bu tugma `host_close` yuborib hammani
+      // chiqarib yuborardi. Endi kod va o'yinchilar joyida qoladi: host
+      // saqlangan testni tanlasa yoki yangi test tuzsa, server o'sha xonani
+      // yangi savollar bilan qayta ishlatadi (restartRoom) va o'quvchilar
+      // avtomatik yangi lobbiga qaytadi.
       QZ.show('dash');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (state.code) {
+        QZ.toast(
+          'O‘quvchilar ' + state.code + ' xonasida qoldi. Yangi test tanlab "Xona ochish"ni bosing.',
+          'ok'
+        );
+      }
     });
     const ttsBtn = $('#ttsBtn');
     if (ttsBtn)

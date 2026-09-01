@@ -13,7 +13,11 @@
   let audio = null;
   let volume = 0.45;
   let muted = false;
-  let loaded = false;
+  let loading = null;
+  // Treklar ro'yxati bir marta muvaffaqiyatli olinganini bildiradi. Xato
+  // bo'lsa `false` qoladi va keyingi chaqiruvda qaytadan urinib ko'riladi —
+  // aks holda bitta uzilgan so'rov musiqa panelini butunlay yashirib qo'yardi.
+  let ready = false;
   // Pauza — host o'yinni to'xtatganda. `wasPlaying` pauzadan chiqishda
   // musiqani faqat oldin yangrab turgan bo'lsa qaytadan yoqish uchun.
   let wasPlaying = false;
@@ -24,7 +28,9 @@
 
   function paint() {
     panels().forEach((w) => {
-      w.hidden = !tracks.length;
+      // Ro'yxat kelmaguncha panel yashirilmaydi (avval shu sababli lobbidagi
+      // tugma ko'rinmay qolgan edi); faqat rostdan trek bo'lmasa yashiriladi.
+      w.hidden = ready && !tracks.length;
       const b = w.querySelector('[data-music-toggle]');
       const r = w.querySelector('[data-music-volume]');
       if (b) {
@@ -36,16 +42,22 @@
     });
   }
 
-  async function load() {
-    if (loaded) return tracks;
-    loaded = true;
-    try {
-      const r = await fetch('/api/music');
-      const d = await r.json();
-      tracks = d.ok && Array.isArray(d.tracks) ? d.tracks : [];
-    } catch (e) {}
-    paint();
-    return tracks;
+  function load() {
+    if (ready) return Promise.resolve(tracks);
+    if (loading) return loading;
+    loading = fetch('/api/music')
+      .then((r) => r.json())
+      .then((d) => {
+        tracks = d && d.ok && Array.isArray(d.tracks) ? d.tracks : [];
+        ready = true;
+      })
+      .catch(() => {})
+      .then(() => {
+        loading = null;
+        paint();
+        return tracks;
+      });
+    return loading;
   }
 
   async function start() {

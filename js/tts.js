@@ -40,7 +40,49 @@
     }
   }
 
-  /* ------------------------------------------------- brauzer ovozi (zaxira) */
+  /* --------------------------------------------------- raqamlarni so'z bilan
+     Ovoz mexanizmi o'zbekcha raqamlarni har doim to'g'ri o'qimaydi (masalan
+     "0 ball" -> "oh ball"). Shuning uchun matndagi raqamlarni o'qishdan oldin
+     o'zimiz so'zga aylantiramiz: "0" -> "nol", "1250" -> "bir ming ikki yuz
+     ellik". */
+  const ONES = ['nol', 'bir', 'ikki', 'uch', "to'rt", 'besh', 'olti', 'yetti', 'sakkiz', "to'qqiz"];
+  const TENS = ['', "o'n", 'yigirma', "o'ttiz", 'qirq', 'ellik', 'oltmish', 'yetmish', 'sakson', "to'qson"];
+
+  function under1000(n) {
+    const parts = [];
+    const h = Math.floor(n / 100);
+    const t = Math.floor((n % 100) / 10);
+    const o = n % 10;
+    if (h) parts.push((h > 1 ? ONES[h] + ' ' : '') + 'yuz');
+    if (t) parts.push(TENS[t]);
+    if (o) parts.push(ONES[o]);
+    return parts.join(' ');
+  }
+
+  function numToWords(n) {
+    if (!Number.isFinite(n)) return String(n);
+    if (n === 0) return ONES[0];
+    if (n < 0) return 'minus ' + numToWords(-n);
+    const out = [];
+    const mln = Math.floor(n / 1e6);
+    const ming = Math.floor((n % 1e6) / 1000);
+    const qol = n % 1000;
+    if (mln) out.push(under1000(mln) + ' million');
+    if (ming) out.push(under1000(ming) + ' ming');
+    if (qol) out.push(under1000(qol));
+    return out.join(' ');
+  }
+
+  // Matndagi butun sonlarni so'zga aylantiradi. Juda uzun sonlar (masalan
+  // yil-oy-kun yozuvlari) o'zgarmasdan qoladi.
+  function spellNumbers(text) {
+    return String(text).replace(/\d+/g, (m) => {
+      if (m.length > 7) return m;
+      return numToWords(parseInt(m, 10));
+    });
+  }
+
+  /* -------------------------------------------------------- brauzer ovozi */
   // Ko'p brauzerlarda o'zbekcha ovoz yo'q — eng yaqinini (uz -> tr -> ru)
   // tanlaymiz, talaffuz 100% to'g'ri bo'lmasligi mumkin.
   function pickVoice() {
@@ -113,7 +155,7 @@
 
   // Bitta matnni ovoz chiqarib o'qish. Server ishlamasa — brauzer ovozi.
   async function say(text) {
-    const s = String(text || '').replace(/\s+/g, ' ').trim();
+    const s = spellNumbers(String(text || '').replace(/\s+/g, ' ').trim());
     if (!s || muted) return false;
     stop();
     try {

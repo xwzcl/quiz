@@ -92,12 +92,16 @@ atama, raqam, ism, sana, sabab-natija va misol alohida savolga aylanishi mumkin 
 faktdan turli tomondan (nima? qaysi? nima uchun?) so'rasang ham bo'ladi. Faqat manbada
 BUTUNLAY yo'q narsani o'ylab topma. Manba juda qisqa bo'lsagina kam savol qaytar.
 
-MUHIM: manba ichida "1-mashg'ulot", "1-amaliy mashg'ulot", "Mashq", "Topshiriq" kabi
-amaliy/mashq bo'limlari uchrasa — ularning sarlavhasini yoki topshiriq matnini
-o'zgartirmasdan savol sifatida ko'chirib yozma (masalan "1-mashg'ulot" degan savol
-yaratma). Bular haqiqiy bilim savoli emas, mustaqil bajarish uchun topshiriqlar.
+MUHIM: manba ichida "1-mashg'ulot", "2.1-mashg'ulot", "1-amaliy mashg'ulot", "Mashq",
+"Topshiriq" kabi amaliy/mashq bo'limlari uchrasa — ularni butunlay E'TIBORSIZ qoldir:
+ularning sarlavhasi ham, topshiriq matni ham, ichidagi qadamlar ham savolga aylanmasin
+(masalan "2.1-mashg'ulot nima haqida?" degan savol yaratma). Bular haqiqiy bilim savoli
+emas, mustaqil bajarish uchun topshiriqlar.
 Faqat NAZARIY/tushuntirish qismidagi faktlar, ta'riflar va tushunchalar asosida,
-o'zing yozgan haqiqiy savol matni bilan savol tuz.`;
+o'zing yozgan haqiqiy savol matni bilan savol tuz.
+Har bir savolni yuborishdan oldin o'zingga savol ber: "buni bilmagan o'quvchi bilganidan
+ajralib turadimi?" — javob "yo'q" bo'lsa, o'sha savolni tashlab yubor. Manbada faqat
+topshiriqlar bo'lib, nazariy qism bo'lmasa — savol tuzmagan ma'qul, kam savol qaytar.`;
 
   return `Sen tajribali o'qituvchi va quiz muallifisan. Interaktiv jonli quiz uchun savollar tayyorlaysan.
 
@@ -203,10 +207,15 @@ function shuffleOptions(q) {
   q.options = newOptions;
 }
 
+/* AI ba'zida bo'lim sarlavhasini savol qilib yuboradi ("2.1-mashg'ulot nima?").
+   Bunday savollar bilimni o'lchamaydi — qabul qilinmaydi. */
+const PRACTICE_Q_RE = /mashg.{0,2}ulot|topshiriq|amaliy\s+ko.{0,2}nikma|amaliy\s+ish|\bmashq\b/i;
+
 function toQuestions(data, opts) {
   const out = [];
   const list = Array.isArray(data.questions) ? data.questions : [];
   list.slice(0, 30).forEach((r) => {
+    if (PRACTICE_Q_RE.test(String(r.text || ''))) return;
     const type = ['buttons', 'checkboxes', 'reorder', 'range', 'type', 'info'].indexOf(r.type) >= 0 ? r.type : 'buttons';
     const q = QT.blank(type, opts.lang);
     q.text = String(r.text || '').slice(0, 300);
