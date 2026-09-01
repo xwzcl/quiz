@@ -153,56 +153,6 @@ async function callGemini(prompt, source, temperature) {
   return text;
 }
 
-async function callAnthropic(prompt, source, temperature) {
-  const { key, model } = config.ai.anthropic;
-  const content = [{ type: 'text', text: prompt }];
-  if (source && source.text)
-    content.push({ type: 'text', text: '\n--- MANBA MATN BOSHI ---\n' + source.text + '\n--- MANBA MATN OXIRI ---' });
-  if (source && source.pdf)
-    content.push({ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: source.pdf } });
-
-  const res = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-api-key': key,
-      'anthropic-version': '2023-06-01'
-    },
-    body: JSON.stringify({
-      model: model,
-      max_tokens: 8000,
-      temperature: temperature != null ? temperature : (source ? 0.3 : 0.8),
-      system: 'Sen faqat yaroqli JSON qaytaruvchi quiz generatorisan.',
-      messages: [{ role: 'user', content: content }]
-    })
-  });
-  if (!res.ok) throw new Error('anthropic_' + res.status + '_' + (await res.text()).slice(0, 300));
-  const data = await res.json();
-  return (data.content || []).map((c) => c.text || '').join('');
-}
-
-async function callOpenAI(prompt, source, temperature) {
-  const { key, model, baseUrl } = config.ai.openai;
-  let userText = prompt;
-  if (source && source.text) userText += '\n\n--- MANBA MATN BOSHI ---\n' + source.text + '\n--- MANBA MATN OXIRI ---';
-  const res = await fetch(baseUrl + '/chat/completions', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
-    body: JSON.stringify({
-      model: model,
-      temperature: temperature != null ? temperature : (source ? 0.3 : 0.8),
-      response_format: { type: 'json_object' },
-      messages: [
-        { role: 'system', content: 'Sen faqat yaroqli JSON qaytaruvchi quiz generatorisan.' },
-        { role: 'user', content: userText }
-      ]
-    })
-  });
-  if (!res.ok) throw new Error('openai_' + res.status + '_' + (await res.text()).slice(0, 300));
-  const data = await res.json();
-  return ((data.choices || [])[0] || {}).message?.content || '';
-}
-
 function parseJson(raw) {
   let s = String(raw || '').trim();
   s = s.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
@@ -328,11 +278,8 @@ async function generate(opts) {
       : { text: opts.text ? String(opts.text).slice(0, 120000) : '', pdf: opts.mode === 'pdf' ? opts.pdf : '' };
 
   let raw;
-  const p = config.ai.provider;
-  if (p === 'gemini') raw = await callGemini(prompt, source, opts.temperature);
-  else if (p === 'anthropic') raw = await callAnthropic(prompt, source, opts.temperature);
-  else if (p === 'openai') raw = await callOpenAI(prompt, source, opts.temperature);
-  else throw new Error('ai_not_configured');
+  if (config.ai.provider !== 'gemini') throw new Error('ai_not_configured');
+  raw = await callGemini(prompt, source, opts.temperature);
 
   return toQuestions(parseJson(raw), opts);
 }

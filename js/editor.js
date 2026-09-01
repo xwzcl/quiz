@@ -966,7 +966,15 @@
       render();
       switchTab('manual');
       $('#qList').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (QZ.refreshMe) QZ.refreshMe();
     } catch (e) {
+      if (String(e.message) === 'no_access') {
+        status.className = 'ai-status is-bad';
+        status.textContent = 'Ruhsat yo‘q: sinov limiti tugagan yoki muddat o‘tgan. Administrator bilan bog‘laning.';
+        if (QZ.refreshMe) QZ.refreshMe();
+        btn.disabled = false;
+        return;
+      }
       const key = {
         ai_not_configured: 'aiNoKey',
         text_too_short: 'aiTextShort',

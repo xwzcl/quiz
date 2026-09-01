@@ -55,31 +55,18 @@ HOST_ALLOWLIST=ustoz@maktab.uz,direktor@maktab.uz
 
 ### 2.2. AI kaliti
 
-Standart provayder — Google Gemini:
+Provayder — Google Gemini:
 
 ```
 AI_PROVIDER=gemini
 GEMINI_API_KEY=...        # https://aistudio.google.com/apikey
-GEMINI_MODEL=gemini-3.6-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-Muqobil variantlar (bittasini tanlang):
+Boshqa provayderlar (OpenAI, Anthropic) kodda qolmadi — faqat Gemini ishlatiladi.
 
-```
-AI_PROVIDER=anthropic
-ANTHROPIC_API_KEY=...
-ANTHROPIC_MODEL=claude-sonnet-5
-```
-
-```
-AI_PROVIDER=openai
-OPENAI_API_KEY=...
-OPENAI_MODEL=gpt-4o-mini
-```
-
-> PDF ni to'g'ridan-to'g'ri modelga yuborish **gemini** va **anthropic** da
-> ishlaydi. Boshqa provayderda PDF matni brauzerda (pdf.js orqali) ajratib
-> olinadi va matn sifatida yuboriladi.
+> PDF to'g'ridan-to'g'ri modelga yuboriladi (Gemini PDF ni o'zi o'qiydi), shuning
+> uchun brauzerda matn ajratib olish shart emas.
 
 ### 2.3. Test kirishi
 

@@ -85,16 +85,7 @@ const config = {
     provider: (env.AI_PROVIDER || 'gemini').trim().toLowerCase(),
     gemini: {
       key: (env.GEMINI_API_KEY || '').trim(),
-      model: (env.GEMINI_MODEL || 'gemini-3.6-flash').trim()
-    },
-    anthropic: {
-      key: (env.ANTHROPIC_API_KEY || '').trim(),
-      model: (env.ANTHROPIC_MODEL || 'claude-sonnet-5').trim()
-    },
-    openai: {
-      key: (env.OPENAI_API_KEY || '').trim(),
-      model: (env.OPENAI_MODEL || 'gpt-4o-mini').trim(),
-      baseUrl: (env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '')
+      model: (env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim()
     }
   },
 
@@ -118,15 +109,9 @@ const config = {
   }
 };
 
-config.ai.enabled = (function () {
-  const p = config.ai.provider;
-  if (p === 'gemini') return !!config.ai.gemini.key;
-  if (p === 'anthropic') return !!config.ai.anthropic.key;
-  if (p === 'openai') return !!config.ai.openai.key;
-  return false;
-})();
+config.ai.enabled = config.ai.provider === 'gemini' && !!config.ai.gemini.key;
 
-config.ai.supportsPdfNative = config.ai.provider === 'gemini' || config.ai.provider === 'anthropic';
+config.ai.supportsPdfNative = config.ai.provider === 'gemini';
 
 config.supabase.enabled = !!(config.supabase.url && config.supabase.serviceKey);
 

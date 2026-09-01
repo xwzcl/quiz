@@ -98,6 +98,7 @@
     screen: 'home',
     role: null,
     session: null,
+    me: null,
     config: { googleClientId: '', allowDevLogin: false, ai: { enabled: false, provider: '' }, tts: { enabled: false, provider: '', voice: '' } },
     code: null,
     quiz: { title: '', time: 20, questions: [] },
@@ -297,6 +298,64 @@
     store.set('quizzy_host', JSON.stringify(s));
     paintHostChip();
     send({ t: 'host_hello', token: s.token });
+    refreshMe();
+  }
+
+  /* ------------------------------------------------------ ruhsat holati */
+  async function refreshMe() {
+    if (!state.session) {
+      state.me = null;
+      paintAccess();
+      return;
+    }
+    try {
+      const r = await fetch('/api/me?token=' + encodeURIComponent(state.session.token));
+      const d = await r.json();
+      state.me = d && d.ok ? d : null;
+    } catch (e) {
+      state.me = null;
+    }
+    paintAccess();
+  }
+
+  function paintAccess() {
+    const me = state.me;
+    const btn = $('#adminBtn');
+    if (btn) btn.hidden = !(me && me.isAdmin);
+
+    const note = $('#accessNote');
+    if (!note) return;
+    const a = me && me.access;
+    if (!a || a.admin || a.level === 'unlimited') {
+      note.hidden = true;
+      return;
+    }
+    let txt = '';
+    let cls = 'access-note';
+    if (a.level === 'blocked') {
+      txt = 'Hisobingiz bloklangan — yangi test tuza olmaysiz. Administrator bilan bog‘laning.';
+      cls += ' is-bad';
+    } else if (a.level === 'day') {
+      if (!a.allowed) {
+        txt = 'Ruhsat muddati tugagan — yangi test tuza olmaysiz. Administrator bilan bog‘laning.';
+        cls += ' is-bad';
+      } else {
+        const d = Math.max(0, Math.ceil((new Date(a.until).getTime() - Date.now()) / 86400e3));
+        txt = 'Ruhsat muddati: ' + d + ' kun qoldi.';
+        cls += ' is-ok';
+      }
+    } else if (a.level === 'trial') {
+      if (!a.allowed) {
+        txt = 'Sinov limiti tugadi (' + (a.limit || 0) + ' ta test). Davom etish uchun administratordan ruhsat so‘rang.';
+        cls += ' is-bad';
+      } else {
+        txt = 'Sinov rejimi: yana ' + a.remaining + ' ta test tuzishingiz mumkin.';
+        cls += ' is-warn';
+      }
+    }
+    note.className = cls;
+    note.textContent = txt;
+    note.hidden = !txt;
   }
 
   function paintHostChip() {
@@ -331,8 +390,11 @@
     state.session = null;
     state.role = null;
     state.code = null;
+    state.me = null;
     store.del('quizzy_host');
     paintHostChip();
+    paintAccess();
+    if (QZ.admin) QZ.admin.invalidate();
     goHome();
   }
 
@@ -477,6 +539,11 @@
       openLogin();
       return;
     }
+    if (m.code === 'no_access') {
+      refreshMe();
+      toast('Ruhsat yo‘q: sinov limiti tugagan yoki muddat o‘tgan. Administrator bilan bog‘laning.', 'bad');
+      return;
+    }
     const map = {
       bad_code: 'errBadCode',
       in_progress: 'errInProgress',
@@ -563,6 +630,10 @@
       show(state.code && state.lastLobby && state.screen !== 'final' ? 'hostlobby' : 'dash');
     });
     $('#signOutBtn').addEventListener('click', signOut);
+    $('#adminBtn').addEventListener('click', () => {
+      if (!state.session) return openLogin();
+      if (QZ.admin) QZ.admin.open();
+    });
     $('#loginCancel').addEventListener('click', closeLogin);
     $('#devLoginBtn').addEventListener('click', devLogin);
     loginModal.addEventListener('click', (e) => {
@@ -622,6 +693,7 @@
     toast: toast,
     requireHost: requireHost,
     openLogin: openLogin,
+    refreshMe: refreshMe,
     avatars: AVATARS,
     lang: () => lang,
     now: () => Date.now() + state.clockOffset,
@@ -637,6 +709,7 @@
         if (s && s.token) {
           state.session = s;
           paintHostChip();
+          refreshMe();
         }
       }
     } catch (e) {}
@@ -651,6 +724,7 @@
 
     if (QZ.editor) QZ.editor.init({ skipDraft: !!slug });
     if (QZ.play) QZ.play.init();
+    if (QZ.admin) QZ.admin.init();
     applyLang();
     setConn(false);
     connect();

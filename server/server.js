@@ -94,6 +94,32 @@ function readBody(req, limit) {
   });
 }
 
+/* ------------------------------------------------------------- ruhsatlar */
+/**
+ * Sessiya egasining test tuzishga ruhsati bormi?
+ * Adminlar har doim ruhsatli. Supabase o'chirilgan bo'lsa ham to'smaymiz.
+ */
+async function checkAccess(session) {
+  const admin = auth.isAdmin(session.email);
+  if (admin || !config.supabase.enabled) return users.accessState(null, admin);
+  const row = await users.getUser(session.email);
+  return users.accessState(row, false);
+}
+
+/** Admin sessiyasini talab qiladi; xato bo'lsa javob yuboradi va null qaytaradi. */
+function requireAdmin(res, token) {
+  const session = auth.getSession(token);
+  if (!session) {
+    json(res, 401, { ok: false, error: 'no_session' });
+    return null;
+  }
+  if (!auth.isAdmin(session.email)) {
+    json(res, 403, { ok: false, error: 'not_admin' });
+    return null;
+  }
+  return session;
+}
+
 /* --------------------------------------------------------------------- API */
 async function api(req, res, url) {
   if (req.method === 'OPTIONS') return send(res, 204, 'text/plain', '');
@@ -164,7 +190,10 @@ async function api(req, res, url) {
     const session = auth.getSession(body.token);
     if (!session) return json(res, 401, { ok: false, error: 'no_session' });
 
-    // Individual test bankini brauzerdan olmaymiz вЂ” jonli xonadan olamiz,
+    const saveAccess = await checkAccess(session);
+    if (!saveAccess.allowed) return json(res, 403, { ok: false, error: 'no_access', access: saveAccess });
+
+    // Individual test bankini brauzerdan olmaymiz — jonli xonadan olamiz,
     // shunda faqat o'z xonasining egasi o'z testini saqlaydi.
     let bank = null;
     let slotTemplate = body.slotTemplate;
@@ -316,6 +345,11 @@ async function api(req, res, url) {
     if (!session) return json(res, 401, { ok: false, error: 'no_session' });
     if (!config.ai.enabled) return json(res, 503, { ok: false, error: 'ai_not_configured' });
 
+    // Ruhsat tekshiruvi — sinov kvotasi tugagan yoki muddati o'tgan
+    // foydalanuvchi yangi test tuza olmaydi.
+    const access = await checkAccess(session);
+    if (!access.allowed) return json(res, 403, { ok: false, error: 'no_access', access: access });
+
     const mode = ['topic', 'text', 'pdf'].indexOf(body.mode) >= 0 ? body.mode : 'topic';
     const opts = {
       mode: mode,
@@ -339,10 +373,134 @@ async function api(req, res, url) {
     try {
       const out = await ai.generate(opts);
       if (!out.questions.length && !out.final) return json(res, 502, { ok: false, error: 'empty_result' });
-      return json(res, 200, { ok: true, title: out.title, questions: out.questions, final: out.final });
+      // Muvaffaqiyatli generatsiya — sinov kvotasidan bittasi yechiladi.
+      let left = access.remaining;
+      if (access.level === 'trial' && !access.admin) {
+        await users.consumeQuota(session.email);
+        left = Math.max(0, (access.remaining || 0) - 1);
+      }
+      return json(res, 200, {
+        ok: true,
+        title: out.title,
+        questions: out.questions,
+        final: out.final,
+        access: Object.assign({}, access, { remaining: left })
+      });
     } catch (e) {
       console.error('[ai]', e.message);
       return json(res, 502, { ok: false, error: 'ai_failed', detail: String(e.message).slice(0, 200) });
+    }
+  }
+
+  /* ==================================================== MEN (ruhsat holati) */
+  if (url === '/api/me' && req.method === 'GET') {
+    const token = new URL(req.url, 'http://x').searchParams.get('token');
+    const session = auth.getSession(token);
+    if (!session) return json(res, 401, { ok: false, error: 'no_session' });
+    const access = await checkAccess(session);
+    return json(res, 200, {
+      ok: true,
+      email: session.email,
+      name: session.name,
+      isAdmin: auth.isAdmin(session.email),
+      access: access
+    });
+  }
+
+  /* ========================================================= ADMIN PANEL */
+  // Foydalanuvchilar ro'yxati
+  if (url === '/api/admin/users' && req.method === 'GET') {
+    const token = new URL(req.url, 'http://x').searchParams.get('token');
+    if (!requireAdmin(res, token)) return;
+    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'supabase_not_configured' });
+    try {
+      const rows = await users.listUsers();
+      const list = rows.map((row) => {
+        const admin = auth.isAdmin(row.email);
+        return {
+          id: row.id,
+          email: row.email,
+          name: row.name || '',
+          picture: row.picture || '',
+          first_login: row.first_login,
+          last_login: row.last_login,
+          login_count: row.login_count || 0,
+          note: row.note || '',
+          isAdmin: admin,
+          access: users.accessState(row, admin)
+        };
+      });
+      return json(res, 200, { ok: true, users: list, trialQuota: users.TRIAL_QUOTA });
+    } catch (e) {
+      console.error('[admin.users]', e.message, e.detail || '');
+      return json(res, 502, { ok: false, error: 'list_failed', detail: String(e.detail || e.message).slice(0, 200) });
+    }
+  }
+
+  // Ruhsat berish / o'zgartirish
+  if (url === '/api/admin/users/access' && req.method === 'POST') {
+    let body;
+    try { body = await readBody(req, 20e3); } catch (e) { return json(res, 400, { ok: false, error: 'bad_request' }); }
+    const session = requireAdmin(res, body.token);
+    if (!session) return;
+    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'supabase_not_configured' });
+
+    const email = String(body.email || '').trim().toLowerCase();
+    if (!email) return json(res, 400, { ok: false, error: 'no_email' });
+    if (users.LEVELS.indexOf(body.level) < 0) return json(res, 400, { ok: false, error: 'bad_level' });
+    // Admin o'zini bloklab qo'ymasin.
+    if (body.level === 'blocked' && email === session.email)
+      return json(res, 400, { ok: false, error: 'cannot_block_self' });
+
+    try {
+      const row = await users.setAccess(email, {
+        level: body.level,
+        days: body.days,
+        quotaLimit: body.quotaLimit,
+        note: body.note
+      });
+      if (!row) return json(res, 404, { ok: false, error: 'not_found' });
+      return json(res, 200, { ok: true, access: users.accessState(row, auth.isAdmin(email)) });
+    } catch (e) {
+      console.error('[admin.access]', e.message, e.detail || '');
+      return json(res, 502, { ok: false, error: 'update_failed', detail: String(e.detail || e.message).slice(0, 200) });
+    }
+  }
+
+  // Sinov kvotasini nolga qaytarish
+  if (url === '/api/admin/users/reset-quota' && req.method === 'POST') {
+    let body;
+    try { body = await readBody(req, 20e3); } catch (e) { return json(res, 400, { ok: false, error: 'bad_request' }); }
+    if (!requireAdmin(res, body.token)) return;
+    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'supabase_not_configured' });
+    try {
+      const row = await users.resetQuota(body.email);
+      if (!row) return json(res, 404, { ok: false, error: 'not_found' });
+      return json(res, 200, { ok: true, access: users.accessState(row, auth.isAdmin(row.email)) });
+    } catch (e) {
+      return json(res, 502, { ok: false, error: 'update_failed' });
+    }
+  }
+
+  // Foydalanuvchini o'chirish
+  if (url === '/api/admin/users/delete' && req.method === 'POST') {
+    let body;
+    try { body = await readBody(req, 20e3); } catch (e) { return json(res, 400, { ok: false, error: 'bad_request' }); }
+    const session = requireAdmin(res, body.token);
+    if (!session) return;
+    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'supabase_not_configured' });
+
+    const email = String(body.email || '').trim().toLowerCase();
+    if (!email) return json(res, 400, { ok: false, error: 'no_email' });
+    if (email === session.email) return json(res, 400, { ok: false, error: 'cannot_delete_self' });
+    if (auth.isAdmin(email)) return json(res, 403, { ok: false, error: 'cannot_delete_admin' });
+
+    try {
+      await users.deleteUser(email);
+      return json(res, 200, { ok: true });
+    } catch (e) {
+      console.error('[admin.delete]', e.message, e.detail || '');
+      return json(res, 502, { ok: false, error: 'delete_failed' });
     }
   }
 
@@ -443,7 +601,7 @@ function handle(ctx, sock, m) {
       if (!s) return err(sock, 'no_session');
       ctx.role = 'host';
       ctx.session = s;
-      R.send(sock, { t: 'host_ok', name: s.name, email: s.email, picture: s.picture });
+      R.send(sock, { t: 'host_ok', name: s.name, email: s.email, picture: s.picture, isAdmin: auth.isAdmin(s.email) });
       // agar ochiq xonasi bo'lsa вЂ” qaytadan ulanamiz
       let mine = null;
       R.rooms.forEach((r) => {
@@ -466,20 +624,26 @@ function handle(ctx, sock, m) {
       if (!s) return err(sock, 'no_session');
       ctx.role = 'host';
       ctx.session = s;
-      // Eski xonasi bo'lsa: odam bo'lsa saqlanadi (handleHostCreate ichida
-      // qayta ishlatiladi), bo'lmasa shu yerda tinch yopiladi.
-      let mine = null;
-      R.rooms.forEach((r) => {
-        if (r.hostSub === s.sub) mine = r;
-      });
-      if (mine && !mine.players.size) {
-        R.closeRoom(mine, 'replaced');
-        mine = null;
-      }
-      handleHostCreate(ctx, sock, s, m.quiz, mine).catch((e) => {
-        console.error('[host_create]', e.message);
-        err(sock, 'create_failed');
-      });
+      // Ruhsat tekshiruvi — bloklangan yoki muddati tugagan host xona ocholmaydi.
+      checkAccess(s)
+        .then((access) => {
+          if (!access.allowed) return err(sock, 'no_access');
+          // Eski xonasi bo'lsa: odam bo'lsa saqlanadi (handleHostCreate ichida
+          // qayta ishlatiladi), bo'lmasa shu yerda tinch yopiladi.
+          let mine = null;
+          R.rooms.forEach((r) => {
+            if (r.hostSub === s.sub) mine = r;
+          });
+          if (mine && !mine.players.size) {
+            R.closeRoom(mine, 'replaced');
+            mine = null;
+          }
+          return handleHostCreate(ctx, sock, s, m.quiz, mine);
+        })
+        .catch((e) => {
+          console.error('[host_create]', e.message);
+          err(sock, 'create_failed');
+        });
       return;
     }
 

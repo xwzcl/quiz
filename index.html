@@ -57,6 +57,7 @@
         <span class="host-chip" id="hostChip" hidden>
           <span class="host-av" id="hostAvatar" aria-hidden="true"></span>
           <button type="button" id="hostChipName" class="chip-name"></button>
+          <button type="button" id="adminBtn" class="chip-admin" hidden title="Admin panel">Admin</button>
           <button type="button" id="signOutBtn" class="chip-out" data-i18n="signOut">Chiqish</button>
         </span>
 
@@ -125,6 +126,8 @@
           <h2 class="screen-title" data-i18n="dashTitle">Quiz yaratish</h2>
           <p class="screen-sub" data-i18n="dashSub"></p>
         </div>
+
+        <p class="access-note" id="accessNote" hidden></p>
 
         <details id="savedBrowseWrap" hidden>
           <summary>Saqlangan testlar (qayta ishlatish)</summary>
@@ -288,6 +291,54 @@
             <button class="btn btn-primary btn-lg" id="startGameBtn" type="button" data-i18n="startGame">O‘yinni boshlash</button>
           </div>
           <p class="hint" id="saveLinkStatus"></p>
+        </div>
+      </section>
+
+      <!-- ==================== ADMIN PANEL ==================== -->
+      <section class="screen" id="screen-admin">
+        <div class="screen-head">
+          <h2 class="screen-title">Foydalanuvchilarni boshqarish</h2>
+          <p class="screen-sub" id="adminSub">Ruhsat berish, muddat belgilash va o‘chirish.</p>
+        </div>
+
+        <div class="admin-wrap">
+          <div class="admin-bar">
+            <label class="field grow">
+              <span>Qidirish</span>
+              <input id="adminSearch" type="search" placeholder="email yoki ism…" />
+            </label>
+            <label class="field">
+              <span>Holat</span>
+              <select id="adminFilter">
+                <option value="">— barchasi —</option>
+                <option value="trial">Sinov</option>
+                <option value="day">Kunlik</option>
+                <option value="unlimited">Cheksiz</option>
+                <option value="blocked">Bloklangan</option>
+                <option value="expired">Muddati tugagan</option>
+              </select>
+            </label>
+            <button class="btn btn-quiet" id="adminReload" type="button">Yangilash</button>
+          </div>
+
+          <div class="admin-stats" id="adminStats"></div>
+          <p class="err-line" id="adminErr" role="alert"></p>
+          <p class="hint" id="adminStatus" aria-live="polite">Yuklanmoqda…</p>
+
+          <div class="admin-table-scroll">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Foydalanuvchi</th>
+                  <th>Ruhsat</th>
+                  <th>Kirishlar</th>
+                  <th>Oxirgi kirish</th>
+                  <th>Amallar</th>
+                </tr>
+              </thead>
+              <tbody id="adminRows"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -611,6 +662,7 @@
     <script src="js/tts.js"></script>
     <script src="js/music.js"></script>
     <script src="js/editor.js"></script>
+    <script src="js/admin.js"></script>
     <script src="js/play.js"></script>
     <script type="importmap">
       { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.js" } }
