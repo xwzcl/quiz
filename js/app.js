@@ -537,6 +537,9 @@
         QZ.play.renderAvatarGrid();
         QZ.play.renderNickPreview();
         QZ.play.renderYouCard();
+        // Xonaga kirganda ro'yxat yana tekshiriladi — `avatar/` papkasiga
+        // yangi rasm qo'shilgan bo'lsa o'quvchi hammasini ko'radi.
+        loadAvatarImages();
         $('#codeInput').value = '';
         $('#joinErr').textContent = '';
         // Nomi yo'q bo'lsa (nik yozmasdan sahifani yangilagan) — yana nik
@@ -809,6 +812,27 @@
     applyLang: applyLang
   });
 
+  /* `avatar/` papkasidagi rasmlar ro'yxatini oladi va ekranlarni qayta chizadi.
+     Boot'da bir marta, keyin xonaga kirganda yana chaqiriladi — egasi yangi
+     rasm qo'shsa o'quvchi sahifani yangilamasdan ham hammasini ko'radi.
+     `?t=` — brauzer/CDN keshi eski (qisqa) ro'yxatni qaytarib qo'ymasin. */
+  async function loadAvatarImages() {
+    try {
+      const ar = await fetch('/api/avatars?t=' + Date.now(), { cache: 'no-store' });
+      const ad = await ar.json();
+      if (!ad || !ad.ok || !Array.isArray(ad.avatars) || !ad.avatars.length) return;
+      if (!window.setAvatarImages) return;
+      window.setAvatarImages(ad.avatars);
+      if (!QZ.play) return;
+      QZ.play.renderAvatarGrid();
+      QZ.play.renderNickPreview();
+      QZ.play.renderYouCard();
+      // Host ekrani rasmlar yuklanishidan oldin chizilgan bo'lishi mumkin —
+      // ro'yxatni qaytadan chizamiz, aks holda SVG avatarlar qolib ketardi.
+      if (state.lastLobby) QZ.play.renderLobby(state.lastLobby);
+    } catch (e) {}
+  }
+
   async function boot() {
     wire();
     try {
@@ -840,21 +864,7 @@
 
     // Avatar rasmlari (`avatar/` papkasi). Bo'lsa — o'quvchi shu rasmlardan
     // tanlaydi, bo'lmasa ichki SVG avatarlar qoladi.
-    try {
-      const ar = await fetch('/api/avatars');
-      const ad = await ar.json();
-      if (ad && ad.ok && Array.isArray(ad.avatars) && ad.avatars.length && window.setAvatarImages) {
-        window.setAvatarImages(ad.avatars);
-        if (QZ.play) {
-          QZ.play.renderAvatarGrid();
-          QZ.play.renderNickPreview();
-          QZ.play.renderYouCard();
-          // Host ekrani rasmlar yuklanishidan oldin chizilgan bo'lishi mumkin —
-          // ro'yxatni qaytadan chizamiz, aks holda SVG avatarlar qolib ketardi.
-          if (state.lastLobby) QZ.play.renderLobby(state.lastLobby);
-        }
-      }
-    } catch (e) {}
+    await loadAvatarImages();
 
     if (slug && QZ.editor) {
       try {

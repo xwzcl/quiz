@@ -1554,6 +1554,11 @@ input[type='range']::-moz-range-thumb {
   grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
   gap: 8px;
   margin-bottom: 22px;
+  /* Avatarlar soni ko'p bo'lsa (masalan 25 ta) ro'yxat ekranni to'ldirib
+     "Tayyor" tugmasini pastga surib yubormasin — ichida aylantiriladi. */
+  max-height: min(46vh, 340px);
+  overflow-y: auto;
+  padding-right: 4px;
 }
 .av-pick {
   display: grid;
