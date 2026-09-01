@@ -945,7 +945,11 @@
         body: JSON.stringify(payload)
       });
       const data = await r.json();
-      if (!data.ok) throw new Error(data.error || 'ai');
+      if (!data.ok) {
+        const err = new Error(data.error || 'ai');
+        err.detail = data.detail || '';
+        throw err;
+      }
 
       const incoming = (data.questions || []).map(QT.normalize);
       incoming.forEach((q) => {
@@ -982,7 +986,9 @@
         file_too_large: 'aiFileTooBig'
       }[String(e.message)];
       status.className = 'ai-status is-bad';
-      status.textContent = t(key || 'aiError');
+      // Haqiqiy sababni ham ko'rsatamiz (masalan gemini_429 = tezlik chegarasi,
+      // gemini_404 = model nomi xato) — aks holda sababni topish qiyin.
+      status.textContent = t(key || 'aiError') + (e.detail ? ' [' + e.detail + ']' : '');
       if (String(e.message) === 'no_session') QZ.openLogin();
     }
     btn.disabled = false;
@@ -1243,12 +1249,27 @@
         const origText = btn.textContent;
         btn.disabled = true;
         btn.textContent = 'Yaratilmoqda...';
+        // AI 2 ta so'rov yuboradi va tezlik chegarasiga tegsa qayta urinadi —
+        // shu sababli 30-60 soniya normal holat. Foydalanuvchi kutayotganini
+        // bilib turishi uchun tugmada sanoq ko'rsatiladi.
+        let secs = 0;
+        const tick = setInterval(() => {
+          // Xona yaratilib ekran o'zgarsa yoki xato kelib tugma qayta
+          // yonsa — sanoqni to'xtatamiz.
+          if (!btn.disabled || state.screen !== 'dash') {
+            clearInterval(tick);
+            return;
+          }
+          secs += 1;
+          btn.textContent = 'Yaratilmoqda... ' + secs + 's';
+        }, 1000);
         // server uxlab qolgan bo'lsa (Render bepul tarifi) uyg'onishi uzoq
         // cho'zilishi mumkin — tugma abadiy "muzlab" qolmasin
         setTimeout(() => {
+          clearInterval(tick);
           btn.disabled = false;
           btn.textContent = origText;
-        }, 60000);
+        }, 150000);
 
         const title = ($('#quizTitle').value || '').trim() || (indiv ? indiv.title : savedIndividual.title);
         const slotTemplate = readIndividualSlotTemplate();

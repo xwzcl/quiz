@@ -554,7 +554,14 @@
       create_failed: 'aiError',
       no_players: 'needPlayers'
     };
-    const msg = t(map[m.code] || 'errConn');
+    // AI xatolari — sababi bilan (detail: gemini_429 = tezlik chegarasi va h.k.)
+    const AI_ERR = {
+      ai_failed: 'AI savol tuzib bermadi. Bir daqiqadan keyin qayta urinib ko‘ring.',
+      ai_bank_empty: 'Bu bo‘limdan savol chiqmadi — matn juda qisqa bo‘lishi mumkin. Boshqa bo‘lim tanlang.'
+    };
+    const msg = AI_ERR[m.code]
+      ? AI_ERR[m.code] + (m.detail ? ' [' + m.detail + ']' : '')
+      : t(map[m.code] || 'errConn');
     // "Individual boshlash"/"O'yinni boshlash" tugmasi "Yaratilmoqda..." holatida
     // muzlab qolmasin — xato kelsa darhol asl holatiga qaytariladi.
     ['startIndividualBtn', 'startGameBtn'].forEach((id) => {
@@ -564,7 +571,7 @@
         b.textContent = id === 'startIndividualBtn' ? 'Individual boshlash' : t('startGame');
       }
     });
-    if (m.code === 'empty_quiz' || m.code === 'create_failed') $('#dashErr').textContent = msg;
+    if (m.code === 'empty_quiz' || m.code === 'create_failed' || AI_ERR[m.code]) $('#dashErr').textContent = msg;
     else if (m.code === 'no_players') $('#waitNote').textContent = msg;
     else if (state.role === 'player' && state.screen === 'home') $('#joinErr').textContent = msg;
     else toast(msg, 'bad');

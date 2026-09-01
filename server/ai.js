@@ -87,7 +87,10 @@ function buildPrompt(opts) {
       : `QAT'IY QOIDA: savollarni FAQAT quyida berilgan manba matnidan tuz.
 Manbada YO'Q bo'lgan hech qanday fakt, son, ism yoki sanani ishlatma va o'zingdan to'qima.
 Har bir savolning javobi manba matnida so'zma-so'z yoki bevosita mavjud bo'lishi shart.
-Agar manba qisqa bo'lsa — so'ralganidan kam savol tuz, lekin hech narsani o'ylab topma.
+So'ralgan sonni to'ldirish uchun manbani MAYDA bo'laklarga bo'lib chiq: har bir ta'rif,
+atama, raqam, ism, sana, sabab-natija va misol alohida savolga aylanishi mumkin — bitta
+faktdan turli tomondan (nima? qaysi? nima uchun?) so'rasang ham bo'ladi. Faqat manbada
+BUTUNLAY yo'q narsani o'ylab topma. Manba juda qisqa bo'lsagina kam savol qaytar.
 
 MUHIM: manba ichida "1-mashg'ulot", "1-amaliy mashg'ulot", "Mashq", "Topshiriq" kabi
 amaliy/mashq bo'limlari uchrasa — ularning sarlavhasini yoki topshiriq matnini
@@ -279,9 +282,67 @@ async function generate(opts) {
 
   let raw;
   if (config.ai.provider !== 'gemini') throw new Error('ai_not_configured');
-  raw = await callGemini(prompt, source, opts.temperature);
+  // Gemini ba'zan vaqtinchalik xato qaytaradi (429 = tezlik chegarasi,
+  // 500/503 = server band). Bu holatda foydalanuvchiga xato ko'rsatmasdan,
+  // bir necha soniya kutib qayta urinamiz — "Generatsiya bo'lmadi" xabari
+  // asosan shu sababdan chiqardi.
+  raw = await withRetry(() => callGemini(prompt, source, opts.temperature));
 
   return toQuestions(parseJson(raw), opts);
+}
+
+const RETRY_CODES = ['gemini_429', 'gemini_500', 'gemini_503', 'gemini_504'];
+function isTransient(e) {
+  const m = String((e && e.message) || '');
+  return RETRY_CODES.some((c) => m.indexOf(c) === 0);
+}
+async function withRetry(fn) {
+  const waits = [1200, 3500];
+  for (let i = 0; ; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      if (i >= waits.length || !isTransient(e)) throw e;
+      await delay(waits[i] + Math.random() * 400);
+    }
+  }
+}
+
+/**
+ * `generate`, lekin model so'ralgandan sezilarli kam savol qaytarsa (masalan
+ * 10 so'raganda 2 ta) — yetmagan qismini ikkinchi so'rov bilan to'ldiradi.
+ * Ikkinchi so'rovda birinchi to'plamdagi savol matnlari "takrorlama" deb
+ * beriladi, keyin mazmun bo'yicha dedup qilinadi.
+ */
+async function generateFilled(opts) {
+  const out = await generate(opts);
+  const want = opts.count || 0;
+  if (out.questions.length >= want) return out;
+
+  const missing = want - out.questions.length;
+  const asked = out.questions.map((q) => '- ' + q.text).join('\n');
+  let extra = null;
+  try {
+    extra = await generate(Object.assign({}, opts, {
+      count: missing,
+      temperature: 0.6,
+      variantNote:
+        'Quyidagi savollar allaqachon tuzilgan — ularni TAKRORLAMA, manbaning boshqa ' +
+        'joylaridan va boshqa faktlardan yana ' + missing + ' ta savol tuz:\n' + asked
+    }));
+  } catch (e) {
+    return out; // to'ldirish imkoni bo'lmadi — bori bilan davom etamiz
+  }
+
+  const seen = new Set(out.questions.map((q) => normQ(q.text)));
+  extra.questions.forEach((q) => {
+    const k = normQ(q.text);
+    if (seen.has(k) || out.questions.length >= want) return;
+    seen.add(k);
+    out.questions.push(q);
+  });
+  if (!out.final && extra.final) out.final = extra.final;
+  return out;
 }
 
 /* --------------------------------------------- individual rejim uchun bank */
@@ -297,13 +358,14 @@ async function generate(opts) {
 // filtrlanadi.
 // 5 ta so'rov tezlik chegarasiga (rate limit) tez-tez tegib, bank butunlay
 // bo'sh chiqib ketishiga (yoki juda sekinlashishiga) sabab bo'lgan edi.
-// 3 ta so'rov — tezroq va ishonchliroq, mazmun bo'yicha dedup hali ham
-// takrorlanishning oldini oladi.
-const BANK_CALLS = 3;
+// 3 ta ham sekin edi — endi 2 ta so'rov yuboriladi, lekin har biri 12 savol
+// so'raydi: dedupdan keyin bitta mavzuda ~20 savollik bank qoladi va bu
+// 2 variantga bo'linadi (qarang js/qbank.js — VARIANT_COUNT).
+const BANK_CALLS = 2;
+const BANK_COUNT = 12;
 const BANK_ANGLES = [
-  'Manbaning boshidagi faktlarga ko\'proq e\'tibor ber.',
-  'Manbaning o\'rtasi va oxiridagi tafsilotlarga ko\'proq e\'tibor ber.',
-  'Manbadagi raqamlar, atamalar va aniq misollarga ko\'proq e\'tibor ber.'
+  'Manbaning boshi va o\'rtasidagi asosiy faktlarga e\'tibor ber.',
+  'Manbaning oxiri, undagi raqamlar, atamalar va aniq misollarga e\'tibor ber.'
 ];
 function normQ(s) {
   return String(s || '')
@@ -314,16 +376,12 @@ function normQ(s) {
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
-// Bitta so'rov: xato bo'lsa (masalan API tezlik chegarasiga tegib) — 1 marta
-// qayta urinadi, aks holda o'sha "burchak" butunlay yo'qolib, bank kambag'al
-// bo'lib qolardi.
+// Bitta bank so'rovi.
+// Vaqtinchalik xatolar (429/503) endi `generate` ichida withRetry orqali
+// qayta urinilyapti, shuning uchun bu yerda qo'shimcha takrorlash yo'q —
+// aks holda kutish vaqti bir necha barobar cho'zilib ketardi.
 async function generateBankCall(opts) {
-  try {
-    return await generate(opts);
-  } catch (e) {
-    await delay(400 + Math.random() * 400);
-    return generate(opts);
-  }
+  return generate(opts);
 }
 // `source` — { mode: 'text', text } (kitob/matn — faqat shu matndan) yoki
 // { mode: 'topic', topic } (erkin mavzu — model o'z bilimidan foydalanadi).
@@ -334,15 +392,16 @@ async function generateIndividualBank(source, lang) {
       mode: src.mode,
       text: src.text,
       topic: src.topic,
-      count: 10,
+      count: BANK_COUNT,
       lang: lang || 'uz',
       types: ['buttons', 'checkboxes', 'type'],
       time: 20,
       temperature: 0.75,
       variantNote:
-        `Bu ${i + 1}-so'rov (${BANK_CALLS} tadan) — har xil o'quvchi uchun har xil savol banki tuzilyapti, ` +
-        'shuning uchun boshqa so\'rovlar bilan bir xil yoki juda o\'xshash savol yozma. ' + angle +
-        ' Savollarning kamida yarmi "buttons" turida bo\'lsin.'
+        `Bu ${i + 1}-so'rov (${BANK_CALLS} tadan) — bitta mavzudan 2 xil variant tuzish uchun ` +
+        'savollar banki yig\'ilyapti, shuning uchun boshqa so\'rov bilan bir xil yoki juda ' +
+        'o\'xshash savol yozma. ' + angle +
+        ' Savol turlari aralash bo\'lsin: kamida yarmi "buttons", qolganida "checkboxes" va "type" bo\'lsin.'
     };
     // Bir vaqtda hammasi yuborilsa API tezlik chegarasiga tegib qolishi
     // mumkin — so'rovlar bir oz siljitib yuboriladi.
@@ -392,6 +451,7 @@ async function generateIndividualBank(source, lang) {
 
 module.exports = {
   generate,
+  generateFilled,
   generateIndividualBank,
   providerInfo: () => ({ provider: config.ai.provider, enabled: config.ai.enabled, pdfNative: config.ai.supportsPdfNative })
 };

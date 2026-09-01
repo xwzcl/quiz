@@ -371,7 +371,7 @@ async function api(req, res, url) {
     if (mode === 'pdf' && !config.ai.supportsPdfNative) opts.pdf = '';
 
     try {
-      const out = await ai.generate(opts);
+      const out = await ai.generateFilled(opts);
       if (!out.questions.length && !out.final) return json(res, 502, { ok: false, error: 'empty_result' });
       // Muvaffaqiyatli generatsiya — sinov kvotasidan bittasi yechiladi.
       let left = access.remaining;
@@ -567,8 +567,8 @@ const heartbeat = setInterval(() => {
 }, 30e3);
 heartbeat.unref();
 
-function err(sock, code) {
-  R.send(sock, { t: 'err', code: code });
+function err(sock, code, detail) {
+  R.send(sock, { t: 'err', code: code, detail: detail ? String(detail).slice(0, 200) : undefined });
 }
 
 async function handleHostCreate(ctx, sock, session, quiz, existingRoom) {
@@ -641,8 +641,8 @@ function handle(ctx, sock, m) {
           return handleHostCreate(ctx, sock, s, m.quiz, mine);
         })
         .catch((e) => {
-          console.error('[host_create]', e.message);
-          err(sock, 'create_failed');
+          console.error('[host_create]', e.message, e.detail || '');
+          err(sock, e.message === 'ai_bank_empty' || e.message === 'ai_failed' ? e.message : 'create_failed', e.detail);
         });
       return;
     }

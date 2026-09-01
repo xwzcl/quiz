@@ -326,7 +326,8 @@
       if (q.type === 'location') mountMap($('#hStage [data-map]'), null, false);
     } else {
       QZ.show('play');
-      $('#pQCounter').textContent = t('qOf') + ' ' + (m.index + 1) + ' / ' + m.total;
+      $('#pQCounter').textContent = t('qOf') + ' ' + (m.index + 1) + ' / ' + m.total +
+        (m.variant ? ' · ' + m.variant + ' variant' : '');
       $('#pProgress').style.width = pct + '%';
       $('#pQType').innerHTML = QZ.editor.icon(q.type) + '<span>' + esc(t('t_' + q.type)) + '</span>';
       $('#pFinalBadge').hidden = !m.isFinal;

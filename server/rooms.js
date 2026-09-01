@@ -101,6 +101,7 @@ function registerIndividualRoom(session, deck, title, fallbackTitle, savedSlug) 
   room.slotTemplate = deck.template;
   room.slotTimes = normalizeSlotTimes(arguments[5], deck.template.length);
   room.hostSample = null;
+  room.variantSeq = 0;
   room.savedSlug = savedSlug || null;
   rooms.set(room.code, room);
   return room;
@@ -138,8 +139,12 @@ async function createIndividualRoomFromBook(session, quizRaw) {
     const source = isTopic ? { mode: 'topic', topic: bt.topic } : { mode: 'text', text: bt.text };
     bank = await ai.generateIndividualBank(source, quizRaw.lang);
   } catch (e) {
-    console.error('[createIndividualRoomFromBook]', e.message);
-    return null;
+    console.error('[createIndividualRoomFromBook]', e.message, e.detail || '');
+    // Sababni yashirmaymiz — hostga aynan nima bo'lganini ko'rsatamiz
+    // (masalan gemini_429 = tezlik chegarasi, bank_empty = savol chiqmadi).
+    const err = new Error(e.message === 'bank_empty' ? 'ai_bank_empty' : 'ai_failed');
+    err.detail = e.detail || e.message;
+    throw err;
   }
   const deck = QB.createDeckFromBank(bank, quizRaw.slotTemplate);
   if (!deck) return null;
@@ -191,6 +196,7 @@ function restartRoom(oldRoom, newRoom) {
   oldRoom.slotTemplate = newRoom.slotTemplate;
   oldRoom.slotTimes = newRoom.slotTimes;
   oldRoom.hostSample = newRoom.hostSample;
+  oldRoom.variantSeq = 0;
   oldRoom.title = newRoom.title;
   oldRoom.savedSlug = newRoom.savedSlug;
   oldRoom.phase = 'lobby';
@@ -206,6 +212,7 @@ function restartRoom(oldRoom, newRoom) {
     p.ans = null;
     p.last = null;
     p.questions = null;
+    p.variant = null;
   });
   rooms.delete(newRoom.code);
   return oldRoom;
@@ -285,7 +292,8 @@ function addPlayer(room, sock) {
   // O'yin allaqachon boshlangan bo'lsa (kechikib qo'shilgan o'yinchi) вЂ”
   // individual rejimda unga ham darhol o'z savollar to'plami tayinlanadi
   if (room.mode === 'individual' && room.deck && room.phase !== 'lobby') {
-    p.questions = applySlotTimes(QB.buildPlayerSet(room.deck), room.slotTimes);
+    p.variant = room.variantSeq++;
+    p.questions = applySlotTimes(QB.buildPlayerSet(room.deck, p.variant), room.slotTimes);
   }
   room.players.set(pid, p);
   return p;
@@ -294,14 +302,20 @@ function addPlayer(room, sock) {
 /* ------------------------------------------------------------ savol oqimi */
 function startGame(room) {
   if (room.phase !== 'lobby' && room.phase !== 'final') return;
+  if (room.mode === 'individual') room.variantSeq = 0;
   room.players.forEach((p) => {
     p.score = 0;
     p.streak = 0;
     p.ans = null;
     p.last = null;
-    if (room.mode === 'individual') p.questions = applySlotTimes(QB.buildPlayerSet(room.deck), room.slotTimes);
+    if (room.mode === 'individual') {
+      // Navbat bilan A, B, A, B… — qo'shni o'quvchilarda har xil variant.
+      p.variant = room.variantSeq++;
+      p.questions = applySlotTimes(QB.buildPlayerSet(room.deck, p.variant), room.slotTimes);
+    }
   });
-  if (room.mode === 'individual') room.hostSample = applySlotTimes(QB.previewSetFromBank(room.deck.bank, room.deck.template), room.slotTimes);
+  // Host ekranidagi namuna — A varianti (o'quvchilar ko'rgani bilan bir xil).
+  if (room.mode === 'individual') room.hostSample = applySlotTimes(QB.buildPlayerSet(room.deck, 0), room.slotTimes);
   room.index = -1;
   nextQuestion(room);
 }
@@ -360,6 +374,7 @@ function nextQuestionIndividual(room, total) {
       endsAt: room.qEnd,
       isLast: isLast,
       isFinal: q.type === 'match',
+      variant: QB.variantLabel(p.variant),
       q: QT.publicView(q)
     });
   });
