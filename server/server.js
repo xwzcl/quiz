@@ -17,6 +17,7 @@ const books = require('./books');
 const quizzes = require('./quizzes');
 const users = require('./users');
 const tts = require('./tts');
+const avatarFiles = require('./avatars');
 
 /* ------------------------------------------------------------ statik fayl */
 const MIME = {
@@ -277,17 +278,7 @@ async function api(req, res, url) {
   // Avatar rasmlari: loyiha ildizidagi `avatar/` papkasi. Papka bo'lmasa yoki
   // bo'sh bo'lsa bo'sh ro'yxat qaytadi va mijoz ichki SVG avatarlarga qaytadi.
   if (url === '/api/avatars' && req.method === 'GET') {
-    const dir = path.join(config.root, 'avatar');
-    try {
-      const files = fs
-        .readdirSync(dir)
-        .filter((name) => /\.(png|jpe?g|webp|svg|avif)$/i.test(name))
-        .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
-        .map((name) => ({ id: name, label: name.replace(/\.[a-z0-9]+$/i, '') }));
-      return json(res, 200, { ok: true, avatars: files });
-    } catch (e) {
-      return json(res, 200, { ok: true, avatars: [] });
-    }
+    return json(res, 200, { ok: true, avatars: avatarFiles.list() });
   }
 
   if (url.indexOf('/api/quizzes/') === 0 && req.method === 'GET') {
@@ -791,6 +782,29 @@ function handle(ctx, sock, m) {
       if (!room) return err(sock, 'bad_code');
       const p = room.players.get(String(m.pid || ''));
       if (!p) return err(sock, 'no_player');
+      // Bu pid AYNI PAYTDA boshqa qurilmada ochiq bo'lsa — bu boshqa o'quvchi
+      // (masalan bitta kompyuterdan nusxa olingan havola). O'yinchini
+      // "tortib olishga" yo'l qo'ymaymiz: yangi o'yinchi yaratamiz, u ism va
+      // avatarni o'zi tanlaydi. Aks holda ikki bola bitta o'yinchi bo'lib
+      // qolardi (bir xil ism, bittasi javob bersa savol hammada o'tib ketardi).
+      if (p.connected && p.sock && p.sock !== sock && p.sock.readyState === 1) {
+        const np = R.addPlayer(room, sock);
+        if (!np) return err(sock, 'room_full');
+        ctx.role = 'player';
+        ctx.room = room;
+        ctx.player = np;
+        R.send(sock, {
+          t: 'joined',
+          pid: np.pid,
+          nick: np.nick,
+          avatar: np.avatar,
+          code: room.code,
+          title: room.title,
+          phase: room.phase
+        });
+        R.pushLobby(room);
+        return;
+      }
       // Yangilanishdan keyin qaytdi — lobbidagi o'chirish taymeri bekor.
       R.cancelDrop(p);
       p.connected = true;

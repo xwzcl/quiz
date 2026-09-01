@@ -10,6 +10,7 @@ const QT = require('../js/qtypes');
 const QB = require('../js/qbank');
 const ai = require('./ai');
 const quizzes = require('./quizzes');
+const avatarFiles = require('./avatars');
 
 const MAX_PLAYERS = 100;
 const ROOM_TTL = 6 * 3600e3;
@@ -381,7 +382,9 @@ function addPlayer(room, sock) {
     // lobbi ro'yxatida ko'rinmaydi (host ekranida "Yashil Shahzoda" kabi
     // tasodifiy nomlar osilib qolmasin).
     nick: '',
-    avatar: AVATARS[(Math.random() * AVATARS.length) | 0],
+    // `avatar/` papkasida rasm bo'lsa — shu rasmlardan biri beriladi (host
+    // ekranida ham rasm ko'rinadi). Papka bo'sh bo'lsa ichki SVG avatar.
+    avatar: avatarFiles.random() || AVATARS[(Math.random() * AVATARS.length) | 0],
     score: 0,
     streak: 0,
     connected: true,

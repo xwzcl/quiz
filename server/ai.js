@@ -17,7 +17,9 @@ const LANGS = {
 const TYPE_HELP = `
 Savol turlari (har biri uchun maydonlar):
 - "buttons"     : 4 ta variant, bitta to'g'ri. -> options: string[4], correct: 0..3
-- "checkboxes"  : 4 ta variant, 2 yoki 3 tasi to'g'ri. -> options: string[4], correctSet: number[]
+- "checkboxes"  : 4 ta variant, MAJBURIY: kamida 2 tasi (2 yoki 3 tasi) to'g'ri bo'lishi shart —
+                  bitta to'g'ri javobli savolni "checkboxes" qilib yubormang, uni "buttons" qiling.
+                  -> options: string[4], correctSet: number[] (uzunligi >= 2)
 - "reorder"     : 4 element, TO'G'RI TARTIBDA. -> items: string[4]
 - "range"       : son taxmin qilish. -> min, max, answer, tolerance (answer manbadagi aniq son bo'lsin)
 - "type"        : javobni yozish. Javob AYNAN BITTA SO'Z bo'lishi shart: bo'shliqsiz, tire (-) belgisisiz,
@@ -233,9 +235,23 @@ const PRACTICE_Q_RE = /mashg.{0,2}ulot|topshiriq|amaliy\s+ko.{0,2}nikma|amaliy\s
 function toQuestions(data, opts) {
   const out = [];
   const list = Array.isArray(data.questions) ? data.questions : [];
-  list.slice(0, 30).forEach((r) => {
+  list.slice(0, 30).forEach((row) => {
+    let r = row;
     if (PRACTICE_Q_RE.test(String(r.text || ''))) return;
-    const type = ['buttons', 'checkboxes', 'reorder', 'range', 'type', 'info'].indexOf(r.type) >= 0 ? r.type : 'buttons';
+    let type = ['buttons', 'checkboxes', 'reorder', 'range', 'type', 'info'].indexOf(r.type) >= 0 ? r.type : 'buttons';
+    // Tasdiqlash katakchasida (checkboxes) KAMIDA IKKI to'g'ri javob bo'lishi
+    // shart. AI bittasini belgilagan bo'lsa yolg'on ikkinchi javob o'ylab
+    // topmaymiz — bu aslida oddiy bir javobli savol, turini "buttons" ga
+    // o'giramiz (o'quvchi chalg'imaydi, ball ham to'g'ri hisoblanadi).
+    if (type === 'checkboxes') {
+      const pre = Array.from(
+        new Set((r.correctSet || []).map((n) => parseInt(n, 10)).filter((n) => n >= 0 && n < 4))
+      );
+      if (pre.length < 2) {
+        type = 'buttons';
+        r = Object.assign({}, r, { correct: pre.length ? pre[0] : 0 });
+      }
+    }
     const q = QT.blank(type, opts.lang);
     q.text = String(r.text || '').slice(0, 300);
     q.time = opts.time || 20;
@@ -249,7 +265,10 @@ function toQuestions(data, opts) {
       q.options = (r.options || []).map(String).slice(0, 4);
       while (q.options.length < 4) q.options.push('—');
       const set = (r.correctSet || []).map((n) => parseInt(n, 10)).filter((n) => n >= 0 && n < q.options.length);
-      q.correctSet = set.length ? Array.from(new Set(set)) : [0];
+      // Bu yerga faqat kamida 2 ta to'g'ri javobi bor savol keladi (yuqorida
+      // filtrlangan), lekin himoya sifatida yana tekshiramiz.
+      q.correctSet = Array.from(new Set(set)).slice(0, q.options.length - 1);
+      if (q.correctSet.length < 2) q.correctSet = [0, 1];
       shuffleOptions(q);
     } else if (type === 'reorder') {
       q.items = (r.items || []).map(String).slice(0, 5);

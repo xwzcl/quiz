@@ -367,7 +367,9 @@
           else {
             const at = q.correctSet.indexOf(j);
             if (at >= 0) {
-              if (q.correctSet.length > 1) q.correctSet.splice(at, 1);
+              // Kamida ikki to'g'ri javob qolishi shart (aks holda bu oddiy
+              // bir javobli savol — "buttons" turini tanlash kerak).
+              if (q.correctSet.length > 2) q.correctSet.splice(at, 1);
             } else q.correctSet.push(j);
             q.correctSet.sort((a, b) => a - b);
           }
@@ -381,7 +383,13 @@
           if (q.type === 'buttons') q.correct = Math.min(q.correct, q.options.length - 1);
           else {
             q.correctSet = q.correctSet.filter((i) => i !== j).map((i) => (i > j ? i - 1 : i));
-            if (!q.correctSet.length) q.correctSet = [0];
+            // Kamida ikkita to'g'ri javob qolsin.
+            while (q.correctSet.length < 2 && q.correctSet.length < q.options.length) {
+              for (let k = 0; k < q.options.length; k++) {
+                if (q.correctSet.indexOf(k) < 0) { q.correctSet.push(k); break; }
+              }
+            }
+            q.correctSet.sort((a, b) => a - b);
           }
           return render();
         case 'itemadd':

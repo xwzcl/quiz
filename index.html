@@ -339,6 +339,34 @@
               <tbody id="adminRows"></tbody>
             </table>
           </div>
+
+          <!-- Saqlangan testlar: admin har qanday testni o'chira oladi -->
+          <div class="admin-sub">
+            <h3 class="admin-sub-title">Saqlangan testlar</h3>
+            <div class="admin-bar">
+              <label class="field grow">
+                <span>Qidirish</span>
+                <input id="quizSearch" type="search" placeholder="nomi, mavzu yoki email…" />
+              </label>
+              <button class="btn btn-quiet" id="quizReload" type="button">Yangilash</button>
+            </div>
+            <p class="err-line" id="quizErr" role="alert"></p>
+            <p class="hint" id="quizStatus" aria-live="polite"></p>
+            <div class="admin-table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Test</th>
+                    <th>Sinf / fan</th>
+                    <th>Muallif</th>
+                    <th>Sana</th>
+                    <th>Amallar</th>
+                  </tr>
+                </thead>
+                <tbody id="quizRows"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
 

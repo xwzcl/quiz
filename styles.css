@@ -2737,6 +2737,18 @@ button.ans:hover:not(:disabled) {
   padding: 26px 12px;
   opacity: 0.7;
 }
+/* Admin panelining ikkinchi bo'limi — saqlangan testlar ro'yxati. */
+.admin-sub {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 12px;
+}
+.admin-sub-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
 .admin-user {
   display: flex;
   align-items: center;

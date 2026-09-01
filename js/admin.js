@@ -159,7 +159,8 @@
       cannot_delete_self: 'O‘zingizni o‘chira olmaysiz.',
       cannot_delete_admin: 'Adminni o‘chirib bo‘lmaydi.',
       cannot_block_self: 'O‘zingizni bloklay olmaysiz.',
-      not_found: 'Foydalanuvchi topilmadi.'
+      not_allowed: 'Bu amalga huquqingiz yo‘q.',
+      not_found: 'Topilmadi.'
     };
     return map[code] || ('Xato: ' + code);
   }
@@ -209,12 +210,98 @@
     }
   }
 
+  /* ------------------------------------------------- saqlangan testlar
+     Admin (yoki test egasi) saqlangan testni o'chira oladi. Server
+     /api/quizzes/delete da huquqni yana tekshiradi. */
+  let quizRows = [];
+  let quizLoaded = false;
+
+  function quizVisible() {
+    const q = ($('#quizSearch').value || '').trim().toLowerCase();
+    if (!q) return quizRows;
+    return quizRows.filter((r) =>
+      ((r.title || '') + ' ' + (r.topic || '') + ' ' + (r.book_title || '') + ' ' + (r.subject || '') + ' ' + (r.teacher_email || ''))
+        .toLowerCase()
+        .indexOf(q) >= 0
+    );
+  }
+
+  function quizRowHtml(r) {
+    const meta = [r.grade ? r.grade + '-sinf' : '', r.subject || ''].filter(Boolean).join(' · ') || '—';
+    const sub = r.topic || r.book_title || '';
+    return (
+      '<tr data-slug="' + esc(r.slug) + '">' +
+      '<td><b>' + esc(r.title || r.slug) + '</b>' +
+      (sub ? '<small class="admin-until">' + esc(sub) + '</small>' : '') +
+      '<small class="admin-until">/t/' + esc(r.slug) + '</small></td>' +
+      '<td>' + esc(meta) + '</td>' +
+      '<td><small>' + esc(r.teacher_email || '—') + '</small></td>' +
+      '<td><small>' + esc(fmtDate(r.created_at)) + '</small></td>' +
+      '<td><div class="admin-acts">' +
+      (r.canDelete
+        ? '<button type="button" class="btn btn-danger btn-sm" data-qact="delete">O‘chirish</button>'
+        : '<span class="hint">— huquq yo‘q —</span>') +
+      '</div></td>' +
+      '</tr>'
+    );
+  }
+
+  function renderQuizzes() {
+    const list = quizVisible();
+    const tb = $('#quizRows');
+    if (!tb) return;
+    tb.innerHTML = list.length
+      ? list.map(quizRowHtml).join('')
+      : '<tr><td colspan="5" class="admin-empty">Saqlangan test topilmadi.</td></tr>';
+    $('#quizStatus').textContent = quizRows.length + ' test';
+  }
+
+  async function loadQuizzes() {
+    if (!$('#quizRows')) return;
+    $('#quizErr').textContent = '';
+    $('#quizStatus').textContent = 'Yuklanmoqda…';
+    try {
+      const r = await fetch('/api/quizzes/list?token=' + encodeURIComponent(token()));
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'list_failed');
+      quizRows = d.quizzes || [];
+      quizLoaded = true;
+      renderQuizzes();
+    } catch (e) {
+      $('#quizStatus').textContent = '';
+      $('#quizErr').textContent = errText(e.message);
+    }
+  }
+
+  async function deleteQuiz(slug) {
+    const row = quizRows.find((x) => x.slug === slug);
+    const name = (row && (row.title || row.slug)) || slug;
+    if (!confirm('«' + name + '» testi butunlay o‘chiriladi. Havola ham ishlamaydi. Davom etamizmi?')) return;
+    $('#quizErr').textContent = '';
+    try {
+      const r = await fetch('/api/quizzes/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: token(), slug: slug })
+      });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'delete_failed');
+      quizRows = quizRows.filter((x) => x.slug !== slug);
+      QZ.toast('Test o‘chirildi', 'ok');
+      renderQuizzes();
+    } catch (e) {
+      $('#quizErr').textContent = errText(e.message);
+    }
+  }
+
   /* ---------------------------------------------------------------- ochish */
 
   function open() {
     QZ.show('admin');
     if (!loaded) load();
     else render();
+    if (!quizLoaded) loadQuizzes();
+    else renderQuizzes();
   }
 
   function wire() {
@@ -228,7 +315,25 @@
       if (!tr) return;
       act(tr.dataset.email, btn.dataset.act, tr);
     });
+
+    if ($('#quizReload')) $('#quizReload').addEventListener('click', loadQuizzes);
+    if ($('#quizSearch')) $('#quizSearch').addEventListener('input', renderQuizzes);
+    if ($('#quizRows'))
+      $('#quizRows').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-qact]');
+        if (!btn) return;
+        const tr = btn.closest('tr');
+        if (tr) deleteQuiz(tr.dataset.slug);
+      });
   }
 
-  QZ.admin = { open: open, load: load, init: wire, invalidate: () => (loaded = false) };
+  QZ.admin = {
+    open: open,
+    load: load,
+    init: wire,
+    invalidate: () => {
+      loaded = false;
+      quizLoaded = false;
+    }
+  };
 })();

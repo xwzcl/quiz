@@ -21,10 +21,32 @@
     }
   })();
   const mem = {};
+  /* O'yinchi yozuvi (pid) uchun ALOHIDA xotira: sessionStorage.
+     Sabab: sinfda bir kompyuterda navbat bilan bir necha o'quvchi o'ynaydi.
+     localStorage'da pid saqlansa, keyingi o'quvchi sahifani ochishi bilan
+     avvalgi o'quvchining o'yinchisiga "qaytib" kirib qolardi — ismi ham,
+     bali ham o'sha bo'lib, ikkovi bitta o'yinchini bo'lishib olardi (bittasi
+     javob bersa savol hamma uchun o'tib ketardi). sessionStorage F5 dan
+     keyin ham saqlanadi (shuning uchun yangilash o'yindan chiqarmaydi),
+     lekin yorliq/brauzer yopilsa o'chadi — yangi o'quvchi ism va avatarni
+     o'zi tanlab kiradi. */
+  const SESS = (function () {
+    try {
+      const s = window.sessionStorage;
+      s.setItem('__t', '1');
+      s.removeItem('__t');
+      return s;
+    } catch (e) {
+      return null;
+    }
+  })();
+  const PLAYER_KEY = 'quizzy_player';
+  const backend = (k) => (k === PLAYER_KEY ? SESS : SAFE);
   const store = {
     get(k) {
       try {
-        return SAFE ? SAFE.getItem(k) : mem[k];
+        const b = backend(k);
+        return b ? b.getItem(k) : mem[k];
       } catch (e) {
         return mem[k];
       }
@@ -32,16 +54,27 @@
     set(k, v) {
       mem[k] = v;
       try {
-        if (SAFE) SAFE.setItem(k, v);
+        const b = backend(k);
+        if (b) b.setItem(k, v);
       } catch (e) {}
     },
     del(k) {
       delete mem[k];
       try {
-        if (SAFE) SAFE.removeItem(k);
+        const b = backend(k);
+        if (b) b.removeItem(k);
+      } catch (e) {}
+      // Eski versiyadan qolgan yozuv localStorage'da turgan bo'lishi mumkin.
+      try {
+        if (k === PLAYER_KEY && SAFE) SAFE.removeItem(k);
       } catch (e) {}
     }
   };
+  // Migratsiya: avval pid localStorage'da saqlangan — uni tozalaymiz,
+  // aks holda eski yozuv boshqa o'quvchini o'zgalar o'yiniga tortib kirardi.
+  try {
+    if (SAFE) SAFE.removeItem(PLAYER_KEY);
+  } catch (e) {}
 
   /* ------------------------------------------------------------- i18n */
   let lang = store.get('quizzy_lang') || 'uz';
@@ -774,6 +807,9 @@
           QZ.play.renderAvatarGrid();
           QZ.play.renderNickPreview();
           QZ.play.renderYouCard();
+          // Host ekrani rasmlar yuklanishidan oldin chizilgan bo'lishi mumkin —
+          // ro'yxatni qaytadan chizamiz, aks holda SVG avatarlar qolib ketardi.
+          if (state.lastLobby) QZ.play.renderLobby(state.lastLobby);
         }
       }
     } catch (e) {}
