@@ -234,7 +234,9 @@
   }
 
   function renderAvatarGrid() {
-    $('#avatarGrid').innerHTML = QZ.avatars
+    // Ro'yxat `avatar/` papkasidagi rasmlardan yoki ichki SVG'lardan keladi.
+    const list = window.avatarList ? window.avatarList() : QZ.avatars;
+    $('#avatarGrid').innerHTML = list
       .map(
         (a) =>
           '<button type="button" class="av-pick' +
@@ -1293,13 +1295,14 @@
     });
     $('#shuffleBtn').addEventListener('click', () => {
       if (!state.you) return;
-      state.you.avatar = QZ.avatars[(Math.random() * QZ.avatars.length) | 0].id;
+      const list = window.avatarList ? window.avatarList() : QZ.avatars;
+      state.you.avatar = list[(Math.random() * list.length) | 0].id;
       renderAvatarGrid();
       renderNickPreview();
     });
     $('#readyBtn').addEventListener('click', () => {
       if (!state.you) return;
-      const nick = ($('#nickInput').value || '').trim().slice(0, 16);
+      const nick = ($('#nickInput').value || '').trim().slice(0, 28);
       if (!nick) {
         $('#nickInput').focus();
         return;

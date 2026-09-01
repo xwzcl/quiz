@@ -289,7 +289,10 @@ function pushLobby(room) {
 }
 
 /* -------------------------------------------------------------- o'yinchi */
-const AVATARS = ['rocket', 'star', 'bolt', 'planet', 'ghost', 'diamond', 'cat', 'mushroom', 'owl', 'fox', 'robot', 'panda'];
+const AVATARS = [
+  'rocket', 'robot', 'cat', 'alien', 'star', 'ghost', 'dino', 'fox',
+  'planet', 'bolt', 'owl', 'pizza', 'wave', 'diamond', 'mushroom'
+];
 
 /* ---------------------------------------------- variantlar tartibi
    Har o'quvchida javob variantlari BOSHQA tartibda turadi: matn bir xil,
@@ -343,6 +346,32 @@ function buildPlayerQuestions(room, p) {
   return Array.isArray(room.questions) ? permuteSet(room.questions) : null;
 }
 
+/* ------------------------------------- uzilgan o'yinchini kutish (lobbida)
+   Brauzerni yangilagan o'quvchi bir necha soniyada `rejoin` bilan qaytadi.
+   Shu sababli lobbida uzilgan yozuv darhol o'chirilmaydi — GRACE_MS muhlat
+   beriladi. Muhlat ichida qaytsa (`cancelDrop`) hamma narsa joyida qoladi. */
+const DROP_GRACE_MS = 90 * 1000;
+
+function cancelDrop(p) {
+  if (p && p.dropTimer) {
+    clearTimeout(p.dropTimer);
+    p.dropTimer = null;
+  }
+}
+
+function scheduleDrop(room, p) {
+  if (!room || !p) return;
+  cancelDrop(p);
+  p.dropTimer = setTimeout(() => {
+    p.dropTimer = null;
+    if (p.connected) return;
+    if (room.players.get(p.pid) !== p) return;
+    room.players.delete(p.pid);
+    pushLobby(room);
+  }, DROP_GRACE_MS);
+  if (p.dropTimer.unref) p.dropTimer.unref();
+}
+
 function addPlayer(room, sock) {
   if (room.players.size >= MAX_PLAYERS) return null;
   const pid = crypto.randomBytes(9).toString('base64url');
@@ -357,6 +386,8 @@ function addPlayer(room, sock) {
     streak: 0,
     connected: true,
     sock: sock,
+    // Uzilganda qo'yiladigan o'chirish taymeri (rejoin bo'lsa bekor qilinadi).
+    dropTimer: null,
     ans: null,
     last: null
   };
@@ -806,6 +837,8 @@ module.exports = {
   getRoom,
   closeRoom,
   addPlayer,
+  scheduleDrop,
+  cancelDrop,
   pushLobby,
   lobbyMsg,
   startGame,

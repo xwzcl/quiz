@@ -164,8 +164,47 @@
   const byId = {};
   AVATARS.forEach((a) => (byId[a.id] = a));
 
-  /** Returns an <svg> string for an avatar id. */
+  /* ------------------------------------------------- rasmli avatarlar
+     Loyiha ildizidagi `avatar/` papkasiga rasm tashlansa (`/api/avatars`
+     ro'yxatini qaytaradi), o'quvchi shu rasmlardan tanlaydi. Papka bo'sh
+     bo'lsa pastdagi ichki SVG avatarlar ishlatiladi — hech narsa buzilmaydi.
+     `id` = fayl nomi (masalan "01.webp"), manzili = "avatar/<id>". */
+  let IMAGES = [];
+  const imgById = {};
+
+  function setImages(list) {
+    IMAGES = (list || [])
+      .map((it) => {
+        const id = String((it && it.id) || it || '').trim();
+        if (!id || id.indexOf('/') >= 0 || id.indexOf('..') >= 0) return null;
+        return {
+          id: id,
+          label: (it && it.label) || id.replace(/\.[a-z0-9]+$/i, ''),
+          tint: 'var(--brand)',
+          src: 'avatar/' + encodeURIComponent(id)
+        };
+      })
+      .filter(Boolean);
+    IMAGES.forEach((a) => (imgById[a.id] = a));
+    return IMAGES;
+  }
+
+  /** O'quvchiga ko'rsatiladigan ro'yxat: rasmlar bo'lsa rasmlar, aks holda SVG. */
+  function avatarList() {
+    return IMAGES.length ? IMAGES : AVATARS;
+  }
+
+  /** Returns an <svg> (yoki <img>) string for an avatar id. */
   function avatarSvg(id, cls) {
+    const img = imgById[id];
+    if (img)
+      return (
+        '<img class="' +
+        (cls || 'av-svg') +
+        ' av-img" src="' +
+        img.src +
+        '" alt="" width="96" height="96" loading="lazy" decoding="async">'
+      );
     const a = byId[id] || AVATARS[0];
     return (
       '<svg class="' +
@@ -180,9 +219,11 @@
 
   /** Avatar badge (rounded tile + svg) used in lists, lobby, podium. */
   function avatarBadge(id, size) {
-    const a = byId[id] || AVATARS[0];
+    const a = imgById[id] || byId[id] || AVATARS[0];
     return (
-      '<span class="av-badge" style="--av:' +
+      '<span class="av-badge' +
+      (imgById[id] ? ' av-badge-img' : '') +
+      '" style="--av:' +
       a.tint +
       (size ? ';--av-size:' + size + 'px' : '') +
       '">' +
@@ -194,4 +235,6 @@
   window.QUIZZY_AVATARS = AVATARS;
   window.avatarSvg = avatarSvg;
   window.avatarBadge = avatarBadge;
+  window.avatarList = avatarList;
+  window.setAvatarImages = setImages;
 })();

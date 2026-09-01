@@ -172,8 +172,13 @@
     else queue.push(m);
   }
 
+  // Sahifa yangilanganda (F5 / brauzer qayta ochilganda) o'yinchi o'yindan
+  // chiqib qolmasin: localStorage da pid+code saqlanadi va ulanish ochilishi
+  // bilan `rejoin` yuboriladi. Avval bu yerda `state.role !== 'player'`
+  // sharti bor edi — yangilangandan keyin `role` bo'sh bo'lgani uchun rejoin
+  // hech qachon ketmasdi va o'quvchi bosh sahifada qolardi.
   function resumePlayer() {
-    if (state.role !== 'player') return;
+    if (state.role === 'host') return;
     try {
       const raw = JSON.parse(store.get('quizzy_player') || 'null');
       if (raw && raw.pid && raw.code) send({ t: 'rejoin', code: raw.code, pid: raw.pid });
@@ -483,6 +488,11 @@
         // ekrani: nomsiz o'yinchi lobbi ro'yxatida ko'rinmaydi.
         if (!m.resumed || !m.nick) show('nick');
         else if (m.phase === 'lobby') show('plobby');
+        // 'question' va 'final' holatida server darhol mos xabar yuboradi.
+        // 'reveal' (javob ko'rsatilayotgan payt) da esa hech narsa kelmaydi —
+        // shuning uchun kutish ekranini ko'rsatamiz, keyingi savol kelsa
+        // avtomatik almashadi (avval o'quvchi bosh sahifada qolib ketardi).
+        else if (m.phase !== 'question' && m.phase !== 'final') show('plobby');
         break;
 
       case 'profile_ok':
@@ -542,6 +552,13 @@
   }
 
   function onError(m) {
+    // Avtomatik `rejoin` muvaffaqiyatsiz bo'lsa (xona yopilgan yoki eski
+    // yozuv) — o'quvchini xato bilan qo'rqitmaymiz: saqlangan yozuvni
+    // tozalab, bosh sahifada qoldiramiz.
+    if ((m.code === 'no_player' || m.code === 'bad_code') && !state.role && store.get('quizzy_player')) {
+      store.del('quizzy_player');
+      return;
+    }
     if (m.code === 'no_session') {
       state.session = null;
       store.del('quizzy_host');
@@ -745,6 +762,21 @@
     applyLang();
     setConn(false);
     connect();
+
+    // Avatar rasmlari (`avatar/` papkasi). Bo'lsa — o'quvchi shu rasmlardan
+    // tanlaydi, bo'lmasa ichki SVG avatarlar qoladi.
+    try {
+      const ar = await fetch('/api/avatars');
+      const ad = await ar.json();
+      if (ad && ad.ok && Array.isArray(ad.avatars) && ad.avatars.length && window.setAvatarImages) {
+        window.setAvatarImages(ad.avatars);
+        if (QZ.play) {
+          QZ.play.renderAvatarGrid();
+          QZ.play.renderNickPreview();
+          QZ.play.renderYouCard();
+        }
+      }
+    } catch (e) {}
 
     if (slug && QZ.editor) {
       try {

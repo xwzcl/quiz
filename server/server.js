@@ -30,6 +30,7 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.avif': 'image/avif',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
   '.map': 'application/json'
@@ -52,10 +53,13 @@ function serveStatic(req, res, urlPath) {
       return serveStatic(req, res, '/index.html');
     }
     const type = MIME[path.extname(full).toLowerCase()] || 'application/octet-stream';
+    // Rasm/musiqa fayllari o'zgarmaydi — uzoq keshlanadi (sinfda 20-30
+    // kompyuter avatarlarni har 5 daqiqada qaytadan yuklab olmasin).
+    const isAsset = /^(avatar|mp3)([\\/])/i.test(relNorm);
     res.writeHead(200, {
       'Content-Type': type,
       'Content-Length': st.size,
-      'Cache-Control': rel === 'index.html' ? 'no-cache' : 'public, max-age=300'
+      'Cache-Control': rel === 'index.html' ? 'no-cache' : isAsset ? 'public, max-age=604800' : 'public, max-age=300'
     });
     fs.createReadStream(full).pipe(res);
   });
@@ -268,6 +272,22 @@ async function api(req, res, url) {
       const tracks = fs.readdirSync(dir).filter((name) => /\.mp3$/i.test(name)).map((name) => '/mp3/' + encodeURIComponent(name));
       return json(res, 200, { ok: true, tracks: tracks });
     } catch (e) { return json(res, 200, { ok: true, tracks: [] }); }
+  }
+
+  // Avatar rasmlari: loyiha ildizidagi `avatar/` papkasi. Papka bo'lmasa yoki
+  // bo'sh bo'lsa bo'sh ro'yxat qaytadi va mijoz ichki SVG avatarlarga qaytadi.
+  if (url === '/api/avatars' && req.method === 'GET') {
+    const dir = path.join(config.root, 'avatar');
+    try {
+      const files = fs
+        .readdirSync(dir)
+        .filter((name) => /\.(png|jpe?g|webp|svg|avif)$/i.test(name))
+        .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+        .map((name) => ({ id: name, label: name.replace(/\.[a-z0-9]+$/i, '') }));
+      return json(res, 200, { ok: true, avatars: files });
+    } catch (e) {
+      return json(res, 200, { ok: true, avatars: [] });
+    }
   }
 
   if (url.indexOf('/api/quizzes/') === 0 && req.method === 'GET') {
@@ -546,11 +566,14 @@ wss.on('connection', (sock) => {
     if (ctx.role === 'player' && ctx.room && ctx.player) {
       ctx.player.connected = false;
       ctx.player.sock = null;
+      R.pushLobby(ctx.room);
       if (ctx.room.phase === 'lobby') {
-        ctx.room.players.delete(ctx.player.pid);
-        R.pushLobby(ctx.room);
+        // Lobbida uzilgan o'yinchi DARHOL o'chirilmaydi: brauzerni yangilagan
+        // o'quvchi `rejoin` bilan o'z pid'iga qaytadi (avval yozuv o'chib
+        // ketardi va u "no_player" olib, kodni qaytadan kiritishga majbur
+        // bo'lardi). Belgilangan muhlatda qaytmasa — o'chiriladi.
+        R.scheduleDrop(ctx.room, ctx.player);
       } else {
-        R.pushLobby(ctx.room);
         // Chiqib ketgan o'yinchi kutilmasin: qolganlar javob bergan bo'lsa
         // savol shu zahoti yopiladi.
         R.maybeRevealEarly(ctx.room);
@@ -768,6 +791,8 @@ function handle(ctx, sock, m) {
       if (!room) return err(sock, 'bad_code');
       const p = room.players.get(String(m.pid || ''));
       if (!p) return err(sock, 'no_player');
+      // Yangilanishdan keyin qaytdi — lobbidagi o'chirish taymeri bekor.
+      R.cancelDrop(p);
       p.connected = true;
       p.sock = sock;
       ctx.role = 'player';
@@ -801,12 +826,21 @@ function handle(ctx, sock, m) {
           });
         R.pushTyped(room);
       }
+      // Natijalar ekranida yangilangan bo'lsa — yakunni qaytadan yuboramiz,
+      // aks holda o'quvchi bosh sahifada qolib ketardi.
+      if (room.phase === 'final')
+        R.send(sock, {
+          t: 'final',
+          ranking: R.ranking(room),
+          title: room.title,
+          total: R.totalQuestions(room)
+        });
       return;
     }
 
     case 'profile': {
       if (ctx.role !== 'player' || !ctx.player) return;
-      const nick = String(m.nick || '').trim().slice(0, 16);
+      const nick = String(m.nick || '').trim().slice(0, 28);
       if (nick) ctx.player.nick = nick;
       if (typeof m.avatar === 'string' && m.avatar.length < 24) ctx.player.avatar = m.avatar;
       R.send(sock, { t: 'profile_ok', nick: ctx.player.nick, avatar: ctx.player.avatar });
