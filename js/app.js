@@ -471,7 +471,9 @@
         QZ.play.renderYouCard();
         $('#codeInput').value = '';
         $('#joinErr').textContent = '';
-        if (!m.resumed) show('nick');
+        // Nomi yo'q bo'lsa (nik yozmasdan sahifani yangilagan) — yana nik
+        // ekrani: nomsiz o'yinchi lobbi ro'yxatida ko'rinmaydi.
+        if (!m.resumed || !m.nick) show('nick');
         else if (m.phase === 'lobby') show('plobby');
         break;
 

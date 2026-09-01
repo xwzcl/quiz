@@ -29,7 +29,18 @@
   };
 
   /* ============================================================== LOBBY / PROFIL */
+  // Host ekranida yangi o'yinchi qo'shilganda ovoz chiqadi: o'qituvchi
+  // ekranga qaramasa ham kimning kirganini sezadi. Faqat SON OSHGANDA
+  // yangraydi (chiqib ketish yoki qayta ulanishda emas) va faqat lobbida.
+  let lastLobbyCount = -1;
   function renderLobby(m) {
+    const n = m.players.length;
+    if (state.role === 'host' && lastLobbyCount >= 0 && n > lastLobbyCount) {
+      try {
+        if (window.SFX && SFX.join) SFX.join();
+      } catch (e) {}
+    }
+    lastLobbyCount = n;
     state.lastLobby = m;
     const chips = m.players
       .map((p) => '<span class="player-chip">' + window.avatarBadge(p.avatar, 34) + esc(p.nick) + '</span>')

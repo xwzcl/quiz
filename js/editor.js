@@ -829,7 +829,13 @@
       const qs = 'file=' + encodeURIComponent(book.file) + '&from=' + from + (to ? '&to=' + to : '');
       const r = await fetch('/api/books/topic-text?' + qs);
       const d = await r.json();
-      if (!d.ok || !d.text) throw new Error('empty');
+      if (!d.ok) throw new Error(d.error || 'fail');
+      // Matn bo'sh bo'lishi — tarmoq xatosi emas: shu betda o'qiladigan matn
+      // yo'q (masalan faqat rasm/jadval). Sababni aniq aytamiz.
+      if (!d.text) {
+        status.textContent = 'Bu bandda matn topilmadi (' + from + '-bet). Boshqa bandni tanlang.';
+        return;
+      }
       bookTopicData = {
         file: book.file,
         title: topic.title,
@@ -1145,22 +1151,21 @@
       return null;
     }
 
-    /* havola bilan saqlash — oddiy/AI test uchun.
-       Individual test esa savollar tayyor bo'lgach (host lobbisida, ko'rib
-       chiqqandan keyin) saqlanadi — shunda aynan o'sha savollar saqlanadi. */
+    /* havola bilan saqlash — oddiy va AI generatsiya qilgan test uchun.
+       Ro'yxatda tayyor savol bo'lsa — o'shalar saqlanadi (AI "Generatsiya
+       qilish" savollarni shu ro'yxatga qo'shadi, shuning uchun kitob/matndan
+       tuzilgan test ham shu tugma bilan saqlanadi).
+       Faqat ro'yxat BO'SH bo'lib, manba individual test uchun tanlangan
+       bo'lsa — individual test savollari host lobbisida tayyor bo'lgach
+       saqlanadi (shunda aynan o'sha savollar yoziladi). */
     $('#saveLinkBtn').addEventListener('click', async () => {
       const status = $('#saveLinkStatus');
-      const indiv = getIndividualSource();
-
-      if (indiv) {
-        status.textContent =
-          'Individual testni saqlash uchun avval “Individual test boshlash” tugmasini bosing — savollar tayyor bo‘lgach, ko‘rib chiqib saqlash tugmasi chiqadi.';
-        return;
-      }
-
       const list = qs().filter((q) => QT.isComplete(q));
+
       if (!list.length) {
-        status.textContent = 'Avval savol qo‘shing yoki mavzu tanlang.';
+        status.textContent = getIndividualSource()
+          ? 'Individual testni saqlash uchun “Individual test boshlash” tugmasini bosing — savollar tayyor bo‘lgach, ko‘rib chiqib saqlash tugmasi chiqadi. Oddiy test uchun avval “Generatsiya qilish”ni bosing.'
+          : 'Avval savol qo‘shing yoki “Generatsiya qilish”ni bosing.';
         return;
       }
       const body = {

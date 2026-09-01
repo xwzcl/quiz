@@ -126,14 +126,17 @@ if (canvas) {
   new ResizeObserver(resize).observe(canvas);
   resize();
 
-  const clock = new THREE.Clock();
+  // THREE.Clock yangi versiyalarda "deprecated" (konsolda ogohlantirish
+  // chiqarardi). Bizga faqat boshlanishdan beri o'tgan sekund kerak —
+  // performance.now() bilan hisoblanadi, hech qanday qo'shimcha modul kerak emas.
+  const startedAt = performance.now();
   let visible = true;
   document.addEventListener('visibilitychange', () => (visible = !document.hidden));
 
   function frame() {
     requestAnimationFrame(frame);
     if (!visible) return;
-    const t = clock.getElapsedTime();
+    const t = (performance.now() - startedAt) / 1000;
     pointer.x += (pointer.tx - pointer.x) * 0.06;
     pointer.y += (pointer.ty - pointer.y) * 0.06;
 

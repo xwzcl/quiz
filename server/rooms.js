@@ -137,6 +137,14 @@ async function createIndividualRoomFromBook(session, quizRaw) {
   const bt = quizRaw.bookTopic || {};
   const isTopic = bt.mode === 'topic' && bt.topic;
   if (!bt.text && !isTopic) return null;
+  // Matn juda qisqa bo'lsa AI ni bekorga chaqirmaymiz: bank bo'sh chiqadi va
+  // host "ai_bank_empty" degan tushunarsiz xatoni ko'radi. Sababni darhol
+  // aytamiz (masalan sahifada faqat rasm/jadval bo'lgan holat).
+  if (!isTopic && String(bt.text).trim().length < 400) {
+    const short = new Error('ai_bank_empty');
+    short.detail = 'matn juda qisqa (' + String(bt.text).trim().length + ' belgi)';
+    throw short;
+  }
   let bank;
   try {
     const source = isTopic ? { mode: 'topic', topic: bt.topic } : { mode: 'text', text: bt.text };
@@ -252,6 +260,13 @@ function toPlayers(room, msg) {
   room.players.forEach((p) => send(p.sock, msg));
 }
 
+/* O'yinda haqiqatan qatnashayotgan o'yinchi: ulangan VA o'zini nomlagan.
+   Nom kiritmagan o'yinchi hali "nik" ekranida turadi — u lobbi ro'yxatida
+   ham, "javob berdi" hisobida ham ko'rinmaydi. */
+function isActive(p) {
+  return !!(p && p.connected && p.nick);
+}
+
 function lobbyMsg(room) {
   return {
     t: 'lobby',
@@ -259,7 +274,7 @@ function lobbyMsg(room) {
     title: room.title,
     total: totalQuestions(room),
     players: Array.from(room.players.values())
-      .filter((p) => p.connected)
+      .filter(isActive)
       .map((p) => ({ pid: p.pid, nick: p.nick, avatar: p.avatar }))
   };
 }
@@ -270,12 +285,58 @@ function pushLobby(room) {
 }
 
 /* -------------------------------------------------------------- o'yinchi */
-const ADJ = ['Tez', 'Aqlli', 'Yulduz', 'Olov', 'Sokin', 'Dadil', 'Yashil', 'Moviy'];
-const NOUN = ['Burgut', 'Delfin', 'Yo\'lbars', 'Kometa', 'Lochin', 'Bo\'ri', 'Qunduz', 'Shahzoda'];
 const AVATARS = ['rocket', 'star', 'bolt', 'planet', 'ghost', 'diamond', 'cat', 'mushroom', 'owl', 'fox', 'robot', 'panda'];
 
-function randomNick() {
-  return ADJ[(Math.random() * ADJ.length) | 0] + ' ' + NOUN[(Math.random() * NOUN.length) | 0];
+/* ---------------------------------------------- variantlar tartibi
+   Har o'quvchida javob variantlari BOSHQA tartibda turadi: matn bir xil,
+   faqat joyi almashadi (to'g'ri javob kimda A, kimda C bo'ladi) — yonma-yon
+   o'tirgan o'quvchi qo'shnisidan "javob C" deb ko'chirib olmaydi.
+   `perm[ko'rinadigan indeks] = asl (kanonik) indeks` — host ekranidagi
+   umumiy statistikani asl tartibga qaytarish uchun saqlanadi.
+   Bu maydon QT.publicView/answerView orqali chiqmaydi (ular yangi obyekt
+   yasaydi), shuning uchun o'quvchiga sirni ochib qo'ymaydi. */
+function shuffledIdx(n) {
+  const a = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) {
+    const j = crypto.randomInt(i + 1);
+    const t = a[i];
+    a[i] = a[j];
+    a[j] = t;
+  }
+  return a;
+}
+
+function permuteQuestion(q) {
+  if (!q || (q.type !== 'buttons' && q.type !== 'checkboxes')) return q;
+  const opts = Array.isArray(q.options) ? q.options : null;
+  if (!opts || opts.length < 2) return q;
+  const idx = shuffledIdx(opts.length);
+  const copy = Object.assign({}, q);
+  copy.options = idx.map((i) => opts[i]);
+  copy.perm = idx;
+  if (q.type === 'buttons') copy.correct = idx.indexOf(q.correct);
+  else if (Array.isArray(q.correctSet))
+    copy.correctSet = q.correctSet
+      .map((c) => idx.indexOf(c))
+      .filter((i) => i >= 0)
+      .sort((a, b) => a - b);
+  return copy;
+}
+
+function permuteSet(list) {
+  return (list || []).map(permuteQuestion);
+}
+
+// O'quvchining shu xonadagi shaxsiy savollar to'plamini yasaydi:
+// individual rejimda — o'z varianti, oddiy (fixed) rejimda — bir xil
+// savollar, lekin variantlari aralashtirilgan nusxa.
+function buildPlayerQuestions(room, p) {
+  if (room.mode === 'individual') {
+    if (!room.deck) return null;
+    if (p.variant == null) p.variant = room.variantSeq++;
+    return applySlotTimes(permuteSet(QB.buildPlayerSet(room.deck, p.variant)), room.slotTimes);
+  }
+  return Array.isArray(room.questions) ? permuteSet(room.questions) : null;
 }
 
 function addPlayer(room, sock) {
@@ -283,7 +344,10 @@ function addPlayer(room, sock) {
   const pid = crypto.randomBytes(9).toString('base64url');
   const p = {
     pid: pid,
-    nick: randomNick(),
+    // Avtomatik nom QO'YILMAYDI: o'quvchi o'zi kiritadi. Nomsiz o'yinchi
+    // lobbi ro'yxatida ko'rinmaydi (host ekranida "Yashil Shahzoda" kabi
+    // tasodifiy nomlar osilib qolmasin).
+    nick: '',
     avatar: AVATARS[(Math.random() * AVATARS.length) | 0],
     score: 0,
     streak: 0,
@@ -292,12 +356,9 @@ function addPlayer(room, sock) {
     ans: null,
     last: null
   };
-  // O'yin allaqachon boshlangan bo'lsa (kechikib qo'shilgan o'yinchi) вЂ”
-  // individual rejimda unga ham darhol o'z savollar to'plami tayinlanadi
-  if (room.mode === 'individual' && room.deck && room.phase !== 'lobby') {
-    p.variant = room.variantSeq++;
-    p.questions = applySlotTimes(QB.buildPlayerSet(room.deck, p.variant), room.slotTimes);
-  }
+  // O'yin allaqachon boshlangan bo'lsa (kechikib qo'shilgan o'yinchi) —
+  // unga ham darhol o'z savollar to'plami tayinlanadi.
+  if (room.phase !== 'lobby') p.questions = buildPlayerQuestions(room, p);
   room.players.set(pid, p);
   return p;
 }
@@ -311,11 +372,11 @@ function startGame(room) {
     p.streak = 0;
     p.ans = null;
     p.last = null;
-    if (room.mode === 'individual') {
-      // Navbat bilan A, B, A, B… — qo'shni o'quvchilarda har xil variant.
-      p.variant = room.variantSeq++;
-      p.questions = applySlotTimes(QB.buildPlayerSet(room.deck, p.variant), room.slotTimes);
-    }
+    // Individual rejimda navbat bilan A, B, A, B… variant; oddiy rejimda
+    // hamma bir xil savollarni oladi, lekin variantlar tartibi har kimda
+    // boshqacha aralashtiriladi.
+    if (room.mode === 'individual') p.variant = room.variantSeq++;
+    p.questions = buildPlayerQuestions(room, p);
   });
   // Host ekranidagi namuna — A varianti (o'quvchilar ko'rgani bilan bir xil).
   if (room.mode === 'individual') room.hostSample = applySlotTimes(QB.buildPlayerSet(room.deck, 0), room.slotTimes);
@@ -352,7 +413,12 @@ function nextQuestion(room) {
     q: QT.publicView(q)
   };
   toHost(room, base);
-  toPlayers(room, base);
+  // Har o'quvchiga o'z tartibidagi nusxa: savol va variantlar matni bir xil,
+  // faqat joylashuvi boshqacha. Host ekranida asl tartib qoladi.
+  room.players.forEach((p) => {
+    const pq = (p.questions || [])[room.index] || q;
+    send(p.sock, pq === q ? base : Object.assign({}, base, { q: QT.publicView(pq) }));
+  });
   toHost(room, { t: 'answered', n: 0, total: activeCount(room) });
   if (q.type === 'type') pushTyped(room);
 
@@ -368,7 +434,8 @@ function nextQuestionIndividual(room, total) {
   room.qEnd = room.qStart + sample.time * 1000;
 
   room.players.forEach((p) => {
-    const q = p.questions[room.index];
+    const q = (p.questions || [])[room.index];
+    if (!q) return;
     send(p.sock, {
       t: 'question',
       index: room.index,
@@ -401,7 +468,7 @@ function nextQuestionIndividual(room, total) {
 function activeCount(room) {
   let n = 0;
   room.players.forEach((p) => {
-    if (p.connected) n++;
+    if (isActive(p)) n++;
   });
   return n;
 }
@@ -421,7 +488,7 @@ function pushTyped(room) {
   if (!cur || cur.type !== 'type') return;
   const list = [];
   room.players.forEach((p) => {
-    if (!p.connected) return;
+    if (!isActive(p)) return;
     list.push({
       pid: p.pid,
       nick: p.nick,
@@ -437,7 +504,9 @@ function pushTyped(room) {
 
 function submitAnswer(room, player, payload) {
   if (room.phase !== 'question') return;
-  const q = room.mode === 'individual' ? player.questions[room.index] : room.questions[room.index];
+  // O'quvchining SHAXSIY nusxasi bo'yicha baholanadi (variantlar tartibi
+  // har kimda boshqa) — questionFor shuni tanlaydi.
+  const q = questionFor(room, player);
   if (!q || !QT.TYPES[q.type].scored) return;
   const retryable = !!RETRY_TYPES[q.type];
   // qayta yozishga ruxsat berilmagan turlarda javob bir marta belgilanadi
@@ -452,7 +521,7 @@ function submitAnswer(room, player, payload) {
   let answered = 0;
   let active = 0;
   room.players.forEach((p) => {
-    if (!p.connected) return;
+    if (!isActive(p)) return;
     active++;
     if (p.ans) answered++;
   });
@@ -462,10 +531,13 @@ function submitAnswer(room, player, payload) {
   maybeRevealEarly(room);
 }
 
-/* Ulangan o'yinchining shu qadamdagi savoli (individual rejimda har kimda
-   boshqa savol turadi — shuning uchun alohida olinadi). */
+/* Ulangan o'yinchining shu qadamdagi savoli. Har o'quvchining o'z nusxasi
+   bor (individual rejimda boshqa savol, oddiy rejimda variantlari boshqa
+   tartibda) — shuning uchun avval shaxsiy nusxa qaraladi. */
 function questionFor(room, player) {
-  return room.mode === 'individual' ? (player.questions || [])[room.index] : room.questions[room.index];
+  const mine = player && player.questions ? player.questions[room.index] : null;
+  if (mine) return mine;
+  return room.mode === 'individual' ? null : room.questions[room.index];
 }
 
 /* Hamma javob bergan bo'lsa — 20 sekundni oxirigacha kutmaymiz.
@@ -479,7 +551,7 @@ function maybeRevealEarly(room) {
   let answered = 0;
   let anyRetry = false;
   room.players.forEach((p) => {
-    if (!p.connected) return;
+    if (!isActive(p)) return;
     const q = questionFor(room, p);
     // Ball berilmaydigan (info) savolda javob kutilmaydi — hisobga olinmaydi.
     if (!q || !QT.TYPES[q.type].scored) return;
@@ -513,7 +585,7 @@ function reveal(room) {
   room.players.forEach((p) => {
     p.last = { answered: false, correct: false, gain: 0, ratio: 0, frozen: 0, detail: {} };
     if (!scored) return;
-    const q = individual ? p.questions[room.index] : sampleQ;
+    const q = questionFor(room, p) || sampleQ;
     if (!p.ans) {
       p.streak = 0;
       return;
@@ -532,11 +604,16 @@ function reveal(room) {
       detail: g.detail
     };
     if (tally) {
-      if (q.type === 'buttons' && Number.isInteger(g.detail.idx) && tally[g.detail.idx] != null)
-        tally[g.detail.idx]++;
+      // O'quvchi ko'rgan indeksni asl (host ekranidagi) tartibga qaytaramiz.
+      const back = (i) => (Array.isArray(q.perm) ? q.perm[i] : i);
+      if (q.type === 'buttons' && Number.isInteger(g.detail.idx)) {
+        const ci = back(g.detail.idx);
+        if (tally[ci] != null) tally[ci]++;
+      }
       if (q.type === 'checkboxes' && Array.isArray(g.detail.set))
         g.detail.set.forEach((i) => {
-          if (tally[i] != null) tally[i]++;
+          const ci = back(i);
+          if (tally[ci] != null) tally[ci]++;
         });
     }
   });
@@ -546,7 +623,7 @@ function reveal(room) {
   let answered = 0;
   let active = 0;
   room.players.forEach((p) => {
-    if (!p.connected) return;
+    if (!isActive(p)) return;
     active++;
     if (p.ans) answered++;
   });
@@ -558,7 +635,7 @@ function reveal(room) {
   const playerDetails = wantDetails
     ? board.map((b) => {
         const p = room.players.get(b.pid);
-        const q = p && (individual ? p.questions[room.index] : sampleQ);
+        const q = p && (questionFor(room, p) || sampleQ);
         const written = p && p.ans && p.ans.payload && typeof p.ans.payload.text === 'string' ? p.ans.payload.text : '';
         return {
           pid: b.pid,
@@ -595,7 +672,7 @@ function reveal(room) {
   });
 
   room.players.forEach((p) => {
-    const q = individual ? p.questions[room.index] : sampleQ;
+    const q = questionFor(room, p) || sampleQ;
     const me = board.find((b) => b.pid === p.pid) || { rank: 0, score: p.score };
     send(p.sock, {
       t: 'reveal',
@@ -630,6 +707,8 @@ function reveal(room) {
 
 function ranking(room) {
   const list = Array.from(room.players.values())
+    // Nom kiritmagan (hali o'yinga kirmagan) o'yinchi jadvalda ko'rinmaydi.
+    .filter((p) => !!p.nick)
     .map((p) => ({
       pid: p.pid,
       nick: p.nick,
@@ -708,7 +787,7 @@ function resyncHost(room, sock) {
   let answered = 0;
   let active = 0;
   room.players.forEach((p) => {
-    if (!p.connected) return;
+    if (!isActive(p)) return;
     active++;
     if (p.ans) answered++;
   });
@@ -728,6 +807,7 @@ module.exports = {
   startGame,
   nextQuestion,
   submitAnswer,
+  questionFor,
   maybeRevealEarly,
   pushTyped,
   reveal,

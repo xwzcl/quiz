@@ -743,18 +743,19 @@ function handle(ctx, sock, m) {
       // Kechikib qo'shilgan o'yinchi вЂ” joriy savolni darhol yuboramiz,
       // qolgan joyidan davom etaveradi
       if (room.phase === 'question') {
-        const q = room.mode === 'individual' ? p.questions[room.index] : room.questions[room.index];
+        const q = R.questionFor(room, p);
         const total = R.totalQuestions(room);
-        R.send(sock, {
-          t: 'question',
-          index: room.index,
-          total: total,
-          serverNow: Date.now(),
-          endsAt: room.qEnd,
-          isLast: room.index === total - 1,
-          isFinal: q.type === 'match',
-          q: require('../js/qtypes').publicView(q)
-        });
+        if (q)
+          R.send(sock, {
+            t: 'question',
+            index: room.index,
+            total: total,
+            serverNow: Date.now(),
+            endsAt: room.qEnd,
+            isLast: room.index === total - 1,
+            isFinal: q.type === 'match',
+            q: require('../js/qtypes').publicView(q)
+          });
         R.pushTyped(room);
       }
       return;
@@ -783,18 +784,19 @@ function handle(ctx, sock, m) {
       });
       R.pushLobby(room);
       if (room.phase === 'question') {
-        const q = room.mode === 'individual' ? p.questions[room.index] : room.questions[room.index];
+        const q = R.questionFor(room, p);
         const total = R.totalQuestions(room);
-        R.send(sock, {
-          t: 'question',
-          index: room.index,
-          total: total,
-          serverNow: Date.now(),
-          endsAt: room.qEnd,
-          isLast: room.index === total - 1,
-          isFinal: q.type === 'match',
-          q: require('../js/qtypes').publicView(q)
-        });
+        if (q)
+          R.send(sock, {
+            t: 'question',
+            index: room.index,
+            total: total,
+            serverNow: Date.now(),
+            endsAt: room.qEnd,
+            isLast: room.index === total - 1,
+            isFinal: q.type === 'match',
+            q: require('../js/qtypes').publicView(q)
+          });
         R.pushTyped(room);
       }
       return;
