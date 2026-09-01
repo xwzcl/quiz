@@ -273,6 +273,10 @@ function lobbyMsg(room) {
     code: room.code,
     title: room.title,
     total: totalQuestions(room),
+    // Xona holati: o'yinchi mijozi shu orqali "yangi lobbi ochildi" (phase
+    // 'lobby') va "o'yin davom etyapti, shunchaki ro'yxat yangilandi"
+    // (phase 'question'/'reveal'/'final') holatlarini ajratadi.
+    phase: room.phase,
     players: Array.from(room.players.values())
       .filter(isActive)
       .map((p) => ({ pid: p.pid, nick: p.nick, avatar: p.avatar }))

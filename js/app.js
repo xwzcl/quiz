@@ -449,9 +449,17 @@
         state.code = m.code;
         QZ.play.renderLobby(m);
         // Host o'yinchilarni chiqarib yubormay boshqa test tanlagan/
-        // takrorlagan bo'lishi mumkin — o'yinchi qaysi ekranda bo'lmasin
-        // (final, savol jarayonida va h.k.), yangi lobbiga qaytariladi.
-        if (state.role === 'player' && state.screen !== 'plobby' && state.screen !== 'nick') {
+        // takrorlagan bo'lishi mumkin — bunda xona HOLATI 'lobby' ga
+        // qaytadi, shuning uchun o'yinchi ham yangi lobbiga o'tadi.
+        // Lekin o'yin davom etayotganda ('question'/'reveal'/'final')
+        // bu xabar shunchaki ro'yxat yangilanishi (kimdir qo'shildi/
+        // chiqdi) — o'yinchini ekranidan uzib olmaymiz.
+        if (
+          state.role === 'player' &&
+          (m.phase == null || m.phase === 'lobby') &&
+          state.screen !== 'plobby' &&
+          state.screen !== 'nick'
+        ) {
           QZ.play.stopConfetti();
           if (state.you) state.you.score = 0;
           show('plobby');

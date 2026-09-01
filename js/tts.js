@@ -174,9 +174,18 @@
     }
   }
 
+  // Navbat bilan o'qish: lobbida bir vaqtda 2-3 o'quvchi qo'shilsa, keyingi
+  // e'lon oldingisini kesib tashlamasin — matnlar ketma-ket o'qiladi.
+  let chain = Promise.resolve();
+  function sayQueued(text) {
+    chain = chain.then(() => say(text)).catch(() => false);
+    return chain;
+  }
+
   QZ.tts = {
     say: say,
     sayLines: sayLines,
+    sayQueued: sayQueued,
     stop: stop,
     toggle: toggle,
     isMuted: isMuted,

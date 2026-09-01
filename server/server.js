@@ -724,7 +724,9 @@ function handle(ctx, sock, m) {
     case 'join': {
       const room = R.getRoom(m.code);
       if (!room) return err(sock, 'bad_code');
-      if (room.phase === 'final') return err(sock, 'in_progress');
+      // Kech qolgan o'quvchi ham kiraveradi: o'yin jarayonida bo'lsa joriy
+      // savoldan, natijalar ekranida bo'lsa (phase 'final') kutish xonasidan
+      // qo'shiladi — host keyingi testni shu kodda boshlaganda o'ynaydi.
       const p = R.addPlayer(room, sock);
       if (!p) return err(sock, 'room_full');
       ctx.role = 'player';

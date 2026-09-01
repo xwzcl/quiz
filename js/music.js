@@ -63,6 +63,8 @@
   async function start() {
     await load();
     if (!tracks.length || muted) return;
+    cancelStopAfter();
+    ducked = false;
     const src = tracks[(Math.random() * tracks.length) | 0];
     if (!audio) {
       audio = new Audio();
@@ -78,6 +80,11 @@
 
   function stop() {
     wasPlaying = false;
+    ducked = false;
+    if (fadeTimer) {
+      clearInterval(fadeTimer);
+      fadeTimer = null;
+    }
     if (audio) {
       audio.pause();
       audio.currentTime = 0;
@@ -94,13 +101,13 @@
   /** Pauzadan chiqish — musiqa o'sha joyidan davom etadi. */
   function resume() {
     if (!audio || muted || !wasPlaying) return;
-    audio.volume = volume;
+    audio.volume = targetVol();
     audio.play().catch(() => {});
   }
 
   function setVolume(v) {
     volume = Math.max(0, Math.min(1, Number(v) || 0));
-    if (audio && !muted) audio.volume = volume;
+    if (audio && !muted) audio.volume = targetVol();
     // Ovoz 0 ga tushirilsa — bu ham "o'chirilgan" holat, belgisi mos bo'lsin.
     paint();
   }
@@ -111,7 +118,7 @@
       // O'chirishda trekni boshiga qaytarmaymiz — qayta yoqilsa davom etadi.
       if (audio) audio.pause();
     } else if (audio && audio.src) {
-      audio.volume = volume;
+      audio.volume = targetVol();
       audio.play().catch(() => {});
       wasPlaying = true;
     } else {
@@ -120,13 +127,86 @@
     paint();
   }
 
-  /** Savol o'qilayotganda (TTS) musiqani vaqtincha pasaytiradi. */
+  /* ------------------------------------------------------------ ducking
+     Natijalar ovoz bilan e'lon qilinayotganda musiqa pasayadi (gap ustidan
+     yangramaydi), e'lon tugagach yumshoq ravishda o'z ovoziga qaytadi.
+     Avval bu 12 sekundlik taymer edi — e'lon uzun bo'lsa musiqa gap ustiga
+     chiqib ketardi. */
+  const DUCK_VOL = 0.07;
+  let ducked = false;
+  let fadeTimer = null;
+  let stopTimer = null;
+
+  function targetVol() {
+    return ducked ? Math.min(volume, DUCK_VOL) : volume;
+  }
+
+  // Ovozni `to` ga bosqichma-bosqich olib boradi (keskin sakrash bo'lmasin).
+  function fadeTo(to, ms, done) {
+    if (fadeTimer) {
+      clearInterval(fadeTimer);
+      fadeTimer = null;
+    }
+    if (!audio) {
+      if (done) done();
+      return;
+    }
+    const from = audio.volume;
+    const steps = Math.max(1, Math.round(ms / 50));
+    let i = 0;
+    fadeTimer = setInterval(() => {
+      i++;
+      if (!audio) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+        return;
+      }
+      audio.volume = Math.max(0, Math.min(1, from + ((to - from) * i) / steps));
+      if (i >= steps) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+        if (done) done();
+      }
+    }, 50);
+  }
+
+  /** Ovoz (TTS) boshlanishida — musiqani pasaytiradi. */
+  function duckStart() {
+    ducked = true;
+    if (!audio || audio.paused || muted) return;
+    fadeTo(targetVol(), 400);
+  }
+
+  /** Ovoz tugaganda — musiqa yana o'z (baland) ovoziga qaytadi. */
+  function duckEnd() {
+    ducked = false;
+    if (!audio || audio.paused || muted) return;
+    fadeTo(volume, 900);
+  }
+
+  /** `ms` dan keyin musiqani yumshoq o'chiradi (natijalar ekranida 30 sekund). */
+  function stopAfter(ms) {
+    if (stopTimer) clearTimeout(stopTimer);
+    stopTimer = setTimeout(() => {
+      stopTimer = null;
+      if (!audio || audio.paused) return stop();
+      fadeTo(0, 1500, () => {
+        stop();
+        if (audio) audio.volume = volume;
+      });
+    }, Math.max(0, ms | 0));
+  }
+
+  function cancelStopAfter() {
+    if (stopTimer) {
+      clearTimeout(stopTimer);
+      stopTimer = null;
+    }
+  }
+
+  /** Eski nom — savol o'qilganda pasaytirish (moslik uchun saqlangan). */
   function duck() {
-    if (!audio || audio.paused) return;
-    audio.volume = Math.min(volume, 0.12);
-    setTimeout(() => {
-      if (audio && !muted) audio.volume = volume;
-    }, 12000);
+    duckStart();
   }
 
   /** Barcha panellardagi tugma/slayderni bir marta ulaydi. */
@@ -152,6 +232,10 @@
     setVolume: setVolume,
     toggle: toggle,
     duck: duck,
+    duckStart: duckStart,
+    duckEnd: duckEnd,
+    stopAfter: stopAfter,
+    cancelStopAfter: cancelStopAfter,
     wire: wire,
     isMuted: () => muted
   };

@@ -33,6 +33,31 @@
   // ekranga qaramasa ham kimning kirganini sezadi. Faqat SON OSHGANDA
   // yangraydi (chiqib ketish yoki qayta ulanishda emas) va faqat lobbida.
   let lastLobbyCount = -1;
+  // Ovoz bilan e'lon qilingan o'yinchilar (pid) — bir odam ikki marta
+  // aytilmasin (qayta ulanish, relang, ro'yxat yangilanishi).
+  const greeted = Object.create(null);
+  // Nomni ovoz uchun tozalash: emoji/belgilar Azure talaffuzini buzadi.
+  function nickForVoice(nick) {
+    return String(nick || '')
+      .replace(/[^\p{L}\p{N}'’\- ]/gu, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 40);
+  }
+  function greetNewPlayers(m) {
+    if (state.role !== 'host') return;
+    const first = lastLobbyCount < 0;
+    const canSay = !!(QZ.tts && !QZ.tts.isMuted());
+    (m.players || []).forEach((p) => {
+      if (greeted[p.pid]) return;
+      greeted[p.pid] = 1;
+      // Sahifa ochilganda ro'yxatda turgan o'yinchilar qayta e'lon
+      // qilinmaydi; faqat lobbi kutayotgan paytda qo'shilganlar aytiladi.
+      if (first || m.phase !== 'lobby' || !canSay) return;
+      const nick = nickForVoice(p.nick);
+      if (nick) QZ.tts.sayQueued(nick + ', xush kelibsiz!');
+    });
+  }
   function renderLobby(m) {
     const n = m.players.length;
     if (state.role === 'host' && lastLobbyCount >= 0 && n > lastLobbyCount) {
@@ -40,6 +65,9 @@
         if (window.SFX && SFX.join) SFX.join();
       } catch (e) {}
     }
+    try {
+      greetNewPlayers(m);
+    } catch (e) {}
     lastLobbyCount = n;
     state.lastLobby = m;
     const chips = m.players
@@ -1087,12 +1115,16 @@
   }
 
   // Natijalarni ovoz chiqarib e'lon qilish: uchinchi -> ikkinchi -> birinchi.
-  // Savollar o'qilmaydi, faqat shu e'lon. E'lon tugagach fon musiqasi ham
-  // o'chadi — "Boshlash" bosilganda qaytadan yonadi.
+  // Musiqa e'lon boshlanishida pasayadi (gap ustidan yangramaydi), e'lon
+  // tugagach yana baland bo'ladi va 30 sekunddan keyin yumshoq o'chadi.
+  const FINAL_MUSIC_MS = 30000;
   async function announceWinners(ranking) {
+    if (QZ.music) QZ.music.duckStart();
     if (QZ.tts && Array.isArray(ranking) && ranking.length) {
       const top = ranking.slice(0, 3);
-      const lines = ["Diqqat! O'yin yakunlandi. Natijalarni e'lon qilamiz!"];
+      // Talaffuz: "yakunlandi" azure ovozida noto'g'ri eshitilardi —
+      // oddiy, aniq so'zlar ishlatiladi.
+      const lines = ["Diqqat! O'yin tugadi. Natijalarni e'lon qilamiz."];
       // place[i] — top[i] (rank i+1) uchun to'g'ri unvon. Avval bu teskari
       // ishlatilib, 1-o'rin "uchinchi", 3-o'rin "birinchi" deb aytilardi.
       const place = ["Va birinchi o'rin", "Ikkinchi o'rin", "Uchinchi o'rin"];
@@ -1102,14 +1134,18 @@
         lines.push(place[i] + ' — ' + p.nick + '! ' + p.score + ' ball!');
       }
       lines.push('Barchangizni tabriklaymiz!');
-      await QZ.tts.sayLines(lines);
+      try {
+        await QZ.tts.sayLines(lines);
+      } catch (e) {}
     }
-    // O'yin tugadi: musiqa cho'zilib turmasin.
-    if (state.screen === 'final' && QZ.music) QZ.music.stop();
+    // Gap tugadi: musiqa yana baland, so'ng 30 sekunddan keyin o'chadi.
+    if (QZ.music) {
+      QZ.music.duckEnd();
+      QZ.music.stopAfter(FINAL_MUSIC_MS);
+    }
   }
 
   function renderFinal(m) {
-    if (state.role === 'host' && QZ.music) QZ.music.duck();
     const r = m.ranking || [];
     const order = [1, 0, 2];
     $('#podium').innerHTML = order
@@ -1285,7 +1321,18 @@
         $('#waitNote').textContent = t('needPlayers');
         return;
       }
-      if (QZ.music) QZ.music.start();
+      if (QZ.music) QZ.music.cancelStopAfter();
+      // "Hammaga omad!" — boshlashda ovoz bilan aytiladi; gap tugaguncha
+      // musiqa pasayib turadi, keyin o'z ovoziga qaytadi.
+      const goodLuck = () => {
+        if (!QZ.tts || QZ.tts.isMuted()) return;
+        if (QZ.music) QZ.music.duckStart();
+        QZ.tts.sayQueued('Hammaga omad!').then(() => {
+          if (QZ.music) QZ.music.duckEnd();
+        });
+      };
+      const started = QZ.music ? QZ.music.start() : null;
+      (started && started.then ? started : Promise.resolve()).then(goodLuck);
       QZ.send({ t: 'host_start' });
     });
     // Musiqa boshqaruvi bir nechta ekranda (lobbi + o'yin) turadi — barchasi
@@ -1325,6 +1372,7 @@
     $('#newGameBtn').addEventListener('click', () => {
       stopConfetti();
       if (QZ.tts) QZ.tts.stop();
+      if (QZ.music) QZ.music.cancelStopAfter();
       QZ.send({ t: 'host_reset' });
       QZ.show('hostlobby');
     });
