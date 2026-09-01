@@ -192,7 +192,7 @@ async function getBySlug(slug) {
 async function listQuizzes(filter) {
   if (!config.supabase.enabled) return local.list(filter);
 
-  const params = ['select=id,slug,title,grade,subject,topic,book_title,teacher_email,created_at', 'order=created_at.desc', 'limit=100'];
+  const params = ['select=id,slug,mode,title,grade,subject,topic,book_title,teacher_email,created_at', 'order=created_at.desc', 'limit=100'];
   if (filter && Number.isFinite(filter.grade)) params.push('grade=eq.' + filter.grade);
   if (filter && filter.subject) params.push('subject=eq.' + encodeURIComponent(filter.subject));
 
@@ -210,5 +210,98 @@ async function removeQuiz(slug) {
   return true;
 }
 
-module.exports = { saveQuiz, getBySlug, listQuizzes, removeQuiz, sanitizeBank, bankOf };
+/* -------------------------------------------------- ko'p testni birdan o'chirish
+   `ownerEmail` berilsa (admin bo'lmagan o'qituvchi) o'chirish so'rovining
+   O'ZIGA egalik sharti qo'shiladi — shunda birov boshqaning testini ro'yxatga
+   qo'shib yuborsa ham server tomonda o'chmaydi. Admin uchun `ownerEmail`
+   bo'sh: hammasi o'chadi. Qaytadi: aslida nechta qator o'chgani. */
+async function removeQuizzes(slugs, ownerEmail) {
+  const list = Array.from(new Set((Array.isArray(slugs) ? slugs : []).map(safeSlug).filter(Boolean))).slice(0, 100);
+  if (!list.length) return 0;
+  const owner = ownerEmail ? String(ownerEmail).toLowerCase() : null;
+
+  if (!config.supabase.enabled) {
+    let n = 0;
+    list.forEach((slug) => {
+      const row = local.getBySlug(slug);
+      if (!row) return;
+      if (owner && String(row.teacher_email || '').toLowerCase() !== owner) return;
+      if (local.remove(slug)) n++;
+    });
+    return n;
+  }
+
+  // slug'lar safeSlug'dan o'tgani uchun faqat a-z0-9- dan iborat — `in.(...)`
+  // ichida qo'shtirnoq/qavs muammosi bo'lmaydi.
+  const q = ['slug=in.(' + list.join(',') + ')'];
+  if (owner) q.push('teacher_email=eq.' + encodeURIComponent(owner));
+  const r = await fetch(restUrl(TABLE) + '?' + q.join('&'), {
+    method: 'DELETE',
+    headers: headers({ Prefer: 'return=representation' })
+  });
+  if (!r.ok) throw new Error('supabase_delete_failed_' + r.status);
+  const gone = await r.json();
+  return Array.isArray(gone) ? gone.length : 0;
+}
+
+/* ------------------------------------------------------------- tahrirlash
+   Saqlangan testning nomi/sinfi/fani/mavzusi va (oddiy rejimda) savollari
+   o'zgartiriladi. SLUG ATAYLAB O'ZGARMAYDI: o'qituvchi tarqatgan /t/... havola
+   ishlab turishi kerak, shuning uchun nom o'zgarsa ham manzil eskisi qoladi.
+   Faqat berilgan maydonlar yangilanadi (qolganiga tegilmaydi). */
+function metaPatch(data) {
+  const patch = {};
+  if (data.title !== undefined) {
+    const title = String(data.title || '').trim().slice(0, 80);
+    if (!title) throw new Error('bad_title');
+    patch.title = title;
+  }
+  if (data.grade !== undefined) {
+    const g = parseInt(data.grade, 10);
+    patch.grade = Number.isFinite(g) && g >= 1 && g <= 11 ? g : null;
+  }
+  if (data.subject !== undefined) {
+    const s = String(data.subject || '').trim().slice(0, 60);
+    patch.subject = s || null;
+  }
+  if (data.topic !== undefined) {
+    const tp = String(data.topic || '').trim().slice(0, 200);
+    patch.topic = tp || null;
+  }
+  return patch;
+}
+
+async function updateQuiz(slug, data) {
+  const safe = safeSlug(slug);
+  if (!safe) throw new Error('bad_slug');
+  const row = await getBySlug(safe);
+  if (!row) throw new Error('not_found');
+
+  const patch = metaPatch(data || {});
+
+  if (data && Array.isArray(data.questions)) {
+    // Individual rejimdagi test AI banki bilan ishlaydi — uning savollari
+    // tahrirlagichda ro'yxat sifatida turmaydi, shuning uchun bu yerda
+    // almashtirilmaydi (aks holda test buzilib qolardi).
+    if (row.mode === 'individual') throw new Error('individual_no_edit');
+    const questions = data.questions.map(QT.normalize).filter(QT.isComplete).slice(0, 60);
+    if (!questions.length) throw new Error('no_questions');
+    patch.questions = questions;
+  }
+
+  if (!Object.keys(patch).length) throw new Error('nothing_to_update');
+
+  if (!config.supabase.enabled) return local.update(safe, patch);
+
+  const r = await fetch(restUrl(TABLE) + '?slug=eq.' + encodeURIComponent(safe), {
+    method: 'PATCH',
+    headers: headers({ Prefer: 'return=representation' }),
+    body: JSON.stringify(patch)
+  });
+  if (!r.ok) throw new Error('supabase_update_failed_' + r.status);
+  const out = await r.json();
+  return out[0] || null;
+}
+
+module.exports = { saveQuiz, getBySlug, listQuizzes, removeQuiz, removeQuizzes, updateQuiz, sanitizeBank, bankOf };
 

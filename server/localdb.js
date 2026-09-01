@@ -60,6 +60,7 @@ function list(filter) {
     if (filter && filter.subject && r.subject !== filter.subject) return;
     rows.push({
       slug: r.slug,
+      mode: r.mode,
       title: r.title,
       grade: r.grade,
       subject: r.subject,
@@ -73,6 +74,19 @@ function list(filter) {
   return rows.slice(0, 100);
 }
 
+/* Saqlangan testni tahrirlash: faqat berilgan maydonlar almashtiriladi.
+   `slug` va `created_at` o'zgartirilmaydi — havola va sana o'z joyida qoladi. */
+function update(slug, patch) {
+  const row = getBySlug(slug);
+  if (!row) throw new Error('not_found');
+  const out = Object.assign({}, row, patch || {});
+  out.slug = row.slug;
+  out.created_at = row.created_at;
+  out.updated_at = new Date().toISOString();
+  fs.writeFileSync(fileFor(out.slug), JSON.stringify(out, null, 2), 'utf8');
+  return out;
+}
+
 function remove(slug) {
   const file = fileFor(slug);
   try {
@@ -84,5 +98,5 @@ function remove(slug) {
   }
 }
 
-module.exports = { insert, getBySlug, list, remove };
+module.exports = { insert, getBySlug, list, update, remove };
 

@@ -287,6 +287,9 @@
           <div class="dash-foot">
             <span class="pill" id="qCountPill">0</span>
             <p class="err-line" id="dashErr" role="alert"></p>
+            <!-- Saqlangan testni tahrirlashga ochganda ko'rinadi (admin panelidagi
+                 "Savollar" tugmasi). O'zgarishlar shu havolaning ustiga yoziladi. -->
+            <button class="btn btn-ghost" id="updateQuizBtn" type="button" hidden>O‘zgarishlarni saqlash</button>
             <button class="btn btn-ghost" id="saveLinkBtn" type="button">Havola bilan saqlash</button>
             <button class="btn btn-primary btn-lg" id="startGameBtn" type="button" data-i18n="startGame">O‘yinni boshlash</button>
           </div>
@@ -340,7 +343,9 @@
             </table>
           </div>
 
-          <!-- Saqlangan testlar: admin har qanday testni o'chira oladi -->
+          <!-- Saqlangan testlar: admin har qanday testni tahrirlaydi/o'chiradi.
+               Filtrlar (fan / sinf / mavzu) mavjud ro'yxatdan yasaladi, belgilab
+               ko'p testni birdan o'chirish mumkin. -->
           <div class="admin-sub">
             <h3 class="admin-sub-title">Saqlangan testlar</h3>
             <div class="admin-bar">
@@ -348,7 +353,24 @@
                 <span>Qidirish</span>
                 <input id="quizSearch" type="search" placeholder="nomi, mavzu yoki email…" />
               </label>
+              <label class="field">
+                <span>Fan</span>
+                <select id="quizSubject"><option value="">— barchasi —</option></select>
+              </label>
+              <label class="field">
+                <span>Sinf</span>
+                <select id="quizGrade"><option value="">— barchasi —</option></select>
+              </label>
+              <label class="field grow">
+                <span>Mavzu</span>
+                <select id="quizTopic"><option value="">— barchasi —</option></select>
+              </label>
               <button class="btn btn-quiet" id="quizReload" type="button">Yangilash</button>
+            </div>
+            <div class="admin-bar admin-bulk" id="quizBulkBar" hidden>
+              <span class="hint" id="quizPickedInfo">0 ta belgilandi</span>
+              <button class="btn btn-danger btn-sm" id="quizBulkDelete" type="button">Belgilanganlarni o‘chirish</button>
+              <button class="btn btn-quiet btn-sm" id="quizPickClear" type="button">Belgini olish</button>
             </div>
             <p class="err-line" id="quizErr" role="alert"></p>
             <p class="hint" id="quizStatus" aria-live="polite"></p>
@@ -356,6 +378,7 @@
               <table class="admin-table">
                 <thead>
                   <tr>
+                    <th class="admin-pick-col"><input type="checkbox" id="quizPickAll" aria-label="Hammasini belgilash" /></th>
                     <th>Test</th>
                     <th>Sinf / fan</th>
                     <th>Muallif</th>
@@ -718,6 +741,40 @@
         <div class="avzoom-img" id="avZoomImg"></div>
         <figcaption class="avzoom-name" id="avZoomName"></figcaption>
       </figure>
+    </div>
+
+    <!-- ==================== SAQLANGAN TESTNI TAHRIRLASH ====================
+         Admin panelidagi "Tahrirlash" tugmasi shu oynani ochadi. Havola (slug)
+         ATAYLAB o'zgartirilmaydi: o'qituvchi tarqatgan /t/... link ishlab
+         turishi kerak, shuning uchun slug faqat ko'rsatiladi. -->
+    <div class="modal-back" id="quizEditModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="quizEditTitleH">
+        <h2 class="modal-title" id="quizEditTitleH">Testni tahrirlash</h2>
+        <p class="modal-sub" id="quizEditSlug"></p>
+        <label class="field">
+          <span>Nomi</span>
+          <input id="quizEditTitle" type="text" maxlength="80" />
+        </label>
+        <div class="admin-bar">
+          <label class="field">
+            <span>Sinf</span>
+            <input id="quizEditGrade" type="number" min="1" max="11" inputmode="numeric" />
+          </label>
+          <label class="field grow">
+            <span>Fan</span>
+            <input id="quizEditSubject" type="text" maxlength="60" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Mavzu</span>
+          <input id="quizEditTopic" type="text" maxlength="200" />
+        </label>
+        <p class="err-line" id="quizEditErr" role="alert"></p>
+        <div class="modal-actions">
+          <button class="btn btn-quiet" id="quizEditCancel" type="button">Bekor qilish</button>
+          <button class="btn btn-primary" id="quizEditSave" type="button">Saqlash</button>
+        </div>
+      </div>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

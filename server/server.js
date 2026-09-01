@@ -267,6 +267,56 @@ async function api(req, res, url) {
     } catch (e) { return json(res, 502, { ok: false, error: 'delete_failed' }); }
   }
 
+  /* Belgilangan testlarni birdan o'chirish (adminda mavzu bo'yicha tozalash).
+     Egalik sharti so'rovning o'ziga qo'shiladi: admin bo'lmagan foydalanuvchi
+     ro'yxatga boshqaning testini qo'shib yuborsa ham u o'chmaydi. */
+  if (url === '/api/quizzes/bulk-delete' && req.method === 'POST') {
+    let body;
+    try { body = await readBody(req, 60e3); } catch (e) { return json(res, 400, { ok: false, error: 'bad_request' }); }
+    const session = auth.getSession(body.token);
+    if (!session) return json(res, 401, { ok: false, error: 'no_session' });
+    const slugs = Array.isArray(body.slugs) ? body.slugs : [];
+    if (!slugs.length) return json(res, 400, { ok: false, error: 'no_slugs' });
+    try {
+      const owner = auth.isAdmin(session.email) ? null : session.email;
+      const removed = await quizzes.removeQuizzes(slugs, owner);
+      return json(res, 200, { ok: true, removed: removed, asked: slugs.length });
+    } catch (e) {
+      console.error('[quizzes.bulkDelete]', e.message);
+      return json(res, 502, { ok: false, error: 'delete_failed' });
+    }
+  }
+
+  /* Saqlangan testni tahrirlash: nomi/sinfi/fani/mavzusi va (oddiy rejimda)
+     savollari. Havola (slug) o'zgarmaydi — tarqatilgan link ishlab turadi. */
+  if (url === '/api/quizzes/update' && req.method === 'POST') {
+    let body;
+    try { body = await readBody(req, 2e6); } catch (e) { return json(res, 413, { ok: false, error: 'bad_request' }); }
+    const session = auth.getSession(body.token);
+    if (!session) return json(res, 401, { ok: false, error: 'no_session' });
+    try {
+      const row = await quizzes.getBySlug(body.slug);
+      if (!row) return json(res, 404, { ok: false, error: 'not_found' });
+      const owner = String(row.teacher_email || '').toLowerCase() === session.email;
+      if (!owner && !auth.isAdmin(session.email)) return json(res, 403, { ok: false, error: 'not_allowed' });
+      const saved = await quizzes.updateQuiz(body.slug, body);
+      return json(res, 200, {
+        ok: true,
+        quiz: saved && {
+          slug: saved.slug, mode: saved.mode, title: saved.title, grade: saved.grade,
+          subject: saved.subject, topic: saved.topic, book_title: saved.book_title,
+          teacher_email: saved.teacher_email, created_at: saved.created_at
+        }
+      });
+    } catch (e) {
+      const msg = String(e.message || 'update_failed');
+      // Foydalanuvchi xatosi (bo'sh nom, savolsiz, individual test) — 400.
+      const bad = ['bad_title', 'no_questions', 'nothing_to_update', 'individual_no_edit', 'bad_slug'].indexOf(msg) >= 0;
+      if (!bad) console.error('[quizzes.update]', msg);
+      return json(res, bad ? 400 : 502, { ok: false, error: bad ? msg : 'update_failed' });
+    }
+  }
+
   if (url === '/api/music' && req.method === 'GET') {
     const dir = path.join(config.root, 'mp3');
     try {

@@ -719,6 +719,9 @@
   let bookTopicData = null; // { file, title, text }
   // Havola orqali ochilgan saqlangan individual test (AI qayta chaqirilmaydi)
   let savedIndividual = null; // { slug, title, grade, subject, topic, bookTitle }
+  // Saqlangan testni TAHRIRLASH uchun ochilganda shu yerda uning havolasi
+  // turadi — "O'zgarishlarni saqlash" shu slugning ustiga yozadi.
+  let editingSlug = null;
 
   // "1-amaliy ko'nikma", "2.1-Mashg'ulot", "Mashq", "Topshiriq" kabi amaliy
   // bo'limlardan test tuzilmasin — bular nazariy mavzu emas, faqat mustaqil
@@ -1206,6 +1209,55 @@
       }
     });
 
+    /* Saqlangan testni tahrirlash: o'zgarishlar AYNAN shu havolaning ustiga
+       yoziladi (yangi test yaratilmaydi), shuning uchun /t/... link o'zgarmaydi.
+       Tugma faqat admin paneldagi "Savollar" tugmasi bilan ochilganda ko'rinadi. */
+    if ($('#updateQuizBtn'))
+      $('#updateQuizBtn').addEventListener('click', async () => {
+        const status = $('#saveLinkStatus');
+        if (!editingSlug) return;
+        const list = qs().filter((q) => QT.isComplete(q));
+        if (!list.length) {
+          status.textContent = 'Kamida bitta to‘liq savol qolishi kerak.';
+          return;
+        }
+        if (!QZ.requireHost()) return;
+        const btn = $('#updateQuizBtn');
+        btn.disabled = true;
+        status.textContent = 'Saqlanmoqda...';
+        try {
+          const r = await fetch('/api/quizzes/update', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              token: state.session.token,
+              slug: editingSlug,
+              title: ($('#quizTitle').value || '').trim() || undefined,
+              questions: list
+            })
+          });
+          const d = await r.json();
+          if (!d.ok) throw new Error(d.error || 'fail');
+          const link = location.origin + '/t/' + editingSlug;
+          status.innerHTML =
+            'Saqlandi (' + list.length + ' savol). Havola o‘zgarmadi: <a href="' + esc(link) + '" target="_blank">' + esc(link) + '</a>';
+          QZ.toast('O‘zgarishlar saqlandi', 'ok');
+          if (QZ.admin && QZ.admin.invalidate) QZ.admin.invalidate();
+        } catch (e) {
+          const msg = String(e.message || '');
+          status.textContent =
+            msg === 'not_allowed'
+              ? 'Bu testni tahrirlash huquqi yo‘q.'
+              : msg === 'no_questions'
+              ? 'To‘liq savol topilmadi.'
+              : msg === 'individual_no_edit'
+              ? 'Individual test savollari bu yerda tahrirlanmaydi.'
+              : 'Saqlab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
     /* individual (mavzu banki) rejim */
     const INDIVIDUAL_TYPE_LABELS = {
       buttons: 'Tugmalar (bitta javob)',
@@ -1523,6 +1575,9 @@
     if ($('#aiBtn')) $('#aiBtn').hidden = false;
     if ($('#aiStatus')) $('#aiStatus').hidden = false;
     savedIndividual = null;
+    editingSlug = null;
+    if ($('#updateQuizBtn')) $('#updateQuizBtn').hidden = true;
+    if ($('#saveLinkStatus')) $('#saveLinkStatus').textContent = '';
     // Saqlangan testlar paneli "Test yaratish"da endi umuman ko'rinmaydi —
     // u faqat alohida "Saqlangan testlar" tugmasi orqali ochiladi.
     const browseWrap = $('#savedBrowseWrap');
@@ -1542,7 +1597,16 @@
     render();
   }
 
-  function loadSaved(data) {
+  /* `opts.edit` = true bo'lsa test TAHRIRLASH uchun ochiladi: savollar
+     ro'yxati odatdagidek tahrirlanadi va pastda "O'zgarishlarni saqlash"
+     tugmasi chiqadi (havola o'zgarmaydi). Aks holda test faqat o'ynash
+     uchun ochiladi. */
+  function loadSaved(data, opts) {
+    const editMode = !!(opts && opts.edit);
+    // Har yuklashda toza holat: tahrirlash tugmasi faqat pastdagi "fixed"
+    // shoxida, edit rejimida yoqiladi (individual testda umuman chiqmaydi).
+    editingSlug = null;
+    if ($('#updateQuizBtn')) $('#updateQuizBtn').hidden = true;
     if ($('#quizTitle')) $('#quizTitle').value = data.title || '';
     hideCreateUi();
     if (data.title) {
@@ -1605,6 +1669,17 @@
     if ($('#individualTypesWrap')) $('#individualTypesWrap').hidden = true;
     state.quiz.title = data.title || '';
     state.quiz.questions = (Array.isArray(data.questions) ? data.questions : []).map(QT.normalize);
+    editingSlug = editMode && data.slug ? data.slug : null;
+    if ($('#updateQuizBtn')) $('#updateQuizBtn').hidden = !editingSlug;
+    if (editingSlug && $('#saveLinkStatus')) {
+      const parts = [];
+      if (data.grade) parts.push(data.grade + '-sinf');
+      if (data.subject) parts.push(data.subject);
+      if (data.topic) parts.push(data.topic);
+      $('#saveLinkStatus').textContent =
+        'Tahrirlash rejimi' + (parts.length ? ' — ' + parts.join(' · ') : '') +
+        '. Savollarni o‘zgartirib “O‘zgarishlarni saqlash”ni bosing; havola (/t/' + data.slug + ') o‘zgarmaydi.';
+    }
     openId = null;
     switchTab('manual');
     render();

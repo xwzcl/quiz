@@ -2918,6 +2918,46 @@ button.ans:hover:not(:disabled) {
   gap: 6px;
   align-items: center;
 }
+/* Ko'p tanlab o'chirish: belgilash ustuni tor bo'lsin, katakcha kattaroq
+   (barmoq bilan ham bosish oson) va belgilanganda panel yuqoriga chiqadi. */
+.admin-pick-col {
+  width: 38px;
+  padding-right: 0 !important;
+  text-align: center !important;
+}
+.admin-pick-col input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--brand, #0d9488);
+  cursor: pointer;
+}
+.admin-bulk {
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm, 10px);
+  background: var(--surface-2);
+}
+.admin-bulk .hint {
+  margin: 0;
+  font-weight: 600;
+}
+/* Testni tahrirlash oynasi: `.modal` matnni markazga tekislaydi, forma
+   maydonlari esa chapdan boshlansa o'qishga qulay. */
+#quizEditModal .modal {
+  width: min(520px, 100%);
+  text-align: left;
+}
+#quizEditModal .modal-title {
+  text-align: left;
+}
+#quizEditModal .field {
+  margin-bottom: 12px;
+}
+#quizEditModal .modal-sub {
+  word-break: break-all;
+}
 .admin-days {
   display: inline-flex;
   align-items: center;
