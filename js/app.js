@@ -69,10 +69,10 @@
   }
 
   /* ------------------------------------------------------------ mavzu */
+  // Standart mavzu — qorong'i (dark). Foydalanuvchi almashtirsa, tanlovi
+  // localStorage'da saqlanadi va keyingi tashriflarda shu ishlatiladi.
   const savedTheme = store.get('quizzy_theme');
-  if (savedTheme) document.documentElement.dataset.theme = savedTheme;
-  else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)
-    document.documentElement.dataset.theme = 'dark';
+  document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
 
   /* ---------------------------------------------------------- ekranlar */
   function show(id) {

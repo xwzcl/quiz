@@ -42,9 +42,13 @@ function eqEmail(email) {
   return '?email=eq.' + encodeURIComponent(String(email || '').toLowerCase());
 }
 
-/** Supabase'ga so'rov; xato bo'lsa matnli sababni tashlaydi. */
+/** Supabase'ga so'rov; xato bo'lsa matnli sababni tashlaydi.
+    Kalit (apikey/Authorization) har bir so'rovga majburiy qo'shiladi —
+    aks holda Supabase 401 qaytaradi. */
 async function rq(path, opts) {
-  const res = await fetch(restUrl(path), opts);
+  const o = Object.assign({}, opts);
+  o.headers = headers(o.headers);
+  const res = await fetch(restUrl(path), o);
   if (!res.ok) {
     const text = await res.text().catch(() => '');
     const err = new Error('supabase_' + res.status);

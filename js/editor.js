@@ -1196,7 +1196,7 @@
       const grid = $('#individualTypesGrid');
       if (!grid) return;
       const previousTimes = {};
-      $('input[data-slot-time]', grid).forEach((input) => (previousTimes[input.dataset.slotTime] = input.value));
+      $$('input[data-slot-time]', grid).forEach((input) => (previousTimes[input.dataset.slotTime] = input.value));
       const count = individualSlotCount();
       grid.innerHTML = '';
       for (let i = 0; i < count; i++) {
@@ -1222,7 +1222,7 @@
     function readIndividualSlotTimes() {
       const grid = $('#individualTypesGrid');
       if (!grid) return [];
-      return $('input[data-slot-time]', grid).sort((a, b) => Number(a.dataset.slotTime) - Number(b.dataset.slotTime)).map((input, i) => Math.max(5, Math.min(300, parseInt(input.value, 10) || (i < 7 ? 25 : 40))));
+      return $$('input[data-slot-time]', grid).sort((a, b) => Number(a.dataset.slotTime) - Number(b.dataset.slotTime)).map((input, i) => Math.max(5, Math.min(300, parseInt(input.value, 10) || (i < 7 ? 25 : 40))));
     }
 
     if (typeof QBANK !== 'undefined' && $('#individualTypesGrid')) {

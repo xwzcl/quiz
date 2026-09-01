@@ -133,14 +133,18 @@
     try {
       const r = await fetch('/api/admin/users?token=' + encodeURIComponent(token()));
       const d = await r.json();
-      if (!d.ok) throw new Error(d.error || 'list_failed');
+      if (!d.ok) {
+        const e = new Error(d.error || 'list_failed');
+        e.detail = d.detail || '';
+        throw e;
+      }
       rows = d.users || [];
       loaded = true;
       $('#adminStatus').textContent = rows.length + ' foydalanuvchi';
       render();
     } catch (e) {
       $('#adminStatus').textContent = '';
-      $('#adminErr').textContent = errText(e.message);
+      $('#adminErr').textContent = errText(e.message) + (e.detail ? ' (' + e.detail + ')' : '');
     }
   }
 
