@@ -1513,12 +1513,17 @@ input[type='range']::-moz-range-thumb {
   padding-right: 2px;
 }
 .topic-group-title {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+  color: #b8860b;
   text-transform: uppercase;
-  letter-spacing: 0.02em;
-  margin: 10px 0 2px;
+  letter-spacing: 0.03em;
+  margin: 14px 0 4px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid color-mix(in srgb, #f5b301 35%, transparent);
+}
+[data-theme='dark'] .topic-group-title {
+  color: #ffcf4d;
 }
 .topic-group-title:first-child {
   margin-top: 0;
@@ -1530,11 +1535,19 @@ input[type='range']::-moz-range-thumb {
   gap: 10px;
   background: var(--surface);
   border: 1px solid var(--line);
+  border-left: 3px solid color-mix(in srgb, var(--brand) 55%, var(--line));
   border-radius: var(--r-sm);
   padding: 8px 10px;
+  transition: 0.15s;
+}
+.topic-row:hover {
+  border-color: var(--line-2);
+  border-left-color: var(--brand);
 }
 .topic-row.is-disabled {
-  opacity: 0.55;
+  opacity: 0.7;
+  border-left-color: color-mix(in srgb, #f5b301 60%, var(--line));
+  background: color-mix(in srgb, #f5b301 8%, var(--surface));
 }
 .topic-row-title {
   font-size: 13.5px;
@@ -1550,6 +1563,58 @@ input[type='range']::-moz-range-thumb {
   display: flex;
   gap: 6px;
   flex-shrink: 0;
+}
+.badge-assess {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #a06400;
+  background: color-mix(in srgb, #f5b301 22%, var(--surface));
+  border: 1px solid color-mix(in srgb, #f5b301 50%, var(--line));
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+[data-theme='dark'] .badge-assess {
+  color: #ffd873;
+}
+.badge-topic {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #6b3fa0;
+  background: color-mix(in srgb, #8a5cf6 16%, var(--surface));
+  border: 1px solid color-mix(in srgb, #8a5cf6 45%, var(--line));
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+[data-theme='dark'] .badge-topic {
+  color: #c9b0ff;
+}
+/* "Test" — yashil (mavjud brend rangi), "Individual" — ko'k. navoiy-ai.uz'da
+   har bir amal (Taqdimot/Battle/Test) alohida rangda bo'lgani kabi. */
+.btn-test {
+  background: color-mix(in srgb, var(--brand) 14%, var(--surface));
+  color: color-mix(in srgb, var(--brand) 75%, #000);
+  border-color: color-mix(in srgb, var(--brand) 40%, var(--line));
+}
+.btn-test:hover:not(:disabled) {
+  border-color: var(--brand);
+}
+[data-theme='dark'] .btn-test {
+  color: color-mix(in srgb, var(--brand) 65%, #fff);
+}
+.btn-indiv {
+  background: color-mix(in srgb, #3b82f6 14%, var(--surface));
+  color: #1d4ed8;
+  border-color: color-mix(in srgb, #3b82f6 40%, var(--line));
+}
+.btn-indiv:hover:not(:disabled) {
+  border-color: #3b82f6;
+}
+[data-theme='dark'] .btn-indiv {
+  color: #93c5fd;
 }
 .btn-flash {
   background: color-mix(in srgb, #f5b301 18%, var(--surface));
