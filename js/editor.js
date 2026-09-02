@@ -787,14 +787,10 @@
     bookToc[subject][grade].forEach((book, bi) => {
       (book.chapters || []).forEach((ch, ci) => {
         const subs = bookSubtopics(ch);
-        // Ro'yxatda faqat nazariy bandlar ko'rinadi; band raqami esa
-        // kitobdagi haqiqiy o'rni bo'yicha yoziladi.
-        const shown = subs.filter((t) => !isPractice(t));
-        if (!shown.length) return;
+        if (!subs.length) return;
         const bobNo = ci + 1;
         opts.push('<optgroup label="' + bobNo + '-bob: ' + esc(ch.title) + '">');
         subs.forEach((t, ti) => {
-          if (isPractice(t)) return;
           const val = [bi, ci, ti].join(':');
           const bandNo = bobNo + '.' + (ti + 1);
           const pageTxt = t.page ? ' (' + t.page + '-bet)' : '';
