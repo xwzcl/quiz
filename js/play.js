@@ -217,7 +217,10 @@
           grade: ($('#saveGrade').value || '').trim(),
           subject: ($('#saveSubject').value || '').trim(),
           topic: ($('#saveTopic').value || '').trim(),
-          bookTitle: meta.bookTitle || ''
+          bookTitle: meta.bookTitle || '',
+          bookFile: meta.bookFile || meta.bookTitle || '',
+          pageFrom: meta.pageFrom || null,
+          pageTo: meta.pageTo || null
         })
       });
       const d = await r.json();

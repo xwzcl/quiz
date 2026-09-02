@@ -682,7 +682,7 @@
   let aiSource = 'topic';
   let pdfFile = null; // {name, base64, text, pages}
 
-  const AI_TABS = ['topic', 'text', 'pdf', 'book'];
+  const AI_TABS = ['topic', 'text', 'pdf', 'book', 'yillik'];
 
   function switchTab(name) {
     const isAi = AI_TABS.indexOf(name) >= 0;
@@ -703,25 +703,35 @@
   }
 
   function setSource(src) {
-    aiSource = src;
+    // "Yillik reja" boshqa ko'rinish (Fan->Sinf->dars ro'yxati), lekin
+    // manba turi (aiSource) sifatida xuddi "book"dek ishlaydi: har ikkisi
+    // ham bookTopicData'ga {file, text, page, to} yozadi va generate()/
+    // getIndividualSource() shundan o'qiydi.
+    aiSource = src === 'yillik' ? 'book' : src;
     $('#aiTopicWrap').hidden = src !== 'topic';
     $('#aiTextWrap').hidden = src !== 'text';
     $('#aiPdfWrap').hidden = src !== 'pdf';
     $('#aiBookWrap').hidden = src !== 'book';
+    if ($('#aiYillikWrap')) $('#aiYillikWrap').hidden = src !== 'yillik';
     $('#aiStrictNote').hidden = src === 'topic';
-    if ($('#aiTypesWrap')) $('#aiTypesWrap').hidden = src === 'book';
+    if ($('#aiTypesWrap')) $('#aiTypesWrap').hidden = src === 'book' || src === 'yillik';
     if (src === 'book') loadBookToc();
+    if (src === 'yillik') loadYillikToc();
   }
 
   /* --- Kitob banki (navoiy-ai) --- */
   let bookToc = null; // { subject: { grade: [ {file,title,chapters} ] } }
   let bookTocLoaded = false;
-  let bookTopicData = null; // { file, title, text }
+  let bookTopicData = null; // { file, title, text, grade, subject, page, to, displayTitle }
   // Havola orqali ochilgan saqlangan individual test (AI qayta chaqirilmaydi)
-  let savedIndividual = null; // { slug, title, grade, subject, topic, bookTitle }
+  let savedIndividual = null; // { slug, title, grade, subject, topic, bookTitle, bookFile, pageFrom, pageTo }
   // Saqlangan testni TAHRIRLASH uchun ochilganda shu yerda uning havolasi
   // turadi — "O'zgarishlarni saqlash" shu slugning ustiga yozadi.
   let editingSlug = null;
+
+  // "Yillik reja" (navoiy-ai.uz) — fan -> sinf -> chorak/yarim yillik -> darslar.
+  let yillikToc = null;
+  let yillikTocLoaded = false;
 
   // Avval "Amaliy mashg'ulot"/"Mashq" nomli bo'limlar ro'yxatdan butunlay
   // olib tashlanardi. Endi ular ham tanlanadi — AI promptida bu bo'limlarning
@@ -757,9 +767,7 @@
   function onBookSubjectChange() {
     const subject = $('#bookSubject').value;
     const gradeSel = $('#bookGrade');
-    const topicSel = $('#bookTopic');
-    topicSel.innerHTML = '<option value="">— avval sinfni tanlang —</option>';
-    topicSel.disabled = true;
+    $('#bookTopicList').innerHTML = '';
     bookTopicData = null;
     if (!subject || !bookToc[subject]) {
       gradeSel.innerHTML = '<option value="">— avval fanni tanlang —</option>';
@@ -773,46 +781,127 @@
     gradeSel.disabled = false;
   }
 
-  function onBookGradeChange() {
+  /* Saqlangan testlar xaritasi: "<mode>|<kitob fayli>|<from>|<to>" -> slug.
+     Fan+sinf tanlanganda bir marta yuklanadi — shu orqali har bir band
+     qatorida ⚡ belgisini (test allaqachon bor) ko'rsatamiz. */
+  let savedMap = null;
+  let savedMapKey = '';
+  async function loadSavedMap(subject, grade) {
+    const key = subject + '|' + grade;
+    if (savedMapKey === key && savedMap) return savedMap;
+    savedMap = new Map();
+    savedMapKey = key;
+    try {
+      const token = state.session ? state.session.token : '';
+      const qs =
+        'subject=' + encodeURIComponent(subject) + '&grade=' + encodeURIComponent(grade) +
+        (token ? '&token=' + encodeURIComponent(token) : '');
+      const r = await fetch('/api/quizzes/list?' + qs);
+      const d = await r.json();
+      if (d.ok) {
+        (d.quizzes || []).forEach((row) => {
+          if (!row.book_file || row.page_from == null) return;
+          savedMap.set(savedMapEntryKey(row.mode, row.book_file, row.page_from, row.page_to), row.slug);
+        });
+      }
+    } catch (e) {}
+    return savedMap;
+  }
+  function savedMapEntryKey(mode, file, from, to) {
+    return mode + '|' + file + '|' + from + '|' + (to == null ? '' : to);
+  }
+  function savedSlugFor(mode, file, from, to) {
+    return savedMap ? savedMap.get(savedMapEntryKey(mode, file, from, to)) || null : null;
+  }
+
+  /* Bitta band/dars qatori — "Test" va "Individual" tugmalari, saqlangan
+     bo'lsa ⚡ belgisi bilan (bosilsa AI qayta chaqirilmasdan to'g'ridan-to'g'ri
+     o'sha saqlangan testdan xona ochiladi). */
+  function topicRowHtml(kind, key, label, pageTxt, file, from, to) {
+    const testSlug = savedSlugFor('fixed', file, from, to);
+    const indivSlug = savedSlugFor('individual', file, from, to);
+    return (
+      '<div class="topic-row" data-kind="' + kind + '" data-key="' + esc(key) + '">' +
+      '<div class="topic-row-title">' + esc(label) + (pageTxt ? ' <span class="topic-row-page">' + esc(pageTxt) + '</span>' : '') + '</div>' +
+      '<div class="topic-row-actions">' +
+      '<button type="button" class="btn btn-sm ' + (testSlug ? 'btn-flash' : 'btn-quiet') + '" data-act="test"' +
+      (testSlug ? ' data-slug="' + esc(testSlug) + '"' : '') + '>' + (testSlug ? '⚡ ' : '') + 'Test</button>' +
+      '<button type="button" class="btn btn-sm ' + (indivSlug ? 'btn-flash' : 'btn-ghost') + '" data-act="indiv"' +
+      (indivSlug ? ' data-slug="' + esc(indivSlug) + '"' : '') + '>' + (indivSlug ? '⚡ ' : '') + 'Individual</button>' +
+      '</div></div>'
+    );
+  }
+
+  async function onBookGradeChange() {
     const subject = $('#bookSubject').value;
     const grade = $('#bookGrade').value;
-    const topicSel = $('#bookTopic');
+    const listEl = $('#bookTopicList');
     bookTopicData = null;
     if (!subject || !grade || !bookToc[subject][grade]) {
-      topicSel.innerHTML = '<option value="">— avval sinfni tanlang —</option>';
-      topicSel.disabled = true;
+      listEl.innerHTML = '';
       return;
     }
-    const opts = ['<option value="">— tanlang —</option>'];
+    listEl.innerHTML = '<p class="hint">Yuklanmoqda...</p>';
+    await loadSavedMap(subject, grade);
+    const rows = [];
     bookToc[subject][grade].forEach((book, bi) => {
       (book.chapters || []).forEach((ch, ci) => {
         const subs = bookSubtopics(ch);
         if (!subs.length) return;
         const bobNo = ci + 1;
-        opts.push('<optgroup label="' + bobNo + '-bob: ' + esc(ch.title) + '">');
+        rows.push('<div class="topic-group-title">' + bobNo + '-bob: ' + esc(ch.title) + '</div>');
         subs.forEach((t, ti) => {
-          const val = [bi, ci, ti].join(':');
+          const nextTopic = subs[ti + 1];
+          const from = t.page;
+          const to = nextTopic ? nextTopic.page : (book.chapters[ci + 1] ? book.chapters[ci + 1].page : null);
           const bandNo = bobNo + '.' + (ti + 1);
-          const pageTxt = t.page ? ' (' + t.page + '-bet)' : '';
-          opts.push(
-            '<option value="' + esc(val) + '">' + bandNo + '-band: ' + esc(t.title) + pageTxt + '</option>'
+          rows.push(
+            topicRowHtml('book', [bi, ci, ti].join(':'), bandNo + '-band: ' + t.title, t.page ? t.page + '-bet' : '', book.file, from, to)
           );
         });
-        opts.push('</optgroup>');
       });
     });
-    topicSel.innerHTML = opts.join('');
-    topicSel.disabled = false;
+    listEl.innerHTML = rows.join('') || '<p class="hint">Bu sinf uchun mundarija topilmadi.</p>';
   }
 
-  async function onBookTopicChange() {
+  /* Mavzu matnini yuklab bookTopicData'ni to'ldiradi. `o.from`/`o.to` —
+     kitobdagi bet oralig'i ([from,to) — server/books.js). true/false qaytaradi. */
+  async function fetchTopicText(o) {
+    const status = $(o.statusSel || '#bookStatus');
+    bookTopicData = null;
+    if (status) status.textContent = 'Mavzu matni yuklanmoqda...';
+    try {
+      const qs = 'file=' + encodeURIComponent(o.file) + '&from=' + o.from + (o.to ? '&to=' + o.to : '');
+      const r = await fetch('/api/books/topic-text?' + qs);
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'fail');
+      if (!d.text) {
+        if (status) status.textContent = 'Bu bo‘limda matn topilmadi (' + o.from + '-bet). Boshqasini tanlang.';
+        return false;
+      }
+      bookTopicData = {
+        file: o.file,
+        title: o.title,
+        fullLabel: o.fullLabel || o.title,
+        text: d.text,
+        grade: o.grade,
+        subject: o.subject,
+        page: o.from,
+        to: o.to,
+        displayTitle: (o.grade ? o.grade + '-sinf: ' : '') + o.title + (o.from ? ' (' + o.from + '-bet)' : '')
+      };
+      if (status) status.textContent = '“' + bookTopicData.fullLabel + '” tayyor (' + Math.round(d.text.length / 1000) + 'k belgi).';
+      return true;
+    } catch (e) {
+      if (status) status.textContent = 'Mavzu matnini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+      return false;
+    }
+  }
+
+  async function selectBookTopicByKey(key) {
     const subject = $('#bookSubject').value;
     const grade = $('#bookGrade').value;
-    const val = $('#bookTopic').value;
-    const status = $('#bookStatus');
-    bookTopicData = null;
-    if (!subject || !grade || !val) return;
-    const [bi, ci, ti] = val.split(':').map(Number);
+    const [bi, ci, ti] = key.split(':').map(Number);
     const book = bookToc[subject][grade][bi];
     const ch = book.chapters[ci];
     const subs = bookSubtopics(ch);
@@ -823,32 +912,113 @@
     const bobNo = ci + 1;
     const bandNo = bobNo + '.' + (ti + 1);
     const fullLabel = bobNo + '-bob (' + ch.title + '), ' + bandNo + '-band: ' + topic.title + (topic.page ? ' — ' + topic.page + '-bet' : '');
+    return fetchTopicText({ file: book.file, title: topic.title, fullLabel: fullLabel, from: from, to: to, grade: grade, subject: subject, statusSel: '#bookStatus' });
+  }
 
-    status.textContent = 'Mavzu matni yuklanmoqda...';
+  /* --- Yillik reja (navoiy-ai) --- */
+  async function loadYillikToc() {
+    if (yillikTocLoaded) return;
+    const status = $('#yillikStatus');
+    status.textContent = 'Yuklanmoqda...';
     try {
-      const qs = 'file=' + encodeURIComponent(book.file) + '&from=' + from + (to ? '&to=' + to : '');
-      const r = await fetch('/api/books/topic-text?' + qs);
+      const r = await fetch('/api/books/yillik-reja');
       const d = await r.json();
-      if (!d.ok) throw new Error(d.error || 'fail');
-      // Matn bo'sh bo'lishi — tarmoq xatosi emas: shu betda o'qiladigan matn
-      // yo'q (masalan faqat rasm/jadval). Sababni aniq aytamiz.
-      if (!d.text) {
-        status.textContent = 'Bu bandda matn topilmadi (' + from + '-bet). Boshqa bandni tanlang.';
-        return;
-      }
-      bookTopicData = {
-        file: book.file,
-        title: topic.title,
-        fullLabel: fullLabel,
-        text: d.text,
-        grade: grade,
-        page: from,
-        displayTitle: grade + '-sinf: ' + topic.title + ' (' + from + '-bet)'
-      };
-      status.textContent = '“' + fullLabel + '” tayyor (' + Math.round(d.text.length / 1000) + 'k belgi).';
+      if (!d.ok) throw new Error('bad');
+      yillikToc = d.reja.subjects || d.reja;
+      yillikTocLoaded = true;
+      status.textContent = '';
+      const subjSel = $('#yillikSubject');
+      subjSel.innerHTML =
+        '<option value="">— tanlang —</option>' +
+        Object.keys(yillikToc)
+          .map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>')
+          .join('');
     } catch (e) {
-      status.textContent = 'Mavzu matnini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+      status.textContent = 'Yillik rejani yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
     }
+  }
+
+  function onYillikSubjectChange() {
+    const subject = $('#yillikSubject').value;
+    const gradeSel = $('#yillikGrade');
+    $('#yillikList').innerHTML = '';
+    bookTopicData = null;
+    if (!subject || !yillikToc[subject]) {
+      gradeSel.innerHTML = '<option value="">— avval fanni tanlang —</option>';
+      gradeSel.disabled = true;
+      return;
+    }
+    const grades = Object.keys(yillikToc[subject]).sort((a, b) => Number(a) - Number(b));
+    gradeSel.innerHTML =
+      '<option value="">— tanlang —</option>' +
+      grades.map((g) => '<option value="' + esc(g) + '">' + esc(g) + '-sinf</option>').join('');
+    gradeSel.disabled = false;
+  }
+
+  // Yillik reja fan+sinf'ga mos kitob fayli — reja faqat kitob NOMINI beradi,
+  // faylini "Kitobdan" mundarijasidan (bookToc) topamiz.
+  function findBookFileByTitle(subject, grade, bookTitle) {
+    if (!bookToc || !bookToc[subject] || !bookToc[subject][grade]) return null;
+    const books = bookToc[subject][grade];
+    if (bookTitle) {
+      const m = books.find((b) => b.title === bookTitle);
+      if (m) return m.file;
+    }
+    return books[0] ? books[0].file : null;
+  }
+
+  async function onYillikGradeChange() {
+    const subject = $('#yillikSubject').value;
+    const grade = $('#yillikGrade').value;
+    const listEl = $('#yillikList');
+    bookTopicData = null;
+    if (!subject || !grade || !yillikToc[subject][grade]) {
+      listEl.innerHTML = '';
+      return;
+    }
+    listEl.innerHTML = '<p class="hint">Yuklanmoqda...</p>';
+    await loadBookToc(); // kitob fayl nomini topish uchun kerak
+    const entry = yillikToc[subject][grade];
+    const file = findBookFileByTitle(subject, grade, entry.book_title);
+    await loadSavedMap(subject, grade);
+    const rows = [];
+    (entry.sections || []).forEach((section, si) => {
+      rows.push('<div class="topic-group-title">' + esc(section.section) + '</div>');
+      (section.lessons || []).forEach((lesson, li) => {
+        const pages = Array.isArray(lesson.pages) ? lesson.pages : [];
+        const label = lesson.n + '-dars: ' + lesson.topic;
+        if (!pages.length || !file) {
+          rows.push(
+            '<div class="topic-row is-disabled"><div class="topic-row-title">' + esc(label) +
+            ' <span class="topic-row-page">' + (lesson.assessment ? 'baholash' : 'bet yo‘q') + '</span></div></div>'
+          );
+          return;
+        }
+        const from = pages[0];
+        const to = pages.length > 1 ? pages[pages.length - 1] + 1 : from + 1;
+        rows.push(
+          topicRowHtml('yillik', 'y:' + si + ':' + li, label, pages.join('–') + '-bet', file, from, to)
+        );
+      });
+    });
+    listEl.innerHTML = rows.join('') || '<p class="hint">Bu sinf uchun reja topilmadi.</p>';
+  }
+
+  async function selectYillikLesson(key) {
+    const subject = $('#yillikSubject').value;
+    const grade = $('#yillikGrade').value;
+    const parts = key.split(':');
+    const si = Number(parts[1]);
+    const li = Number(parts[2]);
+    const entry = yillikToc[subject][grade];
+    const section = entry.sections[si];
+    const lesson = section.lessons[li];
+    const file = findBookFileByTitle(subject, grade, entry.book_title);
+    const pages = lesson.pages || [];
+    const from = pages[0];
+    const to = pages.length > 1 ? pages[pages.length - 1] + 1 : from + 1;
+    const fullLabel = section.section + ', ' + lesson.n + '-dars: ' + lesson.topic + (pages.length ? ' — ' + pages.join('–') + '-bet' : '');
+    return fetchTopicText({ file: file, title: lesson.topic, fullLabel: fullLabel, from: from, to: to, grade: grade, subject: subject, statusSel: '#yillikStatus' });
   }
 
   /* --- PDF matnini brauzerda o'qish (ixtiyoriy, oldindan ko'rish uchun) --- */
@@ -1099,7 +1269,8 @@
     /* AI panel */
     $('#bookSubject').addEventListener('change', onBookSubjectChange);
     $('#bookGrade').addEventListener('change', onBookGradeChange);
-    $('#bookTopic').addEventListener('change', onBookTopicChange);
+    if ($('#yillikSubject')) $('#yillikSubject').addEventListener('change', onYillikSubjectChange);
+    if ($('#yillikGrade')) $('#yillikGrade').addEventListener('change', onYillikGradeChange);
     $('#aiBtn').addEventListener('click', generate);
     $('#aiPdfPick').addEventListener('click', () => $('#aiPdfInput').click());
     $('#aiPdfInput').addEventListener('change', (e) => onPdfPicked(e.target.files[0]));
@@ -1129,8 +1300,11 @@
           text: bookTopicData.text,
           title: bookTopicData.displayTitle || bookTopicData.title,
           grade: bookTopicData.grade || '',
-          subject: $('#bookSubject') ? $('#bookSubject').value : '',
-          bookTitle: bookTopicData.file
+          subject: bookTopicData.subject || ($('#bookSubject') ? $('#bookSubject').value : ''),
+          bookTitle: bookTopicData.file,
+          bookFile: bookTopicData.file,
+          pageFrom: bookTopicData.page,
+          pageTo: bookTopicData.to
         };
       }
       const txt = ($('#aiText').value || '').trim();
@@ -1174,6 +1348,9 @@
         subject: $('#bookSubject') ? $('#bookSubject').value : '',
         topic: bookTopicData ? bookTopicData.title : '',
         bookTitle: bookTopicData ? bookTopicData.file : '',
+        bookFile: bookTopicData ? bookTopicData.file : '',
+        pageFrom: bookTopicData ? bookTopicData.page : '',
+        pageTo: bookTopicData ? bookTopicData.to : '',
         questions: list
       };
 
@@ -1301,7 +1478,7 @@
       buildIndividualTypesGrid();
       if ($('#aiCount')) $('#aiCount').addEventListener('input', buildIndividualTypesGrid);
 
-      $('#startIndividualBtn').addEventListener('click', () => {
+      function startIndividual() {
         const indiv = getIndividualSource();
         const err = $('#dashErr');
         if (!indiv && !savedIndividual) {
@@ -1351,6 +1528,9 @@
               subject: indiv.subject || '',
               topic: indiv.title || '',
               bookTitle: indiv.bookTitle || '',
+              bookFile: indiv.bookFile || indiv.bookTitle || '',
+              pageFrom: indiv.pageFrom || null,
+              pageTo: indiv.pageTo || null,
               slug: null
             }
           : {
@@ -1358,6 +1538,9 @@
               subject: savedIndividual.subject || '',
               topic: savedIndividual.topic || '',
               bookTitle: savedIndividual.bookTitle || '',
+              bookFile: savedIndividual.bookFile || savedIndividual.bookTitle || '',
+              pageFrom: savedIndividual.pageFrom || null,
+              pageTo: savedIndividual.pageTo || null,
               slug: savedIndividual.slug
             };
         meta.title = [meta.subject, meta.grade ? meta.grade + '-sinf' : '', meta.topic]
@@ -1377,7 +1560,56 @@
           : { title: title, savedSlug: savedIndividual.slug, slotTemplate: slotTemplate, slotTimes: slotTimes };
 
         QZ.send({ t: 'host_create', token: state.session.token, quiz: quiz });
-      });
+      }
+
+      $('#startIndividualBtn').addEventListener('click', startIndividual);
+
+      /* "Kitobdan"/"Yillik reja" ro'yxatidagi bandlarda "Test"/"Individual"
+         tugmalari: saqlangan bo'lsa (⚡) to'g'ridan-to'g'ri o'sha testdan
+         xona ochiladi, aks holda mavzu matni yuklanib generatsiya/individual
+         boshlanadi. */
+      function startFromSavedSlug(slug) {
+        if (!QZ.requireHost()) return;
+        state.role = 'host';
+        QZ.send({ t: 'host_create', token: state.session.token, quiz: { savedSlug: slug } });
+      }
+
+      async function handleTopicRowClick(row, btn) {
+        const slug = btn.dataset.slug;
+        if (slug) {
+          startFromSavedSlug(slug);
+          return;
+        }
+        if (!QZ.requireHost()) return;
+        const kind = row.dataset.kind;
+        const key = row.dataset.key;
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '...';
+        const ok = kind === 'book' ? await selectBookTopicByKey(key) : await selectYillikLesson(key);
+        btn.disabled = false;
+        btn.textContent = orig;
+        if (!ok) return;
+        if (btn.dataset.act === 'test') {
+          if (!$('#quizTitle').value) $('#quizTitle').value = bookTopicData.displayTitle;
+          generate();
+        } else {
+          startIndividual();
+        }
+      }
+
+      if ($('#bookTopicList'))
+        $('#bookTopicList').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-act]');
+          const row = e.target.closest('.topic-row');
+          if (btn && row) handleTopicRowClick(row, btn);
+        });
+      if ($('#yillikList'))
+        $('#yillikList').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-act]');
+          const row = e.target.closest('.topic-row');
+          if (btn && row) handleTopicRowClick(row, btn);
+        });
     }
 
     /* o'yinni boshlash */
@@ -1560,7 +1792,9 @@
     // loadSaved() individual holatida #panel-ai ichidagi ba'zi qismlarni
     // alohida yashirgan edi (faqat "Individual qilish" tugmasi qolishi
     // uchun) — endi ularni ham qaytaramiz.
-    $$('#panel-ai > *').forEach((el) => (el.hidden = el.id === 'aiBookWrap' || el.id === 'aiTextWrap' || el.id === 'aiPdfWrap'));
+    $$('#panel-ai > *').forEach(
+      (el) => (el.hidden = el.id === 'aiBookWrap' || el.id === 'aiTextWrap' || el.id === 'aiPdfWrap' || el.id === 'aiYillikWrap')
+    );
     if ($('#aiBtn')) $('#aiBtn').hidden = false;
     if ($('#aiStatus')) $('#aiStatus').hidden = false;
     savedIndividual = null;
@@ -1636,7 +1870,10 @@
         grade: data.grade || '',
         subject: data.subject || '',
         topic: data.topic || '',
-        bookTitle: data.book_title || ''
+        bookTitle: data.book_title || '',
+        bookFile: data.book_file || '',
+        pageFrom: data.page_from || null,
+        pageTo: data.page_to || null
       };
       const parts = [];
       if (data.grade) parts.push(data.grade + '-sinf');
