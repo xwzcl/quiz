@@ -9,6 +9,7 @@ const config = require('./config');
 
 const TOC_URL = 'https://navoiy-ai.uz/api/books/toc';
 const YILLIK_URL = 'https://navoiy-ai.uz/api/yillik-reja';
+const TOGARAK_URL = 'https://navoiy-ai.uz/api/togarak';
 const RAW_BASE = 'https://raw.githubusercontent.com/xwzcl/Navoiy-ai/main/books/';
 
 const TOC_TTL = 60 * 60e3; // 1 soat
@@ -17,6 +18,7 @@ const MAX_TOPIC_TEXT = 12000; // AI promptga uzatiladigan matn chegarasi
 
 let tocCache = null; // { at, data }
 let yillikCache = null; // { at, data }
+let togarakCache = null; // { at, data }
 const bookCache = new Map(); // file -> { at, data }
 
 function fetchJson(url, headers) {
@@ -40,6 +42,19 @@ async function getYillikReja() {
   if (yillikCache && Date.now() - yillikCache.at < TOC_TTL) return yillikCache.data;
   const data = await fetchJson(YILLIK_URL);
   yillikCache = { at: Date.now(), data: data };
+  return data;
+}
+
+// "🚀 To'garak" paneli uchun: fan -> to'garak guruhi (masalan "5-7" ->
+// {name, grades, hours, sections}) darslar ro'yxatini qaytaradi. Yillik
+// rejadan farqi: har bir dars o'zining ANIQ kitob nomini (book_title) olib
+// yuradi (guruh bir nechta sinf kitobidan mavzu tanlashi mumkin bo'lgani
+// uchun), ba'zi guruhlarda (masalan "AI & Automation") kitob umuman yo'q —
+// bunday darslar AI o'z bilimidan (mavzu rejimida) test tuzadi.
+async function getTogarak() {
+  if (togarakCache && Date.now() - togarakCache.at < TOC_TTL) return togarakCache.data;
+  const data = await fetchJson(TOGARAK_URL);
+  togarakCache = { at: Date.now(), data: data };
   return data;
 }
 
@@ -171,4 +186,4 @@ async function getTopicText(file, fromPage, toPage) {
   return { title: book.title || file, text: text };
 }
 
-module.exports = { getToc, getTopicText, stripPractice, getYillikReja, searchInBook };
+module.exports = { getToc, getTopicText, stripPractice, getYillikReja, searchInBook, getTogarak };
