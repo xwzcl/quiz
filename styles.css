@@ -1502,6 +1502,66 @@ input[type='range']::-moz-range-thumb {
   justify-content: center;
   margin: 16px 0;
 }
+
+/* "Kitobdan"/"Yillik reja" — bob/dars ro'yxati */
+.topic-list {
+  display: grid;
+  gap: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+  margin-top: 8px;
+  padding-right: 2px;
+}
+.topic-group-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 10px 0 2px;
+}
+.topic-group-title:first-child {
+  margin-top: 0;
+}
+.topic-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 8px 10px;
+}
+.topic-row.is-disabled {
+  opacity: 0.55;
+}
+.topic-row-title {
+  font-size: 13.5px;
+  flex: 1;
+  min-width: 0;
+}
+.topic-row-page {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.topic-row-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.btn-flash {
+  background: color-mix(in srgb, #f5b301 18%, var(--surface));
+  color: #a06400;
+  border-color: color-mix(in srgb, #f5b301 55%, var(--line));
+}
+.btn-flash:hover:not(:disabled) {
+  border-color: #f5b301;
+}
+[data-theme='dark'] .btn-flash {
+  color: #ffd873;
+}
 .dots-loader i {
   width: 8px;
   height: 8px;

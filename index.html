@@ -177,6 +177,7 @@
             <button type="button" data-tab="text" data-i18n="aiSourceText">Matn</button>
             <button type="button" data-tab="pdf" data-i18n="aiSourcePdf">PDF</button>
             <button type="button" data-tab="book">📚 Kitobdan</button>
+            <button type="button" data-tab="yillik">📅 Yillik reja</button>
           </div>
 
           <!-- ---- qo'lda (faqat saqlangan testni ko'rib chiqishda ishlatiladi) ---- -->
@@ -205,11 +206,21 @@
                 <span>Sinf</span>
                 <select id="bookGrade" disabled><option value="">— avval fanni tanlang —</option></select>
               </label>
-              <label class="field grow">
-                <span>Mavzu</span>
-                <select id="bookTopic" disabled><option value="">— avval sinfni tanlang —</option></select>
-              </label>
               <p class="hint" id="bookStatus"></p>
+              <div class="topic-list" id="bookTopicList"></div>
+            </div>
+
+            <div class="ai-src" id="aiYillikWrap" hidden>
+              <label class="field grow">
+                <span>Fan</span>
+                <select id="yillikSubject"><option value="">— tanlang —</option></select>
+              </label>
+              <label class="field grow">
+                <span>Sinf</span>
+                <select id="yillikGrade" disabled><option value="">— avval fanni tanlang —</option></select>
+              </label>
+              <p class="hint" id="yillikStatus"></p>
+              <div class="topic-list" id="yillikList"></div>
             </div>
 
             <div class="ai-src" id="aiTopicWrap">

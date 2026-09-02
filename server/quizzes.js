@@ -126,6 +126,12 @@ async function saveQuiz(data) {
     subject: data.subject ? String(data.subject).slice(0, 60) : null,
     topic: data.topic ? String(data.topic).slice(0, 200) : null,
     book_title: data.bookTitle ? String(data.bookTitle).slice(0, 200) : null,
+    // Kitobdan/Yillik reja orqali saqlangan bo'lsa — band aynan qaysi kitob
+    // fayli va bet oralig'iga tegishli ekani ("Kitoblar"/"Yillik reja"
+    // ro'yxatida ⚡ belgisini shu band uchun ko'rsatish uchun kerak).
+    book_file: data.bookFile ? String(data.bookFile).slice(0, 120) : null,
+    page_from: Number.isFinite(parseInt(data.pageFrom, 10)) ? parseInt(data.pageFrom, 10) : null,
+    page_to: Number.isFinite(parseInt(data.pageTo, 10)) ? parseInt(data.pageTo, 10) : null,
     teacher_email: data.teacherEmail ? String(data.teacherEmail).slice(0, 160) : null
   };
   // Havola sinf/fan/mavzu nomidan yasaladi — o'qituvchi havolaga qarab
@@ -158,6 +164,13 @@ async function saveQuiz(data) {
 
   if (!config.supabase.enabled) return local.insert(row);
 
+  // book_file/page_from/page_to — 002_book_topic_link.sql migratsiyasi
+  // ishga tushirilmagan bo'lsa Supabase'da bu ustunlar mavjud emas va
+  // POST 400 (PGRST204/"column not found") qaytaradi. Migratsiya
+  // o'tkazilmagan bo'lsa ham testni saqlash BUTUNLAY to'xtab qolmasin —
+  // shu holatda bir marta shu 3 maydonsiz qayta uriniladi (⚡ belgisi
+  // ishlamaydi, lekin saqlash ishlayveradi).
+  let droppedBookLink = false;
   // Bir xil slug (juda kam ehtimol) bo'lsa — oxirini yangilab qayta uriniladi.
   for (let attempt = 0; ; attempt++) {
     const r = await fetch(restUrl(TABLE), {
@@ -172,6 +185,17 @@ async function saveQuiz(data) {
     if (r.status === 409 && attempt < 3) {
       row.slug = newSlug({ grade: row.grade, subject: row.subject, topic: row.topic, title: row.title });
       continue;
+    }
+    if (r.status === 400 && !droppedBookLink && ('book_file' in row || 'page_from' in row || 'page_to' in row)) {
+      const detail = await r.text().catch(() => '');
+      if (/book_file|page_from|page_to|column/i.test(detail)) {
+        droppedBookLink = true;
+        delete row.book_file;
+        delete row.page_from;
+        delete row.page_to;
+        console.error('[quizzes.save] book_file/page_from/page_to ustunlari topilmadi — migratsiya (002_book_topic_link.sql) ishga tushirilmagan. Shularsiz saqlanmoqda.');
+        continue;
+      }
     }
     throw new Error('supabase_insert_failed_' + r.status);
   }
@@ -189,14 +213,27 @@ async function getBySlug(slug) {
   return rows[0] || null;
 }
 
+const LIST_SELECT = 'id,slug,mode,title,grade,subject,topic,book_title,book_file,page_from,page_to,teacher_email,created_at';
+// Migratsiya (002_book_topic_link.sql) ishga tushirilmagan bo'lsa
+// book_file/page_from/page_to ustunlari yo'q — shu holatda ham "Saqlangan
+// testlar" ro'yxati butunlay ishlamay qolmasin (⚡ belgisi shunchaki
+// chiqmaydi, frontend `row.book_file` bo'lmasa link yo'q deb hisoblaydi).
+const LIST_SELECT_FALLBACK = 'id,slug,mode,title,grade,subject,topic,book_title,teacher_email,created_at';
+
 async function listQuizzes(filter) {
   if (!config.supabase.enabled) return local.list(filter);
 
-  const params = ['select=id,slug,mode,title,grade,subject,topic,book_title,teacher_email,created_at', 'order=created_at.desc', 'limit=100'];
-  if (filter && Number.isFinite(filter.grade)) params.push('grade=eq.' + filter.grade);
-  if (filter && filter.subject) params.push('subject=eq.' + encodeURIComponent(filter.subject));
+  const common = [];
+  if (filter && Number.isFinite(filter.grade)) common.push('grade=eq.' + filter.grade);
+  if (filter && filter.subject) common.push('subject=eq.' + encodeURIComponent(filter.subject));
 
-  const r = await fetch(restUrl(TABLE) + '?' + params.join('&'), { headers: headers() });
+  async function run(select) {
+    const params = ['select=' + select, 'order=created_at.desc', 'limit=100'].concat(common);
+    return fetch(restUrl(TABLE) + '?' + params.join('&'), { headers: headers() });
+  }
+
+  let r = await run(LIST_SELECT);
+  if (!r.ok && r.status === 400) r = await run(LIST_SELECT_FALLBACK);
   if (!r.ok) throw new Error('supabase_list_failed_' + r.status);
   return r.json();
 }

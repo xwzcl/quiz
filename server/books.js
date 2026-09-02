@@ -8,6 +8,7 @@
 const config = require('./config');
 
 const TOC_URL = 'https://navoiy-ai.uz/api/books/toc';
+const YILLIK_URL = 'https://navoiy-ai.uz/api/yillik-reja';
 const RAW_BASE = 'https://raw.githubusercontent.com/xwzcl/Navoiy-ai/main/books/';
 
 const TOC_TTL = 60 * 60e3; // 1 soat
@@ -15,6 +16,7 @@ const BOOK_TTL = 24 * 60 * 60e3; // 1 kun (kitob matni deyarli o'zgarmaydi)
 const MAX_TOPIC_TEXT = 12000; // AI promptga uzatiladigan matn chegarasi
 
 let tocCache = null; // { at, data }
+let yillikCache = null; // { at, data }
 const bookCache = new Map(); // file -> { at, data }
 
 function fetchJson(url, headers) {
@@ -28,6 +30,16 @@ async function getToc() {
   if (tocCache && Date.now() - tocCache.at < TOC_TTL) return tocCache.data;
   const data = await fetchJson(TOC_URL);
   tocCache = { at: Date.now(), data: data };
+  return data;
+}
+
+// "📅 Yillik reja" paneli uchun: fan -> sinf -> chorak/yarim yillik bo'lim ->
+// darslar ro'yxati (har bir darsda betlar oralig'i bor — shundan foydalanib
+// bir nechta bandga tegishli bo'lsa ham to'g'ri matn olinadi).
+async function getYillikReja() {
+  if (yillikCache && Date.now() - yillikCache.at < TOC_TTL) return yillikCache.data;
+  const data = await fetchJson(YILLIK_URL);
+  yillikCache = { at: Date.now(), data: data };
   return data;
 }
 
@@ -86,4 +98,4 @@ async function getTopicText(file, fromPage, toPage) {
   return { title: book.title || file, text: text };
 }
 
-module.exports = { getToc, getTopicText, stripPractice };
+module.exports = { getToc, getTopicText, stripPractice, getYillikReja };

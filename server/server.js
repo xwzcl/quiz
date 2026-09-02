@@ -174,6 +174,16 @@ async function api(req, res, url) {
     }
   }
 
+  if (url === '/api/books/yillik-reja' && req.method === 'GET') {
+    try {
+      const reja = await books.getYillikReja();
+      return json(res, 200, { ok: true, reja: reja });
+    } catch (e) {
+      console.error('[books.yillikReja]', e.message);
+      return json(res, 502, { ok: false, error: 'yillik_reja_unavailable' });
+    }
+  }
+
   if (url === '/api/books/topic-text' && req.method === 'GET') {
     const q = new URL(req.url, 'http://x').searchParams;
     try {
@@ -220,6 +230,9 @@ async function api(req, res, url) {
         subject: body.subject,
         topic: body.bookTopic ? body.bookTopic.title : body.topic,
         bookTitle: body.bookTopic ? body.bookTopic.file : body.bookTitle,
+        bookFile: body.bookFile || (body.bookTopic ? body.bookTopic.file : null),
+        pageFrom: body.pageFrom != null ? body.pageFrom : (body.bookTopic ? body.bookTopic.from : null),
+        pageTo: body.pageTo != null ? body.pageTo : (body.bookTopic ? body.bookTopic.to : null),
         teacherEmail: session.email,
         questions: body.questions,
         topicId: body.topicId,
