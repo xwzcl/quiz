@@ -116,6 +116,8 @@ function bankOf(row) {
   return sanitizeBank(row.questions.bank);
 }
 
+const SOURCES = ['topic', 'text', 'pdf', 'book', 'yillik', 'togarak'];
+
 async function saveQuiz(data) {
   const individual = data.mode === 'individual';
 
@@ -132,6 +134,10 @@ async function saveQuiz(data) {
     book_file: data.bookFile ? String(data.bookFile).slice(0, 120) : null,
     page_from: Number.isFinite(parseInt(data.pageFrom, 10)) ? parseInt(data.pageFrom, 10) : null,
     page_to: Number.isFinite(parseInt(data.pageTo, 10)) ? parseInt(data.pageTo, 10) : null,
+    // Qaysi "Test yaratish" bo'limidan saqlangani (Mavzu/Matn/PDF/Kitobdan/
+    // Yillik reja/To'garak) — "Saqlangan testlar" sahifasida shu bo'yicha
+    // filtrlash uchun.
+    source: SOURCES.indexOf(data.source) >= 0 ? data.source : null,
     teacher_email: data.teacherEmail ? String(data.teacherEmail).slice(0, 160) : null
   };
   // Havola sinf/fan/mavzu nomidan yasaladi — o'qituvchi havolaga qarab
@@ -186,14 +192,18 @@ async function saveQuiz(data) {
       row.slug = newSlug({ grade: row.grade, subject: row.subject, topic: row.topic, title: row.title });
       continue;
     }
-    if (r.status === 400 && !droppedBookLink && ('book_file' in row || 'page_from' in row || 'page_to' in row)) {
+    if (
+      r.status === 400 && !droppedBookLink &&
+      ('book_file' in row || 'page_from' in row || 'page_to' in row || 'source' in row)
+    ) {
       const detail = await r.text().catch(() => '');
-      if (/book_file|page_from|page_to|column/i.test(detail)) {
+      if (/book_file|page_from|page_to|source|column/i.test(detail)) {
         droppedBookLink = true;
         delete row.book_file;
         delete row.page_from;
         delete row.page_to;
-        console.error('[quizzes.save] book_file/page_from/page_to ustunlari topilmadi — migratsiya (002_book_topic_link.sql) ishga tushirilmagan. Shularsiz saqlanmoqda.');
+        delete row.source;
+        console.error('[quizzes.save] book_file/page_from/page_to/source ustunlari topilmadi — migratsiya (002/003) ishga tushirilmagan. Shularsiz saqlanmoqda.');
         continue;
       }
     }
@@ -213,11 +223,12 @@ async function getBySlug(slug) {
   return rows[0] || null;
 }
 
-const LIST_SELECT = 'id,slug,mode,title,grade,subject,topic,book_title,book_file,page_from,page_to,teacher_email,created_at';
-// Migratsiya (002_book_topic_link.sql) ishga tushirilmagan bo'lsa
-// book_file/page_from/page_to ustunlari yo'q — shu holatda ham "Saqlangan
-// testlar" ro'yxati butunlay ishlamay qolmasin (⚡ belgisi shunchaki
-// chiqmaydi, frontend `row.book_file` bo'lmasa link yo'q deb hisoblaydi).
+const LIST_SELECT = 'id,slug,mode,title,grade,subject,topic,book_title,book_file,page_from,page_to,source,teacher_email,created_at';
+// Migratsiyalar (002/003) ishga tushirilmagan bo'lsa book_file/page_from/
+// page_to/source ustunlari yo'q — shu holatda ham "Saqlangan testlar"
+// ro'yxati butunlay ishlamay qolmasin (⚡ belgisi/manba filtri shunchaki
+// ishlamaydi, frontend bo'sh qiymatni "yo'q" deb hisoblaydi).
+const LIST_SELECT_NO_SOURCE = 'id,slug,mode,title,grade,subject,topic,book_title,book_file,page_from,page_to,teacher_email,created_at';
 const LIST_SELECT_FALLBACK = 'id,slug,mode,title,grade,subject,topic,book_title,teacher_email,created_at';
 
 async function listQuizzes(filter) {
@@ -233,6 +244,7 @@ async function listQuizzes(filter) {
   }
 
   let r = await run(LIST_SELECT);
+  if (!r.ok && r.status === 400) r = await run(LIST_SELECT_NO_SOURCE);
   if (!r.ok && r.status === 400) r = await run(LIST_SELECT_FALLBACK);
   if (!r.ok) throw new Error('supabase_list_failed_' + r.status);
   return r.json();

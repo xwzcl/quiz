@@ -220,7 +220,8 @@
           bookTitle: meta.bookTitle || '',
           bookFile: meta.bookFile || meta.bookTitle || '',
           pageFrom: meta.pageFrom || null,
-          pageTo: meta.pageTo || null
+          pageTo: meta.pageTo || null,
+          source: meta.source || null
         })
       });
       const d = await r.json();

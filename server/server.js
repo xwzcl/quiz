@@ -184,6 +184,16 @@ async function api(req, res, url) {
     }
   }
 
+  if (url === '/api/books/togarak' && req.method === 'GET') {
+    try {
+      const data = await books.getTogarak();
+      return json(res, 200, { ok: true, togarak: data });
+    } catch (e) {
+      console.error('[books.togarak]', e.message);
+      return json(res, 502, { ok: false, error: 'togarak_unavailable' });
+    }
+  }
+
   if (url === '/api/books/topic-text' && req.method === 'GET') {
     const q = new URL(req.url, 'http://x').searchParams;
     try {
@@ -246,6 +256,7 @@ async function api(req, res, url) {
         bookFile: body.bookFile || (body.bookTopic ? body.bookTopic.file : null),
         pageFrom: body.pageFrom != null ? body.pageFrom : (body.bookTopic ? body.bookTopic.from : null),
         pageTo: body.pageTo != null ? body.pageTo : (body.bookTopic ? body.bookTopic.to : null),
+        source: body.source,
         teacherEmail: session.email,
         questions: body.questions,
         topicId: body.topicId,
