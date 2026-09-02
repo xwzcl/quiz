@@ -131,6 +131,15 @@
 
         <details id="savedBrowseWrap" hidden>
           <summary>Saqlangan testlar (qayta ishlatish)</summary>
+          <div class="tabs" id="savedSourceTabs" role="tablist">
+            <button type="button" class="is-on" data-source="">Barchasi</button>
+            <button type="button" data-source="topic">Mavzu</button>
+            <button type="button" data-source="text">Matn</button>
+            <button type="button" data-source="pdf">PDF</button>
+            <button type="button" data-source="book">📚 Kitobdan</button>
+            <button type="button" data-source="yillik">📅 Yillik reja</button>
+            <button type="button" data-source="togarak">🚀 To‘garak</button>
+          </div>
           <div class="ai-form">
             <label class="field">
               <span>Fan</span>
@@ -178,6 +187,7 @@
             <button type="button" data-tab="pdf" data-i18n="aiSourcePdf">PDF</button>
             <button type="button" data-tab="book">📚 Kitobdan</button>
             <button type="button" data-tab="yillik">📅 Yillik reja</button>
+            <button type="button" data-tab="togarak">🚀 To‘garak</button>
           </div>
 
           <!-- ---- qo'lda (faqat saqlangan testni ko'rib chiqishda ishlatiladi) ---- -->
@@ -221,6 +231,19 @@
               </label>
               <p class="hint" id="yillikStatus"></p>
               <div class="topic-list" id="yillikList"></div>
+            </div>
+
+            <div class="ai-src" id="aiTogarakWrap" hidden>
+              <label class="field grow">
+                <span>Fan</span>
+                <select id="togarakSubject"><option value="">— tanlang —</option></select>
+              </label>
+              <label class="field grow">
+                <span>To‘garak</span>
+                <select id="togarakGroup" disabled><option value="">— avval fanni tanlang —</option></select>
+              </label>
+              <p class="hint" id="togarakStatus"></p>
+              <div class="topic-list" id="togarakList"></div>
             </div>
 
             <div class="ai-src" id="aiTopicWrap">

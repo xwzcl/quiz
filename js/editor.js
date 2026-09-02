@@ -680,9 +680,14 @@
 
   /* ================================================================== AI */
   let aiSource = 'topic';
+  // Aynan qaysi tab faol ekanini saqlaydi (aiSource'dan farqli — u
+  // yillik/togarak'ni ham "book" deb umumlashtiradi). Saqlashda
+  // "source" maydoniga shu yoziladi — "Saqlangan testlar" sahifasida
+  // qaysi bo'limdan yaratilganini bilish uchun.
+  let sourceTab = 'topic';
   let pdfFile = null; // {name, base64, text, pages}
 
-  const AI_TABS = ['topic', 'text', 'pdf', 'book', 'yillik'];
+  const AI_TABS = ['topic', 'text', 'pdf', 'book', 'yillik', 'togarak'];
 
   function switchTab(name) {
     const isAi = AI_TABS.indexOf(name) >= 0;
@@ -703,20 +708,23 @@
   }
 
   function setSource(src) {
-    // "Yillik reja" boshqa ko'rinish (Fan->Sinf->dars ro'yxati), lekin
-    // manba turi (aiSource) sifatida xuddi "book"dek ishlaydi: har ikkisi
-    // ham bookTopicData'ga {file, text, page, to} yozadi va generate()/
-    // getIndividualSource() shundan o'qiydi.
-    aiSource = src === 'yillik' ? 'book' : src;
+    // "Yillik reja"/"To'garak" boshqa ko'rinish (Fan->Sinf/guruh->dars
+    // ro'yxati), lekin manba turi (aiSource) sifatida xuddi "book"dek
+    // ishlaydi: barchasi bookTopicData'ga {file, text/mode, page, to}
+    // yozadi va generate()/getIndividualSource() shundan o'qiydi.
+    aiSource = src === 'yillik' || src === 'togarak' ? 'book' : src;
+    sourceTab = src;
     $('#aiTopicWrap').hidden = src !== 'topic';
     $('#aiTextWrap').hidden = src !== 'text';
     $('#aiPdfWrap').hidden = src !== 'pdf';
     $('#aiBookWrap').hidden = src !== 'book';
     if ($('#aiYillikWrap')) $('#aiYillikWrap').hidden = src !== 'yillik';
+    if ($('#aiTogarakWrap')) $('#aiTogarakWrap').hidden = src !== 'togarak';
     $('#aiStrictNote').hidden = src === 'topic';
-    if ($('#aiTypesWrap')) $('#aiTypesWrap').hidden = src === 'book' || src === 'yillik';
+    if ($('#aiTypesWrap')) $('#aiTypesWrap').hidden = src === 'book' || src === 'yillik' || src === 'togarak';
     if (src === 'book') loadBookToc();
     if (src === 'yillik') loadYillikToc();
+    if (src === 'togarak') loadTogarakToc();
   }
 
   /* --- Kitob banki (navoiy-ai) --- */
@@ -1211,6 +1219,207 @@
     return true;
   }
 
+  /* --- To'garak (navoiy-ai) --- */
+  let togarakToc = null; // { subject: { groupKey: {name, grades, hours, sections} } }
+  let togarakTocLoaded = false;
+
+  async function loadTogarakToc() {
+    if (togarakTocLoaded) return;
+    const status = $('#togarakStatus');
+    status.textContent = 'Yuklanmoqda...';
+    try {
+      const r = await fetch('/api/books/togarak');
+      const d = await r.json();
+      if (!d.ok) throw new Error('bad');
+      togarakToc = d.togarak.subjects || d.togarak;
+      togarakTocLoaded = true;
+      status.textContent = '';
+      const subjSel = $('#togarakSubject');
+      subjSel.innerHTML =
+        '<option value="">— tanlang —</option>' +
+        Object.keys(togarakToc)
+          .map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>')
+          .join('');
+    } catch (e) {
+      status.textContent = 'To‘garak ro‘yxatini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+    }
+  }
+
+  function togarakGroupLabel(g) {
+    const grades = g.grades || [];
+    const gradeTxt = grades.length ? (grades[0] === grades[grades.length - 1] ? grades[0] : grades[0] + '–' + grades[grades.length - 1]) + '-sinf: ' : '';
+    return gradeTxt + (g.name || '');
+  }
+
+  function onTogarakSubjectChange() {
+    const subject = $('#togarakSubject').value;
+    const groupSel = $('#togarakGroup');
+    $('#togarakList').innerHTML = '';
+    bookTopicData = null;
+    if (!subject || !togarakToc[subject]) {
+      groupSel.innerHTML = '<option value="">— avval fanni tanlang —</option>';
+      groupSel.disabled = true;
+      return;
+    }
+    const groups = togarakToc[subject];
+    groupSel.innerHTML =
+      '<option value="">— tanlang —</option>' +
+      Object.keys(groups)
+        .map((key) => '<option value="' + esc(key) + '">' + esc(togarakGroupLabel(groups[key])) + '</option>')
+        .join('');
+    groupSel.disabled = false;
+  }
+
+  // Bir guruh (masalan "5-7") ichida darslar TURLI kitoblardan (5-sinf,
+  // 6-sinf, 7-sinf) kelishi mumkin — shuning uchun bet-oralig'ini
+  // taxminlashda (inferLessonRanges) faqat BIR XIL kitobli ketma-ket
+  // darslar bir-biriga "qo'shni" hisoblanadi (aks holda masalan 5-sinf
+  // kitobining oxirgi beti 6-sinf kitobining birinchi betiga "bog'lanib"
+  // qolardi). `fileOf(item)` — shu darsning kitob fayli (yoki null).
+  async function resolveRangesForList(list, fileOf) {
+    const ranges = new Array(list.length).fill(null);
+    const runs = [];
+    let cur = null;
+    list.forEach((item, i) => {
+      const file = fileOf(item);
+      if (!cur || cur.file !== file) {
+        cur = { file: file, idx: [] };
+        runs.push(cur);
+      }
+      cur.idx.push(i);
+    });
+    const searches = [];
+    runs.forEach((run) => {
+      if (!run.file) return; // kitob yo'q — pastda AI mavzu rejimiga tushadi
+      const subList = run.idx.map((i) => list[i]);
+      const subRanges = inferLessonRanges(subList);
+      run.idx.forEach((globalI, j) => {
+        ranges[globalI] = subRanges[j];
+      });
+      run.idx.forEach((globalI) => {
+        const r = ranges[globalI];
+        if (r && r.from == null && !list[globalI].lesson.assessment) {
+          searches.push(
+            searchBookForTopic(run.file, list[globalI].lesson.topic, r).then((found) => {
+              ranges[globalI] = found;
+            })
+          );
+        }
+      });
+    });
+    await Promise.all(searches);
+    return ranges;
+  }
+
+  let togarakRangeCache = null; // { key: 'subject|group', list, ranges }
+
+  async function resolveTogarakRanges(subject, groupKey, group) {
+    const list = flattenLessons({ sections: group.sections });
+    await loadBookToc();
+    const fileCache = new Map();
+    function fileOf(item) {
+      const title = item.lesson.book_title;
+      if (!title) return null;
+      if (!fileCache.has(title)) fileCache.set(title, findBookFileByTitle(subject, (group.grades && group.grades[0]) || '', title));
+      return fileCache.get(title);
+    }
+    const ranges = await resolveRangesForList(list, fileOf);
+    const files = list.map((item) => fileOf(item));
+    togarakRangeCache = { key: subject + '|' + groupKey, list: list, ranges: ranges, files: files };
+    return togarakRangeCache;
+  }
+
+  async function onTogarakGroupChange() {
+    const subject = $('#togarakSubject').value;
+    const groupKey = $('#togarakGroup').value;
+    const listEl = $('#togarakList');
+    bookTopicData = null;
+    if (!subject || !groupKey || !togarakToc[subject][groupKey]) {
+      listEl.innerHTML = '';
+      return;
+    }
+    listEl.innerHTML = '<p class="hint">Yuklanmoqda...</p>';
+    const group = togarakToc[subject][groupKey];
+    // Saqlangan to'garak testi qaysi "grade" bilan yozilgan bo'lsa (bosilganda
+    // group.grades[0] yoziladi — pastda selectTogarakLesson) — shu yerda ham
+    // AYNAN o'sha qiymat bilan so'rov yuboriladi, aks holda ⚡ topilmaydi.
+    await loadSavedMap(subject, (group.grades && group.grades[0]) || '');
+    const cached = await resolveTogarakRanges(subject, groupKey, group);
+    const rows = [];
+    let lastSi = -1;
+    cached.list.forEach((item, i) => {
+      if (item.si !== lastSi) {
+        rows.push('<div class="topic-group-title">' + esc(item.section.section) + '</div>');
+        lastSi = item.si;
+      }
+      const lesson = item.lesson;
+      const label = lesson.n + '-dars: ' + lesson.topic;
+      const range = cached.ranges[i];
+      const file = cached.files[i];
+      const key = 'g:' + item.si + ':' + item.li;
+      if (lesson.assessment) {
+        rows.push(
+          '<div class="topic-row is-disabled"><div class="topic-row-title">' + esc(label) +
+          ' <span class="badge-assess">baholash</span></div></div>'
+        );
+        return;
+      }
+      if (!range) {
+        rows.push(topicRowHtml('togarak', key, label, '', null, null, null, 'AI mavzu asosida'));
+        return;
+      }
+      const pageTxt = (range.matched ? '🔎 ' : range.approx ? '≈' : '') + range.from + '–' + (range.to - 1) + '-bet';
+      rows.push(topicRowHtml('togarak', key, label, pageTxt, file, range.from, range.to));
+    });
+    listEl.innerHTML = rows.join('') || '<p class="hint">Bu to‘garak uchun reja topilmadi.</p>';
+  }
+
+  async function selectTogarakLesson(key) {
+    const subject = $('#togarakSubject').value;
+    const groupKey = $('#togarakGroup').value;
+    const parts = key.split(':');
+    const si = Number(parts[1]);
+    const li = Number(parts[2]);
+    const group = togarakToc[subject][groupKey];
+    const section = group.sections[si];
+    const lesson = section.lessons[li];
+    const cacheKey = subject + '|' + groupKey;
+    const cached =
+      togarakRangeCache && togarakRangeCache.key === cacheKey
+        ? togarakRangeCache
+        : await resolveTogarakRanges(subject, groupKey, group);
+    const idx = cached.list.findIndex((it) => it.si === si && it.li === li);
+    const range = cached.ranges[idx];
+    const file = cached.files[idx];
+    const groupLabel = togarakGroupLabel(group);
+    if (range) {
+      const mark = range.matched ? '🔎 ' : range.approx ? '≈' : '';
+      const fullLabel =
+        groupLabel + ', ' + section.section + ', ' + lesson.n + '-dars: ' + lesson.topic +
+        ' — ' + mark + range.from + '–' + (range.to - 1) + '-bet';
+      const grade = (group.grades && group.grades[0]) || '';
+      return fetchTopicText({ file: file, title: lesson.topic, fullLabel: fullLabel, from: range.from, to: range.to, grade: grade, subject: subject, statusSel: '#togarakStatus' });
+    }
+    // Kitob yo'q (masalan "AI & Automation") yoki bet topilmadi — AI mavzu
+    // nomidan (umumiy bilimi asosida) test tuzadi.
+    const grade = (group.grades && group.grades[0]) || '';
+    bookTopicData = {
+      mode: 'topic',
+      file: null,
+      title: lesson.topic,
+      fullLabel: groupLabel + ', ' + section.section + ', ' + lesson.n + '-dars: ' + lesson.topic,
+      topic: lesson.topic + ' (' + groupLabel + ')',
+      grade: grade,
+      subject: subject,
+      page: null,
+      to: null,
+      displayTitle: groupLabel + ': ' + lesson.topic
+    };
+    const status = $('#togarakStatus');
+    if (status) status.textContent = '“' + bookTopicData.fullLabel + '” — kitobda bet topilmadi, AI mavzu nomi bo‘yicha tuzadi.';
+    return true;
+  }
+
   /* --- PDF matnini brauzerda o'qish (ixtiyoriy, oldindan ko'rish uchun) --- */
   let pdfjsReady = null;
   function loadPdfJs() {
@@ -1466,6 +1675,8 @@
     $('#bookGrade').addEventListener('change', onBookGradeChange);
     if ($('#yillikSubject')) $('#yillikSubject').addEventListener('change', onYillikSubjectChange);
     if ($('#yillikGrade')) $('#yillikGrade').addEventListener('change', onYillikGradeChange);
+    if ($('#togarakSubject')) $('#togarakSubject').addEventListener('change', onTogarakSubjectChange);
+    if ($('#togarakGroup')) $('#togarakGroup').addEventListener('change', onTogarakGroupChange);
     $('#aiBtn').addEventListener('click', generate);
     $('#aiPdfPick').addEventListener('click', () => $('#aiPdfInput').click());
     $('#aiPdfInput').addEventListener('change', (e) => onPdfPicked(e.target.files[0]));
@@ -1499,7 +1710,8 @@
           bookTitle: '',
           bookFile: '',
           pageFrom: null,
-          pageTo: null
+          pageTo: null,
+          source: sourceTab
         };
       }
       if (aiSource === 'book' && bookTopicData && bookTopicData.text) {
@@ -1512,7 +1724,8 @@
           bookTitle: bookTopicData.file,
           bookFile: bookTopicData.file,
           pageFrom: bookTopicData.page,
-          pageTo: bookTopicData.to
+          pageTo: bookTopicData.to,
+          source: sourceTab
         };
       }
       const txt = ($('#aiText').value || '').trim();
@@ -1523,12 +1736,13 @@
           title: ($('#quizTitle').value || '').trim() || 'Individual test',
           grade: '',
           subject: '',
-          bookTitle: ''
+          bookTitle: '',
+          source: sourceTab
         };
       }
       const topicVal = ($('#aiTopic').value || '').trim();
       if (aiSource === 'topic' && topicVal) {
-        return { mode: 'topic', topic: topicVal, title: topicVal, grade: '', subject: '', bookTitle: '' };
+        return { mode: 'topic', topic: topicVal, title: topicVal, grade: '', subject: '', bookTitle: '', source: sourceTab };
       }
       return null;
     }
@@ -1552,13 +1766,14 @@
       }
       const body = {
         title: ($('#quizTitle').value || '').trim(),
-        grade: $('#bookGrade') ? $('#bookGrade').value : '',
-        subject: $('#bookSubject') ? $('#bookSubject').value : '',
+        grade: (bookTopicData && bookTopicData.grade) || ($('#bookGrade') ? $('#bookGrade').value : ''),
+        subject: (bookTopicData && bookTopicData.subject) || ($('#bookSubject') ? $('#bookSubject').value : ''),
         topic: bookTopicData ? bookTopicData.title : '',
         bookTitle: bookTopicData ? bookTopicData.file : '',
         bookFile: bookTopicData ? bookTopicData.file : '',
         pageFrom: bookTopicData ? bookTopicData.page : '',
         pageTo: bookTopicData ? bookTopicData.to : '',
+        source: sourceTab,
         questions: list
       };
 
@@ -1739,6 +1954,7 @@
               bookFile: indiv.bookFile || indiv.bookTitle || '',
               pageFrom: indiv.pageFrom || null,
               pageTo: indiv.pageTo || null,
+              source: indiv.source || sourceTab,
               slug: null
             }
           : {
@@ -1749,6 +1965,7 @@
               bookFile: savedIndividual.bookFile || savedIndividual.bookTitle || '',
               pageFrom: savedIndividual.pageFrom || null,
               pageTo: savedIndividual.pageTo || null,
+              source: savedIndividual.source || null,
               slug: savedIndividual.slug
             };
         meta.title = [meta.subject, meta.grade ? meta.grade + '-sinf' : '', meta.topic]
@@ -1794,7 +2011,8 @@
         const orig = btn.textContent;
         btn.disabled = true;
         btn.textContent = '...';
-        const ok = kind === 'book' ? await selectBookTopicByKey(key) : await selectYillikLesson(key);
+        const ok =
+          kind === 'book' ? await selectBookTopicByKey(key) : kind === 'togarak' ? await selectTogarakLesson(key) : await selectYillikLesson(key);
         btn.disabled = false;
         btn.textContent = orig;
         if (!ok) return;
@@ -1814,6 +2032,12 @@
         });
       if ($('#yillikList'))
         $('#yillikList').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-act]');
+          const row = e.target.closest('.topic-row');
+          if (btn && row) handleTopicRowClick(row, btn);
+        });
+      if ($('#togarakList'))
+        $('#togarakList').addEventListener('click', (e) => {
           const btn = e.target.closest('button[data-act]');
           const row = e.target.closest('.topic-row');
           if (btn && row) handleTopicRowClick(row, btn);
@@ -1854,12 +2078,14 @@
   function initSavedBrowse() {
     const wrap = $('#savedBrowseWrap');
     if (!wrap) return;
+    const sourceTabs = $('#savedSourceTabs');
     const subjSel = $('#savedBrowseSubject');
     const gradeSel = $('#savedBrowseGrade');
     const topicSel = $('#savedBrowseTopic');
     const listEl = $('#savedBrowseList');
     const status = $('#savedBrowseStatus');
     let all = null; // butun ro'yxat (filtrlar shundan olinadi)
+    let curSource = ''; // '' = barchasi, aks holda 'topic'|'text'|'pdf'|'book'|'yillik'|'togarak'
 
     function filtered() {
       if (!all) return [];
@@ -1867,7 +2093,9 @@
       const g = gradeSel.value;
       const tp = topicSel.value;
       return all.filter(
-        (r) => (!s || r.subject === s) && (!g || String(r.grade || '') === g) && (!tp || r.topic === tp)
+        (r) =>
+          (!curSource || r.source === curSource) &&
+          (!s || r.subject === s) && (!g || String(r.grade || '') === g) && (!tp || r.topic === tp)
       );
     }
 
@@ -1879,10 +2107,13 @@
       if (values.indexOf(cur) >= 0) sel.value = cur;
     }
 
-    // Filtrlar bir-biriga qarab yangilanadi: fan tanlansa, faqat o'sha fandagi
-    // sinf/mavzular ko'rsatiladi va h.k.
+    // Filtrlar bir-biriga qarab yangilanadi: manba/fan tanlansa, faqat o'sha
+    // manba/fandagi sinf/mavzular ko'rsatiladi va h.k.
     function refreshFilterOptions() {
-      const bySubject = all.filter((r) => !subjSel.value || r.subject === subjSel.value);
+      const bySource = all.filter((r) => !curSource || r.source === curSource);
+      const subjects = Array.from(new Set(bySource.map((r) => r.subject).filter(Boolean))).sort();
+      fillSelect(subjSel, subjects);
+      const bySubject = bySource.filter((r) => !subjSel.value || r.subject === subjSel.value);
       const grades = Array.from(new Set(bySubject.map((r) => r.grade).filter((g) => g != null))).sort((a, b) => a - b);
       fillSelect(gradeSel, grades.map(String), '-sinf');
       const byGrade = bySubject.filter((r) => !gradeSel.value || String(r.grade || '') === gradeSel.value);
@@ -1922,8 +2153,6 @@
         const d = await r.json();
         if (!d.ok) throw new Error('bad');
         all = Array.isArray(d.quizzes) ? d.quizzes : [];
-        const subjects = Array.from(new Set(all.map((r2) => r2.subject).filter(Boolean))).sort();
-        fillSelect(subjSel, subjects);
         refreshFilterOptions();
         renderList();
       } catch (e) {
@@ -1935,6 +2164,18 @@
     wrap.addEventListener('toggle', () => {
       if (wrap.open) load();
     });
+    if (sourceTabs)
+      sourceTabs.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-source]');
+        if (!b || !all) return;
+        curSource = b.dataset.source;
+        $$('#savedSourceTabs button').forEach((x) => x.classList.toggle('is-on', x === b));
+        subjSel.value = '';
+        gradeSel.value = '';
+        topicSel.value = '';
+        refreshFilterOptions();
+        renderList();
+      });
     subjSel.addEventListener('change', () => {
       if (!all) return;
       gradeSel.value = '';
@@ -2001,7 +2242,10 @@
     // alohida yashirgan edi (faqat "Individual qilish" tugmasi qolishi
     // uchun) — endi ularni ham qaytaramiz.
     $$('#panel-ai > *').forEach(
-      (el) => (el.hidden = el.id === 'aiBookWrap' || el.id === 'aiTextWrap' || el.id === 'aiPdfWrap' || el.id === 'aiYillikWrap')
+      (el) =>
+        (el.hidden =
+          el.id === 'aiBookWrap' || el.id === 'aiTextWrap' || el.id === 'aiPdfWrap' ||
+          el.id === 'aiYillikWrap' || el.id === 'aiTogarakWrap')
     );
     if ($('#aiBtn')) $('#aiBtn').hidden = false;
     if ($('#aiStatus')) $('#aiStatus').hidden = false;
@@ -2081,7 +2325,8 @@
         bookTitle: data.book_title || '',
         bookFile: data.book_file || '',
         pageFrom: data.page_from || null,
-        pageTo: data.page_to || null
+        pageTo: data.page_to || null,
+        source: data.source || null
       };
       const parts = [];
       if (data.grade) parts.push(data.grade + '-sinf');
