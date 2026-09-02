@@ -840,16 +840,21 @@
   /* Bitta band/dars qatori — "Test" va "Individual" tugmalari, saqlangan
      bo'lsa ⚡ belgisi bilan (bosilsa AI qayta chaqirilmasdan to'g'ridan-to'g'ri
      o'sha saqlangan testdan xona ochiladi). */
-  function topicRowHtml(kind, key, label, pageTxt, file, from, to) {
-    const testSlug = savedSlugFor('fixed', file, from, to);
-    const indivSlug = savedSlugFor('individual', file, from, to);
+  function topicRowHtml(kind, key, label, pageTxt, file, from, to, topicBadge) {
+    const testSlug = file ? savedSlugFor('fixed', file, from, to) : null;
+    const indivSlug = file ? savedSlugFor('individual', file, from, to) : null;
+    const meta = topicBadge
+      ? '<span class="badge-topic">' + esc(topicBadge) + '</span>'
+      : pageTxt
+        ? '<span class="topic-row-page">' + esc(pageTxt) + '</span>'
+        : '';
     return (
       '<div class="topic-row" data-kind="' + kind + '" data-key="' + esc(key) + '">' +
-      '<div class="topic-row-title">' + esc(label) + (pageTxt ? ' <span class="topic-row-page">' + esc(pageTxt) + '</span>' : '') + '</div>' +
+      '<div class="topic-row-title">' + esc(label) + (meta ? ' ' + meta : '') + '</div>' +
       '<div class="topic-row-actions">' +
-      '<button type="button" class="btn btn-sm ' + (testSlug ? 'btn-flash' : 'btn-quiet') + '" data-act="test"' +
+      '<button type="button" class="btn btn-sm ' + (testSlug ? 'btn-flash' : 'btn-test') + '" data-act="test"' +
       (testSlug ? ' data-slug="' + esc(testSlug) + '"' : '') + '>' + (testSlug ? '⚡ ' : '') + 'Test</button>' +
-      '<button type="button" class="btn btn-sm ' + (indivSlug ? 'btn-flash' : 'btn-ghost') + '" data-act="indiv"' +
+      '<button type="button" class="btn btn-sm ' + (indivSlug ? 'btn-flash' : 'btn-indiv') + '" data-act="indiv"' +
       (indivSlug ? ' data-slug="' + esc(indivSlug) + '"' : '') + '>' + (indivSlug ? '⚡ ' : '') + 'Individual</button>' +
       '</div></div>'
     );
@@ -1039,16 +1044,26 @@
           break;
         }
       }
+      // Ba'zi darslar ("Takrorlash" kabi) ORQAGA — oldin o'tilgan
+      // betlarga qaytadan ishora qiladi (ketma-ketlik buziladi). Bunday
+      // "orqaga sakragan" betni keyingi chegara sifatida OLMAYMIZ —
+      // aks holda noto'g'ri (haqiqiy mavzuga aloqasi yo'q) bet oralig'i
+      // biriktirilib qoladi.
       let nextFrom = null;
       for (let k = i + 1; k < pagesArr.length; k++) {
-        if (pagesArr[k].length) {
+        if (pagesArr[k].length && (prevTo == null || pagesArr[k][0] > prevTo)) {
           nextFrom = pagesArr[k][0];
           break;
         }
       }
-      const from = prevTo != null ? prevTo : nextFrom != null ? Math.max(1, nextFrom - 1) : null;
-      const to = nextFrom != null ? nextFrom : from != null ? from + 1 : null;
-      if (from != null && to != null && to > from) resolved[i] = { from: from, to: to, approx: true };
+      // Ikkala tomondan ham (oldingi VA keyingi) ma'lum chegara bo'lmasa —
+      // bet taxmin qilmaymiz (bitta tomonlama taxmin ko'pincha mutlaqo
+      // aloqasiz betga olib kelardi, masalan dasturlash mavzusi multimedia
+      // bo'limining betiga bog'lanib qolgan holat) — bunday darslar
+      // pastda AI "mavzu" rejimiga (kitob matnisiz) tushadi.
+      if (prevTo != null && nextFrom != null && nextFrom > prevTo) {
+        resolved[i] = { from: prevTo, to: nextFrom, approx: true };
+      }
     }
     return resolved;
   }
@@ -1079,15 +1094,23 @@
       const lesson = item.lesson;
       const label = lesson.n + '-dars: ' + lesson.topic;
       const range = ranges[i];
-      if (!range) {
+      const key = 'y:' + item.si + ':' + item.li;
+      if (lesson.assessment) {
         rows.push(
           '<div class="topic-row is-disabled"><div class="topic-row-title">' + esc(label) +
-          ' <span class="topic-row-page">' + (lesson.assessment ? 'baholash' : 'bet topilmadi') + '</span></div></div>'
+          ' <span class="badge-assess">baholash</span></div></div>'
         );
         return;
       }
+      if (!range) {
+        // Bet ANIQ topilmasa (chap-o'ng tomondan ishonchli chegara yo'q) —
+        // kitob matni o'rniga AI o'z bilimidan (mavzu nomi bo'yicha) test
+        // tuzadi. Bu noto'g'ri betga bog'lab qo'yishdan ko'ra to'g'riroq.
+        rows.push(topicRowHtml('yillik', key, label, '', null, null, null, 'AI mavzu asosida'));
+        return;
+      }
       const pageTxt = (range.approx ? '≈' : '') + range.from + '–' + (range.to - 1) + '-bet';
-      rows.push(topicRowHtml('yillik', 'y:' + item.si + ':' + item.li, label, pageTxt, file, range.from, range.to));
+      rows.push(topicRowHtml('yillik', key, label, pageTxt, file, range.from, range.to));
     });
     listEl.innerHTML = rows.join('') || '<p class="hint">Bu sinf uchun reja topilmadi.</p>';
   }
@@ -1106,7 +1129,25 @@
     const ranges = inferLessonRanges(list);
     const idx = list.findIndex((it) => it.si === si && it.li === li);
     const range = ranges[idx];
-    if (!range) return false;
+    if (!range) {
+      // Bet aniqlanmagan — kitob matni o'rniga AI mavzu nomidan (umumiy
+      // bilimi asosida) test tuzadi, xato betga bog'lab qo'yishdan ko'ra.
+      bookTopicData = {
+        mode: 'topic',
+        file: null,
+        title: lesson.topic,
+        fullLabel: section.section + ', ' + lesson.n + '-dars: ' + lesson.topic,
+        topic: lesson.topic + (subject ? ' (' + subject + (grade ? ', ' + grade + '-sinf' : '') + ')' : ''),
+        grade: grade,
+        subject: subject,
+        page: null,
+        to: null,
+        displayTitle: (grade ? grade + '-sinf: ' : '') + lesson.topic
+      };
+      const status = $('#yillikStatus');
+      if (status) status.textContent = '“' + bookTopicData.fullLabel + '” — kitobda bet topilmadi, AI mavzu nomi bo‘yicha tuzadi.';
+      return true;
+    }
     const fullLabel =
       section.section + ', ' + lesson.n + '-dars: ' + lesson.topic +
       ' — ' + (range.approx ? '≈' : '') + range.from + '–' + (range.to - 1) + '-bet';
@@ -1200,13 +1241,18 @@
         return;
       }
     } else if (aiSource === 'book') {
-      if (!bookTopicData || !bookTopicData.text) {
+      if (!bookTopicData || (!bookTopicData.text && bookTopicData.mode !== 'topic')) {
         status.className = 'ai-status is-bad';
         status.textContent = 'Avval kitobdan mavzu tanlang.';
         return;
       }
-      payload.mode = 'text';
-      payload.text = bookTopicData.text;
+      if (bookTopicData.mode === 'topic') {
+        payload.mode = 'topic';
+        payload.topic = bookTopicData.topic;
+      } else {
+        payload.mode = 'text';
+        payload.text = bookTopicData.text;
+      }
       $('#quizTitle').value = bookTopicData.displayTitle;
     } else {
       if (!pdfFile) return $('#aiPdfPick').click();
@@ -1386,6 +1432,19 @@
 
     /* individual test uchun manba: "Matn" yoki "Kitobdan" bo'limidan olinadi */
     function getIndividualSource() {
+      if (aiSource === 'book' && bookTopicData && bookTopicData.mode === 'topic') {
+        return {
+          mode: 'topic',
+          topic: bookTopicData.topic,
+          title: bookTopicData.displayTitle || bookTopicData.title,
+          grade: bookTopicData.grade || '',
+          subject: bookTopicData.subject || ($('#bookSubject') ? $('#bookSubject').value : ''),
+          bookTitle: '',
+          bookFile: '',
+          pageFrom: null,
+          pageTo: null
+        };
+      }
       if (aiSource === 'book' && bookTopicData && bookTopicData.text) {
         return {
           mode: 'text',
