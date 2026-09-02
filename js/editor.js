@@ -831,8 +831,16 @@
       const d = await r.json();
       if (d.ok) {
         (d.quizzes || []).forEach((row) => {
-          if (!row.book_file || row.page_from == null) return;
-          savedMap.set(savedMapEntryKey(row.mode, row.book_file, row.page_from, row.page_to), row.slug);
+          if (row.book_file && row.page_from != null) {
+            savedMap.set(savedMapEntryKey(row.mode, row.book_file, row.page_from, row.page_to), row.slug);
+          }
+          // Kitobsiz (yoki bet topilmagan — "AI mavzu asosida") band uchun
+          // book_file/from/to bo'lmaydi, shuning uchun bunday testlar
+          // MAVZU MATNI bo'yicha ham indekslanadi — shu orqali ⚡ belgisi
+          // ularda ham ishlaydi.
+          if (row.topic) {
+            savedMap.set(savedMapTopicKey(row.mode, row.subject, row.topic), row.slug);
+          }
         });
       }
     } catch (e) {}
@@ -841,16 +849,32 @@
   function savedMapEntryKey(mode, file, from, to) {
     return mode + '|' + file + '|' + from + '|' + (to == null ? '' : to);
   }
+  function savedMapTopicKey(mode, subject, topic) {
+    return mode + '|t|' + (subject || '') + '|' + String(topic || '').trim().toLowerCase();
+  }
   function savedSlugFor(mode, file, from, to) {
     return savedMap ? savedMap.get(savedMapEntryKey(mode, file, from, to)) || null : null;
+  }
+  function savedSlugForTopic(mode, subject, topic) {
+    return savedMap ? savedMap.get(savedMapTopicKey(mode, subject, topic)) || null : null;
   }
 
   /* Bitta band/dars qatori — "Test" va "Individual" tugmalari, saqlangan
      bo'lsa ⚡ belgisi bilan (bosilsa AI qayta chaqirilmasdan to'g'ridan-to'g'ri
-     o'sha saqlangan testdan xona ochiladi). */
-  function topicRowHtml(kind, key, label, pageTxt, file, from, to, topicBadge) {
-    const testSlug = file ? savedSlugFor('fixed', file, from, to) : null;
-    const indivSlug = file ? savedSlugFor('individual', file, from, to) : null;
+     o'sha saqlangan testdan xona ochiladi). `topicLookup` — {subject, topic}
+     — faylsiz ("AI mavzu asosida") bandlarda ⚡ni mavzu matni bo'yicha
+     topish uchun. */
+  function topicRowHtml(kind, key, label, pageTxt, file, from, to, topicBadge, topicLookup) {
+    const testSlug = file
+      ? savedSlugFor('fixed', file, from, to)
+      : topicLookup
+        ? savedSlugForTopic('fixed', topicLookup.subject, topicLookup.topic)
+        : null;
+    const indivSlug = file
+      ? savedSlugFor('individual', file, from, to)
+      : topicLookup
+        ? savedSlugForTopic('individual', topicLookup.subject, topicLookup.topic)
+        : null;
     const meta = topicBadge
       ? '<span class="badge-topic">' + esc(topicBadge) + '</span>'
       : pageTxt
@@ -1167,7 +1191,7 @@
       if (!range) {
         // Hech narsa topilmasa — kitob matni o'rniga AI o'z bilimidan
         // (mavzu nomi bo'yicha) test tuzadi, xato betga bog'lashdan ko'ra.
-        rows.push(topicRowHtml('yillik', key, label, '', null, null, null, 'AI mavzu asosida'));
+        rows.push(topicRowHtml('yillik', key, label, '', null, null, null, 'AI mavzu asosida', { subject: subject, topic: lesson.topic }));
         return;
       }
       const pageTxt = (range.matched ? '🔎 ' : range.approx ? '≈' : '') + range.from + '–' + (range.to - 1) + '-bet';
@@ -1365,7 +1389,7 @@
         return;
       }
       if (!range) {
-        rows.push(topicRowHtml('togarak', key, label, '', null, null, null, 'AI mavzu asosida'));
+        rows.push(topicRowHtml('togarak', key, label, '', null, null, null, 'AI mavzu asosida', { subject: subject, topic: lesson.topic }));
         return;
       }
       const pageTxt = (range.matched ? '🔎 ' : range.approx ? '≈' : '') + range.from + '–' + (range.to - 1) + '-bet';
