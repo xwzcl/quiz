@@ -124,7 +124,7 @@ async function searchInBook(file, query, minPage, maxPage) {
       best = p.page;
     }
   });
-  if (!best || bestScore < 5) return null;
+  if (!best || bestScore < 4) return null;
   return { page: best, score: Math.round(bestScore * 10) / 10 };
 }
 
