@@ -742,6 +742,29 @@
     return ch.subtopics && ch.subtopics.length ? ch.subtopics : [ch];
   }
 
+  // Ba'zi kitoblar ikkita sinfni birga qamrab oladi (masalan "10-11-sinf
+  // Informatika") — lekin TOC'da faylning "grade" maydoni faqat bittasi
+  // (10) deb yozilgan, shuning uchun 11-sinf tanlaganda bu kitob umuman
+  // topilmay qolardi. Fayl nomi/sarlavhasida "10-11" bo'lsa — shu kitobni
+  // 11-sinf ro'yxatiga ham (nusxa sifatida) qo'shamiz.
+  function linkCombinedGradeBooks(toc) {
+    Object.keys(toc).forEach((subject) => {
+      const grades = toc[subject];
+      Object.keys(grades).forEach((g) => {
+        grades[g].forEach((book) => {
+          const m = /(\d+)-(\d+)/.exec(book.file || book.title || '');
+          if (!m) return;
+          [m[1], m[2]].forEach((og) => {
+            if (og === g) return;
+            if (!grades[og]) grades[og] = [];
+            if (!grades[og].some((b) => b.file === book.file)) grades[og].push(book);
+          });
+        });
+      });
+    });
+    return toc;
+  }
+
   async function loadBookToc() {
     if (bookTocLoaded) return;
     const status = $('#bookStatus');
@@ -750,7 +773,7 @@
       const r = await fetch('/api/books/toc');
       const d = await r.json();
       if (!d.ok) throw new Error('bad');
-      bookToc = d.toc.subjects || d.toc;
+      bookToc = linkCombinedGradeBooks(d.toc.subjects || d.toc);
       bookTocLoaded = true;
       status.textContent = '';
       const subjSel = $('#bookSubject');
@@ -958,11 +981,19 @@
   // Yillik reja fan+sinf'ga mos kitob fayli — reja faqat kitob NOMINI beradi,
   // faylini "Kitobdan" mundarijasidan (bookToc) topamiz.
   function findBookFileByTitle(subject, grade, bookTitle) {
-    if (!bookToc || !bookToc[subject] || !bookToc[subject][grade]) return null;
-    const books = bookToc[subject][grade];
+    if (!bookToc || !bookToc[subject]) return null;
+    const books = bookToc[subject][grade] || [];
     if (bookTitle) {
       const m = books.find((b) => b.title === bookTitle);
       if (m) return m.file;
+      // linkCombinedGradeBooks() bu holatni odatda oldindan hal qiladi,
+      // lekin nom naqshiga tushmaydigan (masalan "10-11" emas boshqacha
+      // yozilgan) birlashtirilgan kitoblar uchun ehtiyot: fan ichidagi
+      // BOSHQA sinflardan ham nom bo'yicha qidiramiz.
+      for (const g of Object.keys(bookToc[subject])) {
+        const found = (bookToc[subject][g] || []).find((b) => b.title === bookTitle);
+        if (found) return found.file;
+      }
     }
     return books[0] ? books[0].file : null;
   }
