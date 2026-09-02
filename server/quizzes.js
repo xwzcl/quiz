@@ -126,6 +126,12 @@ async function saveQuiz(data) {
     subject: data.subject ? String(data.subject).slice(0, 60) : null,
     topic: data.topic ? String(data.topic).slice(0, 200) : null,
     book_title: data.bookTitle ? String(data.bookTitle).slice(0, 200) : null,
+    // Kitobdan/Yillik reja orqali saqlangan bo'lsa — band aynan qaysi kitob
+    // fayli va bet oralig'iga tegishli ekani ("Kitoblar"/"Yillik reja"
+    // ro'yxatida ⚡ belgisini shu band uchun ko'rsatish uchun kerak).
+    book_file: data.bookFile ? String(data.bookFile).slice(0, 120) : null,
+    page_from: Number.isFinite(parseInt(data.pageFrom, 10)) ? parseInt(data.pageFrom, 10) : null,
+    page_to: Number.isFinite(parseInt(data.pageTo, 10)) ? parseInt(data.pageTo, 10) : null,
     teacher_email: data.teacherEmail ? String(data.teacherEmail).slice(0, 160) : null
   };
   // Havola sinf/fan/mavzu nomidan yasaladi — o'qituvchi havolaga qarab
@@ -192,7 +198,7 @@ async function getBySlug(slug) {
 async function listQuizzes(filter) {
   if (!config.supabase.enabled) return local.list(filter);
 
-  const params = ['select=id,slug,mode,title,grade,subject,topic,book_title,teacher_email,created_at', 'order=created_at.desc', 'limit=100'];
+  const params = ['select=id,slug,mode,title,grade,subject,topic,book_title,book_file,page_from,page_to,teacher_email,created_at', 'order=created_at.desc', 'limit=100'];
   if (filter && Number.isFinite(filter.grade)) params.push('grade=eq.' + filter.grade);
   if (filter && filter.subject) params.push('subject=eq.' + encodeURIComponent(filter.subject));
 

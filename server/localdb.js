@@ -66,6 +66,9 @@ function list(filter) {
       subject: r.subject,
       topic: r.topic,
       book_title: r.book_title,
+      book_file: r.book_file,
+      page_from: r.page_from,
+      page_to: r.page_to,
       teacher_email: r.teacher_email,
       created_at: r.created_at
     });
