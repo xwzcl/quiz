@@ -29,7 +29,46 @@
   };
 
   /* ============================================================== LOBBY / PROFIL */
+  // Host ekranida yangi o'yinchi qo'shilganda ovoz chiqadi: o'qituvchi
+  // ekranga qaramasa ham kimning kirganini sezadi. Faqat SON OSHGANDA
+  // yangraydi (chiqib ketish yoki qayta ulanishda emas) va faqat lobbida.
+  let lastLobbyCount = -1;
+  // Ovoz bilan e'lon qilingan o'yinchilar (pid) — bir odam ikki marta
+  // aytilmasin (qayta ulanish, relang, ro'yxat yangilanishi).
+  const greeted = Object.create(null);
+  // Nomni ovoz uchun tozalash: emoji/belgilar Azure talaffuzini buzadi.
+  function nickForVoice(nick) {
+    return String(nick || '')
+      .replace(/[^\p{L}\p{N}'’\- ]/gu, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 40);
+  }
+  function greetNewPlayers(m) {
+    if (state.role !== 'host') return;
+    const first = lastLobbyCount < 0;
+    const canSay = !!(QZ.tts && !QZ.tts.isMuted());
+    (m.players || []).forEach((p) => {
+      if (greeted[p.pid]) return;
+      greeted[p.pid] = 1;
+      // Sahifa ochilganda ro'yxatda turgan o'yinchilar qayta e'lon
+      // qilinmaydi; faqat lobbi kutayotgan paytda qo'shilganlar aytiladi.
+      if (first || m.phase !== 'lobby' || !canSay) return;
+      const nick = nickForVoice(p.nick);
+      if (nick) QZ.tts.sayQueued(nick + ', xush kelibsiz!');
+    });
+  }
   function renderLobby(m) {
+    const n = m.players.length;
+    if (state.role === 'host' && lastLobbyCount >= 0 && n > lastLobbyCount) {
+      try {
+        if (window.SFX && SFX.join) SFX.join();
+      } catch (e) {}
+    }
+    try {
+      greetNewPlayers(m);
+    } catch (e) {}
+    lastLobbyCount = n;
     state.lastLobby = m;
     const chips = m.players
       .map((p) => '<span class="player-chip">' + window.avatarBadge(p.avatar, 34) + esc(p.nick) + '</span>')
@@ -146,7 +185,7 @@
   let savedLink = '';
 
   function showSavedLink(slug, note) {
-    savedLink = location.origin + '/?q=' + slug;
+    savedLink = location.origin + '/t/' + slug;
     const st = $('#indivSaveStatus');
     if (st)
       st.innerHTML =
@@ -195,7 +234,9 @@
   }
 
   function renderAvatarGrid() {
-    $('#avatarGrid').innerHTML = QZ.avatars
+    // Ro'yxat `avatar/` papkasidagi rasmlardan yoki ichki SVG'lardan keladi.
+    const list = window.avatarList ? window.avatarList() : QZ.avatars;
+    $('#avatarGrid').innerHTML = list
       .map(
         (a) =>
           '<button type="button" class="av-pick' +
@@ -258,6 +299,10 @@
   function onPaused() {
     isPaused = true;
     stopTicker();
+    // Pauza — musiqa ham to'xtaydi (host ekranida). Savol o'qilayotgan bo'lsa
+    // uni ham to'xtatamiz, aks holda pauzada ovoz gapirib turardi.
+    if (QZ.music) QZ.music.pause();
+    if (QZ.tts) QZ.tts.stop();
     const btn = $('#hPauseBtn');
     if (btn) {
       btn.textContent = '▶ Davom ettirish';
@@ -268,6 +313,7 @@
     isPaused = false;
     g.endsAt = m.endsAt;
     startTicker();
+    if (QZ.music) QZ.music.resume();
     const btn = $('#hPauseBtn');
     if (btn) {
       btn.textContent = '⏸ Pauza';
@@ -277,6 +323,10 @@
 
   /* =============================================================== QUESTION */
   function onQuestion(m) {
+    // Ismi hali yo'q o'quvchi (o'yin paytida kirgan) — savol ekrani ism/avatar
+    // ekranini bosib ketmasin. Server ham `profile` kelmaguncha savol yubormaydi;
+    // bu qo'shimcha himoya.
+    if (state.role === 'player' && (!state.you || !state.you.nick)) return;
     state.clockOffset = m.serverNow - Date.now();
     state.lastQuestion = m;
     state.lastReveal = null;
@@ -326,7 +376,8 @@
       if (q.type === 'location') mountMap($('#hStage [data-map]'), null, false);
     } else {
       QZ.show('play');
-      $('#pQCounter').textContent = t('qOf') + ' ' + (m.index + 1) + ' / ' + m.total;
+      $('#pQCounter').textContent = t('qOf') + ' ' + (m.index + 1) + ' / ' + m.total +
+        (m.variant ? ' · ' + m.variant + ' variant' : '');
       $('#pProgress').style.width = pct + '%';
       $('#pQType').innerHTML = QZ.editor.icon(q.type) + '<span>' + esc(t('t_' + q.type)) + '</span>';
       $('#pFinalBadge').hidden = !m.isFinal;
@@ -1070,21 +1121,86 @@
   }
 
   // Natijalarni ovoz chiqarib e'lon qilish: uchinchi -> ikkinchi -> birinchi.
-  // Savollar o'qilmaydi, faqat shu e'lon.
-  function announceWinners(ranking) {
-    if (!QZ.tts || !Array.isArray(ranking) || !ranking.length) return;
-    const top = ranking.slice(0, 3);
-    const lines = ["Diqqat! O'yin yakunlandi. Natijalarni e'lon qilamiz!"];
-    // place[i] — top[i] (rank i+1) uchun to'g'ri unvon. Avval bu teskari
-    // ishlatilib, 1-o'rin "uchinchi", 3-o'rin "birinchi" deb aytilardi.
-    const place = ["Va birinchi o'rin", "Ikkinchi o'rin", "Uchinchi o'rin"];
-    // teskari tartibda e'lon qilinadi: 3 -> 2 -> 1
-    for (let i = top.length - 1; i >= 0; i--) {
-      const p = top[i];
-      lines.push(place[i] + ' — ' + p.nick + '! ' + p.score + ' ball!');
+  // Musiqa e'lon boshlanishida pasayadi (gap ustidan yangramaydi), e'lon
+  // tugagach yana baland bo'ladi va 30 sekunddan keyin yumshoq o'chadi.
+  const FINAL_MUSIC_MS = 30000;
+  async function announceWinners(ranking) {
+    if (QZ.music) QZ.music.duckStart();
+    if (QZ.tts && Array.isArray(ranking) && ranking.length) {
+      const top = ranking.slice(0, 3);
+      // Talaffuz: "yakunlandi" azure ovozida noto'g'ri eshitilardi —
+      // oddiy, aniq so'zlar ishlatiladi.
+      const lines = ["Diqqat! O'yin tugadi. Natijalarni e'lon qilamiz."];
+      // place[i] — top[i] (rank i+1) uchun to'g'ri unvon. Avval bu teskari
+      // ishlatilib, 1-o'rin "uchinchi", 3-o'rin "birinchi" deb aytilardi.
+      const place = ["Va birinchi o'rin", "Ikkinchi o'rin", "Uchinchi o'rin"];
+      // teskari tartibda e'lon qilinadi: 3 -> 2 -> 1
+      for (let i = top.length - 1; i >= 0; i--) {
+        const p = top[i];
+        lines.push(place[i] + ' — ' + p.nick + '! ' + p.score + ' ball!');
+      }
+      lines.push('Barchangizni tabriklaymiz!');
+      try {
+        await QZ.tts.sayLines(lines);
+      } catch (e) {}
     }
-    lines.push("Barchangizni tabriklaymiz!");
-    QZ.tts.sayLines(lines);
+    // Gap tugadi: musiqa yana baland, so'ng 30 sekunddan keyin o'chadi.
+    if (QZ.music) {
+      QZ.music.duckEnd();
+      QZ.music.stopAfter(FINAL_MUSIC_MS);
+    }
+  }
+
+  /* Oxirgi savolning javobi YAKUNIY natija ekranida ko'rsatiladi: shu savol
+     uchun alohida "javob" ekrani ochilmaydi. `last` faqat o'yin ayni shu
+     paytda tugaganda keladi — qayta ulanishda (rejoin/resync) bo'lmaydi,
+     shunda blok yashiriladi. */
+  function renderFinalLast(last) {
+    const box = $('#finalLast');
+    if (!box) return;
+    const q = state.lastQuestion ? state.lastQuestion.q : null;
+    if (!last || !last.scored || !last.answer || !q) {
+      box.hidden = true;
+      return;
+    }
+    $('#finalLastAns').innerHTML =
+      '<span class="lbl">' + esc(t('correctIs')) + '</span> <b>' + correctHtml(q, last.answer) + '</b>';
+    const ex = $('#finalLastExplain');
+    ex.textContent = last.answer.explain || '';
+    ex.hidden = !last.answer.explain;
+
+    // O'quvchiga shu savolda nima olganini ham aytamiz (host ekranida kerak emas).
+    const st = $('#finalLastStatus');
+    const me = last.me;
+    if (state.role === 'player' && me) {
+      st.hidden = false;
+      if (!me.answered) {
+        st.className = 'play-status is-late';
+        st.textContent = t('lateMsg');
+      } else if (me.correct) {
+        st.className = 'play-status is-good';
+        st.textContent = t('correctMsg') + ' +' + me.gain + ' ' + t('points');
+      } else if (me.gain > 0) {
+        st.className = 'play-status is-part';
+        st.textContent = t('partialMsg') + ' +' + me.gain + ' ' + t('points');
+      } else {
+        st.className = 'play-status is-bad';
+        st.textContent = t('wrongMsg');
+      }
+    } else {
+      st.hidden = true;
+      st.textContent = '';
+    }
+
+    // Host: oxirgi savolda kim nima javob berganini shu yerda ko'radi
+    // (avval bu reveal ekranida chiqardi).
+    const dw = $('#finalLastDetailsWrap');
+    if (dw) {
+      const show = state.role === 'host' && !!last.playerDetails;
+      dw.hidden = !show;
+      if (show) $('#finalLastDetails').innerHTML = playerDetailsHtml(last.playerDetails);
+    }
+    box.hidden = false;
   }
 
   function renderFinal(m) {
@@ -1117,6 +1233,7 @@
       )
       .join('');
     $('#rankWrap').hidden = r.length <= 3;
+    renderFinalLast(m.last);
 
     let msg = t('thanks');
     if (state.role === 'player' && state.you) {
@@ -1129,7 +1246,33 @@
     $('#finalTitlePill').textContent = m.title || '';
     $('#newGameBtn').hidden = state.role !== 'host';
     $('#newQuizBtn').hidden = state.role !== 'host';
+    // Sessiyani tugatish — faqat hostda; sessiyadan chiqish — faqat o'quvchida.
+    const endBtn = $('#endSessionBtn');
+    if (endBtn) endBtn.hidden = state.role !== 'host';
+    const leaveBtn = $('#pLeaveFinalBtn');
+    if (leaveBtn) leaveBtn.hidden = state.role !== 'player';
+    // O'quvchiga eslatma: xonadan chiqmasin, host keyingi testni shu kodda
+    // boshlaydi (host ekranida bu eslatma keraksiz).
+    const stay = $('#finalStayNote');
+    if (stay) stay.hidden = state.role !== 'player';
     paintTtsBtn();
+  }
+
+  /* Host: sessiyani tugatadi. Server `closeRoom` orqali hamma o'yinchiga
+     `closed` yuboradi — ular bosh sahifaga chiqariladi. */
+  function endSession() {
+    if (!window.confirm(t('endSessionAsk'))) return;
+    stopConfetti();
+    if (QZ.tts) QZ.tts.stop();
+    if (QZ.music) {
+      if (QZ.music.cancelStopAfter) QZ.music.cancelStopAfter();
+      QZ.music.stop();
+    }
+    QZ.send({ t: 'host_close' });
+    state.code = null;
+    state.lastLobby = null;
+    QZ.show('dash');
+    QZ.toast(t('sessionEnded'), 'ok');
   }
 
   function paintTtsBtn() {
@@ -1231,13 +1374,14 @@
     });
     $('#shuffleBtn').addEventListener('click', () => {
       if (!state.you) return;
-      state.you.avatar = QZ.avatars[(Math.random() * QZ.avatars.length) | 0].id;
+      const list = window.avatarList ? window.avatarList() : QZ.avatars;
+      state.you.avatar = list[(Math.random() * list.length) | 0].id;
       renderAvatarGrid();
       renderNickPreview();
     });
     $('#readyBtn').addEventListener('click', () => {
       if (!state.you) return;
-      const nick = ($('#nickInput').value || '').trim().slice(0, 16);
+      const nick = ($('#nickInput').value || '').trim().slice(0, 28);
       if (!nick) {
         $('#nickInput').focus();
         return;
@@ -1259,12 +1403,28 @@
         $('#waitNote').textContent = t('needPlayers');
         return;
       }
+      if (QZ.music) QZ.music.cancelStopAfter();
+      // "Hammaga omad!" — boshlashda ovoz bilan aytiladi; gap tugaguncha
+      // musiqa pasayib turadi, keyin o'z ovoziga qaytadi.
+      const goodLuck = () => {
+        if (!QZ.tts || QZ.tts.isMuted()) return;
+        if (QZ.music) QZ.music.duckStart();
+        QZ.tts.sayQueued('Hammaga omad!').then(() => {
+          if (QZ.music) QZ.music.duckEnd();
+        });
+      };
+      const started = QZ.music ? QZ.music.start() : null;
+      (started && started.then ? started : Promise.resolve()).then(goodLuck);
       QZ.send({ t: 'host_start' });
     });
+    // Musiqa boshqaruvi bir nechta ekranda (lobbi + o'yin) turadi — barchasi
+    // shu yerda bir marta ulanadi va treklar ro'yxati oldindan yuklanadi.
+    if (QZ.music) {
+      QZ.music.wire();
+      QZ.music.load();
+    }
     $('#closeRoomBtn').addEventListener('click', () => {
-      QZ.send({ t: 'host_close' });
-      state.code = null;
-      QZ.show('dash');
+      endSession();
     });
     $('#copyCodeBtn').addEventListener('click', () => {
       const code = $('#codeBig').textContent;
@@ -1286,21 +1446,37 @@
           .catch(() => {});
       });
 
-    $('#hSkipBtn').addEventListener('click', () => QZ.send({ t: 'host_skip' }));    $('#hPauseBtn').addEventListener('click', () => QZ.send({ t: isPaused ? 'host_resume' : 'host_pause' }));
+    $('#hSkipBtn').addEventListener('click', () => QZ.send({ t: 'host_skip' }));
+    const hEnd = $('#hEndBtn');
+    if (hEnd) hEnd.addEventListener('click', endSession);
+    const endBtn = $('#endSessionBtn');
+    if (endBtn) endBtn.addEventListener('click', endSession);
+    $('#hPauseBtn').addEventListener('click', () => QZ.send({ t: isPaused ? 'host_resume' : 'host_pause' }));
     $('#hNextBtn').addEventListener('click', () => QZ.send({ t: 'host_next' }));
     $('#newGameBtn').addEventListener('click', () => {
       stopConfetti();
       if (QZ.tts) QZ.tts.stop();
+      if (QZ.music) QZ.music.cancelStopAfter();
       QZ.send({ t: 'host_reset' });
       QZ.show('hostlobby');
     });
     $('#newQuizBtn').addEventListener('click', () => {
-      QZ.send({ t: 'host_close' });
-      state.code = null;
-      state.lastLobby = null;
       stopConfetti();
       if (QZ.tts) QZ.tts.stop();
+      if (QZ.music) QZ.music.stop();
+      // Xonani YOPMAYMIZ. Avval bu tugma `host_close` yuborib hammani
+      // chiqarib yuborardi. Endi kod va o'yinchilar joyida qoladi: host
+      // saqlangan testni tanlasa yoki yangi test tuzsa, server o'sha xonani
+      // yangi savollar bilan qayta ishlatadi (restartRoom) va o'quvchilar
+      // avtomatik yangi lobbiga qaytadi.
       QZ.show('dash');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (state.code) {
+        QZ.toast(
+          'O‘quvchilar ' + state.code + ' xonasida qoldi. Yangi test tanlab "Xona ochish"ni bosing.',
+          'ok'
+        );
+      }
     });
     const ttsBtn = $('#ttsBtn');
     if (ttsBtn)

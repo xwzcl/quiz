@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uz" data-theme="light">
+<html lang="uz" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -13,7 +13,7 @@
       href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=clash-display@500,600,700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/styles.css" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230D9488'/%3E%3Cpath d='M11 13a5 5 0 1 1 6 4.9V20' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='24' r='1.6' fill='white'/%3E%3C/svg%3E"
@@ -31,7 +31,7 @@
         </svg>
         <span class="brand-col">
           <span class="brand-name">Quizai<span class="brand-live">.uz</span></span>
-          <span class="brand-credit">g'oyasi: Obidbek Qobilov</span>
+          <span class="brand-credit">Obidbek Qobilov</span>
         </span>
       </a>
 
@@ -57,6 +57,7 @@
         <span class="host-chip" id="hostChip" hidden>
           <span class="host-av" id="hostAvatar" aria-hidden="true"></span>
           <button type="button" id="hostChipName" class="chip-name"></button>
+          <button type="button" id="adminBtn" class="chip-admin" hidden title="Admin panel">Admin</button>
           <button type="button" id="signOutBtn" class="chip-out" data-i18n="signOut">Chiqish</button>
         </span>
 
@@ -125,6 +126,8 @@
           <h2 class="screen-title" data-i18n="dashTitle">Quiz yaratish</h2>
           <p class="screen-sub" data-i18n="dashSub"></p>
         </div>
+
+        <p class="access-note" id="accessNote" hidden></p>
 
         <details id="savedBrowseWrap" hidden>
           <summary>Saqlangan testlar (qayta ishlatish)</summary>
@@ -284,10 +287,109 @@
           <div class="dash-foot">
             <span class="pill" id="qCountPill">0</span>
             <p class="err-line" id="dashErr" role="alert"></p>
+            <!-- Saqlangan testni tahrirlashga ochganda ko'rinadi (admin panelidagi
+                 "Savollar" tugmasi). O'zgarishlar shu havolaning ustiga yoziladi. -->
+            <button class="btn btn-ghost" id="updateQuizBtn" type="button" hidden>O‘zgarishlarni saqlash</button>
             <button class="btn btn-ghost" id="saveLinkBtn" type="button">Havola bilan saqlash</button>
             <button class="btn btn-primary btn-lg" id="startGameBtn" type="button" data-i18n="startGame">O‘yinni boshlash</button>
           </div>
           <p class="hint" id="saveLinkStatus"></p>
+        </div>
+      </section>
+
+      <!-- ==================== ADMIN PANEL ==================== -->
+      <section class="screen" id="screen-admin">
+        <div class="screen-head">
+          <h2 class="screen-title">Foydalanuvchilarni boshqarish</h2>
+          <p class="screen-sub" id="adminSub">Ruhsat berish, muddat belgilash va o‘chirish.</p>
+        </div>
+
+        <div class="admin-wrap">
+          <div class="admin-bar">
+            <label class="field grow">
+              <span>Qidirish</span>
+              <input id="adminSearch" type="search" placeholder="email yoki ism…" />
+            </label>
+            <label class="field">
+              <span>Holat</span>
+              <select id="adminFilter">
+                <option value="">— barchasi —</option>
+                <option value="trial">Sinov</option>
+                <option value="day">Kunlik</option>
+                <option value="unlimited">Cheksiz</option>
+                <option value="blocked">Bloklangan</option>
+                <option value="expired">Muddati tugagan</option>
+              </select>
+            </label>
+            <button class="btn btn-quiet" id="adminReload" type="button">Yangilash</button>
+          </div>
+
+          <div class="admin-stats" id="adminStats"></div>
+          <p class="err-line" id="adminErr" role="alert"></p>
+          <p class="hint" id="adminStatus" aria-live="polite">Yuklanmoqda…</p>
+
+          <div class="admin-table-scroll">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Foydalanuvchi</th>
+                  <th>Ruhsat</th>
+                  <th>Kirishlar</th>
+                  <th>Oxirgi kirish</th>
+                  <th>Amallar</th>
+                </tr>
+              </thead>
+              <tbody id="adminRows"></tbody>
+            </table>
+          </div>
+
+          <!-- Saqlangan testlar: admin har qanday testni tahrirlaydi/o'chiradi.
+               Filtrlar (fan / sinf / mavzu) mavjud ro'yxatdan yasaladi, belgilab
+               ko'p testni birdan o'chirish mumkin. -->
+          <div class="admin-sub">
+            <h3 class="admin-sub-title">Saqlangan testlar</h3>
+            <div class="admin-bar">
+              <label class="field grow">
+                <span>Qidirish</span>
+                <input id="quizSearch" type="search" placeholder="nomi, mavzu yoki email…" />
+              </label>
+              <label class="field">
+                <span>Fan</span>
+                <select id="quizSubject"><option value="">— barchasi —</option></select>
+              </label>
+              <label class="field">
+                <span>Sinf</span>
+                <select id="quizGrade"><option value="">— barchasi —</option></select>
+              </label>
+              <label class="field grow">
+                <span>Mavzu</span>
+                <select id="quizTopic"><option value="">— barchasi —</option></select>
+              </label>
+              <button class="btn btn-quiet" id="quizReload" type="button">Yangilash</button>
+            </div>
+            <div class="admin-bar admin-bulk" id="quizBulkBar" hidden>
+              <span class="hint" id="quizPickedInfo">0 ta belgilandi</span>
+              <button class="btn btn-danger btn-sm" id="quizBulkDelete" type="button">Belgilanganlarni o‘chirish</button>
+              <button class="btn btn-quiet btn-sm" id="quizPickClear" type="button">Belgini olish</button>
+            </div>
+            <p class="err-line" id="quizErr" role="alert"></p>
+            <p class="hint" id="quizStatus" aria-live="polite"></p>
+            <div class="admin-table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th class="admin-pick-col"><input type="checkbox" id="quizPickAll" aria-label="Hammasini belgilash" /></th>
+                    <th>Test</th>
+                    <th>Sinf / fan</th>
+                    <th>Muallif</th>
+                    <th>Sana</th>
+                    <th>Amallar</th>
+                  </tr>
+                </thead>
+                <tbody id="quizRows"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -336,6 +438,7 @@
           </div>
 
           <div class="lobby-actions">
+            <div class="music-controls" id="musicControls" data-music hidden><button class="icon-btn" data-music-toggle type="button" aria-label="Musiqa">🔊</button><input data-music-volume type="range" min="0" max="100" value="45" aria-label="Musiqa ovozi" /></div>
             <button class="btn btn-primary btn-lg" id="startNowBtn" type="button" data-i18n="startNow">Boshlash</button>
             <button class="btn btn-quiet" id="closeRoomBtn" type="button" data-i18n="closeRoom">Xonani yopish</button>
           </div>
@@ -388,6 +491,9 @@
           <div class="host-foot">
             <button class="btn btn-quiet" id="hPauseBtn" type="button">⏸ Pauza</button>
             <button class="btn btn-quiet" id="hSkipBtn" type="button" data-i18n="skipQ">Vaqtni tugatish</button>
+            <button class="btn btn-danger btn-sm" id="hEndBtn" type="button" data-i18n="endSession">Sessiyani tugatish</button>
+            <!-- O'yin davomida musiqani o'chirish / ovozini o'zgartirish -->
+            <div class="music-controls" data-music hidden><button class="icon-btn" data-music-toggle type="button" aria-label="Musiqa">🔊</button><input data-music-volume type="range" min="0" max="100" value="45" aria-label="Musiqa ovozi" /></div>
           </div>
         </div>
       </section>
@@ -396,13 +502,13 @@
       <section class="screen" id="screen-nick">
         <div class="nick-wrap">
           <p class="eyebrow"><span class="dot"></span> <span data-i18n="inRoom">Xona</span> <b id="nickCode"></b></p>
-          <h2 class="screen-title" data-i18n="nickTitle">Sizning profilingiz</h2>
-          <p class="screen-sub" data-i18n="nickSub"></p>
+          <h2 class="screen-title" data-i18n="nickTitle">Ismingizni yozing</h2>
+          <p class="screen-sub nick-warn" data-i18n="nickSub"></p>
           <div class="nick-card">
             <div class="nick-preview" id="nickPreview"></div>
             <label class="field grow">
-              <span data-i18n="nickLabel">Nik</span>
-              <input id="nickInput" type="text" maxlength="16" placeholder="Ismingizni yozing" />
+              <span data-i18n="nickLabel">Ism va familiya</span>
+              <input id="nickInput" type="text" maxlength="28" autocomplete="name" data-i18n-ph="nickPh" placeholder="Ism Familiya" />
             </label>
             <button class="btn btn-quiet" id="shuffleBtn" type="button" data-i18n="shuffle">Tasodifiy</button>
           </div>
@@ -425,7 +531,11 @@
             <span class="pill"><b id="pLobbyCount">0</b> <span data-i18n="playersJoined">qo‘shildi</span></span>
           </div>
           <div class="player-grid" id="pLobbyGrid"></div>
-          <button class="btn btn-quiet" id="pEditBtn" type="button" data-i18n="nickTitle">Profil</button>
+          <div class="plobby-actions">
+            <button class="btn btn-quiet" id="pEditBtn" type="button" data-i18n="nickTitle">Profil</button>
+            <!-- O'quvchi o'zi sessiyadan chiqadi (xonadan ham chiqariladi). -->
+            <button class="btn btn-ghost btn-sm" type="button" data-leave data-i18n="leaveSession">Sessiyadan chiqish</button>
+          </div>
         </div>
       </section>
 
@@ -469,6 +579,10 @@
             <h3 class="mini-title" data-i18n="miniBoard">Yetakchilar</h3>
             <ol class="mini-board" id="pMiniBoard"></ol>
           </div>
+
+          <div class="play-foot">
+            <button class="btn btn-ghost btn-sm" type="button" data-leave data-i18n="leaveSession">Sessiyadan chiqish</button>
+          </div>
         </div>
       </section>
 
@@ -486,12 +600,32 @@
             <h3 class="mini-title" data-i18n="fullRanking">To‘liq reyting</h3>
             <ol class="rank-list" id="rankList"></ol>
           </div>
+          <!-- Oxirgi savol uchun alohida "javob" ekrani ochilmaydi — uning
+               to'g'ri javobi va izohi shu yerda ko'rsatiladi. -->
+          <div class="final-last" id="finalLast" hidden>
+            <h3 class="mini-title" data-i18n="lastQuestion">Oxirgi savol javobi</h3>
+            <p class="final-last-status" id="finalLastStatus" hidden></p>
+            <p class="final-last-ans" id="finalLastAns"></p>
+            <p class="final-last-explain" id="finalLastExplain" hidden></p>
+            <!-- Host uchun: oxirgi savolda kim nima javob berdi (o'quvchida yo'q). -->
+            <div id="finalLastDetailsWrap" hidden>
+              <h3 class="mini-title">Kim qaysi savolga javob berdi</h3>
+              <ol class="player-details" id="finalLastDetails"></ol>
+            </div>
+          </div>
           <div class="final-actions">
             <button class="btn btn-primary" id="newGameBtn" type="button" hidden data-i18n="newGame">Yangi o‘yin</button>
             <button class="btn btn-ghost" id="newQuizBtn" type="button" hidden data-i18n="newQuiz">Yangi quiz</button>
             <button class="btn btn-ghost" id="ttsBtn" type="button" hidden>🔊 Ovoz yoniq</button>
+            <!-- Host: sessiyani tugatadi — hamma o'quvchi xonadan chiqariladi. -->
+            <button class="btn btn-danger" id="endSessionBtn" type="button" hidden data-i18n="endSession">Sessiyani tugatish</button>
+            <!-- O'quvchi: o'zi chiqib ketadi. -->
+            <button class="btn btn-ghost" id="pLeaveFinalBtn" type="button" hidden data-leave data-i18n="leaveSession">Sessiyadan chiqish</button>
             <button class="btn btn-ghost" data-nav="home" type="button" data-i18n="backHome">Bosh sahifa</button>
           </div>
+          <!-- O'quvchi ekranida: test tugagach xonadan chiqib ketmasin —
+               host keyingi testni shu kodda boshlaydi. -->
+          <p class="final-stay" id="finalStayNote" hidden data-i18n="stayNote">Chiqmay turing — o‘qituvchi keyingi testga o‘tkazadi.</p>
         </div>
       </section>
     </main>
@@ -598,21 +732,71 @@
       </div>
     </div>
 
+    <!-- ==================== AVATARNI KATTA KO'RISH ====================
+         Har qanday avatar (o'quvchi, host, admin ro'yxati) bosilganda shu
+         oyna ochiladi va rasm kattalashtirib ko'rsatiladi. -->
+    <div class="avzoom" id="avZoom" hidden>
+      <button class="avzoom-x" id="avZoomClose" type="button" aria-label="Yopish">✕</button>
+      <figure class="avzoom-card">
+        <div class="avzoom-img" id="avZoomImg"></div>
+        <figcaption class="avzoom-name" id="avZoomName"></figcaption>
+      </figure>
+    </div>
+
+    <!-- ==================== SAQLANGAN TESTNI TAHRIRLASH ====================
+         Admin panelidagi "Tahrirlash" tugmasi shu oynani ochadi. Havola (slug)
+         ATAYLAB o'zgartirilmaydi: o'qituvchi tarqatgan /t/... link ishlab
+         turishi kerak, shuning uchun slug faqat ko'rsatiladi. -->
+    <div class="modal-back" id="quizEditModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="quizEditTitleH">
+        <h2 class="modal-title" id="quizEditTitleH">Testni tahrirlash</h2>
+        <p class="modal-sub" id="quizEditSlug"></p>
+        <label class="field">
+          <span>Nomi</span>
+          <input id="quizEditTitle" type="text" maxlength="80" />
+        </label>
+        <div class="admin-bar">
+          <label class="field">
+            <span>Sinf</span>
+            <input id="quizEditGrade" type="number" min="1" max="11" inputmode="numeric" />
+          </label>
+          <label class="field grow">
+            <span>Fan</span>
+            <input id="quizEditSubject" type="text" maxlength="60" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Mavzu</span>
+          <input id="quizEditTopic" type="text" maxlength="200" />
+        </label>
+        <p class="err-line" id="quizEditErr" role="alert"></p>
+        <div class="modal-actions">
+          <button class="btn btn-quiet" id="quizEditCancel" type="button">Bekor qilish</button>
+          <button class="btn btn-primary" id="quizEditSave" type="button">Saqlash</button>
+        </div>
+      </div>
+    </div>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="js/qtypes.js"></script>
-    <script src="js/qbank.js"></script>
-    <script src="js/sfx.js"></script>
-    <script src="js/i18n.js"></script>
-    <script src="js/avatars.js"></script>
-    <script src="js/data.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/tts.js"></script>
-    <script src="js/editor.js"></script>
-    <script src="js/play.js"></script>
+    <!-- Yo'llar "/" bilan boshlanadi: /t/<havola> manzilida ochilganda ham
+         fayllar saytning ildizidan to'g'ri yuklanishi uchun. -->
+    <script src="/js/qtypes.js"></script>
+    <script src="/js/qbank.js"></script>
+    <script src="/js/sfx.js"></script>
+    <script src="/js/i18n.js"></script>
+    <script src="/js/avatars.js"></script>
+    <script src="/js/avzoom.js"></script>
+    <script src="/js/data.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/tts.js"></script>
+    <script src="/js/music.js"></script>
+    <script src="/js/editor.js"></script>
+    <script src="/js/admin.js"></script>
+    <script src="/js/play.js"></script>
     <script type="importmap">
       { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.js" } }
     </script>
-    <script type="module" src="js/hero3d.js"></script>
+    <script type="module" src="/js/hero3d.js"></script>
   </body>
 </html>

@@ -1,9 +1,9 @@
 'use strict';
 /* =========================================================================
-   Supabase sozlanmagan bo'lsa — testlarni serverning o'z diskiga saqlash.
+   Supabase sozlanmagan bo'lsa вЂ” testlarni serverning o'z diskiga saqlash.
    server/data/quizzes/<slug>.json ko'rinishida.
    Eslatma: Render/Heroku kabi bepul tariflarda disk vaqtinchalik bo'lishi
-   mumkin (qayta ishga tushganda tozalanadi) — uzoq muddatli saqlash uchun
+   mumkin (qayta ishga tushganda tozalanadi) вЂ” uzoq muddatli saqlash uchun
    Supabase sozlangani yaxshi.
    ========================================================================= */
 
@@ -16,8 +16,10 @@ function ensureDir() {
   fs.mkdirSync(DIR, { recursive: true });
 }
 
+// Havolalar o'qiladigan bo'lgani uchun ("7-sinf-informatika-...") chiziqcha
+// ham ruxsat etiladi. Nuqta va "/" tashlab yuboriladi — fayl nomi xavfsiz bo'lsin.
 function fileFor(slug) {
-  const safe = String(slug || '').replace(/[^a-z0-9]/g, '');
+  const safe = String(slug || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 90);
   if (!safe) throw new Error('bad_slug');
   return path.join(DIR, safe + '.json');
 }
@@ -58,6 +60,7 @@ function list(filter) {
     if (filter && filter.subject && r.subject !== filter.subject) return;
     rows.push({
       slug: r.slug,
+      mode: r.mode,
       title: r.title,
       grade: r.grade,
       subject: r.subject,
@@ -71,4 +74,29 @@ function list(filter) {
   return rows.slice(0, 100);
 }
 
-module.exports = { insert, getBySlug, list };
+/* Saqlangan testni tahrirlash: faqat berilgan maydonlar almashtiriladi.
+   `slug` va `created_at` o'zgartirilmaydi — havola va sana o'z joyida qoladi. */
+function update(slug, patch) {
+  const row = getBySlug(slug);
+  if (!row) throw new Error('not_found');
+  const out = Object.assign({}, row, patch || {});
+  out.slug = row.slug;
+  out.created_at = row.created_at;
+  out.updated_at = new Date().toISOString();
+  fs.writeFileSync(fileFor(out.slug), JSON.stringify(out, null, 2), 'utf8');
+  return out;
+}
+
+function remove(slug) {
+  const file = fileFor(slug);
+  try {
+    fs.unlinkSync(file);
+    return true;
+  } catch (e) {
+    if (e && e.code === 'ENOENT') return false;
+    throw e;
+  }
+}
+
+module.exports = { insert, getBySlug, list, update, remove };
+

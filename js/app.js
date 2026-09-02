@@ -21,10 +21,32 @@
     }
   })();
   const mem = {};
+  /* O'yinchi yozuvi (pid) uchun ALOHIDA xotira: sessionStorage.
+     Sabab: sinfda bir kompyuterda navbat bilan bir necha o'quvchi o'ynaydi.
+     localStorage'da pid saqlansa, keyingi o'quvchi sahifani ochishi bilan
+     avvalgi o'quvchining o'yinchisiga "qaytib" kirib qolardi — ismi ham,
+     bali ham o'sha bo'lib, ikkovi bitta o'yinchini bo'lishib olardi (bittasi
+     javob bersa savol hamma uchun o'tib ketardi). sessionStorage F5 dan
+     keyin ham saqlanadi (shuning uchun yangilash o'yindan chiqarmaydi),
+     lekin yorliq/brauzer yopilsa o'chadi — yangi o'quvchi ism va avatarni
+     o'zi tanlab kiradi. */
+  const SESS = (function () {
+    try {
+      const s = window.sessionStorage;
+      s.setItem('__t', '1');
+      s.removeItem('__t');
+      return s;
+    } catch (e) {
+      return null;
+    }
+  })();
+  const PLAYER_KEY = 'quizzy_player';
+  const backend = (k) => (k === PLAYER_KEY ? SESS : SAFE);
   const store = {
     get(k) {
       try {
-        return SAFE ? SAFE.getItem(k) : mem[k];
+        const b = backend(k);
+        return b ? b.getItem(k) : mem[k];
       } catch (e) {
         return mem[k];
       }
@@ -32,16 +54,27 @@
     set(k, v) {
       mem[k] = v;
       try {
-        if (SAFE) SAFE.setItem(k, v);
+        const b = backend(k);
+        if (b) b.setItem(k, v);
       } catch (e) {}
     },
     del(k) {
       delete mem[k];
       try {
-        if (SAFE) SAFE.removeItem(k);
+        const b = backend(k);
+        if (b) b.removeItem(k);
+      } catch (e) {}
+      // Eski versiyadan qolgan yozuv localStorage'da turgan bo'lishi mumkin.
+      try {
+        if (k === PLAYER_KEY && SAFE) SAFE.removeItem(k);
       } catch (e) {}
     }
   };
+  // Migratsiya: avval pid localStorage'da saqlangan — uni tozalaymiz,
+  // aks holda eski yozuv boshqa o'quvchini o'zgalar o'yiniga tortib kirardi.
+  try {
+    if (SAFE) SAFE.removeItem(PLAYER_KEY);
+  } catch (e) {}
 
   /* ------------------------------------------------------------- i18n */
   let lang = store.get('quizzy_lang') || 'uz';
@@ -69,10 +102,10 @@
   }
 
   /* ------------------------------------------------------------ mavzu */
+  // Standart mavzu — qorong'i (dark). Foydalanuvchi almashtirsa, tanlovi
+  // localStorage'da saqlanadi va keyingi tashriflarda shu ishlatiladi.
   const savedTheme = store.get('quizzy_theme');
-  if (savedTheme) document.documentElement.dataset.theme = savedTheme;
-  else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)
-    document.documentElement.dataset.theme = 'dark';
+  document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
 
   /* ---------------------------------------------------------- ekranlar */
   function show(id) {
@@ -84,13 +117,35 @@
 
   function goHome() {
     if (QZ.play) QZ.play.stopConfetti();
+    // Ovoz va musiqa bosh sahifada davom etmasin.
+    if (QZ.tts) QZ.tts.stop();
+    if (QZ.music) {
+      if (QZ.music.cancelStopAfter) QZ.music.cancelStopAfter();
+      QZ.music.stop();
+    }
     if (state.role === 'player' && sock && sock.readyState === 1) send({ t: 'leave' });
+    // O'yinchi butunlay chiqadi: xona kodi va ro'yxat ham tozalanadi.
+    // Host uchun kodni saqlab qolamiz — u bosh sahifadan xonasiga qaytishi
+    // mumkin (o'quvchilar xonada turgan bo'ladi).
+    if (state.role !== 'host') {
+      state.code = null;
+      state.lastLobby = null;
+    }
     state.role = null;
     state.you = null;
+    state.lastQuestion = null;
     state.lastReveal = null;
     state.lastFinal = null;
+    state.answered = false;
     store.del('quizzy_player');
     show('home');
+  }
+
+  /** O'quvchi "Sessiyadan chiqish" tugmasini bosdi: tasdiqlab, xonadan
+      chiqadi (server ro'yxatdan ham o'chiradi) va bosh sahifaga qaytadi. */
+  function leaveSession() {
+    if (state.role === 'player' && !window.confirm(t('leaveSessionAsk'))) return;
+    goHome();
   }
 
   /* -------------------------------------------------------------- holat */
@@ -98,6 +153,7 @@
     screen: 'home',
     role: null,
     session: null,
+    me: null,
     config: { googleClientId: '', allowDevLogin: false, ai: { enabled: false, provider: '' }, tts: { enabled: false, provider: '', voice: '' } },
     code: null,
     quiz: { title: '', time: 20, questions: [] },
@@ -171,8 +227,13 @@
     else queue.push(m);
   }
 
+  // Sahifa yangilanganda (F5 / brauzer qayta ochilganda) o'yinchi o'yindan
+  // chiqib qolmasin: localStorage da pid+code saqlanadi va ulanish ochilishi
+  // bilan `rejoin` yuboriladi. Avval bu yerda `state.role !== 'player'`
+  // sharti bor edi — yangilangandan keyin `role` bo'sh bo'lgani uchun rejoin
+  // hech qachon ketmasdi va o'quvchi bosh sahifada qolardi.
   function resumePlayer() {
-    if (state.role !== 'player') return;
+    if (state.role === 'host') return;
     try {
       const raw = JSON.parse(store.get('quizzy_player') || 'null');
       if (raw && raw.pid && raw.code) send({ t: 'rejoin', code: raw.code, pid: raw.pid });
@@ -297,6 +358,64 @@
     store.set('quizzy_host', JSON.stringify(s));
     paintHostChip();
     send({ t: 'host_hello', token: s.token });
+    refreshMe();
+  }
+
+  /* ------------------------------------------------------ ruhsat holati */
+  async function refreshMe() {
+    if (!state.session) {
+      state.me = null;
+      paintAccess();
+      return;
+    }
+    try {
+      const r = await fetch('/api/me?token=' + encodeURIComponent(state.session.token));
+      const d = await r.json();
+      state.me = d && d.ok ? d : null;
+    } catch (e) {
+      state.me = null;
+    }
+    paintAccess();
+  }
+
+  function paintAccess() {
+    const me = state.me;
+    const btn = $('#adminBtn');
+    if (btn) btn.hidden = !(me && me.isAdmin);
+
+    const note = $('#accessNote');
+    if (!note) return;
+    const a = me && me.access;
+    if (!a || a.admin || a.level === 'unlimited') {
+      note.hidden = true;
+      return;
+    }
+    let txt = '';
+    let cls = 'access-note';
+    if (a.level === 'blocked') {
+      txt = 'Hisobingiz bloklangan — yangi test tuza olmaysiz. Administrator bilan bog‘laning.';
+      cls += ' is-bad';
+    } else if (a.level === 'day') {
+      if (!a.allowed) {
+        txt = 'Ruhsat muddati tugagan — yangi test tuza olmaysiz. Administrator bilan bog‘laning.';
+        cls += ' is-bad';
+      } else {
+        const d = Math.max(0, Math.ceil((new Date(a.until).getTime() - Date.now()) / 86400e3));
+        txt = 'Ruhsat muddati: ' + d + ' kun qoldi.';
+        cls += ' is-ok';
+      }
+    } else if (a.level === 'trial') {
+      if (!a.allowed) {
+        txt = 'Sinov limiti tugadi (' + (a.limit || 0) + ' ta test). Davom etish uchun administratordan ruhsat so‘rang.';
+        cls += ' is-bad';
+      } else {
+        txt = 'Sinov rejimi: yana ' + a.remaining + ' ta test tuzishingiz mumkin.';
+        cls += ' is-warn';
+      }
+    }
+    note.className = cls;
+    note.textContent = txt;
+    note.hidden = !txt;
   }
 
   function paintHostChip() {
@@ -331,8 +450,11 @@
     state.session = null;
     state.role = null;
     state.code = null;
+    state.me = null;
     store.del('quizzy_host');
     paintHostChip();
+    paintAccess();
+    if (QZ.admin) QZ.admin.invalidate();
     goHome();
   }
 
@@ -387,9 +509,17 @@
         state.code = m.code;
         QZ.play.renderLobby(m);
         // Host o'yinchilarni chiqarib yubormay boshqa test tanlagan/
-        // takrorlagan bo'lishi mumkin — o'yinchi qaysi ekranda bo'lmasin
-        // (final, savol jarayonida va h.k.), yangi lobbiga qaytariladi.
-        if (state.role === 'player' && state.screen !== 'plobby' && state.screen !== 'nick') {
+        // takrorlagan bo'lishi mumkin — bunda xona HOLATI 'lobby' ga
+        // qaytadi, shuning uchun o'yinchi ham yangi lobbiga o'tadi.
+        // Lekin o'yin davom etayotganda ('question'/'reveal'/'final')
+        // bu xabar shunchaki ro'yxat yangilanishi (kimdir qo'shildi/
+        // chiqdi) — o'yinchini ekranidan uzib olmaymiz.
+        if (
+          state.role === 'player' &&
+          (m.phase == null || m.phase === 'lobby') &&
+          state.screen !== 'plobby' &&
+          state.screen !== 'nick'
+        ) {
           QZ.play.stopConfetti();
           if (state.you) state.you.score = 0;
           show('plobby');
@@ -407,10 +537,20 @@
         QZ.play.renderAvatarGrid();
         QZ.play.renderNickPreview();
         QZ.play.renderYouCard();
+        // Xonaga kirganda ro'yxat yana tekshiriladi — `avatar/` papkasiga
+        // yangi rasm qo'shilgan bo'lsa o'quvchi hammasini ko'radi.
+        loadAvatarImages();
         $('#codeInput').value = '';
         $('#joinErr').textContent = '';
-        if (!m.resumed) show('nick');
+        // Nomi yo'q bo'lsa (nik yozmasdan sahifani yangilagan) — yana nik
+        // ekrani: nomsiz o'yinchi lobbi ro'yxatida ko'rinmaydi.
+        if (!m.resumed || !m.nick) show('nick');
         else if (m.phase === 'lobby') show('plobby');
+        // 'question' va 'final' holatida server darhol mos xabar yuboradi.
+        // 'reveal' (javob ko'rsatilayotgan payt) da esa hech narsa kelmaydi —
+        // shuning uchun kutish ekranini ko'rsatamiz, keyingi savol kelsa
+        // avtomatik almashadi (avval o'quvchi bosh sahifada qolib ketardi).
+        else if (m.phase !== 'question' && m.phase !== 'final') show('plobby');
         break;
 
       case 'profile_ok':
@@ -454,11 +594,21 @@
         break;
 
       case 'closed':
+        // Host sessiyani tugatdi (yoki xona muddati o'tdi): o'yinchi qaysi
+        // ekranda bo'lsa ham darhol bosh sahifaga chiqariladi va saqlangan
+        // pid o'chiriladi — endi `rejoin` bilan qaytib kirmaydi.
         if (state.role === 'player') {
           $('#joinErr').textContent = t('roomClosed');
           goHome();
+          toast(t('roomClosed'), 'bad');
         } else {
           state.code = null;
+          state.lastLobby = null;
+          if (QZ.tts) QZ.tts.stop();
+          if (QZ.music) {
+            if (QZ.music.cancelStopAfter) QZ.music.cancelStopAfter();
+            QZ.music.stop();
+          }
           show('dash');
         }
         break;
@@ -470,11 +620,23 @@
   }
 
   function onError(m) {
+    // Avtomatik `rejoin` muvaffaqiyatsiz bo'lsa (xona yopilgan yoki eski
+    // yozuv) — o'quvchini xato bilan qo'rqitmaymiz: saqlangan yozuvni
+    // tozalab, bosh sahifada qoldiramiz.
+    if ((m.code === 'no_player' || m.code === 'bad_code') && !state.role && store.get('quizzy_player')) {
+      store.del('quizzy_player');
+      return;
+    }
     if (m.code === 'no_session') {
       state.session = null;
       store.del('quizzy_host');
       paintHostChip();
       openLogin();
+      return;
+    }
+    if (m.code === 'no_access') {
+      refreshMe();
+      toast('Ruhsat yo‘q: sinov limiti tugagan yoki muddat o‘tgan. Administrator bilan bog‘laning.', 'bad');
       return;
     }
     const map = {
@@ -487,7 +649,14 @@
       create_failed: 'aiError',
       no_players: 'needPlayers'
     };
-    const msg = t(map[m.code] || 'errConn');
+    // AI xatolari — sababi bilan (detail: gemini_429 = tezlik chegarasi va h.k.)
+    const AI_ERR = {
+      ai_failed: 'AI savol tuzib bermadi. Bir daqiqadan keyin qayta urinib ko‘ring.',
+      ai_bank_empty: 'Savol tuzilmadi — AI javob qaytarmadi. Bir daqiqadan keyin qayta urinib ko‘ring.'
+    };
+    const msg = AI_ERR[m.code]
+      ? AI_ERR[m.code] + (m.detail ? ' [' + m.detail + ']' : '')
+      : t(map[m.code] || 'errConn');
     // "Individual boshlash"/"O'yinni boshlash" tugmasi "Yaratilmoqda..." holatida
     // muzlab qolmasin — xato kelsa darhol asl holatiga qaytariladi.
     ['startIndividualBtn', 'startGameBtn'].forEach((id) => {
@@ -497,7 +666,7 @@
         b.textContent = id === 'startIndividualBtn' ? 'Individual boshlash' : t('startGame');
       }
     });
-    if (m.code === 'empty_quiz' || m.code === 'create_failed') $('#dashErr').textContent = msg;
+    if (m.code === 'empty_quiz' || m.code === 'create_failed' || AI_ERR[m.code]) $('#dashErr').textContent = msg;
     else if (m.code === 'no_players') $('#waitNote').textContent = msg;
     else if (state.role === 'player' && state.screen === 'home') $('#joinErr').textContent = msg;
     else toast(msg, 'bad');
@@ -537,6 +706,15 @@
       })
     );
 
+    /* O'quvchi "Sessiyadan chiqish" — lobbi, o'yin va natijalar ekranida.
+       Delegatsiya: tugmalar bir nechta ekranda turadi. */
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-leave]');
+      if (!b) return;
+      e.preventDefault();
+      leaveSession();
+    });
+
     $('#hostBtn').addEventListener('click', () => {
       if (state.session) enterDash();
       else openLogin();
@@ -563,6 +741,10 @@
       show(state.code && state.lastLobby && state.screen !== 'final' ? 'hostlobby' : 'dash');
     });
     $('#signOutBtn').addEventListener('click', signOut);
+    $('#adminBtn').addEventListener('click', () => {
+      if (!state.session) return openLogin();
+      if (QZ.admin) QZ.admin.open();
+    });
     $('#loginCancel').addEventListener('click', closeLogin);
     $('#devLoginBtn').addEventListener('click', devLogin);
     loginModal.addEventListener('click', (e) => {
@@ -619,14 +801,37 @@
     send: send,
     show: show,
     goHome: goHome,
+    leaveSession: leaveSession,
     toast: toast,
     requireHost: requireHost,
     openLogin: openLogin,
+    refreshMe: refreshMe,
     avatars: AVATARS,
     lang: () => lang,
     now: () => Date.now() + state.clockOffset,
     applyLang: applyLang
   });
+
+  /* `avatar/` papkasidagi rasmlar ro'yxatini oladi va ekranlarni qayta chizadi.
+     Boot'da bir marta, keyin xonaga kirganda yana chaqiriladi — egasi yangi
+     rasm qo'shsa o'quvchi sahifani yangilamasdan ham hammasini ko'radi.
+     `?t=` — brauzer/CDN keshi eski (qisqa) ro'yxatni qaytarib qo'ymasin. */
+  async function loadAvatarImages() {
+    try {
+      const ar = await fetch('/api/avatars?t=' + Date.now(), { cache: 'no-store' });
+      const ad = await ar.json();
+      if (!ad || !ad.ok || !Array.isArray(ad.avatars) || !ad.avatars.length) return;
+      if (!window.setAvatarImages) return;
+      window.setAvatarImages(ad.avatars);
+      if (!QZ.play) return;
+      QZ.play.renderAvatarGrid();
+      QZ.play.renderNickPreview();
+      QZ.play.renderYouCard();
+      // Host ekrani rasmlar yuklanishidan oldin chizilgan bo'lishi mumkin —
+      // ro'yxatni qaytadan chizamiz, aks holda SVG avatarlar qolib ketardi.
+      if (state.lastLobby) QZ.play.renderLobby(state.lastLobby);
+    } catch (e) {}
+  }
 
   async function boot() {
     wire();
@@ -637,6 +842,7 @@
         if (s && s.token) {
           state.session = s;
           paintHostChip();
+          refreshMe();
         }
       }
     } catch (e) {}
@@ -647,13 +853,18 @@
       if (cfg && cfg.ok) state.config = cfg;
     } catch (e) {}
 
-    const slug = new URLSearchParams(location.search).get('q');
+    const slug = linkSlug();
 
     if (QZ.editor) QZ.editor.init({ skipDraft: !!slug });
     if (QZ.play) QZ.play.init();
+    if (QZ.admin) QZ.admin.init();
     applyLang();
     setConn(false);
     connect();
+
+    // Avatar rasmlari (`avatar/` papkasi). Bo'lsa — o'quvchi shu rasmlardan
+    // tanlaydi, bo'lmasa ichki SVG avatarlar qoladi.
+    await loadAvatarImages();
 
     if (slug && QZ.editor) {
       try {
@@ -671,7 +882,34 @@
       } catch (e) {
         toast('Testni yuklab bo‘lmadi. Sahifani qayta yuklab ko‘ring.', 'bad');
       }
+      // Havola bir marta ishlatildi — manzil satridan ?q=... ni olib
+      // tashlaymiz. Aks holda sayt bo'ylab yurganda ham brauzerda o'sha
+      // havola turib qolardi, sahifa yangilanganda esa yana shu test
+      // qayta yuklanib, bosh sahifaga qaytib bo'lmasdi.
+      clearLinkParam();
     }
+  }
+
+  /* Saqlangan test havolasi ikki ko'rinishda bo'lishi mumkin:
+       - yangi, o'qiladigan:  /t/7-sinf-informatika-rasm-tahrirlash-k3n8p
+       - eski, savol bilan:   /?q=08aoqau
+     Ikkalasi ham qabul qilinadi. */
+  function linkSlug() {
+    const m = location.pathname.match(/^\/t\/([a-z0-9-]{1,90})\/?$/i);
+    if (m) return m[1].toLowerCase();
+    return new URLSearchParams(location.search).get('q');
+  }
+
+  /** Havola ishlatilgach manzilni bosh sahifaga qaytaradi (tarixni buzmasdan). */
+  function clearLinkParam() {
+    try {
+      const u = new URL(location.href);
+      const pretty = /^\/t\//i.test(u.pathname);
+      if (!pretty && !u.searchParams.has('q')) return;
+      u.searchParams.delete('q');
+      u.hash = '';
+      history.replaceState(null, '', (pretty ? '/' : u.pathname) + (u.search || ''));
+    } catch (e) {}
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

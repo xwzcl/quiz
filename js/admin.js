@@ -1,0 +1,600 @@
+'use strict';
+/* =========================================================================
+   Admin panel — foydalanuvchilarni boshqarish.
+   Faqat .env dagi ADMIN_EMAILS ro'yxatidagi hostlar uchun ko'rinadi;
+   server tomonda ham har bir so'rov isAdmin bilan tekshiriladi.
+   ========================================================================= */
+(function () {
+  const QZ = window.QZ;
+  const $ = QZ.$;
+  const esc = QZ.esc;
+
+  let rows = [];
+  let loaded = false;
+
+  const LEVEL_UZ = {
+    trial: 'Sinov',
+    day: 'Kunlik',
+    unlimited: 'Cheksiz',
+    blocked: 'Bloklangan'
+  };
+
+  function token() {
+    return (QZ.state.session && QZ.state.session.token) || '';
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    if (isNaN(d)) return '—';
+    return d.toLocaleString('uz-UZ', {
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit'
+    });
+  }
+
+  function daysLeft(iso) {
+    if (!iso) return 0;
+    return Math.max(0, Math.ceil((new Date(iso).getTime() - Date.now()) / 86400e3));
+  }
+
+  /** Ruhsat holatini rangli yorliq sifatida chizadi. */
+  function badge(u) {
+    const a = u.access || {};
+    if (u.isAdmin) return '<span class="abadge is-admin">Admin</span>';
+    if (a.level === 'blocked') return '<span class="abadge is-bad">Bloklangan</span>';
+    if (a.level === 'unlimited') return '<span class="abadge is-ok">Cheksiz</span>';
+    if (a.level === 'day') {
+      if (!a.allowed) return '<span class="abadge is-bad">Muddati tugagan</span>';
+      const d = daysLeft(a.until);
+      return '<span class="abadge is-ok">Kunlik · ' + d + ' kun qoldi</span>';
+    }
+    const left = a.remaining == null ? 0 : a.remaining;
+    const cls = left > 0 ? 'is-warn' : 'is-bad';
+    return '<span class="abadge ' + cls + '">Sinov · ' + left + '/' + (a.limit || 0) + ' test</span>';
+  }
+
+  /* --------------------------------------------------------------- render */
+
+  function visible() {
+    const q = ($('#adminSearch').value || '').trim().toLowerCase();
+    const f = $('#adminFilter').value || '';
+    return rows.filter((u) => {
+      if (q && (u.email + ' ' + u.name).toLowerCase().indexOf(q) < 0) return false;
+      if (!f) return true;
+      const a = u.access || {};
+      if (f === 'expired') return a.level === 'day' && !a.allowed;
+      return a.level === f;
+    });
+  }
+
+  function render() {
+    const list = visible();
+    const tb = $('#adminRows');
+
+    if (!list.length) {
+      tb.innerHTML = '<tr><td colspan="5" class="admin-empty">Hech narsa topilmadi.</td></tr>';
+    } else {
+      tb.innerHTML = list.map(rowHtml).join('');
+    }
+
+    const total = rows.length;
+    const unl = rows.filter((u) => (u.access || {}).level === 'unlimited' || u.isAdmin).length;
+    const day = rows.filter((u) => (u.access || {}).level === 'day' && (u.access || {}).allowed).length;
+    const tri = rows.filter((u) => (u.access || {}).level === 'trial').length;
+    const blk = rows.filter((u) => (u.access || {}).level === 'blocked').length;
+    $('#adminStats').innerHTML =
+      '<span class="pill">Jami: ' + total + '</span>' +
+      '<span class="pill">Cheksiz: ' + unl + '</span>' +
+      '<span class="pill">Kunlik: ' + day + '</span>' +
+      '<span class="pill">Sinov: ' + tri + '</span>' +
+      '<span class="pill">Bloklangan: ' + blk + '</span>';
+  }
+
+  function rowHtml(u) {
+    const av = u.picture
+      ? '<span class="admin-av" style="background-image:url(' + esc(u.picture) + ')"></span>'
+      : '<span class="admin-av">' + esc((u.name || u.email || '?').charAt(0).toUpperCase()) + '</span>';
+
+    const acts = u.isAdmin
+      ? '<span class="hint">— himoyalangan —</span>'
+      : [
+          '<button type="button" class="btn btn-quiet btn-sm" data-act="unlimited">Cheksiz</button>',
+          '<span class="admin-days">',
+          '<input type="number" min="1" max="365" value="1" data-days aria-label="Kun soni" />',
+          '<button type="button" class="btn btn-quiet btn-sm" data-act="day">Kun berish</button>',
+          '</span>',
+          '<button type="button" class="btn btn-quiet btn-sm" data-act="trial">Sinov (10)</button>',
+          (u.access || {}).level === 'blocked'
+            ? '<button type="button" class="btn btn-quiet btn-sm" data-act="unblock">Blokni yechish</button>'
+            : '<button type="button" class="btn btn-quiet btn-sm" data-act="blocked">Bloklash</button>',
+          '<button type="button" class="btn btn-danger btn-sm" data-act="delete">O‘chirish</button>'
+        ].join('');
+
+    return (
+      '<tr data-email="' + esc(u.email) + '">' +
+      '<td><div class="admin-user">' + av +
+      '<span><b>' + esc(u.name || '—') + '</b><small>' + esc(u.email) + '</small></span>' +
+      '</div></td>' +
+      '<td>' + badge(u) + (u.access && u.access.level === 'day' && u.access.until
+        ? '<small class="admin-until">' + esc(fmtDate(u.access.until)) + '</small>' : '') + '</td>' +
+      '<td>' + (u.login_count || 0) + '</td>' +
+      '<td><small>' + esc(fmtDate(u.last_login)) + '</small></td>' +
+      '<td><div class="admin-acts">' + acts + '</div></td>' +
+      '</tr>'
+    );
+  }
+
+  /* ----------------------------------------------------------------- API */
+
+  async function load() {
+    $('#adminErr').textContent = '';
+    $('#adminStatus').textContent = 'Yuklanmoqda…';
+    try {
+      const r = await fetch('/api/admin/users?token=' + encodeURIComponent(token()));
+      const d = await r.json();
+      if (!d.ok) {
+        const e = new Error(d.error || 'list_failed');
+        e.detail = d.detail || '';
+        throw e;
+      }
+      rows = d.users || [];
+      loaded = true;
+      $('#adminStatus').textContent = rows.length + ' foydalanuvchi';
+      render();
+    } catch (e) {
+      $('#adminStatus').textContent = '';
+      $('#adminErr').textContent = errText(e.message) + (e.detail ? ' (' + e.detail + ')' : '');
+    }
+  }
+
+  function errText(code) {
+    const map = {
+      no_session: 'Sessiya tugagan — qaytadan kiring.',
+      not_admin: 'Sizda admin huquqi yo‘q.',
+      supabase_not_configured: 'Supabase sozlanmagan (SUPABASE_URL / SUPABASE_SERVICE_KEY).',
+      list_failed: 'Ro‘yxatni olib bo‘lmadi. Migratsiya bajarilganini tekshiring.',
+      update_failed: 'Saqlab bo‘lmadi.',
+      delete_failed: 'O‘chirib bo‘lmadi.',
+      cannot_delete_self: 'O‘zingizni o‘chira olmaysiz.',
+      cannot_delete_admin: 'Adminni o‘chirib bo‘lmaydi.',
+      cannot_block_self: 'O‘zingizni bloklay olmaysiz.',
+      not_allowed: 'Bu amalga huquqingiz yo‘q.',
+      not_found: 'Topilmadi.',
+      load_failed: 'Testni ochib bo‘lmadi.',
+      bad_title: 'Nomi bo‘sh bo‘lmasin.',
+      no_questions: 'To‘liq savol topilmadi — kamida bittasi to‘liq bo‘lishi kerak.',
+      nothing_to_update: 'O‘zgarish yo‘q.',
+      individual_no_edit: 'Individual test savollari tahrirlanmaydi (faqat nomi/mavzusi).',
+      no_slugs: 'Hech narsa belgilanmagan.'
+    };
+    return map[code] || ('Xato: ' + code);
+  }
+
+  async function post(path, body) {
+    const r = await fetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ token: token() }, body))
+    });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || 'failed');
+    return d;
+  }
+
+  async function act(email, action, tr) {
+    $('#adminErr').textContent = '';
+    try {
+      if (action === 'delete') {
+        if (!confirm(email + ' — foydalanuvchi butunlay o‘chiriladi. Davom etamizmi?')) return;
+        await post('/api/admin/users/delete', { email: email });
+        rows = rows.filter((u) => u.email !== email);
+        QZ.toast('O‘chirildi', 'ok');
+        render();
+        return;
+      }
+
+      const payload = { email: email };
+      if (action === 'day') {
+        const inp = tr.querySelector('[data-days]');
+        payload.level = 'day';
+        payload.days = Math.max(1, Math.min(365, parseInt(inp && inp.value, 10) || 1));
+      } else if (action === 'unblock' || action === 'trial') {
+        payload.level = 'trial';
+        payload.quotaLimit = 10;
+      } else {
+        payload.level = action; // unlimited | blocked
+      }
+
+      const d = await post('/api/admin/users/access', payload);
+      const u = rows.find((x) => x.email === email);
+      if (u) u.access = d.access;
+      QZ.toast('Ruhsat yangilandi', 'ok');
+      render();
+    } catch (e) {
+      $('#adminErr').textContent = errText(e.message);
+    }
+  }
+
+  /* ------------------------------------------------- saqlangan testlar
+     Admin (yoki test egasi) saqlangan testni tahrirlaydi va o'chiradi.
+     Server /api/quizzes/update, /delete, /bulk-delete da huquqni yana
+     tekshiradi — bu yerdagi tugmalar faqat qulaylik uchun. */
+  let quizRows = [];
+  let quizLoaded = false;
+  const picked = new Set(); // belgilangan slug'lar (ko'p tanlab o'chirish)
+
+  function quizFilters() {
+    return {
+      q: (($('#quizSearch') && $('#quizSearch').value) || '').trim().toLowerCase(),
+      subject: ($('#quizSubject') && $('#quizSubject').value) || '',
+      grade: ($('#quizGrade') && $('#quizGrade').value) || '',
+      topic: ($('#quizTopic') && $('#quizTopic').value) || ''
+    };
+  }
+
+  function quizVisible() {
+    const f = quizFilters();
+    return quizRows.filter((r) => {
+      if (f.subject && r.subject !== f.subject) return false;
+      if (f.grade && String(r.grade || '') !== f.grade) return false;
+      if (f.topic && (r.topic || '') !== f.topic) return false;
+      if (!f.q) return true;
+      return (
+        ((r.title || '') + ' ' + (r.topic || '') + ' ' + (r.book_title || '') + ' ' + (r.subject || '') + ' ' + (r.teacher_email || ''))
+          .toLowerCase()
+          .indexOf(f.q) >= 0
+      );
+    });
+  }
+
+  function fillSelect(sel, values, suffix) {
+    if (!sel) return;
+    const cur = sel.value;
+    sel.innerHTML =
+      '<option value="">— barchasi —</option>' +
+      values.map((v) => '<option value="' + esc(v) + '">' + esc(v) + (suffix || '') + '</option>').join('');
+    sel.value = values.indexOf(cur) >= 0 ? cur : '';
+  }
+
+  /* Filtrlar bir-biriga qarab yangilanadi: fan tanlansa faqat o'sha fandagi
+     sinflar, sinf tanlansa faqat o'sha sinfdagi mavzular ko'rsatiladi. */
+  function refreshQuizFilterOptions() {
+    const subjSel = $('#quizSubject');
+    const gradeSel = $('#quizGrade');
+    const topicSel = $('#quizTopic');
+    if (!subjSel) return;
+    const subjects = Array.from(new Set(quizRows.map((r) => r.subject).filter(Boolean))).sort();
+    fillSelect(subjSel, subjects);
+    const bySubject = quizRows.filter((r) => !subjSel.value || r.subject === subjSel.value);
+    const grades = Array.from(new Set(bySubject.map((r) => r.grade).filter((g) => g != null))).sort((a, b) => a - b);
+    fillSelect(gradeSel, grades.map(String), '-sinf');
+    const byGrade = bySubject.filter((r) => !gradeSel.value || String(r.grade || '') === gradeSel.value);
+    const topics = Array.from(new Set(byGrade.map((r) => r.topic).filter(Boolean))).sort();
+    fillSelect(topicSel, topics);
+  }
+
+  function quizRowHtml(r) {
+    const meta = [r.grade ? r.grade + '-sinf' : '', r.subject || ''].filter(Boolean).join(' · ') || '—';
+    const sub = r.topic || r.book_title || '';
+    // Individual (AI banki) testning savollari ro'yxat emas — ular tahrirlagichda
+    // ochilmaydi, faqat nomi/mavzusi o'zgartiriladi.
+    const canQuestions = r.canDelete && r.mode !== 'individual';
+    return (
+      '<tr data-slug="' + esc(r.slug) + '">' +
+      '<td class="admin-pick-col">' +
+      (r.canDelete
+        ? '<input type="checkbox" data-qpick aria-label="Belgilash"' + (picked.has(r.slug) ? ' checked' : '') + ' />'
+        : '') +
+      '</td>' +
+      '<td><b>' + esc(r.title || r.slug) + '</b>' +
+      (r.mode === 'individual' ? ' <span class="abadge is-warn">individual</span>' : '') +
+      (sub ? '<small class="admin-until">' + esc(sub) + '</small>' : '') +
+      '<small class="admin-until">/t/' + esc(r.slug) + '</small></td>' +
+      '<td>' + esc(meta) + '</td>' +
+      '<td><small>' + esc(r.teacher_email || '—') + '</small></td>' +
+      '<td><small>' + esc(fmtDate(r.created_at)) + '</small></td>' +
+      '<td><div class="admin-acts">' +
+      (r.canDelete
+        ? '<button type="button" class="btn btn-quiet btn-sm" data-qact="edit">Tahrirlash</button>' +
+          (canQuestions ? '<button type="button" class="btn btn-quiet btn-sm" data-qact="questions">Savollar</button>' : '') +
+          '<button type="button" class="btn btn-danger btn-sm" data-qact="delete">O‘chirish</button>'
+        : '<span class="hint">— huquq yo‘q —</span>') +
+      '</div></td>' +
+      '</tr>'
+    );
+  }
+
+  /* Belgilash paneli: nechta test belgilangani va "hammasini belgilash"
+     katakchasining holati. Belgilangan test ro'yxatdan chiqib ketsa
+     (filtr o'zgarsa) sanoq faqat ko'rinib turganlarni hisoblaydi — shunda
+     "3 ta belgilandi" deb turib, ko'rinmayotgan testni o'chirib qo'ymaydi. */
+  function refreshPickUi(list) {
+    const shown = list.filter((r) => r.canDelete);
+    const n = shown.filter((r) => picked.has(r.slug)).length;
+    const bar = $('#quizBulkBar');
+    if (bar) bar.hidden = n === 0;
+    const info = $('#quizPickedInfo');
+    if (info) info.textContent = n + ' ta belgilandi';
+    const all = $('#quizPickAll');
+    if (all) {
+      all.checked = n > 0 && n === shown.length;
+      all.indeterminate = n > 0 && n < shown.length;
+      all.disabled = !shown.length;
+    }
+  }
+
+  function renderQuizzes() {
+    const list = quizVisible();
+    const tb = $('#quizRows');
+    if (!tb) return;
+    tb.innerHTML = list.length
+      ? list.map(quizRowHtml).join('')
+      : '<tr><td colspan="6" class="admin-empty">Saqlangan test topilmadi.</td></tr>';
+    const f = quizFilters();
+    const filtered = f.q || f.subject || f.grade || f.topic;
+    $('#quizStatus').textContent = filtered
+      ? list.length + ' / ' + quizRows.length + ' test'
+      : quizRows.length + ' test';
+    refreshPickUi(list);
+  }
+
+  async function loadQuizzes() {
+    if (!$('#quizRows')) return;
+    $('#quizErr').textContent = '';
+    $('#quizStatus').textContent = 'Yuklanmoqda…';
+    try {
+      const r = await fetch('/api/quizzes/list?token=' + encodeURIComponent(token()));
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'list_failed');
+      quizRows = d.quizzes || [];
+      quizLoaded = true;
+      // O'chib ketgan testlarning belgisi qolib qolmasin.
+      const alive = new Set(quizRows.map((x) => x.slug));
+      Array.from(picked).forEach((s) => { if (!alive.has(s)) picked.delete(s); });
+      refreshQuizFilterOptions();
+      renderQuizzes();
+    } catch (e) {
+      $('#quizStatus').textContent = '';
+      $('#quizErr').textContent = errText(e.message);
+    }
+  }
+
+  async function deleteQuiz(slug) {
+    const row = quizRows.find((x) => x.slug === slug);
+    const name = (row && (row.title || row.slug)) || slug;
+    if (!confirm('«' + name + '» testi butunlay o‘chiriladi. Havola ham ishlamaydi. Davom etamizmi?')) return;
+    $('#quizErr').textContent = '';
+    try {
+      await post('/api/quizzes/delete', { slug: slug });
+      quizRows = quizRows.filter((x) => x.slug !== slug);
+      picked.delete(slug);
+      QZ.toast('Test o‘chirildi', 'ok');
+      refreshQuizFilterOptions();
+      renderQuizzes();
+    } catch (e) {
+      $('#quizErr').textContent = errText(e.message);
+    }
+  }
+
+  /* Belgilangan testlarni birdan o'chirish (mavzu bo'yicha tozalash).
+     Faqat ko'rinib turgan (filtrdan o'tgan) belgilar hisobga olinadi. */
+  async function deletePicked() {
+    const shown = quizVisible().filter((r) => r.canDelete && picked.has(r.slug));
+    if (!shown.length) return;
+    const names = shown.slice(0, 5).map((r) => '• ' + (r.title || r.slug)).join('\n');
+    const more = shown.length > 5 ? '\n… va yana ' + (shown.length - 5) + ' ta' : '';
+    if (!confirm(shown.length + ' ta test butunlay o‘chiriladi (havolalari ham ishlamaydi):\n\n' + names + more + '\n\nDavom etamizmi?')) return;
+    $('#quizErr').textContent = '';
+    const btn = $('#quizBulkDelete');
+    if (btn) btn.disabled = true;
+    try {
+      const slugs = shown.map((r) => r.slug);
+      const d = await post('/api/quizzes/bulk-delete', { slugs: slugs });
+      const gone = new Set(slugs);
+      quizRows = quizRows.filter((x) => !gone.has(x.slug));
+      slugs.forEach((s) => picked.delete(s));
+      QZ.toast((d.removed != null ? d.removed : slugs.length) + ' ta test o‘chirildi', 'ok');
+      refreshQuizFilterOptions();
+      renderQuizzes();
+    } catch (e) {
+      $('#quizErr').textContent = errText(e.message);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  /* ------------------------------------------- nom / sinf / fan / mavzu tahriri
+     Havola (slug) ATAYLAB o'zgarmaydi: o'qituvchi tarqatgan /t/... link ishlab
+     turishi kerak. Shuning uchun oynada slug faqat ko'rsatiladi. */
+  let editSlug = null;
+
+  function openQuizEdit(slug) {
+    const row = quizRows.find((x) => x.slug === slug);
+    if (!row || !$('#quizEditModal')) return;
+    editSlug = slug;
+    $('#quizEditSlug').textContent = 'Havola o‘zgarmaydi: /t/' + slug;
+    $('#quizEditTitle').value = row.title || '';
+    $('#quizEditGrade').value = row.grade != null ? row.grade : '';
+    $('#quizEditSubject').value = row.subject || '';
+    $('#quizEditTopic').value = row.topic || '';
+    $('#quizEditErr').textContent = '';
+    $('#quizEditModal').hidden = false;
+    $('#quizEditTitle').focus();
+  }
+
+  function closeQuizEdit() {
+    editSlug = null;
+    if ($('#quizEditModal')) $('#quizEditModal').hidden = true;
+  }
+
+  async function saveQuizEdit() {
+    if (!editSlug) return;
+    const title = ($('#quizEditTitle').value || '').trim();
+    if (!title) {
+      $('#quizEditErr').textContent = 'Nomi bo‘sh bo‘lmasin.';
+      return;
+    }
+    const slug = editSlug;
+    const btn = $('#quizEditSave');
+    btn.disabled = true;
+    $('#quizEditErr').textContent = '';
+    try {
+      const d = await post('/api/quizzes/update', {
+        slug: slug,
+        title: title,
+        grade: $('#quizEditGrade').value || '',
+        subject: ($('#quizEditSubject').value || '').trim(),
+        topic: ($('#quizEditTopic').value || '').trim()
+      });
+      const row = quizRows.find((x) => x.slug === slug);
+      if (row) {
+        // Serverdan qaytgan qatorga ishonamiz (u chegaralarni qo'llagan);
+        // qaytmasa — kiritilgan qiymatlarni joyiga qo'yamiz.
+        if (d.quiz) {
+          row.title = d.quiz.title;
+          row.grade = d.quiz.grade;
+          row.subject = d.quiz.subject;
+          row.topic = d.quiz.topic;
+        } else {
+          const g = parseInt($('#quizEditGrade').value, 10);
+          row.title = title;
+          row.grade = Number.isFinite(g) ? g : null;
+          row.subject = ($('#quizEditSubject').value || '').trim() || null;
+          row.topic = ($('#quizEditTopic').value || '').trim() || null;
+        }
+      }
+      closeQuizEdit();
+      QZ.toast('Saqlandi', 'ok');
+      refreshQuizFilterOptions();
+      renderQuizzes();
+    } catch (e) {
+      $('#quizEditErr').textContent = errText(e.message);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  /* "Savollar" — testni tahrirlagichda ochadi. Saqlash tahrirlagichdagi
+     "O'zgarishlarni saqlash" tugmasi bilan, aynan shu havolaning ustiga. */
+  async function editQuestions(slug) {
+    $('#quizErr').textContent = '';
+    try {
+      const r = await fetch('/api/quizzes/' + encodeURIComponent(slug));
+      const d = await r.json();
+      if (!d.ok || !d.quiz) throw new Error(d.error || 'not_found');
+      if (!QZ.editor) throw new Error('load_failed');
+      QZ.editor.resetView();
+      QZ.editor.loadSaved(d.quiz, { edit: true });
+      QZ.show('dash');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (e) {
+      $('#quizErr').textContent = errText(e.message);
+    }
+  }
+
+  /* ---------------------------------------------------------------- ochish */
+
+  function open() {
+    QZ.show('admin');
+    if (!loaded) load();
+    else render();
+    // Panel qayta ochilganda eski belgilar qolib qolmasin.
+    picked.clear();
+    closeQuizEdit();
+    if (!quizLoaded) loadQuizzes();
+    else renderQuizzes();
+  }
+
+  function wire() {
+    $('#adminReload').addEventListener('click', load);
+    $('#adminSearch').addEventListener('input', render);
+    $('#adminFilter').addEventListener('change', render);
+    $('#adminRows').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const tr = btn.closest('tr');
+      if (!tr) return;
+      act(tr.dataset.email, btn.dataset.act, tr);
+    });
+
+    if ($('#quizReload')) $('#quizReload').addEventListener('click', loadQuizzes);
+    if ($('#quizSearch')) $('#quizSearch').addEventListener('input', renderQuizzes);
+
+    // Filtrlar bir-biriga bog'liq: fan o'zgarsa sinf/mavzu qaytadan yig'iladi.
+    if ($('#quizSubject'))
+      $('#quizSubject').addEventListener('change', () => {
+        $('#quizGrade').value = '';
+        $('#quizTopic').value = '';
+        refreshQuizFilterOptions();
+        renderQuizzes();
+      });
+    if ($('#quizGrade'))
+      $('#quizGrade').addEventListener('change', () => {
+        $('#quizTopic').value = '';
+        refreshQuizFilterOptions();
+        renderQuizzes();
+      });
+    if ($('#quizTopic')) $('#quizTopic').addEventListener('change', renderQuizzes);
+
+    // Ko'rinib turgan (filtrdan o'tgan) testlarni belgilash — ko'rinmayotgani
+    // hech qachon belgilanmaydi, shunda tasodifan boshqa mavzu o'chib ketmaydi.
+    if ($('#quizPickAll'))
+      $('#quizPickAll').addEventListener('change', (e) => {
+        const shown = quizVisible().filter((r) => r.canDelete);
+        shown.forEach((r) => (e.target.checked ? picked.add(r.slug) : picked.delete(r.slug)));
+        renderQuizzes();
+      });
+    if ($('#quizPickClear'))
+      $('#quizPickClear').addEventListener('click', () => {
+        picked.clear();
+        renderQuizzes();
+      });
+    if ($('#quizBulkDelete')) $('#quizBulkDelete').addEventListener('click', deletePicked);
+
+    if ($('#quizRows')) {
+      $('#quizRows').addEventListener('change', (e) => {
+        const box = e.target.closest('[data-qpick]');
+        if (!box) return;
+        const tr = box.closest('tr');
+        if (!tr) return;
+        if (box.checked) picked.add(tr.dataset.slug);
+        else picked.delete(tr.dataset.slug);
+        refreshPickUi(quizVisible());
+      });
+      $('#quizRows').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-qact]');
+        if (!btn) return;
+        const tr = btn.closest('tr');
+        if (!tr) return;
+        const slug = tr.dataset.slug;
+        if (btn.dataset.qact === 'edit') openQuizEdit(slug);
+        else if (btn.dataset.qact === 'questions') editQuestions(slug);
+        else deleteQuiz(slug);
+      });
+    }
+
+    if ($('#quizEditCancel')) $('#quizEditCancel').addEventListener('click', closeQuizEdit);
+    if ($('#quizEditSave')) $('#quizEditSave').addEventListener('click', saveQuizEdit);
+    if ($('#quizEditModal'))
+      $('#quizEditModal').addEventListener('click', (e) => {
+        // Orqa fonga bosilsa yopiladi (boshqa oynalar ham shunday ishlaydi).
+        if (e.target === $('#quizEditModal')) closeQuizEdit();
+      });
+    if ($('#quizEditTitle'))
+      $('#quizEditTitle').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') saveQuizEdit();
+      });
+  }
+
+  QZ.admin = {
+    open: open,
+    load: load,
+    init: wire,
+    invalidate: () => {
+      loaded = false;
+      quizLoaded = false;
+      picked.clear();
+    }
+  };
+})();

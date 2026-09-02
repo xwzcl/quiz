@@ -86,6 +86,12 @@
   function wrong() {
     tone(220, 0.22, 'sawtooth', 0.16);
   }
+  // Lobbiga yangi o'yinchi qo'shildi — qisqa, yumshoq "ding-ding"
+  // (host ekranida yangraydi, o'qituvchi ekranga qaramasa ham sezadi).
+  function join() {
+    tone(784, 0.1, 'sine', 0.2);
+    tone(1046, 0.16, 'sine', 0.18, 0.09);
+  }
 
-  window.SFX = { click: click, select: select, correct: correct, wrong: wrong };
+  window.SFX = { click: click, select: select, correct: correct, wrong: wrong, join: join };
 })();

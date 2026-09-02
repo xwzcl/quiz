@@ -367,7 +367,9 @@
           else {
             const at = q.correctSet.indexOf(j);
             if (at >= 0) {
-              if (q.correctSet.length > 1) q.correctSet.splice(at, 1);
+              // Kamida ikki to'g'ri javob qolishi shart (aks holda bu oddiy
+              // bir javobli savol — "buttons" turini tanlash kerak).
+              if (q.correctSet.length > 2) q.correctSet.splice(at, 1);
             } else q.correctSet.push(j);
             q.correctSet.sort((a, b) => a - b);
           }
@@ -381,7 +383,13 @@
           if (q.type === 'buttons') q.correct = Math.min(q.correct, q.options.length - 1);
           else {
             q.correctSet = q.correctSet.filter((i) => i !== j).map((i) => (i > j ? i - 1 : i));
-            if (!q.correctSet.length) q.correctSet = [0];
+            // Kamida ikkita to'g'ri javob qolsin.
+            while (q.correctSet.length < 2 && q.correctSet.length < q.options.length) {
+              for (let k = 0; k < q.options.length; k++) {
+                if (q.correctSet.indexOf(k) < 0) { q.correctSet.push(k); break; }
+              }
+            }
+            q.correctSet.sort((a, b) => a - b);
           }
           return render();
         case 'itemadd':
@@ -711,6 +719,9 @@
   let bookTopicData = null; // { file, title, text }
   // Havola orqali ochilgan saqlangan individual test (AI qayta chaqirilmaydi)
   let savedIndividual = null; // { slug, title, grade, subject, topic, bookTitle }
+  // Saqlangan testni TAHRIRLASH uchun ochilganda shu yerda uning havolasi
+  // turadi — "O'zgarishlarni saqlash" shu slugning ustiga yozadi.
+  let editingSlug = null;
 
   // Avval "Amaliy mashg'ulot"/"Mashq" nomli bo'limlar ro'yxatdan butunlay
   // olib tashlanardi. Endi ular ham tanlanadi — AI promptida bu bo'limlarning
@@ -776,10 +787,14 @@
     bookToc[subject][grade].forEach((book, bi) => {
       (book.chapters || []).forEach((ch, ci) => {
         const subs = bookSubtopics(ch);
-        if (!subs.length) return;
+        // Ro'yxatda faqat nazariy bandlar ko'rinadi; band raqami esa
+        // kitobdagi haqiqiy o'rni bo'yicha yoziladi.
+        const shown = subs.filter((t) => !isPractice(t));
+        if (!shown.length) return;
         const bobNo = ci + 1;
         opts.push('<optgroup label="' + bobNo + '-bob: ' + esc(ch.title) + '">');
         subs.forEach((t, ti) => {
+          if (isPractice(t)) return;
           const val = [bi, ci, ti].join(':');
           const bandNo = bobNo + '.' + (ti + 1);
           const pageTxt = t.page ? ' (' + t.page + '-bet)' : '';
@@ -818,7 +833,13 @@
       const qs = 'file=' + encodeURIComponent(book.file) + '&from=' + from + (to ? '&to=' + to : '');
       const r = await fetch('/api/books/topic-text?' + qs);
       const d = await r.json();
-      if (!d.ok || !d.text) throw new Error('empty');
+      if (!d.ok) throw new Error(d.error || 'fail');
+      // Matn bo'sh bo'lishi — tarmoq xatosi emas: shu betda o'qiladigan matn
+      // yo'q (masalan faqat rasm/jadval). Sababni aniq aytamiz.
+      if (!d.text) {
+        status.textContent = 'Bu bandda matn topilmadi (' + from + '-bet). Boshqa bandni tanlang.';
+        return;
+      }
       bookTopicData = {
         file: book.file,
         title: topic.title,
@@ -946,7 +967,11 @@
         body: JSON.stringify(payload)
       });
       const data = await r.json();
-      if (!data.ok) throw new Error(data.error || 'ai');
+      if (!data.ok) {
+        const err = new Error(data.error || 'ai');
+        err.detail = data.detail || '';
+        throw err;
+      }
 
       const incoming = (data.questions || []).map(QT.normalize);
       incoming.forEach((q) => {
@@ -967,7 +992,15 @@
       render();
       switchTab('manual');
       $('#qList').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (QZ.refreshMe) QZ.refreshMe();
     } catch (e) {
+      if (String(e.message) === 'no_access') {
+        status.className = 'ai-status is-bad';
+        status.textContent = 'Ruhsat yo‘q: sinov limiti tugagan yoki muddat o‘tgan. Administrator bilan bog‘laning.';
+        if (QZ.refreshMe) QZ.refreshMe();
+        btn.disabled = false;
+        return;
+      }
       const key = {
         ai_not_configured: 'aiNoKey',
         text_too_short: 'aiTextShort',
@@ -975,7 +1008,9 @@
         file_too_large: 'aiFileTooBig'
       }[String(e.message)];
       status.className = 'ai-status is-bad';
-      status.textContent = t(key || 'aiError');
+      // Haqiqiy sababni ham ko'rsatamiz (masalan gemini_429 = tezlik chegarasi,
+      // gemini_404 = model nomi xato) — aks holda sababni topish qiyin.
+      status.textContent = t(key || 'aiError') + (e.detail ? ' [' + e.detail + ']' : '');
       if (String(e.message) === 'no_session') QZ.openLogin();
     }
     btn.disabled = false;
@@ -1120,22 +1155,21 @@
       return null;
     }
 
-    /* havola bilan saqlash — oddiy/AI test uchun.
-       Individual test esa savollar tayyor bo'lgach (host lobbisida, ko'rib
-       chiqqandan keyin) saqlanadi — shunda aynan o'sha savollar saqlanadi. */
+    /* havola bilan saqlash — oddiy va AI generatsiya qilgan test uchun.
+       Ro'yxatda tayyor savol bo'lsa — o'shalar saqlanadi (AI "Generatsiya
+       qilish" savollarni shu ro'yxatga qo'shadi, shuning uchun kitob/matndan
+       tuzilgan test ham shu tugma bilan saqlanadi).
+       Faqat ro'yxat BO'SH bo'lib, manba individual test uchun tanlangan
+       bo'lsa — individual test savollari host lobbisida tayyor bo'lgach
+       saqlanadi (shunda aynan o'sha savollar yoziladi). */
     $('#saveLinkBtn').addEventListener('click', async () => {
       const status = $('#saveLinkStatus');
-      const indiv = getIndividualSource();
-
-      if (indiv) {
-        status.textContent =
-          'Individual testni saqlash uchun avval “Individual test boshlash” tugmasini bosing — savollar tayyor bo‘lgach, ko‘rib chiqib saqlash tugmasi chiqadi.';
-        return;
-      }
-
       const list = qs().filter((q) => QT.isComplete(q));
+
       if (!list.length) {
-        status.textContent = 'Avval savol qo‘shing yoki mavzu tanlang.';
+        status.textContent = getIndividualSource()
+          ? 'Individual testni saqlash uchun “Individual test boshlash” tugmasini bosing — savollar tayyor bo‘lgach, ko‘rib chiqib saqlash tugmasi chiqadi. Oddiy test uchun avval “Generatsiya qilish”ni bosing.'
+          : 'Avval savol qo‘shing yoki “Generatsiya qilish”ni bosing.';
         return;
       }
       const body = {
@@ -1157,7 +1191,7 @@
         });
         const d = await r.json();
         if (!d.ok) throw new Error(d.error || 'fail');
-        const link = location.origin + '/?q=' + d.slug;
+        const link = location.origin + '/t/' + d.slug;
         status.innerHTML = 'Havola tayyor: <a href="' + esc(link) + '" target="_blank">' + esc(link) + '</a>';
         try {
           await navigator.clipboard.writeText(link);
@@ -1167,6 +1201,55 @@
         status.textContent = 'Saqlab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
       }
     });
+
+    /* Saqlangan testni tahrirlash: o'zgarishlar AYNAN shu havolaning ustiga
+       yoziladi (yangi test yaratilmaydi), shuning uchun /t/... link o'zgarmaydi.
+       Tugma faqat admin paneldagi "Savollar" tugmasi bilan ochilganda ko'rinadi. */
+    if ($('#updateQuizBtn'))
+      $('#updateQuizBtn').addEventListener('click', async () => {
+        const status = $('#saveLinkStatus');
+        if (!editingSlug) return;
+        const list = qs().filter((q) => QT.isComplete(q));
+        if (!list.length) {
+          status.textContent = 'Kamida bitta to‘liq savol qolishi kerak.';
+          return;
+        }
+        if (!QZ.requireHost()) return;
+        const btn = $('#updateQuizBtn');
+        btn.disabled = true;
+        status.textContent = 'Saqlanmoqda...';
+        try {
+          const r = await fetch('/api/quizzes/update', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              token: state.session.token,
+              slug: editingSlug,
+              title: ($('#quizTitle').value || '').trim() || undefined,
+              questions: list
+            })
+          });
+          const d = await r.json();
+          if (!d.ok) throw new Error(d.error || 'fail');
+          const link = location.origin + '/t/' + editingSlug;
+          status.innerHTML =
+            'Saqlandi (' + list.length + ' savol). Havola o‘zgarmadi: <a href="' + esc(link) + '" target="_blank">' + esc(link) + '</a>';
+          QZ.toast('O‘zgarishlar saqlandi', 'ok');
+          if (QZ.admin && QZ.admin.invalidate) QZ.admin.invalidate();
+        } catch (e) {
+          const msg = String(e.message || '');
+          status.textContent =
+            msg === 'not_allowed'
+              ? 'Bu testni tahrirlash huquqi yo‘q.'
+              : msg === 'no_questions'
+              ? 'To‘liq savol topilmadi.'
+              : msg === 'individual_no_edit'
+              ? 'Individual test savollari bu yerda tahrirlanmaydi.'
+              : 'Saqlab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+        } finally {
+          btn.disabled = false;
+        }
+      });
 
     /* individual (mavzu banki) rejim */
     const INDIVIDUAL_TYPE_LABELS = {
@@ -1188,6 +1271,8 @@
     function buildIndividualTypesGrid() {
       const grid = $('#individualTypesGrid');
       if (!grid) return;
+      const previousTimes = {};
+      $$('input[data-slot-time]', grid).forEach((input) => (previousTimes[input.dataset.slotTime] = input.value));
       const count = individualSlotCount();
       grid.innerHTML = '';
       for (let i = 0; i < count; i++) {
@@ -1197,7 +1282,8 @@
         const optsHtml = QBANK.TYPES_WITH_BANK.map(
           (ty) => '<option value="' + ty + '"' + (ty === defType ? ' selected' : '') + '>' + esc(INDIVIDUAL_TYPE_LABELS[ty] || ty) + '</option>'
         ).join('');
-        label.innerHTML = '<span>' + (i + 1) + '-savol</span><select data-slot="' + i + '">' + optsHtml + '</select>';
+        const seconds = previousTimes[i] || (i < 7 ? 25 : 40);
+        label.innerHTML = '<span>' + (i + 1) + '-savol</span><div class="slot-row"><select data-slot="' + i + '">' + optsHtml + '</select><input data-slot-time="' + i + '" type="number" min="5" max="300" value="' + seconds + '" aria-label="Sekund" /><small>s</small></div>';
         grid.appendChild(label);
       }
     }
@@ -1207,6 +1293,12 @@
       if (!grid) return QBANK.SLOT_TEMPLATE.slice();
       const sels = $$('select[data-slot]', grid).sort((a, b) => Number(a.dataset.slot) - Number(b.dataset.slot));
       return sels.length ? sels.map((s) => s.value) : QBANK.SLOT_TEMPLATE.slice();
+    }
+
+    function readIndividualSlotTimes() {
+      const grid = $('#individualTypesGrid');
+      if (!grid) return [];
+      return $$('input[data-slot-time]', grid).sort((a, b) => Number(a.dataset.slotTime) - Number(b.dataset.slotTime)).map((input, i) => Math.max(5, Math.min(300, parseInt(input.value, 10) || (i < 7 ? 25 : 40))));
     }
 
     if (typeof QBANK !== 'undefined' && $('#individualTypesGrid')) {
@@ -1227,15 +1319,31 @@
         const origText = btn.textContent;
         btn.disabled = true;
         btn.textContent = 'Yaratilmoqda...';
+        // AI 2 ta so'rov yuboradi va tezlik chegarasiga tegsa qayta urinadi —
+        // shu sababli 30-60 soniya normal holat. Foydalanuvchi kutayotganini
+        // bilib turishi uchun tugmada sanoq ko'rsatiladi.
+        let secs = 0;
+        const tick = setInterval(() => {
+          // Xona yaratilib ekran o'zgarsa yoki xato kelib tugma qayta
+          // yonsa — sanoqni to'xtatamiz.
+          if (!btn.disabled || state.screen !== 'dash') {
+            clearInterval(tick);
+            return;
+          }
+          secs += 1;
+          btn.textContent = 'Yaratilmoqda... ' + secs + 's';
+        }, 1000);
         // server uxlab qolgan bo'lsa (Render bepul tarifi) uyg'onishi uzoq
         // cho'zilishi mumkin — tugma abadiy "muzlab" qolmasin
         setTimeout(() => {
+          clearInterval(tick);
           btn.disabled = false;
           btn.textContent = origText;
-        }, 60000);
+        }, 150000);
 
         const title = ($('#quizTitle').value || '').trim() || (indiv ? indiv.title : savedIndividual.title);
         const slotTemplate = readIndividualSlotTemplate();
+        const slotTimes = readIndividualSlotTimes();
 
         // Saqlash oynasi uchun ma'lumot: sinf/fan/mavzu boshida tanlangani
         // uchun avtomat to'ldiriladi. "Test nomi" ham shulardan avtomat
@@ -1267,9 +1375,10 @@
               title: title,
               bookTopic: { mode: indiv.mode, text: indiv.text, topic: indiv.topic, title: indiv.title, file: indiv.bookTitle },
               slotTemplate: slotTemplate,
+              slotTimes: slotTimes,
               lang: $('#aiLang') ? $('#aiLang').value : 'uz'
             }
-          : { title: title, savedSlug: savedIndividual.slug, slotTemplate: slotTemplate };
+          : { title: title, savedSlug: savedIndividual.slug, slotTemplate: slotTemplate, slotTimes: slotTimes };
 
         QZ.send({ t: 'host_create', token: state.session.token, quiz: quiz });
       });
@@ -1407,10 +1516,29 @@
       if (!all) return;
       renderList();
     });
-    listEl.addEventListener('click', (e) => {
+    listEl.addEventListener('click', async (e) => {
       const b = e.target.closest('.saved-item');
       if (!b) return;
-      location.href = '/?q=' + encodeURIComponent(b.dataset.slug);
+      // Avval sahifa `location.href = '/?q=...'` bilan butunlay qayta
+      // yuklanardi: bu sekin edi va manzil satrida havola turib qolib,
+      // boshqa bo'limlarga o'tganda ham ketmasdi. Endi test joyida
+      // yuklanadi, manzil o'zgarmaydi.
+      const slug = b.dataset.slug;
+      if (!slug) return;
+      b.classList.add('is-loading');
+      try {
+        const r = await fetch('/api/quizzes/' + encodeURIComponent(slug));
+        const d = await r.json();
+        if (!d.ok || !d.quiz) throw new Error(d.error || 'not_found');
+        resetView();
+        loadSaved(d.quiz);
+        QZ.show('dash');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        QZ.toast('Testni ochib bo‘lmadi. Qayta urinib ko‘ring.', 'bad');
+      } finally {
+        b.classList.remove('is-loading');
+      }
     });
   }
 
@@ -1440,6 +1568,9 @@
     if ($('#aiBtn')) $('#aiBtn').hidden = false;
     if ($('#aiStatus')) $('#aiStatus').hidden = false;
     savedIndividual = null;
+    editingSlug = null;
+    if ($('#updateQuizBtn')) $('#updateQuizBtn').hidden = true;
+    if ($('#saveLinkStatus')) $('#saveLinkStatus').textContent = '';
     // Saqlangan testlar paneli "Test yaratish"da endi umuman ko'rinmaydi —
     // u faqat alohida "Saqlangan testlar" tugmasi orqali ochiladi.
     const browseWrap = $('#savedBrowseWrap');
@@ -1459,7 +1590,16 @@
     render();
   }
 
-  function loadSaved(data) {
+  /* `opts.edit` = true bo'lsa test TAHRIRLASH uchun ochiladi: savollar
+     ro'yxati odatdagidek tahrirlanadi va pastda "O'zgarishlarni saqlash"
+     tugmasi chiqadi (havola o'zgarmaydi). Aks holda test faqat o'ynash
+     uchun ochiladi. */
+  function loadSaved(data, opts) {
+    const editMode = !!(opts && opts.edit);
+    // Har yuklashda toza holat: tahrirlash tugmasi faqat pastdagi "fixed"
+    // shoxida, edit rejimida yoqiladi (individual testda umuman chiqmaydi).
+    editingSlug = null;
+    if ($('#updateQuizBtn')) $('#updateQuizBtn').hidden = true;
     if ($('#quizTitle')) $('#quizTitle').value = data.title || '';
     hideCreateUi();
     if (data.title) {
@@ -1522,6 +1662,17 @@
     if ($('#individualTypesWrap')) $('#individualTypesWrap').hidden = true;
     state.quiz.title = data.title || '';
     state.quiz.questions = (Array.isArray(data.questions) ? data.questions : []).map(QT.normalize);
+    editingSlug = editMode && data.slug ? data.slug : null;
+    if ($('#updateQuizBtn')) $('#updateQuizBtn').hidden = !editingSlug;
+    if (editingSlug && $('#saveLinkStatus')) {
+      const parts = [];
+      if (data.grade) parts.push(data.grade + '-sinf');
+      if (data.subject) parts.push(data.subject);
+      if (data.topic) parts.push(data.topic);
+      $('#saveLinkStatus').textContent =
+        'Tahrirlash rejimi' + (parts.length ? ' — ' + parts.join(' · ') : '') +
+        '. Savollarni o‘zgartirib “O‘zgarishlarni saqlash”ni bosing; havola (/t/' + data.slug + ') o‘zgarmaydi.';
+    }
     openId = null;
     switchTab('manual');
     render();

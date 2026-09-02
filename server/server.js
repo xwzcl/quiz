@@ -1,6 +1,6 @@
 'use strict';
 /* =========================================================================
-   Quizzy Live — HTTP (statik + API) va WebSocket serveri.
+   Quizzy Live вЂ” HTTP (statik + API) va WebSocket serveri.
    Ishga tushirish:  npm install  &&  npm start
    ========================================================================= */
 
@@ -17,6 +17,7 @@ const books = require('./books');
 const quizzes = require('./quizzes');
 const users = require('./users');
 const tts = require('./tts');
+const avatarFiles = require('./avatars');
 
 /* ------------------------------------------------------------ statik fayl */
 const MIME = {
@@ -30,9 +31,11 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.avif': 'image/avif',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
   '.map': 'application/json'
+  ,'.mp3': 'audio/mpeg'
 };
 
 const BLOCKED = [/^server([\\/]|$)/i, /^\.env/i, /\.zip$/i, /^node_modules([\\/]|$)/i, /^\./];
@@ -51,10 +54,13 @@ function serveStatic(req, res, urlPath) {
       return serveStatic(req, res, '/index.html');
     }
     const type = MIME[path.extname(full).toLowerCase()] || 'application/octet-stream';
+    // Rasm/musiqa fayllari o'zgarmaydi — uzoq keshlanadi (sinfda 20-30
+    // kompyuter avatarlarni har 5 daqiqada qaytadan yuklab olmasin).
+    const isAsset = /^(avatar|mp3)([\\/])/i.test(relNorm);
     res.writeHead(200, {
       'Content-Type': type,
       'Content-Length': st.size,
-      'Cache-Control': rel === 'index.html' ? 'no-cache' : 'public, max-age=300'
+      'Cache-Control': rel === 'index.html' ? 'no-cache' : isAsset ? 'public, max-age=604800' : 'public, max-age=300'
     });
     fs.createReadStream(full).pipe(res);
   });
@@ -91,6 +97,32 @@ function readBody(req, limit) {
     });
     req.on('error', reject);
   });
+}
+
+/* ------------------------------------------------------------- ruhsatlar */
+/**
+ * Sessiya egasining test tuzishga ruhsati bormi?
+ * Adminlar har doim ruhsatli. Supabase o'chirilgan bo'lsa ham to'smaymiz.
+ */
+async function checkAccess(session) {
+  const admin = auth.isAdmin(session.email);
+  if (admin || !config.supabase.enabled) return users.accessState(null, admin);
+  const row = await users.getUser(session.email);
+  return users.accessState(row, false);
+}
+
+/** Admin sessiyasini talab qiladi; xato bo'lsa javob yuboradi va null qaytaradi. */
+function requireAdmin(res, token) {
+  const session = auth.getSession(token);
+  if (!session) {
+    json(res, 401, { ok: false, error: 'no_session' });
+    return null;
+  }
+  if (!auth.isAdmin(session.email)) {
+    json(res, 403, { ok: false, error: 'not_admin' });
+    return null;
+  }
+  return session;
 }
 
 /* --------------------------------------------------------------------- API */
@@ -163,6 +195,9 @@ async function api(req, res, url) {
     const session = auth.getSession(body.token);
     if (!session) return json(res, 401, { ok: false, error: 'no_session' });
 
+    const saveAccess = await checkAccess(session);
+    if (!saveAccess.allowed) return json(res, 403, { ok: false, error: 'no_access', access: saveAccess });
+
     // Individual test bankini brauzerdan olmaymiz — jonli xonadan olamiz,
     // shunda faqat o'z xonasining egasi o'z testini saqlaydi.
     let bank = null;
@@ -206,11 +241,94 @@ async function api(req, res, url) {
     const q = new URL(req.url, 'http://x').searchParams;
     try {
       const grade = q.get('grade') ? parseInt(q.get('grade'), 10) : null;
+      const session = auth.getSession(q.get('token'));
       const rows = await quizzes.listQuizzes({ grade: grade, subject: q.get('subject') });
+      rows.forEach((row) => {
+        row.canDelete = !!session && (auth.isAdmin(session.email) || String(row.teacher_email || '').toLowerCase() === session.email);
+      });
       return json(res, 200, { ok: true, quizzes: rows });
     } catch (e) {
       return json(res, 502, { ok: false, error: 'list_failed' });
     }
+  }
+
+  if (url === '/api/quizzes/delete' && req.method === 'POST') {
+    let body;
+    try { body = await readBody(req, 20e3); } catch (e) { return json(res, 400, { ok: false, error: 'bad_request' }); }
+    const session = auth.getSession(body.token);
+    if (!session) return json(res, 401, { ok: false, error: 'no_session' });
+    try {
+      const row = await quizzes.getBySlug(body.slug);
+      if (!row) return json(res, 404, { ok: false, error: 'not_found' });
+      const owner = String(row.teacher_email || '').toLowerCase() === session.email;
+      if (!owner && !auth.isAdmin(session.email)) return json(res, 403, { ok: false, error: 'not_allowed' });
+      await quizzes.removeQuiz(body.slug);
+      return json(res, 200, { ok: true });
+    } catch (e) { return json(res, 502, { ok: false, error: 'delete_failed' }); }
+  }
+
+  /* Belgilangan testlarni birdan o'chirish (adminda mavzu bo'yicha tozalash).
+     Egalik sharti so'rovning o'ziga qo'shiladi: admin bo'lmagan foydalanuvchi
+     ro'yxatga boshqaning testini qo'shib yuborsa ham u o'chmaydi. */
+  if (url === '/api/quizzes/bulk-delete' && req.method === 'POST') {
+    let body;
+    try { body = await readBody(req, 60e3); } catch (e) { return json(res, 400, { ok: false, error: 'bad_request' }); }
+    const session = auth.getSession(body.token);
+    if (!session) return json(res, 401, { ok: false, error: 'no_session' });
+    const slugs = Array.isArray(body.slugs) ? body.slugs : [];
+    if (!slugs.length) return json(res, 400, { ok: false, error: 'no_slugs' });
+    try {
+      const owner = auth.isAdmin(session.email) ? null : session.email;
+      const removed = await quizzes.removeQuizzes(slugs, owner);
+      return json(res, 200, { ok: true, removed: removed, asked: slugs.length });
+    } catch (e) {
+      console.error('[quizzes.bulkDelete]', e.message);
+      return json(res, 502, { ok: false, error: 'delete_failed' });
+    }
+  }
+
+  /* Saqlangan testni tahrirlash: nomi/sinfi/fani/mavzusi va (oddiy rejimda)
+     savollari. Havola (slug) o'zgarmaydi — tarqatilgan link ishlab turadi. */
+  if (url === '/api/quizzes/update' && req.method === 'POST') {
+    let body;
+    try { body = await readBody(req, 2e6); } catch (e) { return json(res, 413, { ok: false, error: 'bad_request' }); }
+    const session = auth.getSession(body.token);
+    if (!session) return json(res, 401, { ok: false, error: 'no_session' });
+    try {
+      const row = await quizzes.getBySlug(body.slug);
+      if (!row) return json(res, 404, { ok: false, error: 'not_found' });
+      const owner = String(row.teacher_email || '').toLowerCase() === session.email;
+      if (!owner && !auth.isAdmin(session.email)) return json(res, 403, { ok: false, error: 'not_allowed' });
+      const saved = await quizzes.updateQuiz(body.slug, body);
+      return json(res, 200, {
+        ok: true,
+        quiz: saved && {
+          slug: saved.slug, mode: saved.mode, title: saved.title, grade: saved.grade,
+          subject: saved.subject, topic: saved.topic, book_title: saved.book_title,
+          teacher_email: saved.teacher_email, created_at: saved.created_at
+        }
+      });
+    } catch (e) {
+      const msg = String(e.message || 'update_failed');
+      // Foydalanuvchi xatosi (bo'sh nom, savolsiz, individual test) — 400.
+      const bad = ['bad_title', 'no_questions', 'nothing_to_update', 'individual_no_edit', 'bad_slug'].indexOf(msg) >= 0;
+      if (!bad) console.error('[quizzes.update]', msg);
+      return json(res, bad ? 400 : 502, { ok: false, error: bad ? msg : 'update_failed' });
+    }
+  }
+
+  if (url === '/api/music' && req.method === 'GET') {
+    const dir = path.join(config.root, 'mp3');
+    try {
+      const tracks = fs.readdirSync(dir).filter((name) => /\.mp3$/i.test(name)).map((name) => '/mp3/' + encodeURIComponent(name));
+      return json(res, 200, { ok: true, tracks: tracks });
+    } catch (e) { return json(res, 200, { ok: true, tracks: [] }); }
+  }
+
+  // Avatar rasmlari: loyiha ildizidagi `avatar/` papkasi. Papka bo'lmasa yoki
+  // bo'sh bo'lsa bo'sh ro'yxat qaytadi va mijoz ichki SVG avatarlarga qaytadi.
+  if (url === '/api/avatars' && req.method === 'GET') {
+    return json(res, 200, { ok: true, avatars: avatarFiles.list() });
   }
 
   if (url.indexOf('/api/quizzes/') === 0 && req.method === 'GET') {
@@ -218,7 +336,7 @@ async function api(req, res, url) {
     try {
       const row = await quizzes.getBySlug(slug);
       if (!row) return json(res, 404, { ok: false, error: 'not_found' });
-      // Savollar banki brauzerga yuborilmaydi (ko'chirib olinmasligi uchun) —
+      // Savollar banki brauzerga yuborilmaydi (ko'chirib olinmasligi uchun) вЂ”
       // faqat bank borligi haqidagi belgi ketadi.
       const safe = Object.assign({}, row);
       if (safe.questions && !Array.isArray(safe.questions)) {
@@ -288,6 +406,11 @@ async function api(req, res, url) {
     if (!session) return json(res, 401, { ok: false, error: 'no_session' });
     if (!config.ai.enabled) return json(res, 503, { ok: false, error: 'ai_not_configured' });
 
+    // Ruhsat tekshiruvi — sinov kvotasi tugagan yoki muddati o'tgan
+    // foydalanuvchi yangi test tuza olmaydi.
+    const access = await checkAccess(session);
+    if (!access.allowed) return json(res, 403, { ok: false, error: 'no_access', access: access });
+
     const mode = ['topic', 'text', 'pdf'].indexOf(body.mode) >= 0 ? body.mode : 'topic';
     const opts = {
       mode: mode,
@@ -309,12 +432,136 @@ async function api(req, res, url) {
     if (mode === 'pdf' && !config.ai.supportsPdfNative) opts.pdf = '';
 
     try {
-      const out = await ai.generate(opts);
+      const out = await ai.generateFilled(opts);
       if (!out.questions.length && !out.final) return json(res, 502, { ok: false, error: 'empty_result' });
-      return json(res, 200, { ok: true, title: out.title, questions: out.questions, final: out.final });
+      // Muvaffaqiyatli generatsiya — sinov kvotasidan bittasi yechiladi.
+      let left = access.remaining;
+      if (access.level === 'trial' && !access.admin) {
+        await users.consumeQuota(session.email);
+        left = Math.max(0, (access.remaining || 0) - 1);
+      }
+      return json(res, 200, {
+        ok: true,
+        title: out.title,
+        questions: out.questions,
+        final: out.final,
+        access: Object.assign({}, access, { remaining: left })
+      });
     } catch (e) {
       console.error('[ai]', e.message);
       return json(res, 502, { ok: false, error: 'ai_failed', detail: String(e.message).slice(0, 200) });
+    }
+  }
+
+  /* ==================================================== MEN (ruhsat holati) */
+  if (url === '/api/me' && req.method === 'GET') {
+    const token = new URL(req.url, 'http://x').searchParams.get('token');
+    const session = auth.getSession(token);
+    if (!session) return json(res, 401, { ok: false, error: 'no_session' });
+    const access = await checkAccess(session);
+    return json(res, 200, {
+      ok: true,
+      email: session.email,
+      name: session.name,
+      isAdmin: auth.isAdmin(session.email),
+      access: access
+    });
+  }
+
+  /* ========================================================= ADMIN PANEL */
+  // Foydalanuvchilar ro'yxati
+  if (url === '/api/admin/users' && req.method === 'GET') {
+    const token = new URL(req.url, 'http://x').searchParams.get('token');
+    if (!requireAdmin(res, token)) return;
+    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'supabase_not_configured' });
+    try {
+      const rows = await users.listUsers();
+      const list = rows.map((row) => {
+        const admin = auth.isAdmin(row.email);
+        return {
+          id: row.id,
+          email: row.email,
+          name: row.name || '',
+          picture: row.picture || '',
+          first_login: row.first_login,
+          last_login: row.last_login,
+          login_count: row.login_count || 0,
+          note: row.note || '',
+          isAdmin: admin,
+          access: users.accessState(row, admin)
+        };
+      });
+      return json(res, 200, { ok: true, users: list, trialQuota: users.TRIAL_QUOTA });
+    } catch (e) {
+      console.error('[admin.users]', e.message, e.detail || '');
+      return json(res, 502, { ok: false, error: 'list_failed', detail: String(e.detail || e.message).slice(0, 200) });
+    }
+  }
+
+  // Ruhsat berish / o'zgartirish
+  if (url === '/api/admin/users/access' && req.method === 'POST') {
+    let body;
+    try { body = await readBody(req, 20e3); } catch (e) { return json(res, 400, { ok: false, error: 'bad_request' }); }
+    const session = requireAdmin(res, body.token);
+    if (!session) return;
+    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'supabase_not_configured' });
+
+    const email = String(body.email || '').trim().toLowerCase();
+    if (!email) return json(res, 400, { ok: false, error: 'no_email' });
+    if (users.LEVELS.indexOf(body.level) < 0) return json(res, 400, { ok: false, error: 'bad_level' });
+    // Admin o'zini bloklab qo'ymasin.
+    if (body.level === 'blocked' && email === session.email)
+      return json(res, 400, { ok: false, error: 'cannot_block_self' });
+
+    try {
+      const row = await users.setAccess(email, {
+        level: body.level,
+        days: body.days,
+        quotaLimit: body.quotaLimit,
+        note: body.note
+      });
+      if (!row) return json(res, 404, { ok: false, error: 'not_found' });
+      return json(res, 200, { ok: true, access: users.accessState(row, auth.isAdmin(email)) });
+    } catch (e) {
+      console.error('[admin.access]', e.message, e.detail || '');
+      return json(res, 502, { ok: false, error: 'update_failed', detail: String(e.detail || e.message).slice(0, 200) });
+    }
+  }
+
+  // Sinov kvotasini nolga qaytarish
+  if (url === '/api/admin/users/reset-quota' && req.method === 'POST') {
+    let body;
+    try { body = await readBody(req, 20e3); } catch (e) { return json(res, 400, { ok: false, error: 'bad_request' }); }
+    if (!requireAdmin(res, body.token)) return;
+    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'supabase_not_configured' });
+    try {
+      const row = await users.resetQuota(body.email);
+      if (!row) return json(res, 404, { ok: false, error: 'not_found' });
+      return json(res, 200, { ok: true, access: users.accessState(row, auth.isAdmin(row.email)) });
+    } catch (e) {
+      return json(res, 502, { ok: false, error: 'update_failed' });
+    }
+  }
+
+  // Foydalanuvchini o'chirish
+  if (url === '/api/admin/users/delete' && req.method === 'POST') {
+    let body;
+    try { body = await readBody(req, 20e3); } catch (e) { return json(res, 400, { ok: false, error: 'bad_request' }); }
+    const session = requireAdmin(res, body.token);
+    if (!session) return;
+    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'supabase_not_configured' });
+
+    const email = String(body.email || '').trim().toLowerCase();
+    if (!email) return json(res, 400, { ok: false, error: 'no_email' });
+    if (email === session.email) return json(res, 400, { ok: false, error: 'cannot_delete_self' });
+    if (auth.isAdmin(email)) return json(res, 403, { ok: false, error: 'cannot_delete_admin' });
+
+    try {
+      await users.deleteUser(email);
+      return json(res, 200, { ok: true });
+    } catch (e) {
+      console.error('[admin.delete]', e.message, e.detail || '');
+      return json(res, 502, { ok: false, error: 'delete_failed' });
     }
   }
 
@@ -360,11 +607,17 @@ wss.on('connection', (sock) => {
     if (ctx.role === 'player' && ctx.room && ctx.player) {
       ctx.player.connected = false;
       ctx.player.sock = null;
+      R.pushLobby(ctx.room);
       if (ctx.room.phase === 'lobby') {
-        ctx.room.players.delete(ctx.player.pid);
-        R.pushLobby(ctx.room);
+        // Lobbida uzilgan o'yinchi DARHOL o'chirilmaydi: brauzerni yangilagan
+        // o'quvchi `rejoin` bilan o'z pid'iga qaytadi (avval yozuv o'chib
+        // ketardi va u "no_player" olib, kodni qaytadan kiritishga majbur
+        // bo'lardi). Belgilangan muhlatda qaytmasa — o'chiriladi.
+        R.scheduleDrop(ctx.room, ctx.player);
       } else {
-        R.pushLobby(ctx.room);
+        // Chiqib ketgan o'yinchi kutilmasin: qolganlar javob bergan bo'lsa
+        // savol shu zahoti yopiladi.
+        R.maybeRevealEarly(ctx.room);
       }
     }
   });
@@ -381,14 +634,14 @@ const heartbeat = setInterval(() => {
 }, 30e3);
 heartbeat.unref();
 
-function err(sock, code) {
-  R.send(sock, { t: 'err', code: code });
+function err(sock, code, detail) {
+  R.send(sock, { t: 'err', code: code, detail: detail ? String(detail).slice(0, 200) : undefined });
 }
 
 async function handleHostCreate(ctx, sock, session, quiz, existingRoom) {
   const fresh = await R.createRoom(session, quiz);
   if (!fresh) return err(sock, 'empty_quiz');
-  // Host boshqa test tanlasa/takrorlasa, agar eski xonasida odam bo'lsa —
+  // Host boshqa test tanlasa/takrorlasa, agar eski xonasida odam bo'lsa вЂ”
   // o'sha xonani (kod, o'yinchilar) saqlab, faqat mazmunini yangilaymiz,
   // hech kim chiqib ketmasin. Odam bo'lmasa oddiy yangi xona ochilaveradi.
   const room = existingRoom && existingRoom.players.size ? R.restartRoom(existingRoom, fresh) : fresh;
@@ -404,7 +657,46 @@ async function handleHostCreate(ctx, sock, session, quiz, existingRoom) {
   R.pushLobby(room);
 }
 
+/* O'yinchini xonaning JORIY holatiga qo'shadi: savol jarayonida bo'lsa joriy
+   savolni, natijalar ekranida bo'lsa yakunni yuboradi.
+   MUHIM: bu faqat NOMI BOR o'yinchiga yuboriladi. Aks holda o'yin paytida
+   kirgan o'quvchining ekranida savol darhol ochilib, ism/avatar ekrani
+   yopilib ketardi — natijada undan ism so'ralmasdi. */
+function sendCurrentState(room, p, sock) {
+  if (!room || !p || !p.nick) return;
+  if (room.phase === 'question') {
+    const q = R.questionFor(room, p);
+    const total = R.totalQuestions(room);
+    if (q)
+      R.send(sock, {
+        t: 'question',
+        index: room.index,
+        total: total,
+        serverNow: Date.now(),
+        endsAt: room.qEnd,
+        isLast: room.index === total - 1,
+        isFinal: q.type === 'match',
+        q: require('../js/qtypes').publicView(q)
+      });
+    R.pushTyped(room);
+  } else if (room.phase === 'final') {
+    R.send(sock, {
+      t: 'final',
+      ranking: R.ranking(room),
+      title: room.title,
+      total: R.totalQuestions(room)
+    });
+  }
+}
+
 function handle(ctx, sock, m) {
+  // Xona yopilgan bo'lsa (host sessiyani tugatdi) eski havolani tashlaymiz:
+  // aks holda o'yinchi/host o'chirilgan xonaga javob yuborishda davom etardi.
+  if (ctx.room && ctx.room.closed) {
+    ctx.room = null;
+    ctx.player = null;
+    if (ctx.role === 'player') ctx.role = null;
+  }
   switch (m.t) {
     case 'ping':
       return R.send(sock, { t: 'pong', serverNow: Date.now() });
@@ -415,8 +707,8 @@ function handle(ctx, sock, m) {
       if (!s) return err(sock, 'no_session');
       ctx.role = 'host';
       ctx.session = s;
-      R.send(sock, { t: 'host_ok', name: s.name, email: s.email, picture: s.picture });
-      // agar ochiq xonasi bo'lsa — qaytadan ulanamiz
+      R.send(sock, { t: 'host_ok', name: s.name, email: s.email, picture: s.picture, isAdmin: auth.isAdmin(s.email) });
+      // agar ochiq xonasi bo'lsa вЂ” qaytadan ulanamiz
       let mine = null;
       R.rooms.forEach((r) => {
         if (r.hostSub === s.sub) mine = r;
@@ -426,7 +718,7 @@ function handle(ctx, sock, m) {
         mine.hostSockets.add(sock);
         R.send(sock, { t: 'room_created', code: mine.code, resumed: true, phase: mine.phase });
         R.send(sock, R.lobbyMsg(mine));
-        // Savol jarayonida uzilib qolgan bo'lsa — ekran "muzlab" qolmasin,
+        // Savol jarayonida uzilib qolgan bo'lsa вЂ” ekran "muzlab" qolmasin,
         // joriy savol/taymer/javob soni darhol qayta yuboriladi.
         R.resyncHost(mine, sock);
       }
@@ -438,20 +730,26 @@ function handle(ctx, sock, m) {
       if (!s) return err(sock, 'no_session');
       ctx.role = 'host';
       ctx.session = s;
-      // Eski xonasi bo'lsa: odam bo'lsa saqlanadi (handleHostCreate ichida
-      // qayta ishlatiladi), bo'lmasa shu yerda tinch yopiladi.
-      let mine = null;
-      R.rooms.forEach((r) => {
-        if (r.hostSub === s.sub) mine = r;
-      });
-      if (mine && !mine.players.size) {
-        R.closeRoom(mine, 'replaced');
-        mine = null;
-      }
-      handleHostCreate(ctx, sock, s, m.quiz, mine).catch((e) => {
-        console.error('[host_create]', e.message);
-        err(sock, 'create_failed');
-      });
+      // Ruhsat tekshiruvi — bloklangan yoki muddati tugagan host xona ocholmaydi.
+      checkAccess(s)
+        .then((access) => {
+          if (!access.allowed) return err(sock, 'no_access');
+          // Eski xonasi bo'lsa: odam bo'lsa saqlanadi (handleHostCreate ichida
+          // qayta ishlatiladi), bo'lmasa shu yerda tinch yopiladi.
+          let mine = null;
+          R.rooms.forEach((r) => {
+            if (r.hostSub === s.sub) mine = r;
+          });
+          if (mine && !mine.players.size) {
+            R.closeRoom(mine, 'replaced');
+            mine = null;
+          }
+          return handleHostCreate(ctx, sock, s, m.quiz, mine);
+        })
+        .catch((e) => {
+          console.error('[host_create]', e.message, e.detail || '');
+          err(sock, e.message === 'ai_bank_empty' || e.message === 'ai_failed' ? e.message : 'create_failed', e.detail);
+        });
       return;
     }
 
@@ -490,7 +788,7 @@ function handle(ctx, sock, m) {
       if (ctx.role !== 'host' || !ctx.room) return;
       return R.hostNext(ctx.room);
 
-    // Individual test bankidan mos kelmagan bitta savolni o'chirish —
+    // Individual test bankidan mos kelmagan bitta savolni o'chirish вЂ”
     // faqat o'yin boshlanmasdan oldin (lobbi bosqichida).
     case 'host_remove_bank_q': {
       if (ctx.role !== 'host' || !ctx.room) return;
@@ -529,7 +827,9 @@ function handle(ctx, sock, m) {
     case 'join': {
       const room = R.getRoom(m.code);
       if (!room) return err(sock, 'bad_code');
-      if (room.phase === 'final') return err(sock, 'in_progress');
+      // Kech qolgan o'quvchi ham kiraveradi: o'yin jarayonida bo'lsa joriy
+      // savoldan, natijalar ekranida bo'lsa (phase 'final') kutish xonasidan
+      // qo'shiladi — host keyingi testni shu kodda boshlaganda o'ynaydi.
       const p = R.addPlayer(room, sock);
       if (!p) return err(sock, 'room_full');
       ctx.role = 'player';
@@ -545,23 +845,9 @@ function handle(ctx, sock, m) {
         phase: room.phase
       });
       R.pushLobby(room);
-      // Kechikib qo'shilgan o'yinchi — joriy savolni darhol yuboramiz,
-      // qolgan joyidan davom etaveradi
-      if (room.phase === 'question') {
-        const q = room.mode === 'individual' ? p.questions[room.index] : room.questions[room.index];
-        const total = R.totalQuestions(room);
-        R.send(sock, {
-          t: 'question',
-          index: room.index,
-          total: total,
-          serverNow: Date.now(),
-          endsAt: room.qEnd,
-          isLast: room.index === total - 1,
-          isFinal: q.type === 'match',
-          q: require('../js/qtypes').publicView(q)
-        });
-        R.pushTyped(room);
-      }
+      // Kech qolgan o'quvchidan avval ISM va AVATAR so'raladi (mijozda 'nick'
+      // ekrani ochiladi). Joriy savol `profile` kelgandan keyin yuboriladi —
+      // aks holda savol ekrani ism ekranini bosib ketardi.
       return;
     }
 
@@ -570,6 +856,31 @@ function handle(ctx, sock, m) {
       if (!room) return err(sock, 'bad_code');
       const p = room.players.get(String(m.pid || ''));
       if (!p) return err(sock, 'no_player');
+      // Bu pid AYNI PAYTDA boshqa qurilmada ochiq bo'lsa — bu boshqa o'quvchi
+      // (masalan bitta kompyuterdan nusxa olingan havola). O'yinchini
+      // "tortib olishga" yo'l qo'ymaymiz: yangi o'yinchi yaratamiz, u ism va
+      // avatarni o'zi tanlaydi. Aks holda ikki bola bitta o'yinchi bo'lib
+      // qolardi (bir xil ism, bittasi javob bersa savol hammada o'tib ketardi).
+      if (p.connected && p.sock && p.sock !== sock && p.sock.readyState === 1) {
+        const np = R.addPlayer(room, sock);
+        if (!np) return err(sock, 'room_full');
+        ctx.role = 'player';
+        ctx.room = room;
+        ctx.player = np;
+        R.send(sock, {
+          t: 'joined',
+          pid: np.pid,
+          nick: np.nick,
+          avatar: np.avatar,
+          code: room.code,
+          title: room.title,
+          phase: room.phase
+        });
+        R.pushLobby(room);
+        return;
+      }
+      // Yangilanishdan keyin qaytdi — lobbidagi o'chirish taymeri bekor.
+      R.cancelDrop(p);
       p.connected = true;
       p.sock = sock;
       ctx.role = 'player';
@@ -587,31 +898,23 @@ function handle(ctx, sock, m) {
         phase: room.phase
       });
       R.pushLobby(room);
-      if (room.phase === 'question') {
-        const q = room.mode === 'individual' ? p.questions[room.index] : room.questions[room.index];
-        const total = R.totalQuestions(room);
-        R.send(sock, {
-          t: 'question',
-          index: room.index,
-          total: total,
-          serverNow: Date.now(),
-          endsAt: room.qEnd,
-          isLast: room.index === total - 1,
-          isFinal: q.type === 'match',
-          q: require('../js/qtypes').publicView(q)
-        });
-        R.pushTyped(room);
-      }
+      // Joriy holat (savol yoki yakuniy natija) — faqat nomi bor o'yinchiga.
+      // Nomsiz qaytgan bo'lsa avval ism/avatar ekranidan o'tadi.
+      sendCurrentState(room, p, sock);
       return;
     }
 
     case 'profile': {
       if (ctx.role !== 'player' || !ctx.player) return;
-      const nick = String(m.nick || '').trim().slice(0, 16);
+      const had = !!ctx.player.nick;
+      const nick = String(m.nick || '').trim().slice(0, 28);
       if (nick) ctx.player.nick = nick;
       if (typeof m.avatar === 'string' && m.avatar.length < 24) ctx.player.avatar = m.avatar;
       R.send(sock, { t: 'profile_ok', nick: ctx.player.nick, avatar: ctx.player.avatar });
       R.pushLobby(ctx.room);
+      // Ism BIRINCHI marta kiritildi va o'yin allaqachon ketayotgan bo'lsa —
+      // o'quvchi shu yerda joriy savolga (yoki yakuniy natijaga) qo'shiladi.
+      if (!had && ctx.player.nick) sendCurrentState(ctx.room, ctx.player, sock);
       return;
     }
 
@@ -634,13 +937,14 @@ function handle(ctx, sock, m) {
 /* --------------------------------------------------------------- ishga tushirish */
 server.listen(config.port, () => {
   const line = (s) => console.log('  ' + s);
-  console.log('\n  \x1b[36mQuizzy Live\x1b[0m — server ishga tushdi');
+  console.log('\n  \x1b[36mQuizzy Live\x1b[0m вЂ” server ishga tushdi');
   line('http://localhost:' + config.port);
-  line('Google OAuth : ' + (config.google.clientId ? '\x1b[32mсозланган\x1b[0m'.replace('созланган', 'sozlangan') : '\x1b[33mGOOGLE_CLIENT_ID yo\'q (.env)\x1b[0m'));
+  line('Google OAuth : ' + (config.google.clientId ? '\x1b[32mСЃРѕР·Р»Р°РЅРіР°РЅ\x1b[0m'.replace('СЃРѕР·Р»Р°РЅРіР°РЅ', 'sozlangan') : '\x1b[33mGOOGLE_CLIENT_ID yo\'q (.env)\x1b[0m'));
   line('AI provayder : ' + config.ai.provider + (config.ai.enabled ? ' \x1b[32m(tayyor)\x1b[0m' : " \x1b[33m(API kalit yo'q)\x1b[0m"));
-  line('Ovoz (TTS)   : ' + config.tts.provider + (config.tts.enabled ? ' \x1b[32m(tayyor)\x1b[0m' : " \x1b[33m(sozlanmagan — brauzer ovozi ishlatiladi)\x1b[0m"));
-  if (config.allowDevLogin) line("\x1b[33mALLOW_DEV_LOGIN=1 — test kirishi yoqilgan, saytni e'lon qilishdan oldin 0 qiling\x1b[0m");
+  line('Ovoz (TTS)   : ' + config.tts.provider + (config.tts.enabled ? ' \x1b[32m(tayyor)\x1b[0m' : " \x1b[33m(sozlanmagan вЂ” brauzer ovozi ishlatiladi)\x1b[0m"));
+  if (config.allowDevLogin) line("\x1b[33mALLOW_DEV_LOGIN=1 вЂ” test kirishi yoqilgan, saytni e'lon qilishdan oldin 0 qiling\x1b[0m");
   if (!process.env.SESSION_SECRET)
-    line("\x1b[33mSESSION_SECRET yo'q (.env) — standart qiymat ishlatilmoqda, production uchun o'zingizniki bilan almashtiring\x1b[0m");
+    line("\x1b[33mSESSION_SECRET yo'q (.env) вЂ” standart qiymat ishlatilmoqda, production uchun o'zingizniki bilan almashtiring\x1b[0m");
   console.log('');
 });
+

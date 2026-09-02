@@ -48,7 +48,8 @@
         break;
       case 'checkboxes':
         q.options = ['', '', '', ''];
-        q.correctSet = [0];
+        // Kamida ikki to'g'ri javob shart — yangi savol ikkitasi bilan ochiladi.
+        q.correctSet = [0, 1];
         break;
       case 'reorder':
         q.items = ['', '', '', ''];
@@ -94,7 +95,16 @@
 
   function normalize(raw) {
     const src = raw && typeof raw === 'object' ? raw : {};
-    const type = TYPES[src.type] ? src.type : 'buttons';
+    let type = TYPES[src.type] ? src.type : 'buttons';
+    // Bitta to'g'ri javobli "checkboxes" bo'lmaydi: kamida ikki to'g'ri javob
+    // shart. Eski/AI savol bitta belgilangan bo'lsa savolni yo'qotmaymiz —
+    // uni oddiy bir javobli "buttons" turiga o'giramiz.
+    if (type === 'checkboxes') {
+      const pre = (Array.isArray(src.correctSet) ? src.correctSet : []).filter(
+        (i) => Number.isFinite(Number(i)) && Number(i) >= 0
+      );
+      if (new Set(pre.map(Number)).size < 2) type = 'buttons';
+    }
     const q = {
       id: str(src.id) || uid(),
       type: type,
@@ -112,13 +122,22 @@
       while (opts.length < 2) opts.push('');
       q.options = opts;
       if (type === 'buttons') {
-        q.correct = clamp(Math.round(num(src.correct, 0)), 0, q.options.length - 1);
+        // "checkboxes" dan o'girilgan bo'lsa to'g'ri javob correctSet[0] da.
+        const fromSet =
+          src.type === 'checkboxes' && Array.isArray(src.correctSet) && src.correctSet.length
+            ? Math.round(num(src.correctSet[0], 0))
+            : null;
+        q.correct = clamp(fromSet == null ? Math.round(num(src.correct, 0)) : fromSet, 0, q.options.length - 1);
       } else {
         const set = (Array.isArray(src.correctSet) ? src.correctSet : [])
           .map((i) => Math.round(num(i, -1)))
           .filter((i) => i >= 0 && i < q.options.length);
         q.correctSet = Array.from(new Set(set)).sort((a, b) => a - b);
-        if (!q.correctSet.length) q.correctSet = [0];
+        // Kamida ikkitasi belgilangan bo'lsin (variantlar yetsa).
+        for (let k = 0; k < q.options.length && q.correctSet.length < 2; k++) {
+          if (q.correctSet.indexOf(k) < 0) q.correctSet.push(k);
+        }
+        q.correctSet.sort((a, b) => a - b);
       }
     } else if (type === 'reorder') {
       const items = (Array.isArray(src.items) ? src.items : [])
@@ -181,10 +200,13 @@
       case 'buttons':
         return q.options.length >= 2 && q.options.every((o) => str(o));
       case 'checkboxes':
+        // Tasdiqlash katakchasida kamida IKKI to'g'ri javob bo'lishi shart
+        // (bitta to'g'ri javob uchun "buttons" turi bor) va hammasi to'g'ri
+        // bo'lib qolmasligi kerak.
         return (
-          q.options.length >= 2 &&
+          q.options.length >= 3 &&
           q.options.every((o) => str(o)) &&
-          q.correctSet.length >= 1 &&
+          q.correctSet.length >= 2 &&
           q.correctSet.length < q.options.length
         );
       case 'reorder':

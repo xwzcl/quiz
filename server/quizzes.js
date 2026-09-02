@@ -3,14 +3,14 @@
    Testlarni doimiy saqlash va havola orqali ulashish.
 
    Saqlash joyi:
-     • Supabase sozlangan bo'lsa (SUPABASE_URL + kalit) — Supabase REST API;
-     • sozlanmagan bo'lsa — serverning o'z diski (server/localdb.js).
+     вЂў Supabase sozlangan bo'lsa (SUPABASE_URL + kalit) вЂ” Supabase REST API;
+     вЂў sozlanmagan bo'lsa вЂ” serverning o'z diski (server/localdb.js).
    Ikkalasida ham qatorlar bir xil ko'rinishda bo'ladi, shuning uchun
    qolgan kod qayerda saqlanganini bilishi shart emas.
 
    Individual (har o'quvchiga har xil savol) rejimida AI generatsiya qilgan
    savollar banki ham saqlanadi: `questions` ustunida { bank: {...} } shaklida.
-   Shu sababli havola bo'yicha ochilgan test AI'ni qaytadan chaqirmaydi —
+   Shu sababli havola bo'yicha ochilgan test AI'ni qaytadan chaqirmaydi вЂ”
    aynan saqlangan savollar bilan boshlanadi.
    ========================================================================= */
 
@@ -37,12 +37,61 @@ function restUrl(path) {
   return config.supabase.url + '/rest/v1/' + path;
 }
 
-function newSlug() {
-  return crypto.randomBytes(5).toString('base64url').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8);
+/* -------------------------------------------------------------- slug (havola)
+   Havola o'qiladigan bo'lsin: sinf, fan va mavzu nomidan yasaladi, oxiriga
+   qisqa tasodifiy qism qo'shiladi (bir xil mavzudan ikki test saqlansa
+   to'qnashmasligi uchun). Masalan:
+     7-sinf-informatika-rasm-tahrirlash-k3n8p
+   Faqat a-z, 0-9 va "-" ishlatiladi — manzilda muammo bo'lmasin. */
+
+// Uzbek lotin va kirill harflarini manzilga yaroqli ko'rinishga o'tkazadi.
+const TRANSLIT = {
+  'ʻ': '', 'ʼ': '', '‘': '', '’': '', '`': '', "'": '',
+  а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'j', з: 'z',
+  и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r',
+  с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sh',
+  ъ: '', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya', ў: 'o', қ: 'q', ғ: 'g', ҳ: 'h'
+};
+
+function slugify(text, maxLen) {
+  const s = String(text || '')
+    .toLowerCase()
+    .replace(/[\s\S]/g, (ch) => (TRANSLIT[ch] != null ? TRANSLIT[ch] : ch))
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  if (!maxLen || s.length <= maxLen) return s;
+  // So'zning o'rtasidan kesmaymiz — oxirgi to'liq so'zgacha qirqamiz.
+  const cut = s.slice(0, maxLen);
+  const last = cut.lastIndexOf('-');
+  return (last > 8 ? cut.slice(0, last) : cut).replace(/-+$/, '');
+}
+
+function randomTail() {
+  return crypto.randomBytes(4).toString('base64url').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'q1';
+}
+
+/** @param {{grade?:number, subject?:string, topic?:string, title?:string}} data */
+function newSlug(data) {
+  const d = data || {};
+  const parts = [];
+  if (Number.isFinite(d.grade)) parts.push(d.grade + '-sinf');
+  const subject = slugify(d.subject, 24);
+  if (subject) parts.push(subject);
+  const topic = slugify(d.topic || d.title, 40);
+  if (topic) parts.push(topic);
+  parts.push(randomTail());
+  const slug = parts.join('-').slice(0, 90).replace(/-+$/, '');
+  // Hamma maydon bo'sh bo'lsa ham bo'sh slug qaytmasin.
+  return slug || randomTail() + randomTail();
+}
+
+/** Manzildan kelgan slugni tozalaydi (harf, raqam va "-" qoldiriladi). */
+function safeSlug(slug) {
+  return String(slug || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 90);
 }
 
 /* Bankni tozalash: faqat mavjud turlar, faqat to'liq savollar.
-   Kelgan ma'lumot brauzerdan bo'lishi mumkin — shuning uchun ishonmaymiz. */
+   Kelgan ma'lumot brauzerdan bo'lishi mumkin вЂ” shuning uchun ishonmaymiz. */
 function sanitizeBank(bank) {
   if (!bank || typeof bank !== 'object') return null;
   const out = {};
@@ -71,7 +120,6 @@ async function saveQuiz(data) {
   const individual = data.mode === 'individual';
 
   const row = {
-    slug: newSlug(),
     mode: individual ? 'individual' : 'fixed',
     title: String(data.title || '').slice(0, 80) || 'Quiz',
     grade: Number.isFinite(data.grade) ? data.grade : null,
@@ -80,6 +128,9 @@ async function saveQuiz(data) {
     book_title: data.bookTitle ? String(data.bookTitle).slice(0, 200) : null,
     teacher_email: data.teacherEmail ? String(data.teacherEmail).slice(0, 160) : null
   };
+  // Havola sinf/fan/mavzu nomidan yasaladi — o'qituvchi havolaga qarab
+  // qaysi test ekanini darhol tushunadi.
+  row.slug = newSlug({ grade: row.grade, subject: row.subject, topic: row.topic, title: row.title });
 
   if (individual) {
     // Yoki eski (demo) statik mavzu, yoki kitobdan/matndan AI banki.
@@ -90,7 +141,7 @@ async function saveQuiz(data) {
       row.questions = null;
     } else {
       row.topic_id = null;
-      // AI generatsiya qilgan bank — havola qayta ishlatilsin uchun saqlanadi.
+      // AI generatsiya qilgan bank вЂ” havola qayta ishlatilsin uchun saqlanadi.
       const bank = sanitizeBank(data.bank);
       if (!bank) throw new Error('no_questions');
       row.slot_template = QB.normalizeTemplateForBank(bank, data.slotTemplate);
@@ -107,23 +158,32 @@ async function saveQuiz(data) {
 
   if (!config.supabase.enabled) return local.insert(row);
 
-  const r = await fetch(restUrl(TABLE), {
-    method: 'POST',
-    headers: headers({ Prefer: 'return=representation' }),
-    body: JSON.stringify(row)
-  });
-  if (!r.ok) throw new Error('supabase_insert_failed_' + r.status);
-  const out = await r.json();
-  return out[0];
+  // Bir xil slug (juda kam ehtimol) bo'lsa — oxirini yangilab qayta uriniladi.
+  for (let attempt = 0; ; attempt++) {
+    const r = await fetch(restUrl(TABLE), {
+      method: 'POST',
+      headers: headers({ Prefer: 'return=representation' }),
+      body: JSON.stringify(row)
+    });
+    if (r.ok) {
+      const out = await r.json();
+      return out[0];
+    }
+    if (r.status === 409 && attempt < 3) {
+      row.slug = newSlug({ grade: row.grade, subject: row.subject, topic: row.topic, title: row.title });
+      continue;
+    }
+    throw new Error('supabase_insert_failed_' + r.status);
+  }
 }
 
 async function getBySlug(slug) {
-  const safe = String(slug || '').replace(/[^a-z0-9]/g, '');
+  const safe = safeSlug(slug);
   if (!safe) throw new Error('bad_slug');
 
   if (!config.supabase.enabled) return local.getBySlug(safe);
 
-  const r = await fetch(restUrl(TABLE) + '?slug=eq.' + safe + '&select=*&limit=1', { headers: headers() });
+  const r = await fetch(restUrl(TABLE) + '?slug=eq.' + encodeURIComponent(safe) + '&select=*&limit=1', { headers: headers() });
   if (!r.ok) throw new Error('supabase_read_failed_' + r.status);
   const rows = await r.json();
   return rows[0] || null;
@@ -132,7 +192,7 @@ async function getBySlug(slug) {
 async function listQuizzes(filter) {
   if (!config.supabase.enabled) return local.list(filter);
 
-  const params = ['select=id,slug,title,grade,subject,topic,book_title,teacher_email,created_at', 'order=created_at.desc', 'limit=100'];
+  const params = ['select=id,slug,mode,title,grade,subject,topic,book_title,teacher_email,created_at', 'order=created_at.desc', 'limit=100'];
   if (filter && Number.isFinite(filter.grade)) params.push('grade=eq.' + filter.grade);
   if (filter && filter.subject) params.push('subject=eq.' + encodeURIComponent(filter.subject));
 
@@ -141,4 +201,107 @@ async function listQuizzes(filter) {
   return r.json();
 }
 
-module.exports = { saveQuiz, getBySlug, listQuizzes, sanitizeBank, bankOf };
+async function removeQuiz(slug) {
+  const safe = safeSlug(slug);
+  if (!safe) throw new Error('bad_slug');
+  if (!config.supabase.enabled) return local.remove(safe);
+  const r = await fetch(restUrl(TABLE) + '?slug=eq.' + encodeURIComponent(safe), { method: 'DELETE', headers: headers({ Prefer: 'return=minimal' }) });
+  if (!r.ok) throw new Error('supabase_delete_failed_' + r.status);
+  return true;
+}
+
+/* -------------------------------------------------- ko'p testni birdan o'chirish
+   `ownerEmail` berilsa (admin bo'lmagan o'qituvchi) o'chirish so'rovining
+   O'ZIGA egalik sharti qo'shiladi — shunda birov boshqaning testini ro'yxatga
+   qo'shib yuborsa ham server tomonda o'chmaydi. Admin uchun `ownerEmail`
+   bo'sh: hammasi o'chadi. Qaytadi: aslida nechta qator o'chgani. */
+async function removeQuizzes(slugs, ownerEmail) {
+  const list = Array.from(new Set((Array.isArray(slugs) ? slugs : []).map(safeSlug).filter(Boolean))).slice(0, 100);
+  if (!list.length) return 0;
+  const owner = ownerEmail ? String(ownerEmail).toLowerCase() : null;
+
+  if (!config.supabase.enabled) {
+    let n = 0;
+    list.forEach((slug) => {
+      const row = local.getBySlug(slug);
+      if (!row) return;
+      if (owner && String(row.teacher_email || '').toLowerCase() !== owner) return;
+      if (local.remove(slug)) n++;
+    });
+    return n;
+  }
+
+  // slug'lar safeSlug'dan o'tgani uchun faqat a-z0-9- dan iborat — `in.(...)`
+  // ichida qo'shtirnoq/qavs muammosi bo'lmaydi.
+  const q = ['slug=in.(' + list.join(',') + ')'];
+  if (owner) q.push('teacher_email=eq.' + encodeURIComponent(owner));
+  const r = await fetch(restUrl(TABLE) + '?' + q.join('&'), {
+    method: 'DELETE',
+    headers: headers({ Prefer: 'return=representation' })
+  });
+  if (!r.ok) throw new Error('supabase_delete_failed_' + r.status);
+  const gone = await r.json();
+  return Array.isArray(gone) ? gone.length : 0;
+}
+
+/* ------------------------------------------------------------- tahrirlash
+   Saqlangan testning nomi/sinfi/fani/mavzusi va (oddiy rejimda) savollari
+   o'zgartiriladi. SLUG ATAYLAB O'ZGARMAYDI: o'qituvchi tarqatgan /t/... havola
+   ishlab turishi kerak, shuning uchun nom o'zgarsa ham manzil eskisi qoladi.
+   Faqat berilgan maydonlar yangilanadi (qolganiga tegilmaydi). */
+function metaPatch(data) {
+  const patch = {};
+  if (data.title !== undefined) {
+    const title = String(data.title || '').trim().slice(0, 80);
+    if (!title) throw new Error('bad_title');
+    patch.title = title;
+  }
+  if (data.grade !== undefined) {
+    const g = parseInt(data.grade, 10);
+    patch.grade = Number.isFinite(g) && g >= 1 && g <= 11 ? g : null;
+  }
+  if (data.subject !== undefined) {
+    const s = String(data.subject || '').trim().slice(0, 60);
+    patch.subject = s || null;
+  }
+  if (data.topic !== undefined) {
+    const tp = String(data.topic || '').trim().slice(0, 200);
+    patch.topic = tp || null;
+  }
+  return patch;
+}
+
+async function updateQuiz(slug, data) {
+  const safe = safeSlug(slug);
+  if (!safe) throw new Error('bad_slug');
+  const row = await getBySlug(safe);
+  if (!row) throw new Error('not_found');
+
+  const patch = metaPatch(data || {});
+
+  if (data && Array.isArray(data.questions)) {
+    // Individual rejimdagi test AI banki bilan ishlaydi — uning savollari
+    // tahrirlagichda ro'yxat sifatida turmaydi, shuning uchun bu yerda
+    // almashtirilmaydi (aks holda test buzilib qolardi).
+    if (row.mode === 'individual') throw new Error('individual_no_edit');
+    const questions = data.questions.map(QT.normalize).filter(QT.isComplete).slice(0, 60);
+    if (!questions.length) throw new Error('no_questions');
+    patch.questions = questions;
+  }
+
+  if (!Object.keys(patch).length) throw new Error('nothing_to_update');
+
+  if (!config.supabase.enabled) return local.update(safe, patch);
+
+  const r = await fetch(restUrl(TABLE) + '?slug=eq.' + encodeURIComponent(safe), {
+    method: 'PATCH',
+    headers: headers({ Prefer: 'return=representation' }),
+    body: JSON.stringify(patch)
+  });
+  if (!r.ok) throw new Error('supabase_update_failed_' + r.status);
+  const out = await r.json();
+  return out[0] || null;
+}
+
+module.exports = { saveQuiz, getBySlug, listQuizzes, removeQuiz, removeQuizzes, updateQuiz, sanitizeBank, bankOf };
+

@@ -1554,6 +1554,11 @@ input[type='range']::-moz-range-thumb {
   grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
   gap: 8px;
   margin-bottom: 22px;
+  /* Avatarlar soni ko'p bo'lsa (masalan 25 ta) ro'yxat ekranni to'ldirib
+     "Tayyor" tugmasini pastga surib yubormasin — ichida aylantiriladi. */
+  max-height: min(46vh, 340px);
+  overflow-y: auto;
+  padding-right: 4px;
 }
 .av-pick {
   display: grid;
@@ -1584,6 +1589,118 @@ input[type='range']::-moz-range-thumb {
 .av-badge .av-svg {
   width: 72%;
   height: 72%;
+}
+/* Rasmli avatarlar (`avatar/` papkasi): butun katakni to'ldiradi,
+   nisbati saqlanadi, orqa fon tintsiz — rasm o'zi ko'rinadi. */
+.av-badge-img {
+  background: color-mix(in srgb, var(--line) 22%, transparent);
+  overflow: hidden;
+  border-radius: 26%;
+}
+.av-badge-img .av-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
+}
+/* Avatarni bosib katta ko'rish — kursor shu imkoniyatni bildiradi. */
+.av-badge,
+.admin-av,
+.host-av {
+  cursor: zoom-in;
+}
+#avatarGrid .av-badge {
+  cursor: pointer;
+}
+.avzoom {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, #04121a 78%, transparent);
+  backdrop-filter: blur(6px);
+  animation: avzoomIn 0.16s ease-out;
+}
+.avzoom[hidden] {
+  display: none;
+}
+@keyframes avzoomIn {
+  from {
+    opacity: 0;
+  }
+}
+.avzoom-card {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  max-width: min(92vw, 460px);
+}
+.avzoom-img {
+  width: min(78vw, 360px);
+  height: min(78vw, 360px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.avzoom-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.avzoom-svg {
+  width: 74%;
+  height: 74%;
+  display: grid;
+  place-items: center;
+}
+.avzoom-svg svg {
+  width: 100%;
+  height: 100%;
+}
+.avzoom-letter {
+  font-size: clamp(64px, 22vw, 150px);
+  font-weight: 800;
+  color: var(--brand);
+}
+.avzoom-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+}
+.avzoom-x {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+.avzoom-x:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+.nick-warn {
+  color: var(--brand);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--brand) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand) 26%, transparent);
+  border-radius: var(--r);
+  padding: 10px 14px;
+  margin-bottom: 18px;
 }
 .you-card {
   display: inline-flex;
@@ -2209,7 +2326,15 @@ button.ans:hover:not(:disabled) {
 .host-foot {
   display: flex;
   justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-top: 18px;
+}
+/* O'yin ekranidagi musiqa boshqaruvi kichikroq bo'lsin — asosiy
+   tugmalarni (Pauza / Vaqtni tugatish) ko'zdan chalg'itmasin. */
+.host-foot .music-controls input {
+  width: 76px;
 }
 
 /* ------------------------------------------------------------------ final */
@@ -2316,6 +2441,55 @@ button.ans:hover:not(:disabled) {
   justify-content: center;
   flex-wrap: wrap;
   margin-top: 24px;
+}
+/* Oxirgi savolning javobi — yakuniy natija ekranida (alohida javob ekrani yo'q) */
+.final-last {
+  margin: 22px auto 0;
+  max-width: 640px;
+  text-align: center;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r);
+  padding: 14px 16px;
+}
+.final-last .player-details {
+  text-align: left;
+  margin-top: 8px;
+}
+.final-last .mini-title {
+  margin: 0 0 8px;
+}
+.final-last-ans {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.final-last-ans .lbl {
+  color: var(--muted);
+  font-size: 13px;
+  margin-right: 4px;
+}
+.final-last-explain {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.final-last .play-status {
+  margin: 0 0 10px;
+}
+/* Test tugagach o'quvchiga: xonadan chiqmasin, host keyingi testni boshlaydi */
+.final-stay {
+  margin: 16px auto 0;
+  max-width: 420px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
+  border-radius: 12px;
+  padding: 10px 14px;
 }
 
 /* ----------------------------------------------------------------- footer */
@@ -2587,3 +2761,272 @@ button.ans:hover:not(:disabled) {
   font-family: var(--font);
   background: var(--surface-2);
 }
+
+.music-controls { display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
+.music-controls input { width: 92px; accent-color: var(--brand); }
+.slot-row { display: flex; align-items: center; gap: 7px; }
+.slot-row select { flex: 1; min-width: 0; }
+.slot-row input { width: 58px; }
+
+/* ========================================================== ADMIN PANEL */
+.chip-admin {
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--brand, var(--ok));
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip-admin:hover {
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+}
+
+.btn-danger {
+  border: 1px solid color-mix(in srgb, var(--bad) 55%, transparent);
+  background: color-mix(in srgb, var(--bad) 10%, transparent);
+  color: var(--bad);
+}
+.btn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--bad) 20%, transparent);
+}
+
+.access-note {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm, 10px);
+  border: 1px solid var(--line);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.access-note.is-ok {
+  border-color: color-mix(in srgb, var(--ok) 45%, transparent);
+  background: color-mix(in srgb, var(--ok) 9%, transparent);
+}
+.access-note.is-warn {
+  border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+}
+.access-note.is-bad {
+  border-color: color-mix(in srgb, var(--bad) 45%, transparent);
+  background: color-mix(in srgb, var(--bad) 9%, transparent);
+  color: var(--bad);
+}
+
+.admin-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.admin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+.admin-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.admin-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm, 10px);
+  background: var(--surface);
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 820px;
+}
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.admin-table th {
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted, inherit);
+  background: var(--surface-2);
+  position: sticky;
+  top: 0;
+}
+.admin-table tr:last-child td {
+  border-bottom: 0;
+}
+.admin-empty {
+  text-align: center;
+  padding: 26px 12px;
+  opacity: 0.7;
+}
+/* Admin panelining ikkinchi bo'limi — saqlangan testlar ro'yxati. */
+.admin-sub {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 12px;
+}
+.admin-sub-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.admin-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.admin-user span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.admin-user small {
+  opacity: 0.7;
+  font-size: 0.8rem;
+  word-break: break-all;
+}
+.admin-av {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  background: var(--surface-2) center/cover no-repeat;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.admin-until {
+  display: block;
+  margin-top: 3px;
+  opacity: 0.65;
+  font-size: 0.76rem;
+}
+.admin-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+/* Ko'p tanlab o'chirish: belgilash ustuni tor bo'lsin, katakcha kattaroq
+   (barmoq bilan ham bosish oson) va belgilanganda panel yuqoriga chiqadi. */
+.admin-pick-col {
+  width: 38px;
+  padding-right: 0 !important;
+  text-align: center !important;
+}
+.admin-pick-col input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--brand, #0d9488);
+  cursor: pointer;
+}
+.admin-bulk {
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm, 10px);
+  background: var(--surface-2);
+}
+.admin-bulk .hint {
+  margin: 0;
+  font-weight: 600;
+}
+/* Testni tahrirlash oynasi: `.modal` matnni markazga tekislaydi, forma
+   maydonlari esa chapdan boshlansa o'qishga qulay. */
+#quizEditModal .modal {
+  width: min(520px, 100%);
+  text-align: left;
+}
+#quizEditModal .modal-title {
+  text-align: left;
+}
+#quizEditModal .field {
+  margin-bottom: 12px;
+}
+#quizEditModal .modal-sub {
+  word-break: break-all;
+}
+.admin-days {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.admin-days input {
+  width: 58px;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.abadge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid var(--line-2);
+}
+.abadge.is-ok {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 45%, transparent);
+  background: color-mix(in srgb, var(--ok) 11%, transparent);
+}
+.abadge.is-warn {
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+}
+.abadge.is-bad {
+  color: var(--bad);
+  border-color: color-mix(in srgb, var(--bad) 45%, transparent);
+  background: color-mix(in srgb, var(--bad) 10%, transparent);
+}
+.abadge.is-admin {
+  color: var(--brand, var(--ok));
+  border-color: color-mix(in srgb, var(--ok) 55%, transparent);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+}
+
+@media (max-width: 640px) {
+  .admin-bar .field {
+    min-width: 100%;
+  }
+}
+
+/* ---- Sessiyadan chiqish tugmalari (o'quvchi ekranlari) ---- */
+.plobby-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+.play-foot {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+.play-foot .btn {
+  opacity: 0.75;
+}
+.play-foot .btn:hover {
+  opacity: 1;
+}
+
