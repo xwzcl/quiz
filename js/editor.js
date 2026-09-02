@@ -967,6 +967,61 @@
     return books[0] ? books[0].file : null;
   }
 
+  // Yillik rejada har bir darsda bet ko'rsatilgan emas (masalan bir nechta
+  // amaliy dars ketma-ket kelib, orasidagi bet oralig'i faqat KEYINGI aniq
+  // betli darsda ma'lum bo'ladi — xuddi navoiy-ai.uz'ning o'zi ham shunday
+  // darslarda "mavzu bo'yicha qidiruv"ga tayanadi). Biz esa TOC'ga muhtoj
+  // bo'lmasdan, oldingi va keyingi ma'lum betli darslar orasidagi oraliqni
+  // shu bet ko'rsatilmagan darslarga ham (ular ketma-ket bir nechta bo'lsa
+  // ham) bog'laymiz — shunda hech bir dars "bog'lanmagan" qolmaydi.
+  function flattenLessons(entry) {
+    const list = [];
+    (entry.sections || []).forEach((section, si) => {
+      (section.lessons || []).forEach((lesson, li) => list.push({ section: section, si: si, lesson: lesson, li: li }));
+    });
+    return list;
+  }
+
+  function inferLessonRanges(list) {
+    const pagesArr = list.map((it) => (Array.isArray(it.lesson.pages) ? it.lesson.pages : []));
+    // 1) O'zining "to"si: ikkita bet berilgan bo'lsa — aniq. Bitta bet
+    //    bo'lsa — faqat QO'SHNI (i+1) dars ham ma'lum bo'lsagina o'shanga
+    //    tegadi (uzoqdagi ma'lum darsni "yutib yubormasin" uchun — aks
+    //    holda orasidagi bet ko'rsatilmagan darslar hech qachon o'z
+    //    oralig'ini olmay qoladi).
+    const own = pagesArr.map((p, i) => {
+      if (!p.length) return null;
+      if (p.length > 1) return { from: p[0], to: p[p.length - 1] + 1 };
+      const nextKnown = i + 1 < pagesArr.length && pagesArr[i + 1].length ? pagesArr[i + 1][0] : null;
+      return { from: p[0], to: nextKnown != null ? nextKnown : p[0] + 1 };
+    });
+    // 2) Bet ko'rsatilmagan darslar — oldingi ma'lum darsning O'Z oxiridan
+    //    keyingi ma'lum darsning boshigacha (bir nechtasi ketma-ket bo'lsa,
+    //    hammasi shu OYNI (taxminiy) oraliqqa bog'lanadi).
+    const resolved = own.slice();
+    for (let i = 0; i < list.length; i++) {
+      if (resolved[i] || list[i].lesson.assessment) continue;
+      let prevTo = null;
+      for (let k = i - 1; k >= 0; k--) {
+        if (own[k]) {
+          prevTo = own[k].to;
+          break;
+        }
+      }
+      let nextFrom = null;
+      for (let k = i + 1; k < pagesArr.length; k++) {
+        if (pagesArr[k].length) {
+          nextFrom = pagesArr[k][0];
+          break;
+        }
+      }
+      const from = prevTo != null ? prevTo : nextFrom != null ? Math.max(1, nextFrom - 1) : null;
+      const to = nextFrom != null ? nextFrom : from != null ? from + 1 : null;
+      if (from != null && to != null && to > from) resolved[i] = { from: from, to: to, approx: true };
+    }
+    return resolved;
+  }
+
   async function onYillikGradeChange() {
     const subject = $('#yillikSubject').value;
     const grade = $('#yillikGrade').value;
@@ -981,25 +1036,27 @@
     const entry = yillikToc[subject][grade];
     const file = findBookFileByTitle(subject, grade, entry.book_title);
     await loadSavedMap(subject, grade);
+    const list = flattenLessons(entry);
+    const ranges = file ? inferLessonRanges(list) : list.map(() => null);
     const rows = [];
-    (entry.sections || []).forEach((section, si) => {
-      rows.push('<div class="topic-group-title">' + esc(section.section) + '</div>');
-      (section.lessons || []).forEach((lesson, li) => {
-        const pages = Array.isArray(lesson.pages) ? lesson.pages : [];
-        const label = lesson.n + '-dars: ' + lesson.topic;
-        if (!pages.length || !file) {
-          rows.push(
-            '<div class="topic-row is-disabled"><div class="topic-row-title">' + esc(label) +
-            ' <span class="topic-row-page">' + (lesson.assessment ? 'baholash' : 'bet yo‘q') + '</span></div></div>'
-          );
-          return;
-        }
-        const from = pages[0];
-        const to = pages.length > 1 ? pages[pages.length - 1] + 1 : from + 1;
+    let lastSi = -1;
+    list.forEach((item, i) => {
+      if (item.si !== lastSi) {
+        rows.push('<div class="topic-group-title">' + esc(item.section.section) + '</div>');
+        lastSi = item.si;
+      }
+      const lesson = item.lesson;
+      const label = lesson.n + '-dars: ' + lesson.topic;
+      const range = ranges[i];
+      if (!range) {
         rows.push(
-          topicRowHtml('yillik', 'y:' + si + ':' + li, label, pages.join('–') + '-bet', file, from, to)
+          '<div class="topic-row is-disabled"><div class="topic-row-title">' + esc(label) +
+          ' <span class="topic-row-page">' + (lesson.assessment ? 'baholash' : 'bet topilmadi') + '</span></div></div>'
         );
-      });
+        return;
+      }
+      const pageTxt = (range.approx ? '≈' : '') + range.from + '–' + (range.to - 1) + '-bet';
+      rows.push(topicRowHtml('yillik', 'y:' + item.si + ':' + item.li, label, pageTxt, file, range.from, range.to));
     });
     listEl.innerHTML = rows.join('') || '<p class="hint">Bu sinf uchun reja topilmadi.</p>';
   }
@@ -1014,11 +1071,15 @@
     const section = entry.sections[si];
     const lesson = section.lessons[li];
     const file = findBookFileByTitle(subject, grade, entry.book_title);
-    const pages = lesson.pages || [];
-    const from = pages[0];
-    const to = pages.length > 1 ? pages[pages.length - 1] + 1 : from + 1;
-    const fullLabel = section.section + ', ' + lesson.n + '-dars: ' + lesson.topic + (pages.length ? ' — ' + pages.join('–') + '-bet' : '');
-    return fetchTopicText({ file: file, title: lesson.topic, fullLabel: fullLabel, from: from, to: to, grade: grade, subject: subject, statusSel: '#yillikStatus' });
+    const list = flattenLessons(entry);
+    const ranges = inferLessonRanges(list);
+    const idx = list.findIndex((it) => it.si === si && it.li === li);
+    const range = ranges[idx];
+    if (!range) return false;
+    const fullLabel =
+      section.section + ', ' + lesson.n + '-dars: ' + lesson.topic +
+      ' — ' + (range.approx ? '≈' : '') + range.from + '–' + (range.to - 1) + '-bet';
+    return fetchTopicText({ file: file, title: lesson.topic, fullLabel: fullLabel, from: range.from, to: range.to, grade: grade, subject: subject, statusSel: '#yillikStatus' });
   }
 
   /* --- PDF matnini brauzerda o'qish (ixtiyoriy, oldindan ko'rish uchun) --- */
