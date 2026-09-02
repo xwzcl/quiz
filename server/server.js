@@ -195,6 +195,19 @@ async function api(req, res, url) {
     }
   }
 
+  if (url === '/api/books/search' && req.method === 'GET') {
+    const q = new URL(req.url, 'http://x').searchParams;
+    try {
+      const min = q.get('min') ? parseInt(q.get('min'), 10) : null;
+      const max = q.get('max') ? parseInt(q.get('max'), 10) : null;
+      const out = await books.searchInBook(q.get('file'), q.get('query'), min, max);
+      return json(res, 200, { ok: true, page: out ? out.page : null, score: out ? out.score : 0 });
+    } catch (e) {
+      console.error('[books.search]', q.get('file'), q.get('query'), '->', e.message);
+      return json(res, 502, { ok: false, error: 'search_unavailable' });
+    }
+  }
+
   if (url === '/api/quizzes/save' && req.method === 'POST') {
     let body;
     try {
