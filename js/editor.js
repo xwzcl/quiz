@@ -1003,13 +1003,36 @@
     return books[0] ? books[0].file : null;
   }
 
+  // Yillik rejada bet ko'rsatilmagan dars uchun so'nggi imkoniyat: kitobning
+  // HAQIQIY sahifa matnidan mavzu nomiga eng yaqin sahifani qidiramiz
+  // (server/books.js -> searchInBook, TF-IDF'ga o'xshash so'z-mosligi bilan
+  // — xuddi navoiy-ai.uz'ning o'zi ham betsiz mavzular uchun qiladigan
+  // ishi). `hint` — inferLessonRanges() taklif qilgan qidiruv oralig'i
+  // (oldingi/keyingi ma'lum darsga yaqin, aks holda butun kitobda
+  // qidirilsa noto'g'ri, uzoqdagi mos so'zga tushib qolishi mumkin edi).
+  async function searchBookForTopic(file, topic, hint) {
+    try {
+      const qs =
+        'file=' + encodeURIComponent(file) + '&query=' + encodeURIComponent(topic) +
+        (hint && hint.searchMin != null ? '&min=' + hint.searchMin : '') +
+        (hint && hint.searchMax != null ? '&max=' + hint.searchMax : '');
+      const r = await fetch('/api/books/search?' + qs);
+      const d = await r.json();
+      if (!d.ok || !d.page) return null;
+      return { from: Math.max(1, d.page - 1), to: d.page + 3, matched: true };
+    } catch (e) {
+      return null;
+    }
+  }
+
   // Yillik rejada har bir darsda bet ko'rsatilgan emas (masalan bir nechta
   // amaliy dars ketma-ket kelib, orasidagi bet oralig'i faqat KEYINGI aniq
   // betli darsda ma'lum bo'ladi — xuddi navoiy-ai.uz'ning o'zi ham shunday
-  // darslarda "mavzu bo'yicha qidiruv"ga tayanadi). Biz esa TOC'ga muhtoj
-  // bo'lmasdan, oldingi va keyingi ma'lum betli darslar orasidagi oraliqni
-  // shu bet ko'rsatilmagan darslarga ham (ular ketma-ket bir nechta bo'lsa
-  // ham) bog'laymiz — shunda hech bir dars "bog'lanmagan" qolmaydi.
+  // darslarda "mavzu bo'yicha qidiruv"ga tayanadi). Avval oldingi/keyingi
+  // ma'lum betli darslar orasidagi oraliqni sinab ko'ramiz; topilmasa —
+  // kitobning haqiqiy matnidan mavzu nomi bo'yicha qidiramiz
+  // (searchBookForTopic -> server/books.js -> searchInBook); u ham
+  // topilmasa — AI mavzu nomining o'zidan (kitob matnisiz) test tuzadi.
   function flattenLessons(entry) {
     const list = [];
     (entry.sections || []).forEach((section, si) => {
@@ -1059,13 +1082,45 @@
       // Ikkala tomondan ham (oldingi VA keyingi) ma'lum chegara bo'lmasa —
       // bet taxmin qilmaymiz (bitta tomonlama taxmin ko'pincha mutlaqo
       // aloqasiz betga olib kelardi, masalan dasturlash mavzusi multimedia
-      // bo'limining betiga bog'lanib qolgan holat) — bunday darslar
-      // pastda AI "mavzu" rejimiga (kitob matnisiz) tushadi.
+      // bo'limining betiga bog'lanib qolgan holat). Buning o'rniga
+      // kitobning shu atrofidagi (ma'lum bo'lgan bet bor bo'lsa) matnidan
+      // mavzu nomi bo'yicha QIDIRISH uchun oraliq taklif qilamiz
+      // (resolveYillikRanges() shundan foydalanib searchBookForTopic()
+      // chaqiradi).
       if (prevTo != null && nextFrom != null && nextFrom > prevTo) {
         resolved[i] = { from: prevTo, to: nextFrom, approx: true };
+      } else if (prevTo != null || nextFrom != null) {
+        resolved[i] = {
+          searchMin: prevTo != null ? prevTo : Math.max(1, nextFrom - 25),
+          searchMax: nextFrom != null ? nextFrom : prevTo + 25
+        };
       }
     }
     return resolved;
+  }
+
+  // Yillik reja ro'yxati bir marta hisoblanadi (qidiruv so'rovlari bilan
+  // birga) va shu yerda saqlanadi — qator bosilganda qayta hisoblab/qayta
+  // so'rov yubormaslik uchun (ro'yxatda ko'rsatilgan bet aynan bosilganda
+  // ishlatilgan bet bilan bir xil bo'lishi uchun ham muhim).
+  let yillikRangeCache = null; // { key: 'subject|grade', list, ranges }
+
+  async function resolveYillikRanges(subject, grade, entry, file) {
+    const list = flattenLessons(entry);
+    const base = file ? inferLessonRanges(list) : list.map(() => null);
+    // Hint bergan (lekin hali aniq bet topilmagan) darslar uchun — kitob
+    // matnidan mavzu nomi bo'yicha parallel qidiruv.
+    const searches = base.map((r, i) => {
+      if (r && r.from == null && !list[i].lesson.assessment) {
+        return searchBookForTopic(file, list[i].lesson.topic, r).then((found) => {
+          base[i] = found; // topilmasa null — pastda "AI mavzu asosida" bo'ladi
+        });
+      }
+      return null;
+    });
+    await Promise.all(searches.filter(Boolean));
+    yillikRangeCache = { key: subject + '|' + grade, list: list, ranges: base };
+    return { list: list, ranges: base };
   }
 
   async function onYillikGradeChange() {
@@ -1082,8 +1137,7 @@
     const entry = yillikToc[subject][grade];
     const file = findBookFileByTitle(subject, grade, entry.book_title);
     await loadSavedMap(subject, grade);
-    const list = flattenLessons(entry);
-    const ranges = file ? inferLessonRanges(list) : list.map(() => null);
+    const { list, ranges } = await resolveYillikRanges(subject, grade, entry, file);
     const rows = [];
     let lastSi = -1;
     list.forEach((item, i) => {
@@ -1103,13 +1157,12 @@
         return;
       }
       if (!range) {
-        // Bet ANIQ topilmasa (chap-o'ng tomondan ishonchli chegara yo'q) —
-        // kitob matni o'rniga AI o'z bilimidan (mavzu nomi bo'yicha) test
-        // tuzadi. Bu noto'g'ri betga bog'lab qo'yishdan ko'ra to'g'riroq.
+        // Hech narsa topilmasa — kitob matni o'rniga AI o'z bilimidan
+        // (mavzu nomi bo'yicha) test tuzadi, xato betga bog'lashdan ko'ra.
         rows.push(topicRowHtml('yillik', key, label, '', null, null, null, 'AI mavzu asosida'));
         return;
       }
-      const pageTxt = (range.approx ? '≈' : '') + range.from + '–' + (range.to - 1) + '-bet';
+      const pageTxt = (range.matched ? '🔎 ' : range.approx ? '≈' : '') + range.from + '–' + (range.to - 1) + '-bet';
       rows.push(topicRowHtml('yillik', key, label, pageTxt, file, range.from, range.to));
     });
     listEl.innerHTML = rows.join('') || '<p class="hint">Bu sinf uchun reja topilmadi.</p>';
@@ -1125,33 +1178,37 @@
     const section = entry.sections[si];
     const lesson = section.lessons[li];
     const file = findBookFileByTitle(subject, grade, entry.book_title);
-    const list = flattenLessons(entry);
-    const ranges = inferLessonRanges(list);
-    const idx = list.findIndex((it) => it.si === si && it.li === li);
-    const range = ranges[idx];
-    if (!range) {
-      // Bet aniqlanmagan — kitob matni o'rniga AI mavzu nomidan (umumiy
-      // bilimi asosida) test tuzadi, xato betga bog'lab qo'yishdan ko'ra.
-      bookTopicData = {
-        mode: 'topic',
-        file: null,
-        title: lesson.topic,
-        fullLabel: section.section + ', ' + lesson.n + '-dars: ' + lesson.topic,
-        topic: lesson.topic + (subject ? ' (' + subject + (grade ? ', ' + grade + '-sinf' : '') + ')' : ''),
-        grade: grade,
-        subject: subject,
-        page: null,
-        to: null,
-        displayTitle: (grade ? grade + '-sinf: ' : '') + lesson.topic
-      };
-      const status = $('#yillikStatus');
-      if (status) status.textContent = '“' + bookTopicData.fullLabel + '” — kitobda bet topilmadi, AI mavzu nomi bo‘yicha tuzadi.';
-      return true;
+    const cacheKey = subject + '|' + grade;
+    const cached =
+      yillikRangeCache && yillikRangeCache.key === cacheKey
+        ? yillikRangeCache
+        : await resolveYillikRanges(subject, grade, entry, file);
+    const idx = cached.list.findIndex((it) => it.si === si && it.li === li);
+    const range = cached.ranges[idx];
+    if (range) {
+      const mark = range.matched ? '🔎 ' : range.approx ? '≈' : '';
+      const fullLabel =
+        section.section + ', ' + lesson.n + '-dars: ' + lesson.topic +
+        ' — ' + mark + range.from + '–' + (range.to - 1) + '-bet';
+      return fetchTopicText({ file: file, title: lesson.topic, fullLabel: fullLabel, from: range.from, to: range.to, grade: grade, subject: subject, statusSel: '#yillikStatus' });
     }
-    const fullLabel =
-      section.section + ', ' + lesson.n + '-dars: ' + lesson.topic +
-      ' — ' + (range.approx ? '≈' : '') + range.from + '–' + (range.to - 1) + '-bet';
-    return fetchTopicText({ file: file, title: lesson.topic, fullLabel: fullLabel, from: range.from, to: range.to, grade: grade, subject: subject, statusSel: '#yillikStatus' });
+    // Bet aniqlanmagan — kitob matni o'rniga AI mavzu nomidan (umumiy
+    // bilimi asosida) test tuzadi, xato betga bog'lab qo'yishdan ko'ra.
+    bookTopicData = {
+      mode: 'topic',
+      file: null,
+      title: lesson.topic,
+      fullLabel: section.section + ', ' + lesson.n + '-dars: ' + lesson.topic,
+      topic: lesson.topic + (subject ? ' (' + subject + (grade ? ', ' + grade + '-sinf' : '') + ')' : ''),
+      grade: grade,
+      subject: subject,
+      page: null,
+      to: null,
+      displayTitle: (grade ? grade + '-sinf: ' : '') + lesson.topic
+    };
+    const status = $('#yillikStatus');
+    if (status) status.textContent = '“' + bookTopicData.fullLabel + '” — kitobda bet topilmadi, AI mavzu nomi bo‘yicha tuzadi.';
+    return true;
   }
 
   /* --- PDF matnini brauzerda o'qish (ixtiyoriy, oldindan ko'rish uchun) --- */
