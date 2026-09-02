@@ -723,18 +723,11 @@
   // turadi — "O'zgarishlarni saqlash" shu slugning ustiga yozadi.
   let editingSlug = null;
 
-  // "1-amaliy ko'nikma", "2.1-Mashg'ulot", "Mashq", "Topshiriq" kabi amaliy
-  // bo'limlardan test tuzilmasin — bular nazariy mavzu emas, faqat mustaqil
-  // bajarish uchun. Apostrof har xil yozilishi mumkin (' ‘ ’ ʻ ʼ yoki umuman
-  // yo'q) — shuning uchun "g" dan keyin 0-2 belgi qabul qilinadi.
-  const PRACTICE_TITLE_RE = /amaliy\s*ko.{0,2}nikma|mashg.{0,2}ulot|mashq|topshiriq|amaliy\s+ish/i;
-  function isPractice(t) {
-    return PRACTICE_TITLE_RE.test((t && t.title) || '');
-  }
-  /* Bobning BARCHA bandlari (amaliy bo'limlar ham) — ro'yxatdagi o'rni
-     saqlanadi. Amaliy bandlar ro'yxatda ko'rsatilmaydi, lekin ular ham
-     mavzuning sahifa chegarasini belgilaydi: aks holda nazariy mavzuning
-     matniga mashg'ulot sahifalari qo'shilib ketardi. */
+  // Avval "Amaliy mashg'ulot"/"Mashq" nomli bo'limlar ro'yxatdan butunlay
+  // olib tashlanardi. Endi ular ham tanlanadi — AI promptida bu bo'limlarning
+  // sarlavhasi/topshiriq matni savol sifatida ko'chirilmasligi, faqat o'sha
+  // mavzu (masalan tajriba mavzusi) asosida haqiqiy savol tuzilishi
+  // ta'kidlangan (server/ai.js), shuning uchun bu yerda cheklash shart emas.
   function bookSubtopics(ch) {
     return ch.subtopics && ch.subtopics.length ? ch.subtopics : [ch];
   }
