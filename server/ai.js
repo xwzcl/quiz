@@ -232,12 +232,51 @@ function shuffleOptions(q) {
    Bunday savollar bilimni o'lchamaydi — qabul qilinmaydi. */
 const PRACTICE_Q_RE = /mashg.{0,2}ulot|topshiriq|amaliy\s+ko.{0,2}nikma|amaliy\s+ish|\bmashq\b/i;
 
+function normQ(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9а-яёʻʼ']+/gi, ' ')
+    .trim();
+}
+// Model bir xil faktni har xil so'z bilan qayta so'rasa ham (masalan
+// "Atamalarni moslashtiring" / "Atamalar va ta'riflarini moslashtiring")
+// savol matni farq qilib, oddiy matn taqqoslash buni ushlab qololmaydi —
+// shuning uchun asosiy MAZMUN (javob/juftliklar) bo'yicha taqqoslanadi. Bitta
+// AI javobi ICHIDA ham (bir so'rovda bir xil savol bir necha marta) va turli
+// so'rovlar orasida ham shu funksiya bilan dedup qilinadi.
+function dedupeKey(q) {
+  if (q.type === 'match') {
+    const pairs = (q.pairs || [])
+      .map((p) => normQ(p.left) + '=' + normQ(p.right))
+      .sort()
+      .join(',');
+    return 'match|' + pairs;
+  }
+  if (q.type === 'type') return 'type|' + normQ(q.answer);
+  if (q.type === 'buttons') return 'buttons|' + normQ((q.options || [])[q.correct]);
+  if (q.type === 'checkboxes')
+    return 'checkboxes|' + (q.correctSet || []).map((i) => normQ((q.options || [])[i])).sort().join(',');
+  return q.type + '|' + normQ(q.text);
+}
+
 function toQuestions(data, opts) {
   const out = [];
+  const seenKeys = new Set();
   const list = Array.isArray(data.questions) ? data.questions : [];
   list.slice(0, 30).forEach((row) => {
     let r = row;
     if (PRACTICE_Q_RE.test(String(r.text || ''))) return;
+    // Bitta so'rov ichida model ba'zan xuddi shu savolni (yoki bir xil
+    // mazmundagi savolni) bir necha marta qaytaradi — shuni oldindan
+    // filtrlaymiz, aks holda "generateFilled" ham yetarli son bor deb
+    // to'ldirishga urinmay qolardi.
+    const dupKey = dedupeKey(
+      Object.assign({}, r, {
+        type: ['buttons', 'checkboxes', 'reorder', 'range', 'type', 'info'].indexOf(r.type) >= 0 ? r.type : 'buttons'
+      })
+    );
+    if (seenKeys.has(dupKey)) return;
+    seenKeys.add(dupKey);
     let type = ['buttons', 'checkboxes', 'reorder', 'range', 'type', 'info'].indexOf(r.type) >= 0 ? r.type : 'buttons';
     // Tasdiqlash katakchasida (checkboxes) KAMIDA IKKI to'g'ri javob bo'lishi
     // shart. AI bittasini belgilagan bo'lsa yolg'on ikkinchi javob o'ylab
@@ -371,9 +410,9 @@ async function generateFilled(opts) {
   if (out.questions.length >= want) return out;
 
   const merge = (extra) => {
-    const seen = new Set(out.questions.map((q) => normQ(q.text)));
+    const seen = new Set(out.questions.map((q) => dedupeKey(q)));
     (extra.questions || []).forEach((q) => {
-      const k = normQ(q.text);
+      const k = dedupeKey(q);
       if (seen.has(k) || out.questions.length >= want) return;
       seen.add(k);
       out.questions.push(q);
@@ -443,12 +482,6 @@ const BANK_ANGLES = [
   'Manbaning boshi va o\'rtasidagi asosiy faktlarga e\'tibor ber.',
   'Manbaning oxiri, undagi raqamlar, atamalar va aniq misollarga e\'tibor ber.'
 ];
-function normQ(s) {
-  return String(s || '')
-    .toLowerCase()
-    .replace(/[^a-z0-9а-яёʻʼ']+/gi, ' ')
-    .trim();
-}
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -499,24 +532,6 @@ async function generateIndividualBank(source, lang) {
   const bank = { buttons: [], checkboxes: [], type: [], match: [] };
   const seen = new Set();
   const errors = [];
-  // Model bir xil faktni har xil so'z bilan qayta so'rasa ham (masalan
-  // "Atamalarni moslashtiring" / "Atamalar va ta'riflarini moslashtiring")
-  // savol matni farq qilib, oddiy matn taqqoslash buni ushlab qololmaydi —
-  // shuning uchun asosiy MAZMUN (javob/juftliklar) bo'yicha taqqoslanadi.
-  function dedupeKey(q) {
-    if (q.type === 'match') {
-      const pairs = (q.pairs || [])
-        .map((p) => normQ(p.left) + '=' + normQ(p.right))
-        .sort()
-        .join(',');
-      return 'match|' + pairs;
-    }
-    if (q.type === 'type') return 'type|' + normQ(q.answer);
-    if (q.type === 'buttons') return 'buttons|' + normQ((q.options || [])[q.correct]);
-    if (q.type === 'checkboxes')
-      return 'checkboxes|' + (q.correctSet || []).map((i) => normQ((q.options || [])[i])).sort().join(',');
-    return q.type + '|' + normQ(q.text);
-  }
   function collect(value) {
     let added = 0;
     (value.questions || []).forEach((q) => {
