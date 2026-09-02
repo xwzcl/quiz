@@ -712,12 +712,13 @@
   // Havola orqali ochilgan saqlangan individual test (AI qayta chaqirilmaydi)
   let savedIndividual = null; // { slug, title, grade, subject, topic, bookTitle }
 
-  // "1-amaliy ko'nikma", "Mashg'ulot", "Mashq" kabi amaliy/mashq bo'limlaridan
-  // test tuzilmasin — bular nazariy mavzu emas, faqat mustaqil bajarish uchun.
-  const PRACTICE_TITLE_RE = /amaliy\s*ko[o'‘’]nikma|mashg[o'‘’]?ulot|mashq/i;
+  // Avval "Amaliy mashg'ulot"/"Mashq" nomli bo'limlar ro'yxatdan butunlay
+  // olib tashlanardi. Endi ular ham tanlanadi — AI promptida bu bo'limlarning
+  // sarlavhasi/topshiriq matni savol sifatida ko'chirilmasligi, faqat o'sha
+  // mavzu (masalan tajriba mavzusi) asosida haqiqiy savol tuzilishi
+  // ta'kidlangan (server/ai.js), shuning uchun bu yerda cheklash shart emas.
   function bookSubtopics(ch) {
-    const subs = ch.subtopics && ch.subtopics.length ? ch.subtopics : [ch];
-    return subs.filter((t) => !PRACTICE_TITLE_RE.test(t.title || ''));
+    return ch.subtopics && ch.subtopics.length ? ch.subtopics : [ch];
   }
 
   async function loadBookToc() {
