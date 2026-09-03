@@ -609,31 +609,37 @@ async function generateIndividualBank(source, lang) {
     'variantdan ANIQ 2 yoki 3 tasi to\'g\'ri (haqiqatan shu toifaga tegishli), qolgani esa aniq ' +
     'boshqa toifadan bo\'lsin. Bitta to\'g\'ri javobli savol YUBORMA — bu shart.';
 
-  async function forceType(t, attempt) {
-    try {
-      const more = await generateBankCall(
-        bankOpts(0, {
-          count: 6,
-          types: [t],
-          temperature: 0.8 + attempt * 0.1,
-          allowBeyond: true,
-          variantNote:
-            'Faqat "' + t + '" turidagi savollar kerak (boshqa tur emas). ' +
-            (t === 'checkboxes' ? CHECKBOX_HINT + ' ' : '') +
-            'Quyidagilarni TAKRORLAMA:\n' +
-            [].concat(bank.buttons, bank.checkboxes, bank.type).map((q) => '- ' + q.text).join('\n')
-        })
-      );
-      return collect(more);
-    } catch (e) {
-      errors.push(String(e.message || 'xato').slice(0, 120));
-      return 0;
-    }
-  }
-  for (const t of ['checkboxes', 'type']) {
-    if (bank[t].length) continue;
-    await forceType(t, 0);
-    if (!bank[t].length) await forceType(t, 1);
+  // MUHIM: bu so'rovlar KETMA-KET emas, PARALLEL yuboriladi — aks holda
+  // (avvalgi versiyada bo'lgani kabi) har biri alohida AI chaqiruvi bo'lgani
+  // uchun umumiy kutish vaqti bir necha barobar cho'zilib, foydalanuvchi
+  // 100+ soniya kutishga majbur bo'lgan edi. Faqat BITTA urinish — hamon
+  // bo'sh qolsa, qbank.js'dagi zaxira mexanizmi (bo'sh slotni "buttons"ga
+  // almashtirish) baribir savollar sonini to'g'ri saqlab qoladi.
+  const missingTypes = ['checkboxes', 'type'].filter((t) => !bank[t].length);
+  if (missingTypes.length) {
+    const asked2 = [].concat(bank.buttons, bank.checkboxes, bank.type).map((q) => '- ' + q.text).join('\n');
+    const forceResults = await Promise.allSettled(
+      missingTypes.map((t, i) =>
+        delay(i * 200).then(() =>
+          generateBankCall(
+            bankOpts(0, {
+              count: 6,
+              types: [t],
+              temperature: 0.85,
+              allowBeyond: true,
+              variantNote:
+                'Faqat "' + t + '" turidagi savollar kerak (boshqa tur emas). ' +
+                (t === 'checkboxes' ? CHECKBOX_HINT + ' ' : '') +
+                'Quyidagilarni TAKRORLAMA:\n' + asked2
+            })
+          )
+        )
+      )
+    );
+    forceResults.forEach((r) => {
+      if (r.status === 'fulfilled') collect(r.value);
+      else errors.push(String((r.reason && r.reason.message) || 'xato').slice(0, 120));
+    });
   }
 
   const hasContent = Object.keys(bank).some((k) => bank[k].length);

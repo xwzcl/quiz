@@ -226,6 +226,7 @@
       });
       const d = await r.json();
       if (!d.ok) throw new Error(d.error || 'fail');
+      if (QZ.invalidateSavedMap) QZ.invalidateSavedMap();
       showSavedLink(d.slug, 'Saqlandi.');
       try {
         await navigator.clipboard.writeText(savedLink);
