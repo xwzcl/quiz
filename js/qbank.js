@@ -129,13 +129,20 @@
   // ketma-ketlik sloti bo'lsa ham avtomatik chiqarib tashlanadi.
   const TYPES_WITH_BANK = ['buttons', 'checkboxes', 'type', 'match'];
 
-  // Berilgan shablonni tekshiradi: faqat mavjud turlar va shu bankda
-  // kontenti bor turlar qoldiriladi; bo'sh/yaroqsiz bo'lsa standart
-  // SLOT_TEMPLATE qaytariladi.
+  // Berilgan shablonni tekshiradi: bankda kontenti YO'Q turlar butunlay
+  // TASHLAB YUBORILMAYDI (aks holda so'ralgan sondan kamroq savol chiqib
+  // qolardi, masalan 10 ta so'ralganda "checkboxes" bo'sh bo'lsa 9 tasi
+  // chiqardi) — buning o'rniga kontenti bor birinchi turga ALMASHTIRILADI,
+  // shunda slotlar SONI har doim shablon uzunligiga teng qoladi.
   function normalizeTemplateForBank(bank, template) {
     if (!bank || !Array.isArray(template) || !template.length) return SLOT_TEMPLATE.slice();
-    const ok = template.map((t) => String(t)).filter((t) => TYPES_WITH_BANK.indexOf(t) >= 0 && bank[t] && bank[t].length);
-    return ok.length ? ok.slice(0, 20) : SLOT_TEMPLATE.slice();
+    const available = TYPES_WITH_BANK.filter((t) => bank[t] && bank[t].length);
+    if (!available.length) return SLOT_TEMPLATE.slice();
+    const fallback = available.indexOf('buttons') >= 0 ? 'buttons' : available[0];
+    return template.map((t) => {
+      const s = String(t);
+      return TYPES_WITH_BANK.indexOf(s) >= 0 && bank[s] && bank[s].length ? s : fallback;
+    }).slice(0, 20);
   }
 
   function normalizeTemplate(topicId, template) {
