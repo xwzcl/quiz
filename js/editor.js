@@ -817,6 +817,13 @@
      qatorida ⚡ belgisini (test allaqachon bor) ko'rsatamiz. */
   let savedMap = null;
   let savedMapKey = '';
+  // Yangi test saqlangandan keyin (shu sahifada, qayta yuklanmasdan)
+  // ⚡ belgisi darhol paydo bo'lishi uchun — aks holda eski kesh
+  // "saqlangan testlar" ro'yxatida yangi qatorni ko'rmay qolardi.
+  function invalidateSavedMap() {
+    savedMapKey = '';
+  }
+  QZ.invalidateSavedMap = invalidateSavedMap;
   async function loadSavedMap(subject, grade) {
     const key = subject + '|' + grade;
     if (savedMapKey === key && savedMap) return savedMap;
@@ -1811,6 +1818,7 @@
         });
         const d = await r.json();
         if (!d.ok) throw new Error(d.error || 'fail');
+        invalidateSavedMap();
         const link = location.origin + '/t/' + d.slug;
         status.innerHTML = 'Havola tayyor: <a href="' + esc(link) + '" target="_blank">' + esc(link) + '</a>';
         try {
