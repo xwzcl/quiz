@@ -595,24 +595,45 @@ async function generateIndividualBank(source, lang) {
   // (10 ta so'ralganda 9 yoki kamroq savol chiqishi shundan). Shuning uchun
   // hamon bo'sh bo'lgan turlar uchun MAJBURIY, faqat o'sha turdan so'rov
   // yuboriladi — aralash so'rovga qaraganda ancha ishonchli.
-  const forceTypes = ['checkboxes', 'type'].filter((t) => !bank[t].length);
-  for (const t of forceTypes) {
+  //
+  // "checkboxes" uchun alohida qiyinchilik bor: tor/faktik mavzularda AI
+  // "kamida 2 ta to'g'ri" talabini bajarolmay, faqat 1 tasini to'g'ri
+  // belgilab yuboradi (shunda toQuestions() uni "buttons"ga tushiradi va
+  // bank baribir bo'sh qolaveradi). Shuning uchun bu turga ANIQ NAMUNA
+  // (ro'yxatlash/toifalash savoli — bunda tabiiy ravishda bir nechta
+  // to'g'ri javob bo'ladi) beriladi va, hamon bo'sh qolsa, yana bir marta
+  // (boshqacha so'z bilan) qayta so'raladi.
+  const CHECKBOX_HINT =
+    'MUHIM NAMUNA: "checkboxes" uchun RO\'YXATLASH/TOIFALASH shaklidagi savol tuz — masalan ' +
+    '"Quyidagilardan qaysilari [shu mavzuga oid narsa/tushuncha/vosita] hisoblanadi?" kabi, va 4 ' +
+    'variantdan ANIQ 2 yoki 3 tasi to\'g\'ri (haqiqatan shu toifaga tegishli), qolgani esa aniq ' +
+    'boshqa toifadan bo\'lsin. Bitta to\'g\'ri javobli savol YUBORMA — bu shart.';
+
+  async function forceType(t, attempt) {
     try {
       const more = await generateBankCall(
         bankOpts(0, {
           count: 6,
           types: [t],
-          temperature: 0.85,
+          temperature: 0.8 + attempt * 0.1,
           allowBeyond: true,
           variantNote:
-            'Faqat "' + t + '" turidagi savollar kerak (boshqa tur emas). Quyidagilarni TAKRORLAMA:\n' +
+            'Faqat "' + t + '" turidagi savollar kerak (boshqa tur emas). ' +
+            (t === 'checkboxes' ? CHECKBOX_HINT + ' ' : '') +
+            'Quyidagilarni TAKRORLAMA:\n' +
             [].concat(bank.buttons, bank.checkboxes, bank.type).map((q) => '- ' + q.text).join('\n')
         })
       );
-      collect(more);
+      return collect(more);
     } catch (e) {
       errors.push(String(e.message || 'xato').slice(0, 120));
+      return 0;
     }
+  }
+  for (const t of ['checkboxes', 'type']) {
+    if (bank[t].length) continue;
+    await forceType(t, 0);
+    if (!bank[t].length) await forceType(t, 1);
   }
 
   const hasContent = Object.keys(bank).some((k) => bank[k].length);
