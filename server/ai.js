@@ -589,6 +589,32 @@ async function generateIndividualBank(source, lang) {
     }
   }
 
+  // Aralash so'rovda AI ko'pincha faqat "buttons" qaytaradi (ayniqsa kitobsiz
+  // "mavzu" rejimida, tor mavzularda) — natijada "checkboxes"/"type" bo'sh
+  // qolib, individual test shablonidan o'sha slot butunlay TUSHIB QOLADI
+  // (10 ta so'ralganda 9 yoki kamroq savol chiqishi shundan). Shuning uchun
+  // hamon bo'sh bo'lgan turlar uchun MAJBURIY, faqat o'sha turdan so'rov
+  // yuboriladi — aralash so'rovga qaraganda ancha ishonchli.
+  const forceTypes = ['checkboxes', 'type'].filter((t) => !bank[t].length);
+  for (const t of forceTypes) {
+    try {
+      const more = await generateBankCall(
+        bankOpts(0, {
+          count: 6,
+          types: [t],
+          temperature: 0.85,
+          allowBeyond: true,
+          variantNote:
+            'Faqat "' + t + '" turidagi savollar kerak (boshqa tur emas). Quyidagilarni TAKRORLAMA:\n' +
+            [].concat(bank.buttons, bank.checkboxes, bank.type).map((q) => '- ' + q.text).join('\n')
+        })
+      );
+      collect(more);
+    } catch (e) {
+      errors.push(String(e.message || 'xato').slice(0, 120));
+    }
+  }
+
   const hasContent = Object.keys(bank).some((k) => bank[k].length);
   if (!hasContent) {
     const err = new Error('bank_empty');

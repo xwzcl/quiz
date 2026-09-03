@@ -2023,6 +2023,22 @@
         QZ.send({ t: 'host_create', token: state.session.token, quiz: { savedSlug: slug } });
       }
 
+      // Tugma bosilgandan to natija tayyor bo'lguncha (mavzu matni yuklanishi
+      // VA AI generatsiyasi) — ikkalasi ham vaqt oladi, shuning uchun tugma
+      // shu BUTUN jarayon davomida "Yaratilmoqda..." holatida qoladi, faqat
+      // birinchi (matn yuklash) bosqichdagina emas.
+      function waitWhileBtnBusy(otherBtnSel, timeoutMs) {
+        return new Promise((resolve) => {
+          const start = Date.now();
+          const tick = () => {
+            const b = $(otherBtnSel);
+            if (!b || !b.disabled || Date.now() - start > (timeoutMs || 150000)) return resolve();
+            setTimeout(tick, 250);
+          };
+          setTimeout(tick, 250);
+        });
+      }
+
       async function handleTopicRowClick(row, btn) {
         const slug = btn.dataset.slug;
         if (slug) {
@@ -2034,18 +2050,27 @@
         const key = row.dataset.key;
         const orig = btn.textContent;
         btn.disabled = true;
-        btn.textContent = '...';
+        btn.textContent = 'Yuklanmoqda...';
         const ok =
           kind === 'book' ? await selectBookTopicByKey(key) : kind === 'togarak' ? await selectTogarakLesson(key) : await selectYillikLesson(key);
-        btn.disabled = false;
-        btn.textContent = orig;
-        if (!ok) return;
+        if (!ok) {
+          btn.disabled = false;
+          btn.textContent = orig;
+          return;
+        }
+        if (!$('#quizTitle').value) $('#quizTitle').value = bookTopicData.displayTitle;
+        btn.textContent = 'Yaratilmoqda...';
         if (btn.dataset.act === 'test') {
-          if (!$('#quizTitle').value) $('#quizTitle').value = bookTopicData.displayTitle;
-          generate();
+          await generate();
         } else {
           startIndividual();
+          // startIndividual() WS orqali fon rejimida ishlaydi (Promise
+          // qaytarmaydi) — shuning uchun uning o'z tugmasi (#startIndividualBtn)
+          // qachon "band emas" holatga qaytishini kuzatib turamiz.
+          await waitWhileBtnBusy('#startIndividualBtn');
         }
+        btn.disabled = false;
+        btn.textContent = orig;
       }
 
       if ($('#bookTopicList'))
