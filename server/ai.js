@@ -437,7 +437,11 @@ async function generateFilled(opts) {
   } catch (e) {}
 
   // 2-urinish: manba tugagan bo'lsa — mavzu doirasida to'ldirish.
-  if (out.questions.length < want && opts.mode !== 'topic') {
+  // ("topic" rejimida — masalan kitobsiz "AI mavzu asosida" band — manba
+  // umuman yo'q, shuning uchun "allowBeyond" ma'nosiz, lekin bu urinishning
+  // O'ZINI o'tkazib yubormaymiz: aks holda birinchi so'rov kam savol
+  // qaytarganda son butunlay to'ldirilmay qolardi.)
+  if (out.questions.length < want) {
     try {
       merge(
         await generate(
