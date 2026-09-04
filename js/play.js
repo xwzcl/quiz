@@ -1123,8 +1123,8 @@
     const wrap = $('#hCornerBoard');
     if (!wrap) return;
     if (!top || !top.length) return;
-    $('#hCornerList').innerHTML = top
-      .slice(0, 10)
+    wrap.innerHTML = top
+      .slice(0, 5)
       .map(
         (p) =>
           '<li' + (state.you && p.pid === state.you.pid ? ' class="is-you"' : '') + '>' +
