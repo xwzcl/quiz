@@ -1852,6 +1852,52 @@ input[type='range']::-moz-range-thumb {
   max-width: 900px;
   margin: 0 auto;
 }
+/* Jost ekrani: chapda savol (test), o'ngda doim ko'rinib turadigan
+   reyting (kim nechanchi o'rinda, necha ball) — faqat javob ochilgandan
+   keyin emas, butun savol davomida. */
+.game-wrap-split {
+  max-width: 1160px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  align-items: start;
+  gap: 22px;
+}
+.host-main {
+  min-width: 0;
+}
+.host-side {
+  position: sticky;
+  top: 90px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 16px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+}
+.host-side .mini-title {
+  margin-top: 0;
+}
+@media (max-width: 960px) {
+  .game-wrap-split {
+    grid-template-columns: 1fr;
+  }
+  .host-side {
+    position: static;
+    max-height: none;
+    order: -1;
+  }
+  .host-side .mini-board {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .host-side .mini-board li {
+    flex: 0 0 auto;
+    padding: 5px 10px;
+    font-size: 12.5px;
+  }
+}
 .game-top {
   display: flex;
   align-items: center;

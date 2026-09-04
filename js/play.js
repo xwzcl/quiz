@@ -1463,6 +1463,7 @@
       if (QZ.tts) QZ.tts.stop();
       if (QZ.music) QZ.music.cancelStopAfter();
       QZ.send({ t: 'host_reset' });
+      $('#hMiniBoard').innerHTML = '<li class="empty-note">—</li>';
       QZ.show('hostlobby');
     });
     $('#newQuizBtn').addEventListener('click', () => {

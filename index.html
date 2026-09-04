@@ -481,54 +481,58 @@
 
       <!-- ==================== HOST GAME ==================== -->
       <section class="screen" id="screen-host">
-        <div class="game-wrap">
-          <div class="game-top">
-            <div class="game-top-left">
-              <span class="pill" id="hQCounter">1 / 5</span>
-              <span class="pill pill-code" id="hCodePill"></span>
+        <div class="game-wrap game-wrap-split">
+          <div class="host-main">
+            <div class="game-top">
+              <div class="game-top-left">
+                <span class="pill" id="hQCounter">1 / 5</span>
+                <span class="pill pill-code" id="hCodePill"></span>
+              </div>
+              <div class="timer">
+                <svg viewBox="0 0 44 44" class="timer-ring" aria-hidden="true">
+                  <circle class="ring-bg" cx="22" cy="22" r="19" />
+                  <circle class="ring-fg" cx="22" cy="22" r="19" id="hRing" />
+                </svg>
+                <span class="timer-num" id="hTimer">20</span>
+              </div>
+              <div class="game-top-right">
+                <span class="live-score" id="hLive">1000</span>
+                <span class="pill" id="hAnswered">0 / 0</span>
+              </div>
             </div>
-            <div class="timer">
-              <svg viewBox="0 0 44 44" class="timer-ring" aria-hidden="true">
-                <circle class="ring-bg" cx="22" cy="22" r="19" />
-                <circle class="ring-fg" cx="22" cy="22" r="19" id="hRing" />
-              </svg>
-              <span class="timer-num" id="hTimer">20</span>
+            <div class="progress"><span id="hProgress"></span></div>
+
+            <article class="q-card host-card">
+              <div class="q-head">
+                <span class="qtype-chip" id="hQType"></span>
+                <span class="final-badge" id="hFinalBadge" hidden data-i18n="finalBadge">FINAL</span>
+              </div>
+              <h2 class="q-text" id="hQText"></h2>
+              <div class="q-image" id="hQImage"></div>
+              <div class="stage" id="hStage"></div>
+            </article>
+
+            <div class="reveal-box" id="hRevealBox" hidden>
+              <p class="correct-line" id="hCorrect"></p>
+              <p class="explain-line" id="hExplain" hidden></p>
+              <div id="hPlayerDetailsWrap" hidden>
+                <h3 class="mini-title">Kim qaysi savolga javob berdi</h3>
+                <ol class="player-details" id="hPlayerDetails"></ol>
+              </div>
+              <button class="btn btn-primary btn-lg" id="hNextBtn" type="button" data-i18n="nextQ">Keyingi savol</button>
             </div>
-            <div class="game-top-right">
-              <span class="live-score" id="hLive">1000</span>
-              <span class="pill" id="hAnswered">0 / 0</span>
+            <div class="host-foot">
+              <button class="btn btn-quiet" id="hPauseBtn" type="button">⏸ Pauza</button>
+              <button class="btn btn-quiet" id="hSkipBtn" type="button" data-i18n="skipQ">Vaqtni tugatish</button>
+              <button class="btn btn-danger btn-sm" id="hEndBtn" type="button" data-i18n="endSession">Sessiyani tugatish</button>
+              <!-- O'yin davomida musiqani o'chirish / ovozini o'zgartirish -->
+              <div class="music-controls" data-music hidden><button class="icon-btn" data-music-toggle type="button" aria-label="Musiqa">🔊</button><input data-music-volume type="range" min="0" max="100" value="45" aria-label="Musiqa ovozi" /></div>
             </div>
           </div>
-          <div class="progress"><span id="hProgress"></span></div>
-
-          <article class="q-card host-card">
-            <div class="q-head">
-              <span class="qtype-chip" id="hQType"></span>
-              <span class="final-badge" id="hFinalBadge" hidden data-i18n="finalBadge">FINAL</span>
-            </div>
-            <h2 class="q-text" id="hQText"></h2>
-            <div class="q-image" id="hQImage"></div>
-            <div class="stage" id="hStage"></div>
-          </article>
-
-          <div class="reveal-box" id="hRevealBox" hidden>
-            <p class="correct-line" id="hCorrect"></p>
-            <p class="explain-line" id="hExplain" hidden></p>
+          <aside class="host-side">
             <h3 class="mini-title" data-i18n="miniBoard">Yetakchilar (top 10)</h3>
-            <ol class="mini-board" id="hMiniBoard"></ol>
-            <div id="hPlayerDetailsWrap" hidden>
-              <h3 class="mini-title">Kim qaysi savolga javob berdi</h3>
-              <ol class="player-details" id="hPlayerDetails"></ol>
-            </div>
-            <button class="btn btn-primary btn-lg" id="hNextBtn" type="button" data-i18n="nextQ">Keyingi savol</button>
-          </div>
-          <div class="host-foot">
-            <button class="btn btn-quiet" id="hPauseBtn" type="button">⏸ Pauza</button>
-            <button class="btn btn-quiet" id="hSkipBtn" type="button" data-i18n="skipQ">Vaqtni tugatish</button>
-            <button class="btn btn-danger btn-sm" id="hEndBtn" type="button" data-i18n="endSession">Sessiyani tugatish</button>
-            <!-- O'yin davomida musiqani o'chirish / ovozini o'zgartirish -->
-            <div class="music-controls" data-music hidden><button class="icon-btn" data-music-toggle type="button" aria-label="Musiqa">🔊</button><input data-music-volume type="range" min="0" max="100" value="45" aria-label="Musiqa ovozi" /></div>
-          </div>
+            <ol class="mini-board" id="hMiniBoard"><li class="empty-note">—</li></ol>
+          </aside>
         </div>
       </section>
 

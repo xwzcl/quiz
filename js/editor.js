@@ -1198,7 +1198,7 @@
       if (!range) {
         // Hech narsa topilmasa — kitob matni o'rniga AI o'z bilimidan
         // (mavzu nomi bo'yicha) test tuzadi, xato betga bog'lashdan ko'ra.
-        rows.push(topicRowHtml('yillik', key, label, '', null, null, null, 'AI mavzu asosida', { subject: subject, topic: lesson.topic }));
+        rows.push(topicRowHtml('yillik', key, label, '', null, null, null, 'AI mavzu asosida', { subject: subject, topic: lesson.topic + (subject ? ' (' + subject + (grade ? ', ' + grade + '-sinf' : '') + ')' : '') }));
         return;
       }
       const pageTxt = (range.matched ? '🔎 ' : range.approx ? '≈' : '') + range.from + '–' + (range.to - 1) + '-bet';
@@ -1371,6 +1371,7 @@
     }
     listEl.innerHTML = '<p class="hint">Yuklanmoqda...</p>';
     const group = togarakToc[subject][groupKey];
+    const groupLabel = togarakGroupLabel(group);
     // Saqlangan to'garak testi qaysi "grade" bilan yozilgan bo'lsa (bosilganda
     // group.grades[0] yoziladi — pastda selectTogarakLesson) — shu yerda ham
     // AYNAN o'sha qiymat bilan so'rov yuboriladi, aks holda ⚡ topilmaydi.
@@ -1396,7 +1397,7 @@
         return;
       }
       if (!range) {
-        rows.push(topicRowHtml('togarak', key, label, '', null, null, null, 'AI mavzu asosida', { subject: subject, topic: lesson.topic }));
+        rows.push(topicRowHtml('togarak', key, label, '', null, null, null, 'AI mavzu asosida', { subject: subject, topic: lesson.topic + ' (' + groupLabel + ')' }));
         return;
       }
       const pageTxt = (range.matched ? '🔎 ' : range.approx ? '≈' : '') + range.from + '–' + (range.to - 1) + '-bet';

@@ -101,7 +101,11 @@ ajralib turadimi?" — javob "yo'q" bo'lsa, o'sha savolni tashlab yubor.`;
   // qisqa bo'limda test butunlay tuzilmay qolardi.
   const grounding =
     opts.mode === 'topic'
-      ? `Mavzu: "${opts.topic}". Shu mavzu bo'yicha aniq, tekshirilgan faktlarga asoslangan savollar tuz.`
+      ? `Mavzu: "${opts.topic}". Shu mavzu bo'yicha aniq, tekshirilgan faktlarga asoslangan savollar tuz.
+Mavzu tor bo'lsa ham (masalan bitta amaliy dars yoki bitta vosita nomi) so'ralgan sonni to'ldirish uchun
+QAMROVNI KENGAYTIR: mavzudagi asosiy tushuncha/atamalarning ta'riflari, ular bilan bog'liq vositalar/usullar,
+qo'llanilish sohalari, afzallik-kamchiliklari, o'xshash tushunchalar bilan taqqoslash haqida ham savol tuz —
+faqat mavzu doirasidan (shu fan/dars mavzusidan) chetga chiqma.`
       : opts.allowBeyond
         ? `ASOSIY MANBA — pastda berilgan matn. Tartib qat'iy:
 1) Avval manbadan MAKSIMAL darajada savol tuz: har bir ta'rif, atama, raqam, ism, sana,
@@ -437,7 +441,11 @@ async function generateFilled(opts) {
   } catch (e) {}
 
   // 2-urinish: manba tugagan bo'lsa — mavzu doirasida to'ldirish.
-  if (out.questions.length < want && opts.mode !== 'topic') {
+  // ("topic" rejimida — masalan kitobsiz "AI mavzu asosida" band — manba
+  // umuman yo'q, shuning uchun "allowBeyond" ma'nosiz, lekin bu urinishning
+  // O'ZINI o'tkazib yubormaymiz: aks holda birinchi so'rov kam savol
+  // qaytarganda son butunlay to'ldirilmay qolardi.)
+  if (out.questions.length < want) {
     try {
       merge(
         await generate(
@@ -449,6 +457,30 @@ async function generateFilled(opts) {
               'Manbadan chiqadigan savollar allaqachon tuzilgan (pastda). Ularni TAKRORLAMA. ' +
               'Yetmagan savollarni shu manba MAVZUSI doirasida, darslik darajasida tuz:\n' +
               out.questions.map((q) => '- ' + q.text).join('\n')
+          })
+        )
+      );
+    } catch (e) {}
+  }
+
+  // 3-urinish: FAQAT "topic" rejimida (manba matni yo'q — "AI mavzu asosida"
+  // band) va hamon yetmasa — mavzu odatda juda tor (bitta amaliy dars nomi)
+  // bo'lgani uchun shu bosqichda model ANIQ QAMROVNI KENGAYTIRISHGA
+  // undaladi (atamalar ta'rifi, taqqoslash, qo'llanilishi) — aks holda 2
+  // urinishdan keyin ham 4-5 tadan narida savol chiqmay qolardi.
+  if (out.questions.length < want && opts.mode === 'topic') {
+    try {
+      merge(
+        await generate(
+          Object.assign({}, opts, {
+            count: want - out.questions.length,
+            temperature: 0.85,
+            variantNote:
+              'Hali ham savol soni yetmayapti. Quyidagilar allaqachon tuzilgan — TAKRORLAMA:\n' +
+              out.questions.map((q) => '- ' + q.text).join('\n') +
+              '\nMavzudagi asosiy atama/tushunchalarning ANIQ TA\'RIFLARI, ular bilan bog\'liq ' +
+              'boshqa vosita/usullar, qo\'llanilish sohalari va oddiy taqqoslashlar haqida ham ' +
+              'savol tuz — mavzu doirasidan chiqmasdan, lekin savol shakllarini xilma-xil qil.'
           })
         )
       );
