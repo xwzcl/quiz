@@ -2269,6 +2269,71 @@ button.ans:hover:not(:disabled) {
   box-shadow: var(--shadow);
   animation: fade 0.3s ease;
 }
+
+/* Savol davomida ekran chekkasida ko'rinib turadigan kichkina reyting —
+   host har doim kim nechanchi o'rinda va necha ball ekanini ko'rib
+   tursin, faqat javob ochilgandan keyin emas. */
+.corner-board {
+  position: fixed;
+  top: 90px;
+  right: 14px;
+  width: 200px;
+  max-height: min(58vh, 420px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
+  padding: 10px 10px 8px;
+  z-index: 40;
+  animation: fade 0.25s ease;
+}
+.corner-board h4 {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.corner-board ol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.corner-board li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  font-size: 12px;
+}
+.corner-board li.is-you {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 9%, var(--surface));
+}
+.corner-board .rank-num {
+  width: 16px;
+  font-size: 11px;
+}
+.corner-board .rank-gain {
+  display: none;
+}
+.corner-board b {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+@media (max-width: 860px) {
+  .corner-board {
+    position: static;
+    width: auto;
+    max-height: 160px;
+    margin: 10px 0 0;
+  }
+}
 .reveal-head {
   display: flex;
   gap: 8px;

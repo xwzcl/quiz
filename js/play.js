@@ -900,6 +900,7 @@
     $('#hExplain').textContent = a.explain || '';
     $('#hExplain').hidden = !a.explain;
     $('#hMiniBoard').innerHTML = miniBoard(m.top);
+    renderCornerBoard(m.top);
 
     const detWrap = $('#hPlayerDetailsWrap');
     if (detWrap) {
@@ -1112,6 +1113,28 @@
           '<b>' + p.score + '</b></li>'
       )
       .join('');
+  }
+
+  // Savol davomida (javob ochilmasdan oldin ham) ekran chekkasida turadigan
+  // kichkina reyting — host doim kim nechanchi o'rinda va necha ball
+  // ekanini ko'rib turishi uchun. Har "reveal"da (m.top) yangilanadi va
+  // keyingi savolga o'tganda ham ekranda qolaveradi (tozalanmaydi).
+  function renderCornerBoard(top) {
+    const wrap = $('#hCornerBoard');
+    if (!wrap) return;
+    if (!top || !top.length) return;
+    $('#hCornerList').innerHTML = top
+      .slice(0, 10)
+      .map(
+        (p) =>
+          '<li' + (state.you && p.pid === state.you.pid ? ' class="is-you"' : '') + '>' +
+          '<span class="rank-num">' + p.rank + '</span>' +
+          window.avatarBadge(p.avatar, 18) +
+          '<span class="rank-nick">' + esc(p.nick) + '</span>' +
+          '<b>' + p.score + '</b></li>'
+      )
+      .join('');
+    wrap.hidden = false;
   }
 
   /* ================================================================= FINAL */
@@ -1463,6 +1486,8 @@
       if (QZ.tts) QZ.tts.stop();
       if (QZ.music) QZ.music.cancelStopAfter();
       QZ.send({ t: 'host_reset' });
+      const cb = $('#hCornerBoard');
+      if (cb) cb.hidden = true;
       QZ.show('hostlobby');
     });
     $('#newQuizBtn').addEventListener('click', () => {
