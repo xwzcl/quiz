@@ -1852,6 +1852,52 @@ input[type='range']::-moz-range-thumb {
   max-width: 900px;
   margin: 0 auto;
 }
+/* Jost ekrani: chapda savol (test), o'ngda doim ko'rinib turadigan
+   reyting (kim nechanchi o'rinda, necha ball) — faqat javob ochilgandan
+   keyin emas, butun savol davomida. */
+.game-wrap-split {
+  max-width: 1160px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  align-items: start;
+  gap: 22px;
+}
+.host-main {
+  min-width: 0;
+}
+.host-side {
+  position: sticky;
+  top: 90px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 16px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+}
+.host-side .mini-title {
+  margin-top: 0;
+}
+@media (max-width: 960px) {
+  .game-wrap-split {
+    grid-template-columns: 1fr;
+  }
+  .host-side {
+    position: static;
+    max-height: none;
+    order: -1;
+  }
+  .host-side .mini-board {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .host-side .mini-board li {
+    flex: 0 0 auto;
+    padding: 5px 10px;
+    font-size: 12.5px;
+  }
+}
 .game-top {
   display: flex;
   align-items: center;
@@ -2268,44 +2314,6 @@ button.ans:hover:not(:disabled) {
   padding: clamp(16px, 3vw, 24px);
   box-shadow: var(--shadow);
   animation: fade 0.3s ease;
-}
-
-/* Savol davomida (javob ochilmasdan oldin ham) sarlavha ostida markazda
-   ko'rinib turadigan kichkina reyting — host har doim kim nechanchi
-   o'rinda va necha ball ekanini ko'rib tursin. Oddiy oqim ichida
-   (position:fixed emas) — hech narsaning ustiga tushib qolmaydi. */
-.corner-board {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  margin: 0 0 10px;
-}
-.corner-board li {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 9px 4px 6px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  font-size: 12.5px;
-}
-.corner-board li.is-you {
-  border-color: var(--brand);
-  background: color-mix(in srgb, var(--brand) 9%, var(--surface));
-}
-.corner-board .rank-num {
-  width: 15px;
-  font-size: 11px;
-  text-align: center;
-}
-.corner-board .rank-gain {
-  display: none;
-}
-.corner-board b {
-  font-variant-numeric: tabular-nums;
-  font-size: 12.5px;
 }
 .reveal-head {
   display: flex;
