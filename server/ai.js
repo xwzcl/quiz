@@ -490,30 +490,22 @@ async function generateFilled(opts) {
 }
 
 /* --------------------------------------------- individual rejim uchun bank */
-// Individual (har o'quvchiga har xil) test uchun bitta kitob matnidan
-// bir nechta AI so'rovi orqali savollar banki yig'iladi — har turdan
-// (buttons/checkboxes/type) va bir nechta moslashtirish (match)
-// varianti bo'lishi uchun. "reorder" (ketma-ketlik) ishlatilmaydi.
-// 10 talik shablonda 7 slot "buttons" bo'lgani uchun (qolgani 1 checkbox,
-// 1 type, 1 match), sinfda ~20 ta har xil test bo'lishi uchun "buttons"
-// turidan kamida ~10-15 ta noyob savol kerak. Shuning uchun bank yig'ish
-// uchun bir nechta so'rov yuboriladi, har biriga alohida "burchak" berilib
-// (bir-biridan bexabar bo'lgani uchun), keyin bir xil/o'xshash savollar
-// filtrlanadi.
-// 5 ta so'rov tezlik chegarasiga (rate limit) tez-tez tegib, bank butunlay
-// bo'sh chiqib ketishiga (yoki juda sekinlashishiga) sabab bo'lgan edi.
-// 3 ta ham sekin edi — endi 2 ta so'rov yuboriladi, lekin har biri 12 savol
-// so'raydi: dedupdan keyin bitta mavzuda ~20 savollik bank qoladi va bu
-// 2 variantga bo'linadi (qarang js/qbank.js — VARIANT_COUNT).
-const BANK_CALLS = 2;
+// Individual (har o'quvchiga har xil) test uchun bitta kitob matnidan AI
+// so'rovi orqali savollar banki yig'iladi — har turdan (buttons/checkboxes/
+// type) va moslashtirish (match) uchun. "reorder" ishlatilmaydi.
+// Barcha o'quvchiga BIR XIL savollar beriladi (qarang js/qbank.js —
+// VARIANT_COUNT=1), faqat javob joylashuvi har biriga alohida aralashtiriladi
+// — shuning uchun bankda bitta 10 talik to'plamga (7 buttons, 1 checkbox,
+// 1 type, 1 match) yetarli noyob savol bo'lsa kifoya, ortiqcha zaxira shart
+// emas. Oldin 2 ta so'rov (2 xil kontent-variant uchun, ~20 savollik bank)
+// yuborilardi — bu generatsiyani sekinlashtirib, ko'pincha "juda uzoq
+// o'ylab hech narsa qaytarmaslik"ga olib kelardi. Endi BITTA so'rov yetarli.
+const BANK_CALLS = 1;
 const BANK_COUNT = 12;
 // Individual testda 10 talik shablonning 7 sloti "buttons" — bankda shundan
 // kamida shuncha noyob savol bo'lmasa qo'shimcha so'rov yuboriladi.
-const MIN_BUTTONS = 8;
-const BANK_ANGLES = [
-  'Manbaning boshi va o\'rtasidagi asosiy faktlarga e\'tibor ber.',
-  'Manbaning oxiri, undagi raqamlar, atamalar va aniq misollarga e\'tibor ber.'
-];
+const MIN_BUTTONS = 7;
+const BANK_ANGLES = ['Manbadagi asosiy faktlar, atamalar va aniq misollarga e\'tibor ber.'];
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -547,9 +539,7 @@ async function generateIndividualBank(source, lang) {
         temperature: 0.75,
         allowBeyond: shortSrc,
         variantNote:
-          `Bu ${i + 1}-so'rov (${BANK_CALLS} tadan) — bitta mavzudan 2 xil variant tuzish uchun ` +
-          'savollar banki yig\'ilyapti, shuning uchun boshqa so\'rov bilan bir xil yoki juda ' +
-          'o\'xshash savol yozma. ' + (BANK_ANGLES[i] || '') +
+          'Bitta mavzudan individual test uchun savollar banki yig\'ilyapti. ' + (BANK_ANGLES[0] || '') +
           ' Savol turlari aralash bo\'lsin: kamida yarmi "buttons", qolganida "checkboxes" va "type" bo\'lsin.'
       },
       extra || {}
