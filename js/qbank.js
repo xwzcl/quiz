@@ -12,11 +12,11 @@
 })(typeof self !== 'undefined' ? self : this, function (QT) {
   'use strict';
 
-  // Har testning qat'iy tuzilishi: 1-7 buttons (bitta javob), 8 type
-  // (yozma javob), 9 checkboxes (bir nechta javob), 10 match (moslashtirish)
-  // — bu tartib hech qachon o'zgarmaydi.
+  // Har testning qat'iy tuzilishi: 1-7 buttons (bitta javob), 8 checkboxes
+  // (kamida 2 ta to'g'ri javob), 9 type (yozma, bitta so'zli javob), 10 match
+  // (moslashtirish) — bu tartib hech qachon o'zgarmaydi.
   // "reorder" (ketma-ketlik) 10 talik testdan olib tashlandi.
-  const SLOT_TEMPLATE = ['buttons', 'buttons', 'buttons', 'buttons', 'buttons', 'buttons', 'buttons', 'type', 'checkboxes', 'match'];
+  const SLOT_TEMPLATE = ['buttons', 'buttons', 'buttons', 'buttons', 'buttons', 'buttons', 'buttons', 'checkboxes', 'type', 'match'];
 
   // Har slot turi uchun bir xil, adolatli vaqt (hamma o'quvchida bir xil bo'lsin)
   const TIME_BY_TYPE = { buttons: 20, checkboxes: 25, type: 20, match: 40 };
@@ -61,11 +61,14 @@
     return Object.keys(TOPICS).map((id) => ({ id: id, title: TOPICS[id].title }));
   }
 
-  // Har o'quvchiga alohida tasodifiy to'plam emas, balki 2 ta VARIANT
-  // beriladi (A va B). Sabab: bank ~20 savoldan iborat, sinfda 30 bola bo'lsa
-  // tasodifiy tortish baribir takrorlanadi — 2 variant esa nazorat qilinadigan
-  // va adolatli bo'ladi. Qo'shni partadagi ikki bola har xil variant oladi.
-  const VARIANT_COUNT = 2;
+  // Bitta xonadagi HAMMA o'quvchiga bir xil savollar beriladi (kontent
+  // 1 ta) — faqat har birining variantlar TARTIBI (javob joylashuvi)
+  // alohida, mustaqil aralashtiriladi (qarang shuffleClonedOptions).
+  // Oldin 2 ta alohida kontent-variant (A/B) bo'lgan — bu AI bankidan
+  // ~2 baravar ko'p noyob savol talab qilardi va generatsiyani sekinlashtirib,
+  // ko'pincha muvaffaqiyatsiz qilardi. Endi bank faqat 1 ta to'plamga
+  // yetsa kifoya, generatsiya yengil va tezroq.
+  const VARIANT_COUNT = 1;
 
   function shuffleIdx(n) {
     const a = [];
@@ -80,44 +83,23 @@
   }
 
   /**
-   * To'g'ri javob variantlarda har xil joyda tursin: A variantda javob
-   * yuqori yarmida (a/b), B variantda pastki yarmida (c/d). Shunda bir
-   * bolaning ekranidan qarab olish foydasiz bo'ladi.
-   * Faqat pozitsiya almashadi — savol mazmuni va to'g'ri javob o'zgarmaydi.
+   * Har o'quvchi savolni o'z ekranida MUSTAQIL aralashtirilgan variantlar
+   * tartibida ko'radi — savol mazmuni va to'g'ri javob o'zgarmaydi, faqat
+   * variantlar (options) tasodifiy qayta joylashadi. Shu orqali qo'shni
+   * partadagi ikki bolaning ekranida bir xil savol bo'lsa ham, to'g'ri
+   * javob turgan joy (A/B/C/D) har xil bo'ladi — ko'chirib olish foydasiz.
    */
-  function placeCorrect(q, variantIndex) {
+  function shuffleClonedOptions(q) {
     if (!q || !Array.isArray(q.options) || q.options.length < 2) return q;
-    const n = q.options.length;
-    const half = Math.floor(n / 2) || 1;
-
+    const order = shuffleIdx(q.options.length); // order[yangi joy] = eski joy
+    const newOptions = order.map((oldIdx) => q.options[oldIdx]);
     if (q.type === 'buttons' && Number.isInteger(q.correct)) {
-      const target = variantIndex % 2 === 0
-        ? (Math.random() * half) | 0
-        : half + (((Math.random() * (n - half)) | 0));
-      if (target !== q.correct) {
-        const opts = q.options.slice();
-        const t = opts[target];
-        opts[target] = opts[q.correct];
-        opts[q.correct] = t;
-        q.options = opts;
-        q.correct = target;
-      }
-      return q;
+      q.correct = order.indexOf(q.correct);
+      q.options = newOptions;
+    } else if (q.type === 'checkboxes' && Array.isArray(q.correctSet)) {
+      q.correctSet = q.correctSet.map((oldIdx) => order.indexOf(oldIdx));
+      q.options = newOptions;
     }
-
-    if (q.type === 'checkboxes' && Array.isArray(q.correctSet)) {
-      // Bir nechta to'g'ri javob bor — bittasini "yuqoriga" ko'chirib
-      // bo'lmaydi, shuning uchun butun ro'yxat siljitiladi.
-      const shift = variantIndex % 2 === 0 ? 0 : half;
-      if (shift) {
-        const opts = new Array(n);
-        for (let i = 0; i < n; i++) opts[(i + shift) % n] = q.options[i];
-        q.options = opts;
-        q.correctSet = q.correctSet.map((c) => (c + shift) % n);
-      }
-      return q;
-    }
-
     return q;
   }
 
@@ -168,15 +150,15 @@
   }
 
   /**
-   * Deckdan 2 ta variant yasaydi. Har variant — shablon tartibidagi to'liq
-   * to'plam; savollar bankdan navbat bilan olinadi, shuning uchun A va B
-   * variantda (bank yetarli bo'lsa) har xil savollar tushadi. Turlar shablon
-   * bo'yicha aralash keladi, javob pozitsiyasi esa variantga qarab siljiydi.
+   * Deckdan bitta bazaviy to'plam yasaydi — shablon tartibidagi to'liq
+   * savollar, bankdan navbat bilan olinadi. Har o'quvchiga xuddi shu
+   * to'plam beriladi (kontenti bir xil), variantlar tartibi esa
+   * `buildPlayerSet`da har biri uchun alohida aralashtiriladi.
    */
   function buildVariants(deck) {
     const out = [];
     for (let v = 0; v < VARIANT_COUNT; v++) {
-      out.push(deck.template.map((type, i) => placeCorrect(buildQuestion(type, nextFromDeck(deck, type), i), v)));
+      out.push(deck.template.map((type, i) => buildQuestion(type, nextFromDeck(deck, type), i)));
     }
     return out;
   }
@@ -205,18 +187,20 @@
     return q;
   }
 
-  // Bitta o'quvchiga tegishli to'plam. `seq` — o'quvchining navbat raqami:
-  // juft bo'lsa A varianti, toq bo'lsa B varianti tushadi. Variant obyekti
-  // nusxalanadi, chunki har o'quvchining javoblari/vaqti alohida yoziladi.
+  // Bitta o'quvchiga tegishli to'plam: savollar mazmuni bazaviy to'plamdan
+  // (barcha o'quvchida bir xil), lekin variantlar tartibi shu yerda HAR
+  // BIR o'quvchi uchun mustaqil qayta aralashtiriladi — nusxa o'ziga xos
+  // bo'lsin (javoblari/vaqti alohida yoziladi).
   function buildPlayerSet(deck, seq) {
     if (deck && deck.variants && deck.variants.length) {
       const i = Math.abs(parseInt(seq, 10) || 0) % deck.variants.length;
-      return deck.variants[i].map(cloneQ);
+      return deck.variants[i].map((q) => shuffleClonedOptions(cloneQ(q)));
     }
-    return deck.template.map((type, i) => buildQuestion(type, nextFromDeck(deck, type), i));
+    return deck.template.map((type, i) => shuffleClonedOptions(buildQuestion(type, nextFromDeck(deck, type), i)));
   }
 
-  // Variant nomi (host ekranida ko'rsatish uchun): 0 → "A", 1 → "B".
+  // Variant nomi (host ekranida ko'rsatish uchun, tarixiy sabablarga ko'ra
+  // saqlangan — kontent bitta bo'lgani uchun endi doim "A").
   function variantLabel(seq) {
     return String.fromCharCode(65 + (Math.abs(parseInt(seq, 10) || 0) % VARIANT_COUNT));
   }
