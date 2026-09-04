@@ -491,15 +491,16 @@ async function generateFilled(opts) {
 
 /* --------------------------------------------- individual rejim uchun bank */
 // Individual (har o'quvchiga har xil) test uchun bitta kitob matnidan AI
-// so'rovi orqali savollar banki yig'iladi — har turdan (buttons/checkboxes/
-// type) va moslashtirish (match) uchun. "reorder" ishlatilmaydi.
-// Barcha o'quvchiga BIR XIL savollar beriladi (qarang js/qbank.js —
-// VARIANT_COUNT=1), faqat javob joylashuvi har biriga alohida aralashtiriladi
-// — shuning uchun bankda bitta 10 talik to'plamga (7 buttons, 1 checkbox,
-// 1 type, 1 match) yetarli noyob savol bo'lsa kifoya, ortiqcha zaxira shart
-// emas. Oldin 2 ta so'rov (2 xil kontent-variant uchun, ~20 savollik bank)
-// yuborilardi — bu generatsiyani sekinlashtirib, ko'pincha "juda uzoq
-// o'ylab hech narsa qaytarmaslik"ga olib kelardi. Endi BITTA so'rov yetarli.
+// so'rovi orqali FAQAT "buttons" turidagi savollar banki yig'iladi.
+// "checkboxes"/"type"/"match" (8/9/10-slot) AI'dan SO'RALMAYDI — ular shu
+// bankdagi "buttons" savollaridan MAHALLIY (kodda, qarang deriveCheckbox/
+// deriveType/deriveMatchFromButtons) yasaladi. Barcha o'quvchiga BIR XIL
+// savollar beriladi (qarang js/qbank.js — VARIANT_COUNT=1), faqat javob
+// joylashuvi har biriga alohida aralashtiriladi — shuning uchun bankda
+// bitta 10 talik to'plamga yetarli "buttons" savoli bo'lsa kifoya.
+// Oldin har xil tur uchun bir necha alohida AI so'rovi yuborilardi (2 ta
+// kontent-variant + checkbox/type uchun majburiy qo'shimcha so'rovlar) —
+// bu sekin va ko'pincha muvaffaqiyatsiz edi. Endi BITTA oddiy so'rov yetarli.
 const BANK_CALLS = 1;
 const BANK_COUNT = 12;
 // Individual testda 10 talik shablonning 7 sloti "buttons" — bankda shundan
@@ -516,6 +517,64 @@ function delay(ms) {
 async function generateBankCall(opts) {
   return generate(opts);
 }
+
+// 8-slot (checkboxes): 2 ta "buttons" savolining to'g'ri javoblarini bitta
+// "qaysilari to'g'ri?" savoliga birlashtiradi — ikkalasi ham to'g'ri
+// belgilanadi, qolgan 2 variant esa o'sha ikki savolning noto'g'ri
+// javoblaridan olinadi. bank.checkboxes bo'sh bo'lsagina ishlaydi.
+function deriveCheckboxFromButtons(bank) {
+  if (bank.checkboxes.length || bank.buttons.length < 2) return;
+  const a = bank.buttons[0];
+  const b = bank.buttons[1];
+  const correctA = a.options[a.correct];
+  const correctB = b.options[b.correct];
+  const wrongA = a.options.filter((_, i) => i !== a.correct)[0];
+  const wrongB = b.options.filter((_, i) => i !== b.correct)[0];
+  const options = [correctA, correctB, wrongA, wrongB].filter((s) => s && s !== '—');
+  if (options.length < 3) return;
+  bank.checkboxes.push({
+    type: 'checkboxes',
+    text: "Quyidagilardan qaysilari to'g'ri javob?",
+    options: options,
+    correctSet: [0, 1],
+    explain: ''
+  });
+}
+
+// 9-slot (type/yozib javob berish): "buttons" savollari orasidan to'g'ri
+// javobi TABIIY ravishda bitta so'z bo'lganini tanlab, xuddi shu savolni
+// "yozib javob berish"ga aylantiradi (variantlarsiz, javobi o'sha so'z).
+// Bunday nomzod topilmasa hech narsa qo'shmaydi — qbank.js bo'sh slotni
+// avtomatik "buttons"ga almashtiradi.
+function deriveTypeFromButtons(bank) {
+  if (bank.type.length) return;
+  const cand = bank.buttons.find((q) => {
+    const correct = String(q.options[q.correct] || '').trim();
+    return correct && oneWord(correct) === correct;
+  });
+  if (!cand) return;
+  bank.type.push({
+    type: 'type',
+    text: cand.text,
+    answer: cand.options[cand.correct],
+    accept: [],
+    explain: cand.explain || ''
+  });
+}
+
+// 10-slot (match/moslashtirish): "buttons" savollarining o'zini (savol
+// matni) to'g'ri javobi bilan juftlab, "savolni javobiga bog'lang"
+// moslashtirish yasaydi — takrorlash/mustahkamlash roli o'ynaydi.
+function deriveMatchFromButtons(bank) {
+  if (bank.match.length || bank.buttons.length < 2) return;
+  const pairs = bank.buttons
+    .slice(0, 4)
+    .map((q) => ({ left: q.text, right: q.options[q.correct] }))
+    .filter((p) => p.left && p.right);
+  if (pairs.length < 2) return;
+  bank.match.push({ type: 'match', text: "Savollarni to'g'ri javoblari bilan moslang", pairs: pairs });
+}
+
 // `source` — { mode: 'text', text } (kitob/matn — faqat shu matndan) yoki
 // { mode: 'topic', topic } (erkin mavzu — model o'z bilimidan foydalanadi).
 async function generateIndividualBank(source, lang) {
@@ -534,13 +593,15 @@ async function generateIndividualBank(source, lang) {
         topic: src.topic,
         count: BANK_COUNT,
         lang: lang || 'uz',
-        types: ['buttons', 'checkboxes', 'type'],
+        // FAQAT "buttons" so'raladi — bu eng sodda va AI eng ishonchli
+        // bajaradigan tur. "checkboxes"/"type"/"match" endi AI'dan emas,
+        // shu bankdan MAHALLIY (deriveChecklist/deriveType/deriveMatch)
+        // yasaladi — natijada bitta oddiy so'rov yetarli bo'ladi.
+        types: ['buttons'],
         time: 20,
         temperature: 0.75,
         allowBeyond: shortSrc,
-        variantNote:
-          'Bitta mavzudan individual test uchun savollar banki yig\'ilyapti. ' + (BANK_ANGLES[0] || '') +
-          ' Savol turlari aralash bo\'lsin: kamida yarmi "buttons", qolganida "checkboxes" va "type" bo\'lsin.'
+        variantNote: 'Bitta mavzudan individual test uchun savollar banki yig\'ilyapti. ' + (BANK_ANGLES[0] || '')
       },
       extra || {}
     );
@@ -587,11 +648,8 @@ async function generateIndividualBank(source, lang) {
   // yetmaydi: 10 talik shablonda 7 slot "buttons". Bunday holda testni bekor
   // qilmaymiz — matnni ASOS qilib, yetmagan savollarni shu mavzu doirasida
   // to'ldiramiz (allowBeyond). Manbadan chiqqan savollar bankda qoladi.
-  const asked = []
-    .concat(bank.buttons, bank.checkboxes, bank.type)
-    .map((q) => '- ' + q.text)
-    .join('\n');
-  if (bank.buttons.length < MIN_BUTTONS || !bank.type.length || !bank.checkboxes.length) {
+  if (bank.buttons.length < MIN_BUTTONS) {
+    const asked = bank.buttons.map((q) => '- ' + q.text).join('\n');
     try {
       const more = await generateBankCall(
         bankOpts(0, {
@@ -602,7 +660,7 @@ async function generateIndividualBank(source, lang) {
             'Savollar banki to\'ldirilyapti. Quyidagi savollar allaqachon bor — ularni ' +
             'TAKRORLAMA:\n' + asked +
             '\nAvval manbadagi qolgan faktlardan, keyin shu mavzu doirasida (darslik ' +
-            'darajasida) yana savol tuz. Kamida yarmi "buttons", qolganida "checkboxes" va "type".'
+            'darajasida) yana savol tuz.'
         })
       );
       collect(more);
@@ -611,58 +669,16 @@ async function generateIndividualBank(source, lang) {
     }
   }
 
-  // Aralash so'rovda AI ko'pincha faqat "buttons" qaytaradi (ayniqsa kitobsiz
-  // "mavzu" rejimida, tor mavzularda) — natijada "checkboxes"/"type" bo'sh
-  // qolib, individual test shablonidan o'sha slot butunlay TUSHIB QOLADI
-  // (10 ta so'ralganda 9 yoki kamroq savol chiqishi shundan). Shuning uchun
-  // hamon bo'sh bo'lgan turlar uchun MAJBURIY, faqat o'sha turdan so'rov
-  // yuboriladi — aralash so'rovga qaraganda ancha ishonchli.
-  //
-  // "checkboxes" uchun alohida qiyinchilik bor: tor/faktik mavzularda AI
-  // "kamida 2 ta to'g'ri" talabini bajarolmay, faqat 1 tasini to'g'ri
-  // belgilab yuboradi (shunda toQuestions() uni "buttons"ga tushiradi va
-  // bank baribir bo'sh qolaveradi). Shuning uchun bu turga ANIQ NAMUNA
-  // (ro'yxatlash/toifalash savoli — bunda tabiiy ravishda bir nechta
-  // to'g'ri javob bo'ladi) beriladi va, hamon bo'sh qolsa, yana bir marta
-  // (boshqacha so'z bilan) qayta so'raladi.
-  const CHECKBOX_HINT =
-    'MUHIM NAMUNA: "checkboxes" uchun RO\'YXATLASH/TOIFALASH shaklidagi savol tuz — masalan ' +
-    '"Quyidagilardan qaysilari [shu mavzuga oid narsa/tushuncha/vosita] hisoblanadi?" kabi, va 4 ' +
-    'variantdan ANIQ 2 yoki 3 tasi to\'g\'ri (haqiqatan shu toifaga tegishli), qolgani esa aniq ' +
-    'boshqa toifadan bo\'lsin. Bitta to\'g\'ri javobli savol YUBORMA — bu shart.';
-
-  // MUHIM: bu so'rovlar KETMA-KET emas, PARALLEL yuboriladi — aks holda
-  // (avvalgi versiyada bo'lgani kabi) har biri alohida AI chaqiruvi bo'lgani
-  // uchun umumiy kutish vaqti bir necha barobar cho'zilib, foydalanuvchi
-  // 100+ soniya kutishga majbur bo'lgan edi. Faqat BITTA urinish — hamon
-  // bo'sh qolsa, qbank.js'dagi zaxira mexanizmi (bo'sh slotni "buttons"ga
-  // almashtirish) baribir savollar sonini to'g'ri saqlab qoladi.
-  const missingTypes = ['checkboxes', 'type'].filter((t) => !bank[t].length);
-  if (missingTypes.length) {
-    const asked2 = [].concat(bank.buttons, bank.checkboxes, bank.type).map((q) => '- ' + q.text).join('\n');
-    const forceResults = await Promise.allSettled(
-      missingTypes.map((t, i) =>
-        delay(i * 200).then(() =>
-          generateBankCall(
-            bankOpts(0, {
-              count: 6,
-              types: [t],
-              temperature: 0.85,
-              allowBeyond: true,
-              variantNote:
-                'Faqat "' + t + '" turidagi savollar kerak (boshqa tur emas). ' +
-                (t === 'checkboxes' ? CHECKBOX_HINT + ' ' : '') +
-                'Quyidagilarni TAKRORLAMA:\n' + asked2
-            })
-          )
-        )
-      )
-    );
-    forceResults.forEach((r) => {
-      if (r.status === 'fulfilled') collect(r.value);
-      else errors.push(String((r.reason && r.reason.message) || 'xato').slice(0, 120));
-    });
-  }
+  // 8/9/10-slotlar (checkboxes/type/match) endi AI'dan ALOHIDA so'ralmaydi —
+  // shu "buttons" bankidan MAHALLIY (kodda) yasaladi. Sabab: bu turlar uchun
+  // alohida "majburiy" AI so'rovlari ko'pincha muvaffaqiyatsiz yoki juda sekin
+  // bo'lardi (foydalanuvchi 100+ soniya kutib, baribir bo'sh qolardi). Endi
+  // faqat "buttons" so'raladi (eng sodda, eng ishonchli tur) — 8/9/10 o'sha
+  // savollardan qayta ishlanadi. Bu bir xil savol/javobning boshqa shaklda
+  // qaytarilishi — o'quvchi uchun takror, ya'ni mustahkamlash bo'ladi.
+  deriveCheckboxFromButtons(bank);
+  deriveTypeFromButtons(bank);
+  deriveMatchFromButtons(bank);
 
   const hasContent = Object.keys(bank).some((k) => bank[k].length);
   if (!hasContent) {
