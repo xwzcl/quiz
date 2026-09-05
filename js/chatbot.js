@@ -1,18 +1,20 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Chatbot HTML tuzilmasini sahifaga avtomatik qo'shish
   const widgetHtml = `
     <button id="ai-chat-bubble" title="AI Yordamchi">💬</button>
     <div id="ai-chat-window">
       <div id="ai-chat-header">
-        <span>✨ Gemini AI & Konvertor</span>
+        <div class="chat-title-box">
+          <div class="chat-status-dot"></div>
+          <span>Quizai Yordamchi</span>
+        </div>
         <span id="ai-chat-close">✕</span>
       </div>
       <div id="ai-chat-messages">
-        <div class="chat-msg bot">Salom! Men sizga savollaringizga javob berishim yoki <b>DOCX</b> fayllaringizni <b>PDF</b> qilib berishim mumkin. 📎 tugmasi orqali fayl yuklashingiz mumkin.</div>
+        <div class="chat-msg bot">Salom! Men Quizai yordamchisiman. Savolingiz bormi? Yoki DOCX faylingizni PDF qilib beraymi?</div>
       </div>
       <div id="ai-chat-footer">
         <input type="file" id="ai-file-input" accept=".docx" style="display:none;" />
-        <button class="chat-icon-btn" id="ai-attach-btn" title="DOCX fayl yuklash">📎</button>
+        <button class="chat-icon-btn" id="ai-attach-btn" title="DOCX fayl">📎</button>
         <input type="text" id="ai-chat-input" placeholder="Xabar yozing..." />
         <button id="ai-chat-send">➤</button>
       </div>
@@ -20,7 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
   `;
   document.body.insertAdjacentHTML('beforeend', widgetHtml);
 
-  // Elementlar
   const bubble = document.getElementById('ai-chat-bubble');
   const chatWindow = document.getElementById('ai-chat-window');
   const closeBtn = document.getElementById('ai-chat-close');
@@ -30,26 +31,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const attachBtn = document.getElementById('ai-attach-btn');
   const messages = document.getElementById('ai-chat-messages');
 
-  // Oyna ochish / yopish
   bubble.onclick = () => {
     chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
   };
   closeBtn.onclick = () => { chatWindow.style.display = 'none'; };
   attachBtn.onclick = () => { fileInput.click(); };
 
-  // Xabar qo'shish funksiyasi
   function addMessage(text, sender = 'bot', downloadUrl = null) {
     const div = document.createElement('div');
     div.className = `chat-msg ${sender}`;
     div.innerHTML = text;
     if (downloadUrl) {
-      div.innerHTML += `<br><a href="${downloadUrl}" target="_blank" style="display:inline-block; margin-top:6px; color:#10b981; font-weight:bold; text-decoration:underline;">📥 PDF-ni yuklab olish</a>`;
+      div.innerHTML += `<br><a href="${downloadUrl}" target="_blank" style="display:inline-block; margin-top:8px; color:#2dd4bf; font-weight:bold; text-decoration:underline;">📥 PDF-ni yuklab olish</a>`;
     }
     messages.appendChild(div);
     messages.scrollTop = messages.scrollHeight;
   }
 
-  // Yuborish funksiyasi
   async function handleSend() {
     const text = input.value.trim();
     const file = fileInput.files[0];
@@ -57,35 +55,30 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!text && !file) return;
 
     if (file) {
-      addMessage(`Fayl: ${file.name}`, 'user');
-    } else {
-      addMessage(text, 'user');
+      addMessage(`Fayl yuklandi: <b>${file.name}</b>`, 'user');
+      addMessage(`Hozirda DOCX konvertatsiya jarayoni faollashtirilmoqda...`, 'bot');
+      fileInput.value = '';
+      return;
     }
 
+    addMessage(text, 'user');
     input.value = '';
-    
-    // Yuklanmoqda animatsiyasi
+
     const loadingDiv = document.createElement('div');
     loadingDiv.className = 'chat-msg bot';
-    loadingDiv.textContent = 'Javob tayyorlanmoqda...';
+    loadingDiv.textContent = 'O‘ylamoqda...';
     messages.appendChild(loadingDiv);
     messages.scrollTop = messages.scrollHeight;
 
-    const formData = new FormData();
-    if (text) formData.append('message', text);
-    if (file) formData.append('file', file);
-    fileInput.value = ''; // tozalash
-
     try {
-      // Backend manzili (/api/chat)
       const res = await fetch('/api/chat', {
         method: 'POST',
-        body: formData
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text })
       });
       const data = await res.json();
-      
       loadingDiv.remove();
-      addMessage(data.reply || 'Tayyor!', 'bot', data.downloadUrl);
+      addMessage(data.reply || 'Javob olindi.', 'bot');
     } catch (err) {
       loadingDiv.remove();
       addMessage('Xatolik yuz berdi. Server bilan aloqa yo‘q.', 'bot');
@@ -95,11 +88,5 @@ document.addEventListener('DOMContentLoaded', () => {
   sendBtn.onclick = handleSend;
   input.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') handleSend();
-  });
-
-  fileInput.addEventListener('change', () => {
-    if (fileInput.files.length > 0) {
-      handleSend();
-    }
   });
 });
