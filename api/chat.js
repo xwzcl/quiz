@@ -11,7 +11,7 @@ export default async function handler(req, res) {
 
   if (!apiKey) {
     return res.status(200).json({
-      reply: '⚠️ Serverda GEMINI_API_KEY topilmadi! Iltimos, Vercel Settings -> Environment Variables bo‘limiga kalitni kiriting.'
+      reply: '⚠️ Serverda GEMINI_API_KEY topilmadi! Vercel Environment Variables’ga kalitni kiriting.'
     });
   }
 
@@ -20,41 +20,50 @@ export default async function handler(req, res) {
     return res.status(200).json({ reply: 'Xabar yozilmadi.' });
   }
 
-  try {
-    // Gemini 1.5 Flash rasmiy API manzili
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+  // Google AI Studio'dagi eng so'nggi Flash modellar ro'yxati
+  const modelsToTry = [
+    'gemini-3.5-flash',
+    'gemini-2.5-flash',
+    'gemini-3.5-flash-lite',
+    'gemini-1.5-flash-latest'
+  ];
 
-    const response = await fetch(geminiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [
-          {
-            parts: [{ text: message }]
+  let lastError = null;
+
+  for (const model of modelsToTry) {
+    try {
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+
+      const response = await fetch(geminiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: message }] }],
+          systemInstruction: {
+            parts: [{ text: "Siz Quizai.uz saytining o'zbekcha yordamchisisiz. Savollarga qisqa, aniq va xushmuomala javob bering." }]
           }
-        ],
-        systemInstruction: {
-          parts: [{ text: "Siz Quizai.uz saytining do'stona, qisqa va aniq javob beruvchi yordamchisisiz." }]
-        }
-      })
-    });
-
-    const data = await response.json();
-
-    // Agar Google biror xatolik qaytarsa (masalan API key xato bo'lsa)
-    if (data.error) {
-      return res.status(200).json({ 
-        reply: `Google API xatosi: ${data.error.message || 'Noma\'lum xatolik'}` 
+        })
       });
+
+      const data = await response.json();
+
+      // Agar model topilmasa, keyingi modelni sinab ko'radi
+      if (data.error) {
+        lastError = data.error.message;
+        continue;
+      }
+
+      if (data.candidates && data.candidates[0]?.content?.parts[0]?.text) {
+        return res.status(200).json({
+          reply: data.candidates[0].content.parts[0].text
+        });
+      }
+    } catch (err) {
+      lastError = err.message;
     }
-
-    if (data.candidates && data.candidates[0]?.content?.parts[0]?.text) {
-      return res.status(200).json({ reply: data.candidates[0].content.parts[0].text });
-    }
-
-    return res.status(200).json({ reply: 'Gemini javob matnini shakllantira olmadi.' });
-
-  } catch (error) {
-    return res.status(200).json({ reply: `Server xatosi: ${error.message}` });
   }
+
+  return res.status(200).json({
+    reply: `Google API xatosi: ${lastError || 'Barcha modellarda xatolik yuz berdi.'}`
+  });
 }
