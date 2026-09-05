@@ -1,6 +1,5 @@
-// js/chatbot.js - Xotirali AI + Haqiqiy DOCX to PDF Konvertor
+// js/chatbot.js - 3D Quizai UI + Xotira + DOCX to PDF
 document.addEventListener('DOMContentLoaded', () => {
-  // Konvertatsiya uchun kerakli kutubxonalarni avtomat yuklash
   function loadScript(src) {
     return new Promise((resolve) => {
       if (document.querySelector(`script[src="${src}"]`)) return resolve();
@@ -11,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Mammoth (docx o'quvchi) va html2pdf (pdf yasovchi)
   loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js');
   loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js');
 
@@ -47,7 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const attachBtn = document.getElementById('ai-attach-btn');
   const messages = document.getElementById('ai-chat-messages');
 
-  // AI XOTIRASI (Chat History)
   let chatHistory = [];
 
   bubble.onclick = () => {
@@ -65,12 +62,12 @@ document.addEventListener('DOMContentLoaded', () => {
     return div;
   }
 
-  // 1. DOCX -> PDF Haqiqiy Konvertatsiya
+  // DOCX -> PDF Konvertatsiya
   async function convertDocxToPdf(file) {
     addMessage(`Fayl qabul qilindi: <b>${file.name}</b>`, 'user');
     chatHistory.push({ role: 'user', parts: [{ text: `Men ${file.name} nomli DOCX fayl yukladim.` }] });
 
-    const statusDiv = addMessage(`⚙️ <b>${file.name}</b> PDF formatiga o‘tkazilmoqda, kuting...`, 'bot');
+    const statusDiv = addMessage(`⚙️ <b>${file.name}</b> PDF formatiga o‘tkazilmoqda...`, 'bot');
 
     try {
       const reader = new FileReader();
@@ -82,11 +79,9 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
 
-        // 1-qadam: DOCX -> HTML
         const result = await window.mammoth.convertToHtml({ arrayBuffer: arrayBuffer });
         const htmlContent = result.value;
 
-        // 2-qadam: HTML element yaratib, uni PDF ga aylantirish
         const element = document.createElement('div');
         element.style.padding = '20px';
         element.style.color = '#000';
@@ -101,19 +96,19 @@ document.addEventListener('DOMContentLoaded', () => {
           jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
         };
 
-        // PDF Blob hosil qilish
         window.html2pdf().set(opt).from(element).outputPdf('blob').then((pdfBlob) => {
           const pdfUrl = URL.createObjectURL(pdfBlob);
           const pdfName = file.name.replace('.docx', '.pdf');
 
+          // 3D Bosiladigan Tugma (.ai-3d-btn)
           statusDiv.innerHTML = `
-            ✅ <b>${pdfName}</b> tayyor bo‘ldi!<br><br>
-            <a href="${pdfUrl}" download="${pdfName}" style="display:inline-block; background:#0d9488; color:#fff; padding:6px 12px; border-radius:6px; text-decoration:none; font-weight:bold;">
+            ✅ <b>${pdfName}</b> tayyor bo‘ldi!<br>
+            <a href="${pdfUrl}" download="${pdfName}" class="ai-3d-btn">
               📥 PDF faylni yuklab olish
             </a>
           `;
 
-          chatHistory.push({ role: 'model', parts: [{ text: `Foydalanuvchining ${file.name} fayli muvaffaqiyatli PDF qilindi va yuklab olish havolasi berildi.` }] });
+          chatHistory.push({ role: 'model', parts: [{ text: `Foydalanuvchining ${file.name} fayli muvaffaqiyatli PDF qilindi.` }] });
         });
       };
       reader.readAsArrayBuffer(file);
@@ -122,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 2. Matnli savol-javob (Xotira bilan)
+  // Matn yuborish
   async function handleSend() {
     const text = input.value.trim();
     if (!text) return;
@@ -130,7 +125,6 @@ document.addEventListener('DOMContentLoaded', () => {
     addMessage(text, 'user');
     input.value = '';
 
-    // Xotiraga saqlaymiz
     chatHistory.push({ role: 'user', parts: [{ text: text }] });
 
     const loadingDiv = addMessage('...', 'bot');
@@ -139,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ history: chatHistory }) // Butun xotira ketadi!
+        body: JSON.stringify({ history: chatHistory })
       });
       const data = await res.json();
       loadingDiv.remove();
@@ -147,7 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const reply = data.reply || 'Javob olindi.';
       addMessage(reply, 'bot');
 
-      // Model javobini ham xotiraga saqlaymiz
       chatHistory.push({ role: 'model', parts: [{ text: reply }] });
     } catch (err) {
       loadingDiv.remove();
