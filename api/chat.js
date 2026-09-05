@@ -22,10 +22,8 @@ export default async function handler(req, res) {
 
   // Google AI Studio'dagi eng so'nggi Flash modellar ro'yxati
   const modelsToTry = [
-    'gemini-3.5-flash',
-    'gemini-2.5-flash',
     'gemini-3.5-flash-lite',
-    'gemini-1.5-flash-latest'
+    'gemini-2.5-flash-lite',
   ];
 
   let lastError = null;
