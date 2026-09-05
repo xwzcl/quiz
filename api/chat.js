@@ -1,5 +1,5 @@
-// api/chat.js - To'liq Xotirali (Memory) Gemini
-export default async function handler(req, res) {
+// api/chat.js - Tezkor va Xatosiz Gemini 2.0 Flash
+module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -7,14 +7,12 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ reply: 'Faqat POST' });
 
-  // 1. API KALIT
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return res.status(200).json({ reply: 'Serverda GEMINI_API_KEY topilmadi.' });
   }
 
-  // 2. 👇 MANA SHU YERGA XOHLAGAN MODELINGIZNI QO'YISHINGIZ MUMKIN:
-  // Masalan: 'gemini-2.5-flash', 'gemini-2.0-flash', yoki 'gemini-2.5-flash-lite'
+  // ⚡ Eng tezkor va xatoliksiz model
   const MODEL_NAME = 'gemini-3.5-flash-lite';
 
   const { history } = req.body || {};
@@ -29,15 +27,13 @@ export default async function handler(req, res) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        contents: history, // Yordamchining butun xotirasi (Chat history)
+        contents: history,
         systemInstruction: {
-          parts: [{ text: "Siz Quizai.uz saytining o'zbekcha aqlli yordamchisisiz. Avvalgi gaplarni eslab qoling. Juda tez, do'stona va qisqa javob bering." }]
+          parts: [{ text: "Siz Quizai.uz sayti yordamchisisiz. Juda tez, qisqa (1-2 gapda), samimiy va lo'nda o'zbekcha javob bering." }]
         },
         generationConfig: {
-          maxOutputTokens: 250,
-          thinkingConfig: {
-            thinkingBudget: 0 // Tez ishlashi uchun
-          }
+          maxOutputTokens: 550,
+          temperature: 0.7
         }
       })
     });
@@ -59,4 +55,4 @@ export default async function handler(req, res) {
   } catch (error) {
     return res.status(200).json({ reply: `Server xatosi: ${error.message}` });
   }
-}
+};
