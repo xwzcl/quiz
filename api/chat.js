@@ -1,4 +1,4 @@
-// api/chat.js
+// api/chat.js - To'liq Xotirali (Memory) Gemini 2.5 Flash
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -8,60 +8,50 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ reply: 'Faqat POST' });
 
   const apiKey = process.env.GEMINI_API_KEY;
-
   if (!apiKey) {
-    return res.status(200).json({
-      reply: '⚠️ Serverda GEMINI_API_KEY topilmadi! Vercel Environment Variables’ga kalitni kiriting.'
-    });
+    return res.status(200).json({ reply: 'Serverda GEMINI_API_KEY topilmadi.' });
   }
 
-  const { message } = req.body || {};
-  if (!message) {
-    return res.status(200).json({ reply: 'Xabar yozilmadi.' });
+  const { history } = req.body || {};
+  if (!history || !Array.isArray(history) || history.length === 0) {
+    return res.status(200).json({ reply: 'Xabarlar tarixi bo‘sh.' });
   }
 
-  // Google AI Studio'dagi eng so'nggi Flash modellar ro'yxati
-  const modelsToTry = [
-  'gemini-3.5-flash-lite',
-  'gemini-2.5-flash-lite',
-  ];
+  try {
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
-  let lastError = null;
-
-  for (const model of modelsToTry) {
-    try {
-      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-
-      const response = await fetch(geminiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: message }] }],
-          systemInstruction: {
-            parts: [{ text: "Siz Quizai.uz saytining o'zbekcha yordamchisisiz. Savollarga qisqa, aniq va xushmuomala javob bering." }]
+    const response = await fetch(geminiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: history, // BUTUN YORDAMCHI XOTIRASI SHU YERDA YUBORILADI!
+        systemInstruction: {
+          parts: [{ text: "Siz Quizai.uz saytining o'zbekcha aqlli yordamchisisiz. Suhbatdosh bilan avval nima haqida gaplashganingizni eslab qoling. Juda tez, do'stona va lo'nda javob bering." }]
+        },
+        generationConfig: {
+          maxOutputTokens: 250,
+          thinkingConfig: {
+            thinkingBudget: 0 // Tezlik uchun o'ylashni 0 qilamiz
           }
-        })
+        }
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.candidates && data.candidates[0]?.content?.parts[0]?.text) {
+      return res.status(200).json({
+        reply: data.candidates[0].content.parts[0].text
       });
-
-      const data = await response.json();
-
-      // Agar model topilmasa, keyingi modelni sinab ko'radi
-      if (data.error) {
-        lastError = data.error.message;
-        continue;
-      }
-
-      if (data.candidates && data.candidates[0]?.content?.parts[0]?.text) {
-        return res.status(200).json({
-          reply: data.candidates[0].content.parts[0].text
-        });
-      }
-    } catch (err) {
-      lastError = err.message;
     }
-  }
 
-  return res.status(200).json({
-    reply: `Google API xatosi: ${lastError || 'Barcha modellarda xatolik yuz berdi.'}`
-  });
+    if (data.error) {
+      return res.status(200).json({ reply: `Xatolik: ${data.error.message}` });
+    }
+
+    return res.status(200).json({ reply: 'Tushunarsiz javob.' });
+
+  } catch (error) {
+    return res.status(200).json({ reply: `Server xatosi: ${error.message}` });
+  }
 }
