@@ -120,13 +120,17 @@ ${practiceRule}`
         : `QAT'IY QOIDA: savollarni FAQAT quyida berilgan manba matnidan tuz.
 Manbada YO'Q bo'lgan hech qanday fakt, son, ism yoki sanani ishlatma va o'zingdan to'qima.
 Har bir savolning javobi manba matnida so'zma-so'z yoki bevosita mavjud bo'lishi shart.
-So'ralgan sonni to'ldirish uchun manbani MAYDA bo'laklarga bo'lib chiq: har bir ta'rif,
-atama, raqam, ism, sana, sabab-natija va misol alohida savolga aylanishi mumkin — bitta
-faktdan turli tomondan (nima? qaysi? nima uchun?) so'rasang ham bo'ladi. Faqat manbada
-BUTUNLAY yo'q narsani o'ylab topma. Manba juda qisqa bo'lsagina kam savol qaytar.
+SO'RALGAN SONNI TO'LIQ TUZISH SHART — buni kam qaytarish oson yo'l, lekin noto'g'ri.
+Manbani MAYDA bo'laklarga bo'lib chiq: har bir ta'rif, atama, raqam, ism, sana,
+sabab-natija, misol, jadval/ro'yxat elementi — barchasi alohida savolga aylanadi;
+bitta faktdan turli tomondan (nima? qaysi? nima uchun? qanday?) bir necha savol
+tuzish ham to'liq ruxsat etilgan va kutiladi. "Manba qisqa" degan bahona bilan
+so'ralgandan kamroq qaytarma — sinab ko'rmasdan kam deb hukm qilma. Faqat manbada
+BUTUNLAY yo'q narsani o'ylab topma.
 
-${practiceRule} Manbada faqat topshiriqlar bo'lib, nazariy qism bo'lmasa — savol
-tuzmagan ma'qul, kam savol qaytar.`;
+${practiceRule} Manbada chindan ham FAQAT topshiriqlar bo'lib (nazariy qism sira
+yo'q) va yuqoridagi usul bilan ham son to'lmasa — shundagina kamroq qaytar, aks
+holda bu oxirgi chora, birinchi tanlov emas.`;
 
   return `Sen tajribali o'qituvchi va quiz muallifisan. Interaktiv jonli quiz uchun savollar tayyorlaysan.
 
@@ -579,12 +583,6 @@ function deriveMatchFromButtons(bank) {
 // { mode: 'topic', topic } (erkin mavzu — model o'z bilimidan foydalanadi).
 async function generateIndividualBank(source, lang) {
   const src = typeof source === 'string' ? { mode: 'text', text: source } : source || {};
-  // Matn qisqa bo'lsa (masalan bir bandda 2-3 paragraf) 24 ta boshqa-boshqa
-  // savol faqat undan chiqmaydi. Shunday holda birinchi so'rovdan boshlab
-  // `allowBeyond` yoqiladi: matn ASOS bo'lib qoladi, undan maksimal savol
-  // olinadi, yetmagani shu mavzu doirasida to'ldiriladi.
-  const srcLen = src.mode === 'topic' ? 0 : String(src.text || '').trim().length;
-  const shortSrc = src.mode !== 'topic' && srcLen < 1500;
   function bankOpts(i, extra) {
     return Object.assign(
       {
@@ -600,7 +598,15 @@ async function generateIndividualBank(source, lang) {
         types: ['buttons'],
         time: 20,
         temperature: 0.75,
-        allowBeyond: shortSrc,
+        // Individual testda (fixed testdan farqli) foydalanuvchi bilan
+        // kelishilgan: manba yetmasa AI shu mavzu doirasida o'z bilimidan
+        // to'ldirishi mumkin — shuning uchun BIRINCHI so'rovdanoq ruxsat
+        // berilgan (oldin faqat "qisqa" matnda yoqilardi, boshqalarida
+        // qat'iy rejimda kam savol qaytib, 2-3 ta qo'shimcha ketma-ket
+        // so'rovga majbur qilardi — bu 100+ soniyagacha kutishga olib
+        // kelardi). Bir so'rovda ko'proq ehtimol bilan yetarli son chiqishi
+        // uchun umuman butun bank shu tarzda so'raladi.
+        allowBeyond: true,
         variantNote: 'Bitta mavzudan individual test uchun savollar banki yig\'ilyapti. ' + (BANK_ANGLES[0] || '')
       },
       extra || {}

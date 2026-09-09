@@ -1115,14 +1115,26 @@
   }
 
   /* ================================================================= FINAL */
-  function onFinal(m) {
+  async function onFinal(m) {
     stopTicker();
     stopAutoNext();
     state.lastFinal = m;
     renderFinal(m);
     QZ.show('final');
     startConfetti();
-    if (state.role === 'host') announceWinners(m.ranking);
+    // Sovg'a videosi 1-o'rin ISMI ovozda aytib bo'lingandan KEYIN chiqsin —
+    // shuning uchun hostda avval e'lon (TTS) kutiladi, keyin video qo'yiladi.
+    // O'quvchida ovozli e'lon yo'q (faqat hostda eshittiriladi), shuning
+    // uchun ularda video darhol chiqadi.
+    if (state.role === 'host') {
+      // TTS ba'zan (brauzer ovoz ro'yxati yuklanmasa) hech qachon
+      // tugamasligi mumkin — video shu sabab abadiy kutib qolmasin
+      // deb, eng ko'pi bilan 20 soniya kutiladi.
+      await Promise.race([announceWinners(m.ranking), new Promise((r) => setTimeout(r, 20000))]);
+      renderGiftVideo(m.giftVideo);
+    } else {
+      renderGiftVideo(m.giftVideo);
+    }
   }
 
   // Natijalarni ovoz chiqarib e'lon qilish: uchinchi -> ikkinchi -> birinchi.
@@ -1246,7 +1258,6 @@
 
   function renderFinal(m) {
     const r = m.ranking || [];
-    renderGiftVideo(m.giftVideo);
     const order = [1, 0, 2];
     $('#podium').innerHTML = order
       .filter((i) => r[i])
