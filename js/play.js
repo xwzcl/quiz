@@ -1115,14 +1115,26 @@
   }
 
   /* ================================================================= FINAL */
-  function onFinal(m) {
+  async function onFinal(m) {
     stopTicker();
     stopAutoNext();
     state.lastFinal = m;
     renderFinal(m);
     QZ.show('final');
     startConfetti();
-    if (state.role === 'host') announceWinners(m.ranking);
+    // Sovg'a videosi 1-o'rin ISMI ovozda aytib bo'lingandan KEYIN chiqsin —
+    // shuning uchun hostda avval e'lon (TTS) kutiladi, keyin video qo'yiladi.
+    // O'quvchida ovozli e'lon yo'q (faqat hostda eshittiriladi), shuning
+    // uchun ularda video darhol chiqadi.
+    if (state.role === 'host') {
+      // TTS ba'zan (brauzer ovoz ro'yxati yuklanmasa) hech qachon
+      // tugamasligi mumkin — video shu sabab abadiy kutib qolmasin
+      // deb, eng ko'pi bilan 20 soniya kutiladi.
+      await Promise.race([announceWinners(m.ranking), new Promise((r) => setTimeout(r, 20000))]);
+      renderGiftVideo(m.giftVideo);
+    } else {
+      renderGiftVideo(m.giftVideo);
+    }
   }
 
   // Natijalarni ovoz chiqarib e'lon qilish: uchinchi -> ikkinchi -> birinchi.
@@ -1143,6 +1155,9 @@
       for (let i = top.length - 1; i >= 0; i--) {
         const p = top[i];
         lines.push(place[i] + ' — ' + p.nick + '! ' + p.score + ' ball!');
+        // 1-o'rin (i===0) aytilgandan keyin g'olibga sovg'a haqida aytiladi —
+        // video shundan KEYIN chiqadi (qarang onFinal: TTS tugagach ko'rsatiladi).
+        if (i === 0) lines.push(p.nick + ", sizga sovg'amiz bor!");
       }
       lines.push('Barchangizni tabriklaymiz!');
       try {
@@ -1207,6 +1222,42 @@
     }
     box.hidden = false;
   }
+
+  // G'olibga sovg'a videosi: har `renderFinal` chaqirilganda (yangi o'yin
+  // tugaganda) `m.giftVideo` bo'lsa ekranga TO'LIQ chiqadi (host va
+  // o'quvchilarda bir xil). Video tugagach yoki ✕ bosilsa avtomatik
+  // yopiladi. Yuklanmasa/xato bersa (sekin internet, brauzer bloklasa)
+  // shunchaki ko'rinmay qoladi — natijalar ekrani bunga bog'liq emas,
+  // hech qachon "qotib qolmaydi".
+  function closeGiftOverlay() {
+    const wrap = $('#giftOverlay');
+    const v = $('#finalGiftVideo');
+    if (wrap) wrap.hidden = true;
+    if (v) {
+      try {
+        v.pause();
+      } catch (e) {}
+    }
+  }
+  function renderGiftVideo(url) {
+    const wrap = $('#giftOverlay');
+    const v = $('#finalGiftVideo');
+    if (!wrap || !v) return;
+    if (!url) {
+      closeGiftOverlay();
+      return;
+    }
+    v.onerror = closeGiftOverlay;
+    v.onended = closeGiftOverlay;
+    if (v.dataset.src !== url) {
+      v.dataset.src = url;
+      v.src = url;
+    }
+    wrap.hidden = false;
+    v.play().catch(() => {});
+  }
+  const giftCloseBtn = $('#giftCloseBtn');
+  if (giftCloseBtn) giftCloseBtn.addEventListener('click', closeGiftOverlay);
 
   function renderFinal(m) {
     const r = m.ranking || [];
