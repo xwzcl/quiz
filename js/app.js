@@ -249,6 +249,7 @@
     loginModal.hidden = false;
     document.body.classList.add('modal-open');
     setupGoogle();
+    setupTelegram();
   }
   function closeLogin() {
     loginModal.hidden = true;
@@ -322,6 +323,57 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ idToken: resp.credential })
+      });
+      const data = await r.json();
+      if (!data.ok) throw new Error(data.error || 'auth');
+      setSession(data.session);
+      closeLogin();
+      enterDash();
+    } catch (e) {
+      warn.hidden = false;
+      warn.textContent = String(e.message) === 'not_allowed' ? t('notAllowed') : t('authFailed');
+    }
+  }
+
+  /* ============================================================
+     TELEGRAM ORQALI KIRISH (Google'ga qo'shimcha, ixtiyoriy)
+     ============================================================ */
+  let telegramSetupDone = false;
+  function setupTelegram() {
+    const box = $('#telegramBox');
+    const orWrap = $('#loginOrWrap');
+    if (!box || !orWrap) return;
+    const username = state.config && state.config.telegramBotUsername;
+    if (!username) {
+      box.hidden = true;
+      orWrap.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    orWrap.hidden = false;
+    if (telegramSetupDone) return;
+    telegramSetupDone = true;
+    // Widget global funksiyani chaqiradi (data-onauth) — shuning uchun
+    // window'ga ochiq qo'yiladi (bu fayl IIFE ichida yopilgan).
+    window.onTelegramAuth = onTelegramAuth;
+    const s = document.createElement('script');
+    s.src = 'https://telegram.org/js/telegram-widget.js?22';
+    s.setAttribute('data-telegram-login', username);
+    s.setAttribute('data-size', 'large');
+    s.setAttribute('data-radius', '20');
+    s.setAttribute('data-onauth', 'onTelegramAuth(user)');
+    s.setAttribute('data-request-access', 'write');
+    box.appendChild(s);
+  }
+
+  async function onTelegramAuth(user) {
+    const warn = $('#loginWarn');
+    warn.hidden = true;
+    try {
+      const r = await fetch('/api/auth/telegram', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(user)
       });
       const data = await r.json();
       if (!data.ok) throw new Error(data.error || 'auth');

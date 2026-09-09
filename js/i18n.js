@@ -33,9 +33,10 @@
       how3d: 'Sinxron savollar, tezlikka bog‘liq ballar, yakuniy podium.',
 
       loginTitle: 'Host sifatida kirish',
-      loginSub: 'Quiz yaratish va o‘yinni boshqarish uchun Google hisobingiz bilan kiring.',
+      loginSub: 'Quiz yaratish va o‘yinni boshqarish uchun Google yoki Telegram hisobingiz bilan kiring.',
       google: 'Google bilan davom etish',
-      googleOnly: 'Kirish faqat Google orqali amalga oshiriladi.',
+      googleOnly: 'Kirish uchun Google yoki Telegram hisobidan foydalaning.',
+      orDivider: 'yoki',
       googleMissing:
         'Google Client ID sozlanmagan. server/.env faylida GOOGLE_CLIENT_ID ni to‘ldiring.',
       devLogin: 'Test rejimida kirish (faqat ishlab chiqish)',
@@ -271,9 +272,10 @@
       how3d: 'Синхронные вопросы, очки за скорость, финальный подиум.',
 
       loginTitle: 'Войти как ведущий',
-      loginSub: 'Войдите через аккаунт Google, чтобы создавать викторины.',
+      loginSub: 'Войдите через Google или Telegram, чтобы создавать викторины.',
       google: 'Продолжить с Google',
-      googleOnly: 'Вход выполняется только через Google.',
+      googleOnly: 'Вход выполняется через Google или Telegram.',
+      orDivider: 'или',
       googleMissing: 'Google Client ID не настроен. Заполните GOOGLE_CLIENT_ID в server/.env.',
       devLogin: 'Тестовый вход (только для разработки)',
       nameLabel: 'Имя',
@@ -499,9 +501,10 @@
       how3d: 'Synced questions, speed-based points, final podium.',
 
       loginTitle: 'Sign in as host',
-      loginSub: 'Sign in with your Google account to create and run quizzes.',
+      loginSub: 'Sign in with Google or Telegram to create and run quizzes.',
       google: 'Continue with Google',
-      googleOnly: 'Sign-in is available through Google only.',
+      googleOnly: 'Sign in with your Google or Telegram account.',
+      orDivider: 'or',
       googleMissing: 'Google Client ID is not configured. Set GOOGLE_CLIENT_ID in server/.env.',
       devLogin: 'Development sign-in (dev only)',
       nameLabel: 'Your name',

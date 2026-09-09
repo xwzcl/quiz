@@ -1,8 +1,9 @@
 'use strict';
 /* =========================================================================
-   Host autentifikatsiyasi вЂ” FAQAT Google orqali.
+   Host autentifikatsiyasi вЂ” Google yoki Telegram orqali.
    Google Identity Services brauzerda ID token (JWT) beradi, server esa uni
-   Google'ning ochiq kalitlari bilan tekshiradi.
+   Google'ning ochiq kalitlari bilan tekshiradi. Telegram Login Widget esa
+   HMAC-SHA256 bilan imzolangan foydalanuvchi ma'lumotini beradi.
    ========================================================================= */
 
 const crypto = require('crypto');
@@ -72,6 +73,50 @@ async function verifyGoogleIdToken(idToken) {
   };
 }
 
+/**
+ * Telegram Login Widget yuborgan ma'lumotni tekshiradi (rasmiy algoritm:
+ * https://core.telegram.org/widgets/login#checking-authorization).
+ * Telegram email bermaydi — tizim (admin ro'yxati, kvota, Supabase)
+ * email bo'yicha ishlagani uchun username/ID asosida BARQAROR soxta
+ * email yasaladi (masalan "asdaqobilov@telegram.quizai.uz"), shunda
+ * admin panelida ham kim ekani taniqli bo'ladi, alohida email so'rash
+ * shart emas.
+ */
+function verifyTelegramAuth(data) {
+  if (!config.telegram.botToken) throw new Error('telegram_not_configured');
+  const raw = data || {};
+  const hash = String(raw.hash || '');
+  if (!hash) throw new Error('bad_token');
+
+  const checkString = Object.keys(raw)
+    .filter((k) => k !== 'hash' && raw[k] !== undefined && raw[k] !== null && raw[k] !== '')
+    .sort()
+    .map((k) => k + '=' + raw[k])
+    .join('\n');
+  const secretKey = crypto.createHash('sha256').update(config.telegram.botToken).digest();
+  const expected = crypto.createHmac('sha256', secretKey).update(checkString).digest('hex');
+  const a = Buffer.from(hash);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) throw new Error('bad_signature');
+
+  const now = Math.floor(Date.now() / 1000);
+  const authDate = parseInt(raw.auth_date, 10) || 0;
+  if (!authDate || now - authDate > 86400) throw new Error('expired');
+
+  const id = String(raw.id || '').trim();
+  if (!id) throw new Error('bad_token');
+  const username = String(raw.username || '').trim().toLowerCase();
+  const name = [raw.first_name, raw.last_name].filter(Boolean).join(' ').trim() || (username ? '@' + username : 'Telegram foydalanuvchi');
+  const email = (username || 'id' + id) + '@telegram.quizai.uz';
+
+  return {
+    sub: 'tg:' + id,
+    email: email,
+    name: name,
+    picture: raw.photo_url || ''
+  };
+}
+
 function isAllowed(email) {
   const list = config.google.allowlist;
   if (!list.length) return true;
@@ -138,5 +183,5 @@ function getSession(token) {
 // o'zi tashlab yuboradi ("Chiqish" bosilganda).
 function dropSession() {}
 
-module.exports = { verifyGoogleIdToken, isAllowed, isAdmin, createSession, getSession, dropSession };
+module.exports = { verifyGoogleIdToken, verifyTelegramAuth, isAllowed, isAdmin, createSession, getSession, dropSession };
 

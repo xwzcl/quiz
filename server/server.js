@@ -133,6 +133,7 @@ async function api(req, res, url) {
     return json(res, 200, {
       ok: true,
       googleClientId: config.google.clientId,
+      telegramBotUsername: config.telegram.enabled ? config.telegram.botUsername : '',
       allowDevLogin: config.allowDevLogin,
       ai: ai.providerInfo(),
       tts: tts.info(),
@@ -405,6 +406,29 @@ async function api(req, res, url) {
     } catch (e) {
       const msg = String(e.message || 'auth_failed');
       const code = msg === 'google_not_configured' ? 503 : 401;
+      return json(res, code, { ok: false, error: msg });
+    }
+  }
+
+  if (url === '/api/auth/telegram' && req.method === 'POST') {
+    let body;
+    try {
+      body = await readBody(req, 20e3);
+    } catch (e) {
+      return json(res, 400, { ok: false, error: 'bad_request' });
+    }
+    try {
+      const profile = auth.verifyTelegramAuth(body);
+      if (!auth.isAllowed(profile.email)) return json(res, 403, { ok: false, error: 'not_allowed' });
+      const s = auth.createSession(profile);
+      users.upsertUser(profile); // fon rejimida, kirishni to'sib qo'ymaydi
+      return json(res, 200, {
+        ok: true,
+        session: { token: s.token, name: s.name, email: s.email, picture: s.picture }
+      });
+    } catch (e) {
+      const msg = String(e.message || 'auth_failed');
+      const code = msg === 'telegram_not_configured' ? 503 : 401;
       return json(res, code, { ok: false, error: msg });
     }
   }
@@ -1025,6 +1049,7 @@ server.listen(config.port, () => {
   console.log('\n  \x1b[36mQuizzy Live\x1b[0m вЂ” server ishga tushdi');
   line('http://localhost:' + config.port);
   line('Google OAuth : ' + (config.google.clientId ? '\x1b[32mСЃРѕР·Р»Р°РЅРіР°РЅ\x1b[0m'.replace('СЃРѕР·Р»Р°РЅРіР°РЅ', 'sozlangan') : '\x1b[33mGOOGLE_CLIENT_ID yo\'q (.env)\x1b[0m'));
+  line('Telegram login: ' + (config.telegram.enabled ? '\x1b[32m@' + config.telegram.botUsername + ' (tayyor)\x1b[0m' : "\x1b[33mTELEGRAM_BOT_TOKEN/USERNAME yo'q (.env, ixtiyoriy)\x1b[0m"));
   line('AI provayder : ' + config.ai.provider + (config.ai.enabled ? ' \x1b[32m(tayyor)\x1b[0m' : " \x1b[33m(API kalit yo'q)\x1b[0m"));
   line('Ovoz (TTS)   : ' + config.tts.provider + (config.tts.enabled ? ' \x1b[32m(tayyor)\x1b[0m' : " \x1b[33m(sozlanmagan вЂ” brauzer ovozi ishlatiladi)\x1b[0m"));
   if (config.allowDevLogin) line("\x1b[33mALLOW_DEV_LOGIN=1 вЂ” test kirishi yoqilgan, saytni e'lon qilishdan oldin 0 qiling\x1b[0m");

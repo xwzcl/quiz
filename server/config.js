@@ -53,6 +53,12 @@ const config = {
     clientId: (env.GOOGLE_CLIENT_ID || '').trim(),
     allowlist: list(env.HOST_ALLOWLIST)
   },
+  // Telegram Login Widget orqali kirish (Google'ga qo'shimcha, ixtiyoriy) —
+  // bot @BotFather orqali yaratiladi, domen /setdomain bilan bog'lanadi.
+  telegram: {
+    botToken: envStr(env.TELEGRAM_BOT_TOKEN),
+    botUsername: envStr(env.TELEGRAM_BOT_USERNAME).replace(/^@/, '')
+  },
   // Adminlar .env dagi ro'yxatdan olinadi. Birinchi ishga tushishda loyiha
   // egasi admin bo'lib turadi; keyinchalik ADMIN_EMAILS ga boshqalarni ham
   // vergul bilan qo'shish mumkin.
@@ -117,6 +123,8 @@ config.ai.enabled = config.ai.provider === 'gemini' && !!config.ai.gemini.key;
 config.ai.supportsPdfNative = config.ai.provider === 'gemini';
 
 config.supabase.enabled = !!(config.supabase.url && config.supabase.serviceKey);
+
+config.telegram.enabled = !!(config.telegram.botToken && config.telegram.botUsername);
 
 config.tts.enabled = (function () {
   if (config.tts.provider === 'azure') return !!config.tts.azure.key;
