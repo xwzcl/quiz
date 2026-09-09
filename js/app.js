@@ -104,7 +104,10 @@
     // ketardi. Keyingi safar (yoki login oynasi hozir ochiq bo'lsa
     // darhol) yangi tilda qayta chizilishi uchun majburlanadi.
     gsiReady = false;
-    if (loginModal && !loginModal.hidden) setupGoogle();
+    if (loginModal && !loginModal.hidden) {
+      setupGoogle();
+      setupTelegram();
+    }
   }
 
   /* ------------------------------------------------------------ mavzu */
@@ -344,7 +347,7 @@
   /* ============================================================
      TELEGRAM ORQALI KIRISH (Google'ga qo'shimcha, ixtiyoriy)
      ============================================================ */
-  let telegramSetupDone = false;
+  let telegramWidgetLang = '';
   function setupTelegram() {
     const box = $('#telegramBox');
     const orWrap = $('#loginOrWrap');
@@ -357,8 +360,13 @@
     }
     box.hidden = false;
     orWrap.hidden = false;
-    if (telegramSetupDone) return;
-    telegramSetupDone = true;
+    // Widget tugmasini Telegram'ning o'zi chizadi va tilni o'zi tanlaydi —
+    // sayt tilidan qat'i nazar doim ruscha chiqib qolardi. `data-lang` bilan
+    // aniq ko'rsatamiz; til almashsa (telegramWidgetLang mos kelmasa) tugma
+    // butunlay qayta yaratiladi, aks holda eski tilda qotib qolardi.
+    if (telegramWidgetLang === lang) return;
+    telegramWidgetLang = lang;
+    box.innerHTML = '';
     // Widget global funksiyani chaqiradi (data-onauth) — shuning uchun
     // window'ga ochiq qo'yiladi (bu fayl IIFE ichida yopilgan).
     window.onTelegramAuth = onTelegramAuth;
@@ -367,6 +375,7 @@
     s.setAttribute('data-telegram-login', username);
     s.setAttribute('data-size', 'large');
     s.setAttribute('data-radius', '20');
+    s.setAttribute('data-lang', lang);
     s.setAttribute('data-onauth', 'onTelegramAuth(user)');
     s.setAttribute('data-request-access', 'write');
     box.appendChild(s);
