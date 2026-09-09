@@ -13,6 +13,8 @@
   const state = QZ.state;
 
   let openId = null; // ochiq turgan savol kartasi
+  // "Yana savol qo'shish" tugmasi shu manbani qayta ishlatadi (exclude bilan).
+  let lastAiPayload = null;
 
   /* ------------------------------------------------------------- ikonkalar */
   const ICONS = {
@@ -1610,6 +1612,10 @@
       status.className = 'ai-status is-ok';
       status.textContent = incoming.length + ' ' + t('aiDone');
       openId = null;
+      // Manba shu shaklda saqlanadi — "Yana savol qo'shish" xuddi shu
+      // payload'ni (faqat kichikroq son + exclude bilan) qayta yuboradi.
+      lastAiPayload = payload;
+      if ($('#moreAiQBtn')) $('#moreAiQBtn').hidden = false;
       render();
       switchTab('manual');
       $('#qList').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1635,6 +1641,59 @@
       if (String(e.message) === 'no_session') QZ.openLogin();
     }
     btn.disabled = false;
+  }
+
+  // "Yana savol qo'shish" — savollar yetmasa bosiladi: xuddi shu manbadan
+  // (yoki mavzudan) kichik qo'shimcha so'rov yuboradi, natijani ro'yxatga
+  // QO'SHADI (tozalamaydi). Takrorlanmasligi uchun ro'yxatdagi mavjud
+  // savollar matni "exclude" sifatida yuboriladi.
+  async function generateMore() {
+    if (!lastAiPayload || !QZ.requireHost()) return;
+    const btn = $('#moreAiQBtn');
+    const status = $('#aiStatus');
+    const exclude = qs()
+      .filter((q) => q.type !== 'match')
+      .map((q) => q.text)
+      .filter(Boolean);
+    const payload = Object.assign({}, lastAiPayload, {
+      token: state.session.token,
+      count: 3,
+      exclude: exclude
+    });
+    btn.disabled = true;
+    const orig = btn.textContent;
+    btn.textContent = 'Qo‘shilmoqda...';
+    try {
+      const r = await fetch('/api/ai/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await r.json();
+      if (!data.ok) {
+        const err = new Error(data.error || 'ai');
+        err.detail = data.detail || '';
+        throw err;
+      }
+      const incoming = (data.questions || []).map(QT.normalize);
+      incoming.forEach((q) => {
+        q.id = QT.uid();
+        qs().push(q);
+      });
+      if (status) {
+        status.className = 'ai-status is-ok';
+        status.textContent = incoming.length + ' ta yangi savol qo‘shildi.';
+      }
+      render();
+      if (QZ.refreshMe) QZ.refreshMe();
+    } catch (e) {
+      if (status) {
+        status.className = 'ai-status is-bad';
+        status.textContent = t('aiError') + (e.detail ? ' [' + e.detail + ']' : '');
+      }
+    }
+    btn.disabled = false;
+    btn.textContent = orig;
   }
 
   /* ================================================================= DEMO */
@@ -1707,8 +1766,11 @@
       if (!confirm(t('confirmClear'))) return;
       state.quiz.questions = [];
       openId = null;
+      lastAiPayload = null;
+      if ($('#moreAiQBtn')) $('#moreAiQBtn').hidden = true;
       render();
     });
+    if ($('#moreAiQBtn')) $('#moreAiQBtn').addEventListener('click', generateMore);
 
     $('#typeGrid').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-type]');
@@ -2374,6 +2436,8 @@
     state.quiz.title = '';
     if ($('#quizTitle')) $('#quizTitle').value = '';
     openId = null;
+    lastAiPayload = null;
+    if ($('#moreAiQBtn')) $('#moreAiQBtn').hidden = true;
     if (QZ.applyLang) QZ.applyLang();
     setSource('topic');
     switchTab('topic');
@@ -2468,6 +2532,8 @@
         '. Savollarni o‘zgartirib “O‘zgarishlarni saqlash”ni bosing; havola (/t/' + data.slug + ') o‘zgarmaydi.';
     }
     openId = null;
+    lastAiPayload = null;
+    if ($('#moreAiQBtn')) $('#moreAiQBtn').hidden = true;
     switchTab('manual');
     render();
   }

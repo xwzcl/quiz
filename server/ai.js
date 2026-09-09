@@ -827,10 +827,65 @@ async function generateIndividualBank(source, lang) {
   return bank;
 }
 
+// Lobbi bosqichida host "Yana savol qo'shish" tugmasini bossa: xuddi shu
+// manbadan (yoki mavzudan) qo'shimcha "buttons" savollari so'raladi va
+// bankka qo'shiladi — takrorlanmasligi uchun bankdagi BARCHA mavjud
+// savollar (bank.buttons/checkboxes/type/match) AI'ga "bular allaqachon
+// bor" deb ko'rsatiladi VA natija yana dedupeKey bilan tekshiriladi.
+// Qo'shilgandan keyin type/match yetishmasa (masalan hali hosil
+// bo'lmagan yoki host o'chirib yuborgan bo'lsa) — kengaygan buttons
+// to'plamidan qayta hosil qilinadi.
+async function addMoreButtons(source, lang, bank) {
+  const src = typeof source === 'string' ? { mode: 'text', text: source } : source || {};
+  const topic = guessTopic(src);
+  const seen = new Set();
+  ['buttons', 'checkboxes', 'type', 'match'].forEach((ty) => {
+    (bank[ty] || []).forEach((q) => seen.add(dedupeKey(q)));
+  });
+  const asked = (bank.buttons || []).map((q) => '- ' + q.text).join('\n');
+  const opts = {
+    mode: 'topic',
+    topic: topic,
+    text: src.text,
+    lang: lang || 'uz',
+    types: ['buttons'],
+    time: 20,
+    count: 3,
+    temperature: 0.85,
+    allowBeyond: true,
+    variantNote: 'Quyidagilar allaqachon bor — TAKRORLAMA:\n' + asked
+  };
+  let added = 0;
+  try {
+    const value = await generateBankCall(opts);
+    (value.questions || []).forEach((q) => {
+      const key = dedupeKey(q);
+      if (seen.has(key)) return;
+      seen.add(key);
+      if (q.type === 'buttons') {
+        bank.buttons.push(q);
+        added++;
+      }
+    });
+  } catch (e) {
+    const err = new Error('ai_failed');
+    err.detail = e.message;
+    throw err;
+  }
+  deriveTypeFromButtons(bank);
+  deriveMatchFromButtons(bank);
+  if (!added) {
+    const err = new Error('no_new_questions');
+    throw err;
+  }
+  return bank;
+}
+
 module.exports = {
   generate,
   generateFilled,
   generateFilledTemplated,
+  addMoreButtons,
   generateIndividualBank,
   providerInfo: () => ({ provider: config.ai.provider, enabled: config.ai.enabled, pdfNative: config.ai.supportsPdfNative })
 };

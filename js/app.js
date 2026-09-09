@@ -500,6 +500,7 @@
       case 'room_created':
         state.code = m.code;
         state.role = 'host';
+        if (QZ.play && QZ.play.setCanAddMore) QZ.play.setCanAddMore(m.canAddMore);
         if (QZ.play) QZ.play.renderReview(m.bank || null);
         if (QZ.play) QZ.play.renderSavePanel(m.bank ? m : null);
         if (!m.resumed) show('hostlobby');
@@ -652,8 +653,18 @@
     // AI xatolari — sababi bilan (detail: gemini_429 = tezlik chegarasi va h.k.)
     const AI_ERR = {
       ai_failed: 'AI savol tuzib bermadi. Bir daqiqadan keyin qayta urinib ko‘ring.',
-      ai_bank_empty: 'Savol tuzilmadi — AI javob qaytarmadi. Bir daqiqadan keyin qayta urinib ko‘ring.'
+      ai_bank_empty: 'Savol tuzilmadi — AI javob qaytarmadi. Bir daqiqadan keyin qayta urinib ko‘ring.',
+      no_new_questions: 'Hozircha yangi (takrorlanmagan) savol topilmadi. Birozdan keyin qayta urinib ko‘ring.',
+      no_source: 'Bu testga qo‘shimcha savol qo‘shib bo‘lmaydi (manba saqlanmagan).',
+      more_failed: 'AI savol tuzib bermadi. Bir daqiqadan keyin qayta urinib ko‘ring.'
     };
+    if (
+      (m.code === 'no_new_questions' || m.code === 'no_source' || m.code === 'more_failed') &&
+      QZ.play &&
+      QZ.play.resetMoreBankBtn
+    ) {
+      QZ.play.resetMoreBankBtn();
+    }
     const msg = AI_ERR[m.code]
       ? AI_ERR[m.code] + (m.detail ? ' [' + m.detail + ']' : '')
       : t(map[m.code] || 'errConn');
@@ -666,7 +677,11 @@
         b.textContent = id === 'startIndividualBtn' ? 'Individual boshlash' : t('startGame');
       }
     });
-    if (m.code === 'empty_quiz' || m.code === 'create_failed' || AI_ERR[m.code]) $('#dashErr').textContent = msg;
+    // no_new_questions/no_source — "Yana savol qo'shish" tugmasi hostlobby
+    // ekranida (dash emas) bosiladi, shuning uchun ko'rinmay qoladigan
+    // #dashErr o'rniga toast bilan ko'rsatiladi.
+    if (m.code === 'no_new_questions' || m.code === 'no_source' || m.code === 'more_failed') toast(msg, 'bad');
+    else if (m.code === 'empty_quiz' || m.code === 'create_failed' || AI_ERR[m.code]) $('#dashErr').textContent = msg;
     else if (m.code === 'no_players') $('#waitNote').textContent = msg;
     else if (state.role === 'player' && state.screen === 'home') $('#joinErr').textContent = msg;
     else toast(msg, 'bad');
