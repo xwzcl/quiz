@@ -1561,8 +1561,23 @@ input[type='range']::-moz-range-thumb {
 }
 .topic-row-actions {
   display: flex;
+  align-items: center;
   gap: 6px;
   flex-shrink: 0;
+}
+/* Saqlangan test (⚡) yonidagi kichkina o'chirish belgisi. */
+.row-del {
+  border: none;
+  background: transparent;
+  color: var(--faint);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+  margin-left: -4px;
+}
+.row-del:hover {
+  color: var(--danger, #e5484d);
 }
 .badge-assess {
   display: inline-block;
