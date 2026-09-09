@@ -119,6 +119,12 @@ function menuKeyboard() {
   };
 }
 
+// Har qanday oraliq bosqichda (matn/summani kutayotganda) foydalanuvchi
+// istalgan payt bosh menyuga qaytishi uchun.
+function backKeyboard() {
+  return { inline_keyboard: [[{ text: '⬅️ Bosh menyu', callback_data: 'menu_back' }]] };
+}
+
 function createModeKeyboard() {
   return {
     inline_keyboard: [
@@ -149,14 +155,17 @@ async function handleMenu(chatId, key) {
   }
   if (key === 'create_fixed' || key === 'create_individual') {
     chatState.set(chatId, { step: 'await_topic', createMode: key === 'create_fixed' ? 'fixed' : 'individual' });
-    return sendMessage(chatId, "✏️ Mavzu nomini (masalan \"Fotosintez\") yoki tayyor matningizni shu yerga yozib yuboring:");
+    return sendMessage(chatId, "✏️ Mavzu nomini (masalan \"Fotosintez\") yoki tayyor matningizni shu yerga yozib yuboring:", {
+      reply_markup: backKeyboard()
+    });
   }
   if (key === 'menu_tariff') {
     chatState.set(chatId, { step: 'await_amount' });
     return sendMessage(
       chatId,
       "🔔 <b>Obuna bo'lish</b>\n\n<b>3000 so'm — 30 ta test</b> yaratish huquqi (oddiy yoki individual, farqi yo'q)\n\n" +
-        "Xohlagan summani to'lab, shunga mos kvota olishingiz ham mumkin. Nechchi so'mlik xarid qilmoqchisiz? Summani raqam bilan yozing (masalan: 3000)"
+        "Xohlagan summani to'lab, shunga mos kvota olishingiz ham mumkin. Nechchi so'mlik xarid qilmoqchisiz? Summani raqam bilan yozing (masalan: 3000)",
+      { reply_markup: backKeyboard() }
     );
   }
   return null;
@@ -172,7 +181,9 @@ async function handleAmountText(chatId, text) {
   const amount = parseInt(String(text || '').replace(/[^\d]/g, ''), 10);
   if (!Number.isFinite(amount) || amount < MIN_AMOUNT || amount > MAX_AMOUNT) {
     chatState.set(chatId, { step: 'await_amount' });
-    return sendMessage(chatId, 'Iltimos, ' + MIN_AMOUNT + " so'mdan katta, to'g'ri summa yozing (masalan: 3000).");
+    return sendMessage(chatId, 'Iltimos, ' + MIN_AMOUNT + " so'mdan katta, to'g'ri summa yozing (masalan: 3000).", {
+      reply_markup: backKeyboard()
+    });
   }
   const quota = Math.floor(amount / SOM_PER_QUOTA);
   chatState.set(chatId, { step: 'await_receipt', amount: amount, quota: quota });
@@ -180,7 +191,8 @@ async function handleAmountText(chatId, text) {
     chatId,
     amount + " so'm to'lasangiz, <b>" + quota + " ta</b> test yaratish huquqi olasiz.\n\n" +
       config.telegram.paymentInfo +
-      "\n\nTo'lov qilib, chek(screenshot)ni shu yerga yuboring."
+      "\n\nTo'lov qilib, chek(screenshot)ni shu yerga yuboring.",
+    { reply_markup: backKeyboard() }
   );
 }
 
@@ -210,7 +222,9 @@ async function handleReceiptPhoto(chatId, profile, fileId) {
   await sendPhotoById(config.telegram.adminChatId, fileId, caption, {
     reply_markup: { inline_keyboard: [[{ text: '✅ ' + st.quota + ' ta berish', callback_data: 'approve_' + token }]] }
   });
-  await sendMessage(chatId, "✅ Chek qabul qilindi, admin tez orada tasdiqlaydi. Tasdiqlangach xabar beramiz.");
+  await sendMessage(chatId, "✅ Chek qabul qilindi, admin tez orada tasdiqlaydi. Tasdiqlangach xabar beramiz.", {
+    reply_markup: menuKeyboard()
+  });
 }
 
 async function handleApprove(callbackFrom, callbackId, data) {
@@ -235,7 +249,9 @@ async function handleApprove(callbackFrom, callbackId, data) {
     const newLimit = oldLimit + pending.quota;
     await users.setAccess(pending.email, { level: 'trial', quotaLimit: newLimit, resetQuota: !isTrial });
     await answerCallbackQuery(callbackId, "Tasdiqlandi ✅");
-    await sendMessage(pending.buyerChatId, "🎉 To'lov tasdiqlandi! Sizga " + pending.quota + " ta test yaratish huquqi qo'shildi.");
+    await sendMessage(pending.buyerChatId, "🎉 To'lov tasdiqlandi! Sizga " + pending.quota + " ta test yaratish huquqi qo'shildi.", {
+      reply_markup: menuKeyboard()
+    });
   } catch (e) {
     await answerCallbackQuery(callbackId, 'Xato: ' + String(e.message || '').slice(0, 100));
   }
@@ -243,12 +259,18 @@ async function handleApprove(callbackFrom, callbackId, data) {
 
 async function handleQuota(chatId, profile) {
   const access = await accessFor(profile.email);
-  if (access.admin) return sendMessage(chatId, "Siz admin — cheklovsiz.");
+  if (access.admin) return sendMessage(chatId, 'Siz admin — cheklovsiz.', { reply_markup: menuKeyboard() });
   if (access.level === 'trial') {
     const left = Math.max(0, access.remaining || 0);
-    return sendMessage(chatId, left > 0 ? '📊 Sizda ' + left + " ta test yaratish huquqi qoldi." : "📊 Kvotangiz tugagan. \"🔔 Obuna bo'lish\" orqali sotib oling.");
+    return sendMessage(
+      chatId,
+      left > 0 ? '📊 Sizda ' + left + " ta test yaratish huquqi qoldi." : "📊 Kvotangiz tugagan. \"🔔 Obuna bo'lish\" orqali sotib oling.",
+      { reply_markup: menuKeyboard() }
+    );
   }
-  return sendMessage(chatId, '📊 Sizning huquqingiz: ' + access.level + (access.until ? ' (' + new Date(access.until).toLocaleDateString('uz-UZ') + ' gacha)' : ''));
+  return sendMessage(chatId, '📊 Sizning huquqingiz: ' + access.level + (access.until ? ' (' + new Date(access.until).toLocaleDateString('uz-UZ') + ' gacha)' : ''), {
+    reply_markup: menuKeyboard()
+  });
 }
 
 async function handleTopicText(chatId, profile, text) {
@@ -257,7 +279,7 @@ async function handleTopicText(chatId, profile, text) {
   if (!st || st.step !== 'await_topic') return;
 
   const clean = String(text || '').trim();
-  if (clean.length < 3) return sendMessage(chatId, "Juda qisqa. Mavzu yoki matn yuboring.");
+  if (clean.length < 3) return sendMessage(chatId, 'Juda qisqa. Mavzu yoki matn yuboring.', { reply_markup: menuKeyboard() });
 
   const access = await accessFor(profile.email);
   if (!access.allowed) {
