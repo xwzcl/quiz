@@ -818,6 +818,7 @@
     goHome: goHome,
     leaveSession: leaveSession,
     toast: toast,
+    newDash: newDash,
     requireHost: requireHost,
     openLogin: openLogin,
     refreshMe: refreshMe,
