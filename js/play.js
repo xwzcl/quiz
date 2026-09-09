@@ -1124,23 +1124,36 @@
     startConfetti();
     // Sovg'a videosi 1-o'rin ISMI ovozda aytib bo'lingandan KEYIN chiqsin —
     // shuning uchun hostda avval e'lon (TTS) kutiladi, keyin video qo'yiladi.
-    // O'quvchida ovozli e'lon yo'q (faqat hostda eshittiriladi), shuning
-    // uchun ularda video darhol chiqadi.
+    // Musiqa TTS boshida pasaygan (duckStart) — video davomida ham PASAYGAN
+    // holda qoladi (video o'z ovozi bilan aniq eshitilsin), video tugagach
+    // (yoki umuman video bo'lmasa) musiqa yana balandlashadi va 30 soniyadan
+    // keyin o'chadi. O'quvchida ovozli e'lon yo'q, shuning uchun ularda
+    // video darhol, musiqani boshqarmasdan chiqaveradi.
     if (state.role === 'host') {
       // TTS ba'zan (brauzer ovoz ro'yxati yuklanmasa) hech qachon
       // tugamasligi mumkin — video shu sabab abadiy kutib qolmasin
       // deb, eng ko'pi bilan 20 soniya kutiladi.
       await Promise.race([announceWinners(m.ranking), new Promise((r) => setTimeout(r, 20000))]);
-      renderGiftVideo(m.giftVideo);
+      renderGiftVideo(m.giftVideo, restoreMusicAfterGift);
     } else {
       renderGiftVideo(m.giftVideo);
     }
   }
 
-  // Natijalarni ovoz chiqarib e'lon qilish: uchinchi -> ikkinchi -> birinchi.
-  // Musiqa e'lon boshlanishida pasayadi (gap ustidan yangramaydi), e'lon
-  // tugagach yana baland bo'ladi va 30 sekunddan keyin yumshoq o'chadi.
+  // Video tugagach (yoki umuman ko'rsatilmasa/xato bersa) musiqa yana
+  // balandlashadi va 30 soniyadan keyin yumshoq o'chadi.
   const FINAL_MUSIC_MS = 30000;
+  function restoreMusicAfterGift() {
+    if (QZ.music) {
+      QZ.music.duckEnd();
+      QZ.music.stopAfter(FINAL_MUSIC_MS);
+    }
+  }
+
+  // Natijalarni ovoz chiqarib e'lon qilish: uchinchi -> ikkinchi -> birinchi.
+  // Musiqa shu e'lon boshida pasayadi (gap ustidan yangramaydi) — TTS
+  // tugagandan keyin ham PASAYGAN holda qoladi, chunki keyin sovg'a videosi
+  // o'z ovozi bilan ko'rsatiladi (qarang onFinal/restoreMusicAfterGift).
   async function announceWinners(ranking) {
     if (QZ.music) QZ.music.duckStart();
     if (QZ.tts && Array.isArray(ranking) && ranking.length) {
@@ -1157,18 +1170,16 @@
         lines.push(place[i] + ' — ' + p.nick + '! ' + p.score + ' ball!');
         // 1-o'rin (i===0) aytilgandan keyin g'olibga sovg'a haqida aytiladi —
         // video shundan KEYIN chiqadi (qarang onFinal: TTS tugagach ko'rsatiladi).
-        if (i === 0) lines.push(p.nick + ", sizga sovg'amiz bor!");
+        if (i === 0) lines.push(p.nick + ", sizga sovg'amiz bor, tabriklaymiz!");
       }
-      lines.push('Barchangizni tabriklaymiz!');
       try {
         await QZ.tts.sayLines(lines);
       } catch (e) {}
     }
-    // Gap tugadi: musiqa yana baland, so'ng 30 sekunddan keyin o'chadi.
-    if (QZ.music) {
-      QZ.music.duckEnd();
-      QZ.music.stopAfter(FINAL_MUSIC_MS);
-    }
+    // MUHIM: musiqa bu yerda balandlashtirilmaydi — u pasaygan holda
+    // qoladi, chunki darhol keyin sovg'a videosi o'z ovozi bilan
+    // ko'rsatiladi. Musiqa faqat video tugagach balandlashadi
+    // (restoreMusicAfterGift, qarang onFinal).
   }
 
   /* Oxirgi savolning javobi YAKUNIY natija ekranida ko'rsatiladi: shu savol
@@ -1229,6 +1240,10 @@
   // yopiladi. Yuklanmasa/xato bersa (sekin internet, brauzer bloklasa)
   // shunchaki ko'rinmay qoladi — natijalar ekrani bunga bog'liq emas,
   // hech qachon "qotib qolmaydi".
+  // `onDone` — video tugagach (yoki umuman ko'rsatilmasa/xato bersa,
+  // yoki ✕ bosilsa) chaqiriladi — hostda shu orqali musiqa qayta
+  // balandlashtiriladi (qarang onFinal/restoreMusicAfterGift).
+  let giftDoneCb = null;
   function closeGiftOverlay() {
     const wrap = $('#giftOverlay');
     const v = $('#finalGiftVideo');
@@ -1238,11 +1253,18 @@
         v.pause();
       } catch (e) {}
     }
+    const cb = giftDoneCb;
+    giftDoneCb = null;
+    if (cb) cb();
   }
-  function renderGiftVideo(url) {
+  function renderGiftVideo(url, onDone) {
     const wrap = $('#giftOverlay');
     const v = $('#finalGiftVideo');
-    if (!wrap || !v) return;
+    giftDoneCb = onDone || null;
+    if (!wrap || !v) {
+      if (onDone) onDone();
+      return;
+    }
     if (!url) {
       closeGiftOverlay();
       return;
@@ -1254,7 +1276,15 @@
       v.src = url;
     }
     wrap.hidden = false;
-    v.play().catch(() => {});
+    // Video o'z ovozi bilan ko'rinsin (musiqa shu payt pasaygan holda
+    // qoladi) — ba'zi brauzerlar avtomatik ovozli video ijrosini
+    // bloklashi mumkin, shunda ovozsiz (muted) rejimga tushamiz, hech
+    // bo'lmasa video ko'rinib tursin.
+    v.muted = false;
+    v.play().catch(() => {
+      v.muted = true;
+      v.play().catch(() => {});
+    });
   }
   const giftCloseBtn = $('#giftCloseBtn');
   if (giftCloseBtn) giftCloseBtn.addEventListener('click', closeGiftOverlay);
