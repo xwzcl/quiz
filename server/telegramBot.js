@@ -155,9 +155,8 @@ async function handleMenu(chatId, key) {
     chatState.set(chatId, { step: 'await_amount' });
     return sendMessage(
       chatId,
-      '💳 <b>Tarif</b>\n\n' +
-        SOM_PER_QUOTA + " so'm = 1 ta test yaratish huquqi (masalan 3000 so'm = 30 ta, oddiy yoki individual, farqi yo'q)\n\n" +
-        "Nechchi so'mlik xarid qilmoqchisiz? Summani raqam bilan yozing (masalan: 3000)"
+      '💳 <b>Tarif</b>\n\n<b>3000 so\'m — 30 ta test</b> yaratish huquqi (oddiy yoki individual, farqi yo\'q)\n\n' +
+        "Xohlagan summani to'lab, shunga mos kvota olishingiz ham mumkin. Nechchi so'mlik xarid qilmoqchisiz? Summani raqam bilan yozing (masalan: 3000)"
     );
   }
   return null;
