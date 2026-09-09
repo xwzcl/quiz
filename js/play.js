@@ -117,13 +117,29 @@
     }
   }
 
+  // "Yana savol qo'shish" tugmasi faqat bank AI'dan (manba matn/mavzu bilan)
+  // generatsiya qilingan xonada ko'rinadi — mavzu-bank (QB.TOPICS) yoki
+  // saqlangan testda asl manba saqlanmagani uchun qo'shib bo'lmaydi.
+  let canAddMoreBank = false;
+  function setCanAddMore(v) {
+    canAddMoreBank = !!v;
+  }
+  function resetMoreBankBtn() {
+    const btn = $('#moreBankQBtn');
+    if (!btn) return;
+    btn.disabled = false;
+    btn.textContent = "➕ Yana savol qo‘shish (AI'dan)";
+  }
+
   // Individual test yaratilganda: o'qituvchi o'quvchilarga berishdan oldin
   // AI generatsiya qilgan barcha savol variantlarini ko'rib chiqishi uchun.
   function renderReview(bank) {
     const wrap = $('#reviewWrap');
     if (!wrap) return;
+    resetMoreBankBtn();
     if (!bank) {
       wrap.hidden = true;
+      if ($('#moreBankQBtn')) $('#moreBankQBtn').hidden = true;
       return;
     }
     const parts = [];
@@ -146,10 +162,12 @@
     });
     if (!parts.length) {
       wrap.hidden = true;
+      if ($('#moreBankQBtn')) $('#moreBankQBtn').hidden = true;
       return;
     }
     $('#reviewList').innerHTML = parts.join('');
     wrap.hidden = false;
+    if ($('#moreBankQBtn')) $('#moreBankQBtn').hidden = !canAddMoreBank;
   }
 
   /* Individual test: ko'rib chiqqandan keyin saqlash + ulashish havolasi.
@@ -1447,6 +1465,18 @@
       });
     }
 
+    /* individual bank: AI'dan qo'shimcha savol so'rash (host, lobbi bosqichida) —
+       savollar yetmasa bosiladi, yetarli bo'lsa bosilmaydi. Javob 'bank_updated'
+       (renderReview qayta chizadi va tugmani tiklaydi) yoki 'err' orqali keladi. */
+    const moreBankQBtn = $('#moreBankQBtn');
+    if (moreBankQBtn) {
+      moreBankQBtn.addEventListener('click', () => {
+        moreBankQBtn.disabled = true;
+        moreBankQBtn.textContent = 'Qo‘shilmoqda...';
+        QZ.send({ t: 'host_more_bank_q' });
+      });
+    }
+
     /* profil */
     $('#avatarGrid').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-av]');
@@ -1603,6 +1633,8 @@
     relang: relang,
     renderLobby: renderLobby,
     renderReview: renderReview,
+    setCanAddMore: setCanAddMore,
+    resetMoreBankBtn: resetMoreBankBtn,
     renderSavePanel: renderSavePanel,
     renderAvatarGrid: renderAvatarGrid,
     renderNickPreview: renderNickPreview,

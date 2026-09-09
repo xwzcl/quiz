@@ -115,15 +115,20 @@ function createFixedRoom(session, quizRaw) {
 }
 
 // Individual xona: bir xil slot tartibi, har o'quvchiga boshqa savol.
-function registerIndividualRoom(session, deck, title, fallbackTitle, savedSlug) {
+function registerIndividualRoom(session, deck, title, fallbackTitle, savedSlug, slotTimes, aiSource, aiLang) {
   const room = baseRoom(session, title, fallbackTitle || 'Individual test');
   room.mode = 'individual';
   room.deck = deck;
   room.slotTemplate = deck.template;
-  room.slotTimes = normalizeSlotTimes(arguments[5], deck.template.length);
+  room.slotTimes = normalizeSlotTimes(slotTimes, deck.template.length);
   room.hostSample = null;
   room.variantSeq = 0;
   room.savedSlug = savedSlug || null;
+  // AI'dan generatsiya qilingan bo'lsa (mavzu-bank emas) — manba shu yerda
+  // saqlanadi, lobbi bosqichida "Yana savol qo'shish" tugmasi shundan
+  // foydalanadi (server/server.js -> host_more_bank_q).
+  room.aiSource = aiSource || null;
+  room.aiLang = aiLang || 'uz';
   rooms.set(room.code, room);
   return room;
 }
@@ -177,7 +182,8 @@ async function createIndividualRoomFromBook(session, quizRaw) {
   }
   const deck = QB.createDeckFromBank(bank, quizRaw.slotTemplate);
   if (!deck) return null;
-  return registerIndividualRoom(session, deck, quizRaw.title || bt.title, bt.title, null, quizRaw.slotTimes);
+  const source = isTopic ? { mode: 'topic', topic: bt.topic } : { mode: 'text', text: bt.text, title: bt.title };
+  return registerIndividualRoom(session, deck, quizRaw.title || bt.title, bt.title, null, quizRaw.slotTimes, source, quizRaw.lang);
 }
 
 // Saqlangan testdan xona: individual bo'lsa saqlangan bank ishlatiladi,
@@ -228,6 +234,8 @@ function restartRoom(oldRoom, newRoom) {
   oldRoom.variantSeq = 0;
   oldRoom.title = newRoom.title;
   oldRoom.savedSlug = newRoom.savedSlug;
+  oldRoom.aiSource = newRoom.aiSource;
+  oldRoom.aiLang = newRoom.aiLang;
   oldRoom.phase = 'lobby';
   oldRoom.index = -1;
   oldRoom.qStart = 0;
@@ -917,9 +925,24 @@ function resyncHost(room, sock) {
   if (room.paused) send(sock, { t: 'paused' });
 }
 
+// Individual xonaning bankini o'zgartirgandan (o'chirish/qo'shish) keyin
+// DECKNI QAYTA QURISH shart — `deck.variants` (o'quvchilarga aynan
+// beriladigan savollar) bank o'zgarishi bilan avtomatik yangilanmaydi,
+// u faqat xona yaratilganda BIR MARTA hisoblanadi (qarang js/qbank.js
+// -> createDeckFromBank/buildVariants). Shu funksiya orqali bank
+// o'zgargandan keyin ham haqiqiy o'yin savollari mos keladi.
+function rebuildIndividualDeck(room) {
+  const deck = QB.createDeckFromBank(room.deck.bank, room.slotTemplate);
+  if (!deck) return false;
+  room.deck = deck;
+  room.slotTemplate = deck.template;
+  return true;
+}
+
 module.exports = {
   rooms,
   createRoom,
+  rebuildIndividualDeck,
   getRoom,
   closeRoom,
   addPlayer,

@@ -478,8 +478,23 @@ async function api(req, res, url) {
       return json(res, 400, { ok: false, error: 'pdf_unsupported_provider' });
     if (mode === 'pdf' && !config.ai.supportsPdfNative) opts.pdf = '';
 
+    // "Yana savol qo'shish" tugmasi: ro'yxatda allaqachon bor savollar
+    // matni yuboriladi — AI ularni TAKRORLAMASLIGI uchun. Bu holatda
+    // shablon (7/8-buttons+checkbox/type/match) qayta TO'LIQ yasalmaydi —
+    // aks holda butun to'plam qayta chiqib, ro'yxatga takror qo'shilardi.
+    // Shuning uchun faqat "buttons" turida kichik qo'shimcha so'raladi.
+    const isMore = Array.isArray(body.exclude) && body.exclude.length > 0;
+    if (isMore) {
+      const asked = body.exclude
+        .slice(0, 40)
+        .map((s) => '- ' + String(s || '').slice(0, 160))
+        .join('\n');
+      opts.variantNote = 'Quyidagilar ro\'yxatda allaqachon bor — TAKRORLAMA, boshqa savol tuz:\n' + asked;
+      if (slotTemplate) opts.types = ['buttons'];
+    }
+
     try {
-      const out = slotTemplate ? await ai.generateFilledTemplated(opts, slotTemplate) : await ai.generateFilled(opts);
+      const out = slotTemplate && !isMore ? await ai.generateFilledTemplated(opts, slotTemplate) : await ai.generateFilled(opts);
       if (!out.questions.length && !out.final) return json(res, 502, { ok: false, error: 'empty_result' });
       // Muvaffaqiyatli generatsiya — sinov kvotasidan bittasi yechiladi.
       let left = access.remaining;
@@ -699,6 +714,7 @@ async function handleHostCreate(ctx, sock, session, quiz, existingRoom) {
     t: 'room_created',
     code: room.code,
     bank: room.mode === 'individual' ? room.deck.bank : null,
+    canAddMore: room.mode === 'individual' && !!room.aiSource,
     savedSlug: room.savedSlug || null
   });
   R.pushLobby(room);
@@ -847,7 +863,29 @@ function handle(ctx, sock, m) {
       const i = list.findIndex((q) => q.id === m.qid);
       if (i < 0) return;
       list.splice(i, 1);
+      R.rebuildIndividualDeck(room);
       R.send(sock, { t: 'bank_updated', bank: room.deck.bank });
+      return;
+    }
+
+    // Individual test bankiga AI'dan qo'shimcha "buttons" savol so'rash —
+    // faqat lobbi bosqichida va manba AI'dan generatsiya qilingan bo'lsa
+    // (mavzu-bank rejimida asl manba matni saqlanmaydi, shu sabab tugma
+    // faqat room.aiSource borida ko'rinadi — qarang js/play.js renderReview).
+    case 'host_more_bank_q': {
+      if (ctx.role !== 'host' || !ctx.room) return;
+      const room = ctx.room;
+      if (room.phase !== 'lobby' || room.mode !== 'individual' || !room.deck || !room.deck.bank || !room.aiSource)
+        return err(sock, 'no_source');
+      ai.addMoreButtons(room.aiSource, room.aiLang, room.deck.bank)
+        .then((bank) => {
+          room.deck.bank = bank;
+          R.rebuildIndividualDeck(room);
+          R.send(sock, { t: 'bank_updated', bank: room.deck.bank });
+        })
+        .catch((e) => {
+          err(sock, e.message === 'no_new_questions' ? 'no_new_questions' : 'more_failed', e.detail);
+        });
       return;
     }
 
