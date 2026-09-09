@@ -824,10 +824,15 @@
     savedMapKey = '';
   }
   QZ.invalidateSavedMap = invalidateSavedMap;
+  // Qatordagi ⚡ yonidagi ✕ (o'chirish) faqat shu testni o'chirish huquqi
+  // bor bo'lsa (o'zi saqlagan yoki admin) ko'rsatiladi — boshqa o'qituvchi
+  // saqlagan testni ko'rib turib ham o'chirishga urinib, xato ko'rmasin.
+  let deletableSlugs = new Set();
   async function loadSavedMap(subject, grade) {
     const key = subject + '|' + grade;
     if (savedMapKey === key && savedMap) return savedMap;
     savedMap = new Map();
+    deletableSlugs = new Set();
     savedMapKey = key;
     try {
       const token = state.session ? state.session.token : '';
@@ -838,6 +843,7 @@
       const d = await r.json();
       if (d.ok) {
         (d.quizzes || []).forEach((row) => {
+          if (row.canDelete) deletableSlugs.add(row.slug);
           if (row.book_file && row.page_from != null) {
             savedMap.set(savedMapEntryKey(row.mode, row.book_file, row.page_from, row.page_to), row.slug);
           }
@@ -893,8 +899,10 @@
       '<div class="topic-row-actions">' +
       '<button type="button" class="btn btn-sm ' + (testSlug ? 'btn-flash' : 'btn-test') + '" data-act="test"' +
       (testSlug ? ' data-slug="' + esc(testSlug) + '"' : '') + '>' + (testSlug ? '⚡ ' : '') + 'Test</button>' +
+      (testSlug && deletableSlugs.has(testSlug) ? '<button type="button" class="row-del" data-del-slug="' + esc(testSlug) + '" title="Saqlangan testni o‘chirish">✕</button>' : '') +
       '<button type="button" class="btn btn-sm ' + (indivSlug ? 'btn-flash' : 'btn-indiv') + '" data-act="indiv"' +
       (indivSlug ? ' data-slug="' + esc(indivSlug) + '"' : '') + '>' + (indivSlug ? '⚡ ' : '') + 'Individual</button>' +
+      (indivSlug && deletableSlugs.has(indivSlug) ? '<button type="button" class="row-del" data-del-slug="' + esc(indivSlug) + '" title="Saqlangan testni o‘chirish">✕</button>' : '') +
       '</div></div>'
     );
   }
@@ -1550,12 +1558,23 @@
       } else {
         payload.mode = 'text';
         payload.text = bookTopicData.text;
+        // Manba yetarli bo'lmasa AI o'z bilimidan qo'shimcha savol tuzadi —
+        // "qaysi mavzu" ekanini bilishi uchun dars nomi ham yuboriladi.
+        payload.title = bookTopicData.title;
       }
       $('#quizTitle').value = bookTopicData.displayTitle;
     } else {
       if (!pdfFile) return $('#aiPdfPick').click();
       payload.pdf = pdfFile.base64;
       payload.text = pdfFile.text || '';
+    }
+
+    // Kitobdan/Yillik reja/To'garak/Matn'dan haqiqiy manba matni bo'lsa —
+    // 7-buttons+checkbox+type+match shablon bo'yicha tuziladi (individual
+    // testdagi kabi), o'qituvchi "Savol turlari tartibini o'zgartirish"
+    // panelida moslashtirgan bo'lsa ham shu qiymatlar hisobga olinadi.
+    if (payload.mode === 'text' && typeof readIndividualSlotTemplate === 'function') {
+      payload.slotTemplate = readIndividualSlotTemplate();
     }
 
     btn.disabled = true;
@@ -2082,24 +2101,55 @@
         btn.textContent = orig;
       }
 
-      if ($('#bookTopicList'))
-        $('#bookTopicList').addEventListener('click', (e) => {
+      // Qatordagi ⚡ (saqlangan test) yonidagi ✕ — testni o'chirib, o'sha
+      // qatorni darhol oddiy "Test"/"Individual" holatiga qaytaradi
+      // (sahifani qayta yuklamasdan) — yoqmagan saqlangan testni o'chirib,
+      // darhol qaytadan generatsiya qilish uchun.
+      async function handleRowDelete(delBtn) {
+        const slug = delBtn.dataset.delSlug;
+        if (!slug || !confirm('Bu saqlangan testni o‘chirasizmi?')) return;
+        delBtn.disabled = true;
+        try {
+          const r = await fetch('/api/quizzes/delete', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: state.session.token, slug: slug })
+          });
+          const d = await r.json();
+          if (!d.ok) throw new Error(d.error || 'fail');
+          const row = delBtn.closest('.topic-row');
+          if (row) {
+            const actBtn = row.querySelector('button[data-slug="' + CSS.escape(slug) + '"]');
+            if (actBtn) {
+              const isTest = actBtn.dataset.act === 'test';
+              actBtn.className = 'btn btn-sm ' + (isTest ? 'btn-test' : 'btn-indiv');
+              actBtn.textContent = isTest ? 'Test' : 'Individual';
+              delete actBtn.dataset.slug;
+            }
+          }
+          delBtn.remove();
+          invalidateSavedMap();
+          QZ.toast('O‘chirildi.', 'ok');
+        } catch (e) {
+          delBtn.disabled = false;
+          QZ.toast('O‘chirib bo‘lmadi.', 'bad');
+        }
+      }
+
+      function wireTopicList(sel) {
+        const el = $(sel);
+        if (!el) return;
+        el.addEventListener('click', (e) => {
+          const delBtn = e.target.closest('.row-del');
+          if (delBtn) return handleRowDelete(delBtn);
           const btn = e.target.closest('button[data-act]');
           const row = e.target.closest('.topic-row');
           if (btn && row) handleTopicRowClick(row, btn);
         });
-      if ($('#yillikList'))
-        $('#yillikList').addEventListener('click', (e) => {
-          const btn = e.target.closest('button[data-act]');
-          const row = e.target.closest('.topic-row');
-          if (btn && row) handleTopicRowClick(row, btn);
-        });
-      if ($('#togarakList'))
-        $('#togarakList').addEventListener('click', (e) => {
-          const btn = e.target.closest('button[data-act]');
-          const row = e.target.closest('.topic-row');
-          if (btn && row) handleTopicRowClick(row, btn);
-        });
+      }
+      wireTopicList('#bookTopicList');
+      wireTopicList('#yillikList');
+      wireTopicList('#togarakList');
     }
 
     /* o'yinni boshlash */
