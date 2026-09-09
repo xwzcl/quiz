@@ -655,7 +655,7 @@ async function generateIndividualBank(source, lang) {
         bankOpts(0, {
           count: BANK_COUNT,
           temperature: 0.8,
-          allowBeyond: src.mode !== 'topic',
+          allowBeyond: true,
           variantNote:
             'Savollar banki to\'ldirilyapti. Quyidagi savollar allaqachon bor — ularni ' +
             'TAKRORLAMA:\n' + asked +
@@ -664,6 +664,41 @@ async function generateIndividualBank(source, lang) {
         })
       );
       collect(more);
+    } catch (e) {
+      errors.push(String(e.message || 'xato').slice(0, 120));
+    }
+  }
+
+  // Hamon yetmasa (masalan Yillik reja'dagi qisqa bet oralig'i — manbada
+  // atigi 2-3 ta faktdan savol chiqadi): endi manba bilan cheklanmasdan,
+  // shu MAVZU haqida AI o'z bilimidan ORIGINAL, sifatli savollar tuzadi
+  // (darslik darajasida, manbadagi faktlarga zid bo'lmasin). Bank hech
+  // qachon "juda kam" holda qolib ketmasligi uchun oxirgi zaxira bosqichi.
+  if (bank.buttons.length < MIN_BUTTONS) {
+    const asked2 = bank.buttons.map((q) => '- ' + q.text).join('\n');
+    // "topic" rejimida mavzu nomi bor; "text" rejimida (Yillik reja/Kitobdan/
+    // Matn) odatda dars nomi (src.title) beriladi — bo'lmasa matnning o'zidan
+    // qisqa mavzu taxmin qilinadi (birinchi gap), aks holda umuman savol
+    // tuzib bo'lmaydi.
+    const topic =
+      src.mode === 'topic'
+        ? src.topic
+        : src.title || String(src.text || '').trim().split(/[.!?\n]/)[0].slice(0, 80) || 'mavzu';
+    try {
+      const more2 = await generateBankCall(
+        Object.assign(bankOpts(0), {
+          mode: 'topic',
+          topic: topic,
+          count: BANK_COUNT,
+          temperature: 0.85,
+          allowBeyond: true,
+          variantNote:
+            'Manbada yetarli fakt yo\'q edi, shuning uchun endi shu MAVZU bo\'yicha o\'z bilimingdan ' +
+            'ORIGINAL, sifatli, aniq va tekshirilgan savollar tuz (darslik darajasida). Quyidagilarni ' +
+            'TAKRORLAMA:\n' + asked2
+        })
+      );
+      collect(more2);
     } catch (e) {
       errors.push(String(e.message || 'xato').slice(0, 120));
     }

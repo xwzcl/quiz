@@ -148,7 +148,7 @@ async function createIndividualRoomFromBook(session, quizRaw) {
   }
   let bank;
   try {
-    const source = isTopic ? { mode: 'topic', topic: bt.topic } : { mode: 'text', text: bt.text };
+    const source = isTopic ? { mode: 'topic', topic: bt.topic } : { mode: 'text', text: bt.text, title: bt.title };
     bank = await ai.generateIndividualBank(source, quizRaw.lang);
   } catch (e) {
     console.error('[createIndividualRoomFromBook]', e.message, e.detail || '');
