@@ -402,89 +402,112 @@ async function withRetry(fn) {
   }
 }
 
+// Sarlavha (title) berilmagan bo'lsa (masalan oddiy "Matn" bo'limi), matnning
+// birinchi gapidan qisqa mavzu taxmin qilinadi — AI'ning o'z bilimidan
+// qo'shimcha savol so'rashda "qaysi mavzu" ekanini bilishi kerak.
+function guessTopic(opts) {
+  if (opts.title) return opts.title;
+  if (opts.mode === 'topic') return opts.topic;
+  return String(opts.text || '').trim().split(/[.!?\n]/)[0].slice(0, 80) || 'mavzu';
+}
+
 /**
- * `generate`, lekin model so'ralgandan sezilarli kam savol qaytarsa (masalan
- * 10 so'raganda 2 ta) — yetmagan qismini qo'shimcha so'rov bilan to'ldiradi.
- * Ikkinchi so'rovda birinchi to'plamdagi savol matnlari "takrorlama" deb
- * beriladi, keyin mazmun bo'yicha dedup qilinadi.
- * Manba matn qisqa bo'lib, undan ko'proq savol chiqmasa — uchinchi so'rov
- * `allowBeyond` bilan yuboriladi: matn asos bo'lib qoladi, yetmagan qismi
- * shu mavzu doirasida to'ldiriladi (aks holda 10 ta so'ralganda 3 ta savollik
- * test chiqib qolardi).
+ * Manba (matn/PDF) asosida savol tuzganda ANIQ BO'LINGAN ikki qismli
+ * strategiya: so'ralgan sonning ~70%i (masalan 10 tadan 7 ta) manbaning
+ * o'zidan (qat'iy rejim), qolgan ~30%i (3 ta) shu mavzu bo'yicha AI'ning
+ * o'z bilimidan — ALOHIDA, lekin PARALLEL so'raladi. Bu eski "urinib ko'r,
+ * kam bo'lsa yana so'ra" usuliga qaraganda ikki jihatdan yaxshi: (1) son
+ * DOIM to'liq chiqadi — manba naqadar qisqa bo'lishidan qat'i nazar 3 ta
+ * har doim AI o'zidan qo'shadi; (2) ikkala so'rov PARALLEL ketgani uchun
+ * umumiy kutish vaqti bitta so'rovnikiga yaqin, ketma-ket 2-3 qayta
+ * urinishga qaraganda bir necha barobar tezroq.
+ * "topic" rejimida (manba yo'q — "AI mavzu asosida" band) bo'linish shart
+ * emas, oddiy urinish + bitta zaxira bosqichi yetarli.
  */
 async function generateFilled(opts) {
-  const out = await generate(opts);
   const want = opts.count || 0;
-  if (out.questions.length >= want) return out;
+  if (!want) return generate(opts);
 
-  const merge = (extra) => {
-    const seen = new Set(out.questions.map((q) => dedupeKey(q)));
-    (extra.questions || []).forEach((q) => {
+  const out = { title: '', questions: [], final: null };
+  const seen = new Set();
+  function collect(value) {
+    if (!value) return;
+    if (!out.title && value.title) out.title = value.title;
+    (value.questions || []).forEach((q) => {
       const k = dedupeKey(q);
       if (seen.has(k) || out.questions.length >= want) return;
       seen.add(k);
       out.questions.push(q);
     });
-    if (!out.final && extra.final) out.final = extra.final;
-  };
-
-  // 1-urinish: yana manbadan (qat'iy rejim), boshqa joylaridan.
-  try {
-    merge(
-      await generate(
-        Object.assign({}, opts, {
-          count: want - out.questions.length,
-          temperature: 0.6,
-          variantNote:
-            'Quyidagi savollar allaqachon tuzilgan — ularni TAKRORLAMA, manbaning boshqa ' +
-            'joylaridan va boshqa faktlardan yana savol tuz:\n' +
-            out.questions.map((q) => '- ' + q.text).join('\n')
-        })
-      )
-    );
-  } catch (e) {}
-
-  // 2-urinish: manba tugagan bo'lsa — mavzu doirasida to'ldirish.
-  // ("topic" rejimida — masalan kitobsiz "AI mavzu asosida" band — manba
-  // umuman yo'q, shuning uchun "allowBeyond" ma'nosiz, lekin bu urinishning
-  // O'ZINI o'tkazib yubormaymiz: aks holda birinchi so'rov kam savol
-  // qaytarganda son butunlay to'ldirilmay qolardi.)
-  if (out.questions.length < want) {
-    try {
-      merge(
-        await generate(
-          Object.assign({}, opts, {
-            count: want - out.questions.length,
-            temperature: 0.7,
-            allowBeyond: true,
-            variantNote:
-              'Manbadan chiqadigan savollar allaqachon tuzilgan (pastda). Ularni TAKRORLAMA. ' +
-              'Yetmagan savollarni shu manba MAVZUSI doirasida, darslik darajasida tuz:\n' +
-              out.questions.map((q) => '- ' + q.text).join('\n')
-          })
-        )
-      );
-    } catch (e) {}
+    if (!out.final && value.final) {
+      const k = dedupeKey(value.final);
+      if (!seen.has(k)) {
+        seen.add(k);
+        out.final = value.final;
+      }
+    }
+  }
+  function settled(r) {
+    return r.status === 'fulfilled' ? r.value : null;
   }
 
-  // 3-urinish: FAQAT "topic" rejimida (manba matni yo'q — "AI mavzu asosida"
-  // band) va hamon yetmasa — mavzu odatda juda tor (bitta amaliy dars nomi)
-  // bo'lgani uchun shu bosqichda model ANIQ QAMROVNI KENGAYTIRISHGA
-  // undaladi (atamalar ta'rifi, taqqoslash, qo'llanilishi) — aks holda 2
-  // urinishdan keyin ham 4-5 tadan narida savol chiqmay qolardi.
-  if (out.questions.length < want && opts.mode === 'topic') {
+  if (opts.mode === 'topic') {
+    collect(await generate(opts));
+    if (out.questions.length < want) {
+      try {
+        collect(
+          await generate(
+            Object.assign({}, opts, {
+              count: want - out.questions.length,
+              temperature: 0.85,
+              variantNote:
+                'Quyidagilar allaqachon tuzilgan — TAKRORLAMA:\n' +
+                out.questions.map((q) => '- ' + q.text).join('\n') +
+                '\nMavzudagi asosiy atama/tushunchalarning ANIQ TA\'RIFLARI, ular bilan bog\'liq ' +
+                'boshqa vosita/usullar, qo\'llanilish sohalari va oddiy taqqoslashlar haqida ham ' +
+                'savol tuz — mavzu doirasidan chiqmasdan, lekin savol shakllarini xilma-xil qil.'
+            })
+          )
+        );
+      } catch (e) {}
+    }
+    return out;
+  }
+
+  const aiCount = Math.max(1, Math.round(want * 0.3));
+  const srcCount = Math.max(1, want - aiCount);
+  const topic = guessTopic(opts);
+
+  const [srcRes, aiRes] = await Promise.allSettled([
+    generate(Object.assign({}, opts, { count: srcCount, allowBeyond: false })),
+    generate(
+      Object.assign({}, opts, {
+        mode: 'topic',
+        topic: topic,
+        count: aiCount,
+        temperature: 0.8,
+        allowBeyond: true,
+        variantNote: 'Bu savollar manbadan emas, shu mavzu bo\'yicha o\'z bilimingdan, original va sifatli bo\'lsin.'
+      })
+    )
+  ]);
+  collect(settled(srcRes));
+  collect(settled(aiRes));
+
+  // Hamon yetmasa (masalan manba qismi kutilganidan kamroq qaytardi) — bitta
+  // qo'shimcha so'rov bilan farqni AI o'z bilimidan to'ldiradi.
+  if (out.questions.length < want) {
     try {
-      merge(
+      collect(
         await generate(
           Object.assign({}, opts, {
+            mode: 'topic',
+            topic: topic,
             count: want - out.questions.length,
             temperature: 0.85,
+            allowBeyond: true,
             variantNote:
-              'Hali ham savol soni yetmayapti. Quyidagilar allaqachon tuzilgan — TAKRORLAMA:\n' +
-              out.questions.map((q) => '- ' + q.text).join('\n') +
-              '\nMavzudagi asosiy atama/tushunchalarning ANIQ TA\'RIFLARI, ular bilan bog\'liq ' +
-              'boshqa vosita/usullar, qo\'llanilish sohalari va oddiy taqqoslashlar haqida ham ' +
-              'savol tuz — mavzu doirasidan chiqmasdan, lekin savol shakllarini xilma-xil qil.'
+              'Quyidagilar allaqachon bor — TAKRORLAMA:\n' + out.questions.map((q) => '- ' + q.text).join('\n')
           })
         )
       );
@@ -505,12 +528,13 @@ async function generateFilled(opts) {
 // Oldin har xil tur uchun bir necha alohida AI so'rovi yuborilardi (2 ta
 // kontent-variant + checkbox/type uchun majburiy qo'shimcha so'rovlar) —
 // bu sekin va ko'pincha muvaffaqiyatsiz edi. Endi BITTA oddiy so'rov yetarli.
-const BANK_CALLS = 1;
-const BANK_COUNT = 12;
-// Individual testda 10 talik shablonning 7 sloti "buttons" — bankda shundan
-// kamida shuncha noyob savol bo'lmasa qo'shimcha so'rov yuboriladi.
+// 10 talik shablonning 7 sloti "buttons" — shuncha noyob savol bo'lmasa
+// qo'shimcha so'rov yuboriladi.
 const MIN_BUTTONS = 7;
-const BANK_ANGLES = ['Manbadagi asosiy faktlar, atamalar va aniq misollarga e\'tibor ber.'];
+// FIXED test bilan bir xil aniq bo'linish: 7 ta manbaning o'zidan (qat'iy),
+// 3 ta shu mavzu bo'yicha AI'ning o'z bilimidan — ikkalasi PARALLEL so'raladi.
+const SRC_BUTTONS = 7;
+const AI_BUTTONS = 3;
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -583,45 +607,29 @@ function deriveMatchFromButtons(bank) {
 // { mode: 'topic', topic } (erkin mavzu — model o'z bilimidan foydalanadi).
 async function generateIndividualBank(source, lang) {
   const src = typeof source === 'string' ? { mode: 'text', text: source } : source || {};
-  function bankOpts(i, extra) {
+  function bankOpts(extra) {
     return Object.assign(
       {
         mode: src.mode,
         text: src.text,
         topic: src.topic,
-        count: BANK_COUNT,
         lang: lang || 'uz',
         // FAQAT "buttons" so'raladi — bu eng sodda va AI eng ishonchli
         // bajaradigan tur. "checkboxes"/"type"/"match" endi AI'dan emas,
         // shu bankdan MAHALLIY (deriveChecklist/deriveType/deriveMatch)
-        // yasaladi — natijada bitta oddiy so'rov yetarli bo'ladi.
+        // yasaladi — natijada oddiy so'rovlar yetarli bo'ladi.
         types: ['buttons'],
         time: 20,
-        temperature: 0.75,
-        // Individual testda (fixed testdan farqli) foydalanuvchi bilan
-        // kelishilgan: manba yetmasa AI shu mavzu doirasida o'z bilimidan
-        // to'ldirishi mumkin — shuning uchun BIRINCHI so'rovdanoq ruxsat
-        // berilgan (oldin faqat "qisqa" matnda yoqilardi, boshqalarida
-        // qat'iy rejimda kam savol qaytib, 2-3 ta qo'shimcha ketma-ket
-        // so'rovga majbur qilardi — bu 100+ soniyagacha kutishga olib
-        // kelardi). Bir so'rovda ko'proq ehtimol bilan yetarli son chiqishi
-        // uchun umuman butun bank shu tarzda so'raladi.
-        allowBeyond: true,
-        variantNote: 'Bitta mavzudan individual test uchun savollar banki yig\'ilyapti. ' + (BANK_ANGLES[0] || '')
+        temperature: 0.75
       },
       extra || {}
     );
   }
-  const calls = BANK_ANGLES.slice(0, BANK_CALLS).map((angle, i) =>
-    // Bir vaqtda hammasi yuborilsa API tezlik chegarasiga tegib qolishi
-    // mumkin — so'rovlar bir oz siljitib yuboriladi.
-    delay(i * 250).then(() => generateBankCall(bankOpts(i)))
-  );
-  const results = await Promise.allSettled(calls);
   const bank = { buttons: [], checkboxes: [], type: [], match: [] };
   const seen = new Set();
   const errors = [];
   function collect(value) {
+    if (!value) return 0;
     let added = 0;
     (value.questions || []).forEach((q) => {
       const key = dedupeKey(q);
@@ -642,71 +650,82 @@ async function generateIndividualBank(source, lang) {
     }
     return added;
   }
-  results.forEach((r) => {
-    if (r.status !== 'fulfilled') {
-      errors.push(String((r.reason && r.reason.message) || 'xato').slice(0, 120));
-      return;
-    }
-    collect(r.value);
-  });
-
-  // Manba qisqa bo'lsa (yoki AI kam savol qaytarsa) bank individual test uchun
-  // yetmaydi: 10 talik shablonda 7 slot "buttons". Bunday holda testni bekor
-  // qilmaymiz — matnni ASOS qilib, yetmagan savollarni shu mavzu doirasida
-  // to'ldiramiz (allowBeyond). Manbadan chiqqan savollar bankda qoladi.
-  if (bank.buttons.length < MIN_BUTTONS) {
-    const asked = bank.buttons.map((q) => '- ' + q.text).join('\n');
-    try {
-      const more = await generateBankCall(
-        bankOpts(0, {
-          count: BANK_COUNT,
-          temperature: 0.8,
-          allowBeyond: true,
-          variantNote:
-            'Savollar banki to\'ldirilyapti. Quyidagi savollar allaqachon bor — ularni ' +
-            'TAKRORLAMA:\n' + asked +
-            '\nAvval manbadagi qolgan faktlardan, keyin shu mavzu doirasida (darslik ' +
-            'darajasida) yana savol tuz.'
-        })
-      );
-      collect(more);
-    } catch (e) {
-      errors.push(String(e.message || 'xato').slice(0, 120));
-    }
+  function settled(r) {
+    return r.status === 'fulfilled' ? r.value : null;
+  }
+  function trackErr(r) {
+    if (r.status !== 'fulfilled') errors.push(String((r.reason && r.reason.message) || 'xato').slice(0, 120));
   }
 
-  // Hamon yetmasa (masalan Yillik reja'dagi qisqa bet oralig'i — manbada
-  // atigi 2-3 ta faktdan savol chiqadi): endi manba bilan cheklanmasdan,
-  // shu MAVZU haqida AI o'z bilimidan ORIGINAL, sifatli savollar tuzadi
-  // (darslik darajasida, manbadagi faktlarga zid bo'lmasin). Bank hech
-  // qachon "juda kam" holda qolib ketmasligi uchun oxirgi zaxira bosqichi.
-  if (bank.buttons.length < MIN_BUTTONS) {
-    const asked2 = bank.buttons.map((q) => '- ' + q.text).join('\n');
-    // "topic" rejimida mavzu nomi bor; "text" rejimida (Yillik reja/Kitobdan/
-    // Matn) odatda dars nomi (src.title) beriladi — bo'lmasa matnning o'zidan
-    // qisqa mavzu taxmin qilinadi (birinchi gap), aks holda umuman savol
-    // tuzib bo'lmaydi.
-    const topic =
-      src.mode === 'topic'
-        ? src.topic
-        : src.title || String(src.text || '').trim().split(/[.!?\n]/)[0].slice(0, 80) || 'mavzu';
-    try {
-      const more2 = await generateBankCall(
-        Object.assign(bankOpts(0), {
+  if (src.mode === 'topic') {
+    // Manba yo'q — bo'lish shart emas, bitta so'rov + kerak bo'lsa 1 zaxira.
+    const r = await Promise.allSettled([generateBankCall(bankOpts({ count: SRC_BUTTONS + AI_BUTTONS, allowBeyond: true }))]);
+    trackErr(r[0]);
+    collect(settled(r[0]));
+    if (bank.buttons.length < MIN_BUTTONS) {
+      const asked = bank.buttons.map((q) => '- ' + q.text).join('\n');
+      try {
+        collect(
+          await generateBankCall(
+            bankOpts({
+              count: MIN_BUTTONS - bank.buttons.length + 2,
+              temperature: 0.85,
+              allowBeyond: true,
+              variantNote:
+                'Quyidagilar allaqachon bor — TAKRORLAMA:\n' + asked +
+                '\nMavzudagi asosiy atama/tushunchalarning ta\'riflari, taqqoslashlar va qo\'llanilishi ' +
+                'haqida ham savol tuz.'
+            })
+          )
+        );
+      } catch (e) {
+        errors.push(String(e.message || 'xato').slice(0, 120));
+      }
+    }
+  } else {
+    // FIXED test bilan bir xil aniq bo'linish, PARALLEL: 7 ta manbaning
+    // o'zidan (qat'iy), 3 ta shu mavzu bo'yicha AI'ning o'z bilimidan.
+    // Ikkalasi bir vaqtda ketgani uchun umumiy kutish vaqti bitta so'rovga
+    // yaqin — oldin ketma-ket 2-3 qo'shimcha so'rovga (100+ soniya) olib
+    // kelayotgan asosiy sabab shu edi.
+    const topic = guessTopic(src);
+    const results = await Promise.allSettled([
+      generateBankCall(bankOpts({ count: SRC_BUTTONS, allowBeyond: false })),
+      generateBankCall(
+        bankOpts({
           mode: 'topic',
           topic: topic,
-          count: BANK_COUNT,
-          temperature: 0.85,
+          count: AI_BUTTONS,
+          temperature: 0.8,
           allowBeyond: true,
-          variantNote:
-            'Manbada yetarli fakt yo\'q edi, shuning uchun endi shu MAVZU bo\'yicha o\'z bilimingdan ' +
-            'ORIGINAL, sifatli, aniq va tekshirilgan savollar tuz (darslik darajasida). Quyidagilarni ' +
-            'TAKRORLAMA:\n' + asked2
+          variantNote: 'Bu savollar manbadan emas, shu mavzu bo\'yicha o\'z bilimingdan, original va sifatli bo\'lsin.'
         })
-      );
-      collect(more2);
-    } catch (e) {
-      errors.push(String(e.message || 'xato').slice(0, 120));
+      )
+    ]);
+    results.forEach(trackErr);
+    collect(settled(results[0]));
+    collect(settled(results[1]));
+
+    // Hamon yetmasa (masalan manba qismi kutilganidan kamroq qaytardi) —
+    // bitta qo'shimcha so'rov bilan farqni AI o'z bilimidan to'ldiradi.
+    if (bank.buttons.length < MIN_BUTTONS) {
+      const asked = bank.buttons.map((q) => '- ' + q.text).join('\n');
+      try {
+        collect(
+          await generateBankCall(
+            bankOpts({
+              mode: 'topic',
+              topic: topic,
+              count: MIN_BUTTONS - bank.buttons.length + 2,
+              temperature: 0.85,
+              allowBeyond: true,
+              variantNote: 'Quyidagilar allaqachon bor — TAKRORLAMA:\n' + asked
+            })
+          )
+        );
+      } catch (e) {
+        errors.push(String(e.message || 'xato').slice(0, 120));
+      }
     }
   }
 

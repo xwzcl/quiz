@@ -1550,6 +1550,9 @@
       } else {
         payload.mode = 'text';
         payload.text = bookTopicData.text;
+        // Manba yetarli bo'lmasa AI o'z bilimidan qo'shimcha savol tuzadi —
+        // "qaysi mavzu" ekanini bilishi uchun dars nomi ham yuboriladi.
+        payload.title = bookTopicData.title;
       }
       $('#quizTitle').value = bookTopicData.displayTitle;
     } else {

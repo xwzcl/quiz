@@ -452,6 +452,7 @@ async function api(req, res, url) {
     const opts = {
       mode: mode,
       topic: String(body.topic || '').slice(0, 300),
+      title: String(body.title || '').slice(0, 200),
       text: String(body.text || '').slice(0, 120000),
       pdf: typeof body.pdf === 'string' ? body.pdf : '',
       count: Math.max(1, Math.min(20, parseInt(body.count, 10) || 6)),
