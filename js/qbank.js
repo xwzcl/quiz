@@ -12,11 +12,15 @@
 })(typeof self !== 'undefined' ? self : this, function (QT) {
   'use strict';
 
-  // Har testning qat'iy tuzilishi: 1-7 buttons (bitta javob), 8 checkboxes
-  // (kamida 2 ta to'g'ri javob), 9 type (yozma, bitta so'zli javob), 10 match
-  // (moslashtirish) — bu tartib hech qachon o'zgarmaydi.
-  // "reorder" (ketma-ketlik) 10 talik testdan olib tashlandi.
-  const SLOT_TEMPLATE = ['buttons', 'buttons', 'buttons', 'buttons', 'buttons', 'buttons', 'buttons', 'checkboxes', 'type', 'match'];
+  // Har testning qat'iy tuzilishi: 1-8 buttons (bitta javob), 9 type (yozma,
+  // bitta so'zli javob), 10 match (moslashtirish) — bu tartib hech qachon
+  // o'zgarmaydi. "checkboxes" bu ro'yxatdan OLIB TASHLANDI: bir nechta
+  // "buttons" savolining to'g'ri javoblarini sun'iy birlashtirib yasalgan
+  // "checkboxes" ko'pincha mantiqsiz/chalkash chiqib qolardi (masalan
+  // bir-biriga aloqasiz ikkita atamani "qaysilari to'g'ri?" deb birlashtirish)
+  // — shuning uchun o'sha slot endi oddiy "buttons"ga aylantirildi.
+  // "reorder" (ketma-ketlik) ham 10 talik testdan olib tashlangan edi.
+  const SLOT_TEMPLATE = ['buttons', 'buttons', 'buttons', 'buttons', 'buttons', 'buttons', 'buttons', 'buttons', 'type', 'match'];
 
   // Har slot turi uchun bir xil, adolatli vaqt (hamma o'quvchida bir xil bo'lsin)
   const TIME_BY_TYPE = { buttons: 20, checkboxes: 25, type: 20, match: 40 };
@@ -176,9 +180,11 @@
     return q.pool[q.order.pop()];
   }
 
-  // Oxirgi 3 savol (8, 9, 10) qiyinroq/muhimroq hisoblanadi — ko'proq ball beradi.
-  // Kalit — slot indeksi (0 asosli), qolganlari standart (1000) balda qoladi.
-  const POINTS_BY_SLOT = { 7: 2000, 8: 3000, 9: 4000 };
+  // Oxirgi 2 savol (9, 10 — yozma javob va moslashtirish) boshqacha
+  // formatda va qiyinroq hisoblanadi — ko'proq ball beradi. Kalit — slot
+  // indeksi (0 asosli), qolganlari (1-8, hammasi "buttons") standart
+  // (1000) balda qoladi.
+  const POINTS_BY_SLOT = { 8: 3000, 9: 4000 };
 
   function buildQuestion(type, raw, slotIndex) {
     const q = raw ? QT.normalize(Object.assign({}, raw, { type: type })) : QT.blank(type);

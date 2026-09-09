@@ -610,13 +610,15 @@ async function generateFilledTemplated(opts, slotTemplate) {
 // Oldin har xil tur uchun bir necha alohida AI so'rovi yuborilardi (2 ta
 // kontent-variant + checkbox/type uchun majburiy qo'shimcha so'rovlar) —
 // bu sekin va ko'pincha muvaffaqiyatsiz edi. Endi BITTA oddiy so'rov yetarli.
-// 10 talik shablonning 7 sloti "buttons" — shuncha noyob savol bo'lmasa
-// qo'shimcha so'rov yuboriladi.
-const MIN_BUTTONS = 7;
-// FIXED test bilan bir xil aniq bo'linish: 7 ta manbaning o'zidan (qat'iy),
-// 3 ta shu mavzu bo'yicha AI'ning o'z bilimidan — ikkalasi PARALLEL so'raladi.
-const SRC_BUTTONS = 7;
-const AI_BUTTONS = 3;
+// 10 talik shablonning 8 sloti "buttons" — shuncha noyob savol bo'lmasa
+// qo'shimcha so'rov yuboriladi. (checkboxes slot olib tashlandi — 2 ta
+// bog'liqsiz savolning javoblarini birlashtirish tez-tez chalkash/noto'g'ri
+// savol yasab qo'yardi, shuning uchun endi 8-slot ham oddiy "buttons".)
+const MIN_BUTTONS = 8;
+// FIXED test bilan bir xil aniq bo'linish: 6 ta manbaning o'zidan (qat'iy),
+// 2 ta shu mavzu bo'yicha AI'ning o'z bilimidan — ikkalasi PARALLEL so'raladi.
+const SRC_BUTTONS = 6;
+const AI_BUTTONS = 2;
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -803,14 +805,16 @@ async function generateIndividualBank(source, lang) {
     await topUpButtons(topic, 3);
   }
 
-  // 8/9/10-slotlar (checkboxes/type/match) endi AI'dan ALOHIDA so'ralmaydi —
-  // shu "buttons" bankidan MAHALLIY (kodda) yasaladi. Sabab: bu turlar uchun
+  // 9/10-slotlar (type/match) endi AI'dan ALOHIDA so'ralmaydi — shu
+  // "buttons" bankidan MAHALLIY (kodda) yasaladi. Sabab: bu turlar uchun
   // alohida "majburiy" AI so'rovlari ko'pincha muvaffaqiyatsiz yoki juda sekin
   // bo'lardi (foydalanuvchi 100+ soniya kutib, baribir bo'sh qolardi). Endi
-  // faqat "buttons" so'raladi (eng sodda, eng ishonchli tur) — 8/9/10 o'sha
+  // faqat "buttons" so'raladi (eng sodda, eng ishonchli tur) — 9/10 o'sha
   // savollardan qayta ishlanadi. Bu bir xil savol/javobning boshqa shaklda
   // qaytarilishi — o'quvchi uchun takror, ya'ni mustahkamlash bo'ladi.
-  deriveCheckboxFromButtons(bank);
+  // (checkboxes 8-slot sifatida olib tashlandi — deriveCheckboxFromButtons
+  // 2 ta bog'liqsiz "buttons" savolining javoblarini birlashtirib, ba'zan
+  // chalkash/mantiqsiz savol yasab qo'yardi. Endi 8-slot ham oddiy "buttons".)
   deriveTypeFromButtons(bank);
   deriveMatchFromButtons(bank);
 
