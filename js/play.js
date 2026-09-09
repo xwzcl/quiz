@@ -1122,21 +1122,18 @@
     renderFinal(m);
     QZ.show('final');
     startConfetti();
-    // Sovg'a videosi 1-o'rin ISMI ovozda aytib bo'lingandan KEYIN chiqsin —
-    // shuning uchun hostda avval e'lon (TTS) kutiladi, keyin video qo'yiladi.
+    // Sovg'a videosi FAQAT hostda ko'rsatiladi (o'quvchilarda umuman
+    // chiqmaydi) — 1-o'rin ISMI ovozda aytib bo'lingandan KEYIN chiqadi.
     // Musiqa TTS boshida pasaygan (duckStart) — video davomida ham PASAYGAN
     // holda qoladi (video o'z ovozi bilan aniq eshitilsin), video tugagach
     // (yoki umuman video bo'lmasa) musiqa yana balandlashadi va 30 soniyadan
-    // keyin o'chadi. O'quvchida ovozli e'lon yo'q, shuning uchun ularda
-    // video darhol, musiqani boshqarmasdan chiqaveradi.
+    // keyin o'chadi.
     if (state.role === 'host') {
       // TTS ba'zan (brauzer ovoz ro'yxati yuklanmasa) hech qachon
       // tugamasligi mumkin — video shu sabab abadiy kutib qolmasin
       // deb, eng ko'pi bilan 20 soniya kutiladi.
       await Promise.race([announceWinners(m.ranking), new Promise((r) => setTimeout(r, 20000))]);
       renderGiftVideo(m.giftVideo, restoreMusicAfterGift);
-    } else {
-      renderGiftVideo(m.giftVideo);
     }
   }
 
