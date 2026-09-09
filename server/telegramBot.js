@@ -152,19 +152,36 @@ async function handleMenu(chatId, key) {
     return sendMessage(chatId, "✏️ Mavzu nomini (masalan \"Fotosintez\") yoki tayyor matningizni shu yerga yozib yuboring:");
   }
   if (key === 'menu_tariff') {
+    chatState.set(chatId, { step: 'await_amount' });
     return sendMessage(
       chatId,
-      "💳 <b>Tarif</b>\n\n<b>3000 so'm</b> — 30 ta test yaratish huquqi (oddiy yoki individual, farqi yo'q)\n\n" +
-        "To'lovdan keyin \"✅ To'lov qildim\" tugmasini bosing va chek(screenshot)ni yuboring — tez orada tasdiqlanadi.",
-      { reply_markup: { inline_keyboard: [[{ text: "✅ To'lov qildim", callback_data: 'pay_done' }]] } }
+      '💳 <b>Tarif</b>\n\n<b>3000 so\'m — 30 ta test</b> yaratish huquqi (oddiy yoki individual, farqi yo\'q)\n\n' +
+        "Xohlagan summani to'lab, shunga mos kvota olishingiz ham mumkin. Nechchi so'mlik xarid qilmoqchisiz? Summani raqam bilan yozing (masalan: 3000)"
     );
   }
   return null;
 }
 
-async function handlePayDone(chatId) {
-  chatState.set(chatId, { step: 'await_receipt' });
-  await sendMessage(chatId, config.telegram.paymentInfo + "\n\nTo'lov qilgach, chek rasmini (screenshot) shu yerga yuboring.");
+// Narx: 3000 so'm = 30 ta test degan tarifdan kelib chiqqan kurs.
+const SOM_PER_QUOTA = 100;
+const MIN_AMOUNT = 100;
+const MAX_AMOUNT = 5000000;
+
+async function handleAmountText(chatId, text) {
+  chatState.delete(chatId);
+  const amount = parseInt(String(text || '').replace(/[^\d]/g, ''), 10);
+  if (!Number.isFinite(amount) || amount < MIN_AMOUNT || amount > MAX_AMOUNT) {
+    chatState.set(chatId, { step: 'await_amount' });
+    return sendMessage(chatId, 'Iltimos, ' + MIN_AMOUNT + " so'mdan katta, to'g'ri summa yozing (masalan: 3000).");
+  }
+  const quota = Math.floor(amount / SOM_PER_QUOTA);
+  chatState.set(chatId, { step: 'await_receipt', amount: amount, quota: quota });
+  await sendMessage(
+    chatId,
+    amount + " so'm to'lasangiz, <b>" + quota + " ta</b> test yaratish huquqi olasiz.\n\n" +
+      config.telegram.paymentInfo +
+      "\n\nTo'lov qilib, chek(screenshot)ni shu yerga yuboring."
+  );
 }
 
 // Telegram callback_data 64 baytdan oshmasligi kerak — uzun username'li
@@ -172,23 +189,26 @@ async function handlePayDone(chatId) {
 // tugmaga faqat QISQA token qo'yiladi, haqiqiy ma'lumot shu xotirada
 // (server qayta ishga tushsa eskirgan tugma ishlamay qoladi — kamdan-kam
 // va zararsiz holat, admin chekni qayta so'rasa bo'ladi).
-const pendingApprovals = new Map(); // token -> { email, buyerChatId }
-function newApprovalToken(email, buyerChatId) {
+const pendingApprovals = new Map(); // token -> { email, buyerChatId, amount, quota }
+function newApprovalToken(email, buyerChatId, amount, quota) {
   const token = crypto.randomBytes(6).toString('hex');
-  pendingApprovals.set(token, { email: email, buyerChatId: buyerChatId });
+  pendingApprovals.set(token, { email: email, buyerChatId: buyerChatId, amount: amount, quota: quota });
   return token;
 }
 
 async function handleReceiptPhoto(chatId, profile, fileId) {
+  const st = chatState.get(chatId);
   chatState.delete(chatId);
-  const token = newApprovalToken(profile.email, chatId);
+  if (!st || st.step !== 'await_receipt') return;
+  const token = newApprovalToken(profile.email, chatId, st.amount, st.quota);
   const caption =
     '🧾 Yangi to\'lov cheki\n' +
     'Ism: ' + esc(profile.name) + '\n' +
     (profile.username ? 'Username: @' + esc(profile.username) + '\n' : '') +
-    'Email (hisob): <code>' + esc(profile.email) + '</code>';
+    'Email (hisob): <code>' + esc(profile.email) + '</code>\n' +
+    'Summa: <b>' + st.amount + " so'm</b> (" + st.quota + ' ta test)';
   await sendPhotoById(config.telegram.adminChatId, fileId, caption, {
-    reply_markup: { inline_keyboard: [[{ text: "✅ 30 ta berish", callback_data: 'approve_' + token }]] }
+    reply_markup: { inline_keyboard: [[{ text: '✅ ' + st.quota + ' ta berish', callback_data: 'approve_' + token }]] }
   });
   await sendMessage(chatId, "✅ Chek qabul qilindi, admin tez orada tasdiqlaydi. Tasdiqlangach xabar beramiz.");
 }
@@ -205,9 +225,17 @@ async function handleApprove(callbackFrom, callbackId, data) {
   if (!pending) return answerCallbackQuery(callbackId, 'Bu tugma eskirgan.');
   pendingApprovals.delete(token);
   try {
-    await users.setAccess(pending.email, { level: 'trial', quotaLimit: 30, resetQuota: true });
+    // Foydalanuvchida allaqachon (oldingi xariddan) "trial" kvotasi bo'lsa
+    // ustiga QO'SHILADI (limitga qo'shiladi, used o'zgarmaydi) — aks holda
+    // oldingi to'lovdan qolgan kvota nolga tushib qolardi. Aks holda
+    // (yangi xaridor yoki boshqa daraja edi) nol'dan boshlab beriladi.
+    const row = await users.getUser(pending.email);
+    const isTrial = !!(row && row.access_level === 'trial');
+    const oldLimit = isTrial && Number.isFinite(row.quota_limit) ? row.quota_limit : 0;
+    const newLimit = oldLimit + pending.quota;
+    await users.setAccess(pending.email, { level: 'trial', quotaLimit: newLimit, resetQuota: !isTrial });
     await answerCallbackQuery(callbackId, "Tasdiqlandi ✅");
-    await sendMessage(pending.buyerChatId, "🎉 To'lov tasdiqlandi! Sizga 30 ta test yaratish huquqi berildi.");
+    await sendMessage(pending.buyerChatId, "🎉 To'lov tasdiqlandi! Sizga " + pending.quota + " ta test yaratish huquqi qo'shildi.");
   } catch (e) {
     await answerCallbackQuery(callbackId, 'Xato: ' + String(e.message || '').slice(0, 100));
   }
@@ -304,6 +332,7 @@ async function handleUpdate(update) {
       if (m.text) {
         const st = chatState.get(chatId);
         if (st && st.step === 'await_topic') return handleTopicText(chatId, profile, m.text);
+        if (st && st.step === 'await_amount') return handleAmountText(chatId, m.text);
         return handleStart(chatId, profile);
       }
       return;
@@ -318,7 +347,6 @@ async function handleUpdate(update) {
         return;
       }
       await answerCallbackQuery(cq.id, '');
-      if (data === 'pay_done') return handlePayDone(chatId);
       if (data === 'menu_quota') return handleQuota(chatId, profile);
       return handleMenu(chatId, data);
     }
