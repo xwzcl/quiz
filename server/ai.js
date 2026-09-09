@@ -454,13 +454,13 @@ async function generateFilled(opts) {
 
   if (opts.mode === 'topic') {
     collect(await generate(opts));
-    if (out.questions.length < want) {
+    for (let i = 0; i < 3 && out.questions.length < want; i++) {
       try {
         collect(
           await generate(
             Object.assign({}, opts, {
               count: want - out.questions.length,
-              temperature: 0.85,
+              temperature: 0.85 + i * 0.05,
               variantNote:
                 'Quyidagilar allaqachon tuzilgan — TAKRORLAMA:\n' +
                 out.questions.map((q) => '- ' + q.text).join('\n') +
@@ -495,9 +495,10 @@ async function generateFilled(opts) {
   collect(settled(srcRes));
   collect(settled(aiRes));
 
-  // Hamon yetmasa (masalan manba qismi kutilganidan kamroq qaytardi) — bitta
-  // qo'shimcha so'rov bilan farqni AI o'z bilimidan to'ldiradi.
-  if (out.questions.length < want) {
+  // Hamon yetmasa (manba qismi kam qaytardi, so'rov xato berdi va h.k.) —
+  // bir necha marta (cheklangan, tez) qo'shimcha so'rov bilan farqni AI
+  // o'z bilimidan to'ldiradi — bitta urinish har doim ham yetarli emas.
+  for (let i = 0; i < 3 && out.questions.length < want; i++) {
     try {
       collect(
         await generate(
@@ -505,7 +506,7 @@ async function generateFilled(opts) {
             mode: 'topic',
             topic: topic,
             count: want - out.questions.length,
-            temperature: 0.85,
+            temperature: 0.85 + i * 0.05,
             allowBeyond: true,
             variantNote:
               'Quyidagilar allaqachon bor — TAKRORLAMA:\n' + out.questions.map((q) => '- ' + q.text).join('\n')
@@ -711,32 +712,41 @@ async function generateIndividualBank(source, lang) {
   function trackErr(r) {
     if (r.status !== 'fulfilled') errors.push(String((r.reason && r.reason.message) || 'xato').slice(0, 120));
   }
-
-  if (src.mode === 'topic') {
-    // Manba yo'q — bo'lish shart emas, bitta so'rov + kerak bo'lsa 1 zaxira.
-    const r = await Promise.allSettled([generateBankCall(bankOpts({ count: SRC_BUTTONS + AI_BUTTONS, allowBeyond: true }))]);
-    trackErr(r[0]);
-    collect(settled(r[0]));
-    if (bank.buttons.length < MIN_BUTTONS) {
+  // Bitta so'rov ham (qisqa bo'lsa) yetarli son qaytarmasligi, ham xato
+  // qaytarishi (tarmoq/parse) mumkin — shu ikkala holatda ham darhol
+  // taslim bo'lmasdan, bir necha MARTA (lekin cheklangan, tez) qayta
+  // so'raladi. Har biri kichik `count` so'raydi, shuning uchun umumiy
+  // vaqt baribir nazoratda qoladi.
+  async function topUpButtons(topic, maxRounds) {
+    for (let i = 0; i < maxRounds && bank.buttons.length < MIN_BUTTONS; i++) {
       const asked = bank.buttons.map((q) => '- ' + q.text).join('\n');
       try {
-        collect(
-          await generateBankCall(
-            bankOpts({
-              count: MIN_BUTTONS - bank.buttons.length + 2,
-              temperature: 0.85,
-              allowBeyond: true,
-              variantNote:
-                'Quyidagilar allaqachon bor — TAKRORLAMA:\n' + asked +
-                '\nMavzudagi asosiy atama/tushunchalarning ta\'riflari, taqqoslashlar va qo\'llanilishi ' +
-                'haqida ham savol tuz.'
-            })
-          )
+        const value = await generateBankCall(
+          bankOpts({
+            mode: 'topic',
+            topic: topic,
+            count: MIN_BUTTONS - bank.buttons.length + 2,
+            temperature: 0.8 + i * 0.05,
+            allowBeyond: true,
+            variantNote:
+              'Quyidagilar allaqachon bor — TAKRORLAMA:\n' + asked +
+              '\nMavzudagi asosiy atama/tushunchalarning ta\'riflari, taqqoslashlar va qo\'llanilishi ' +
+              'haqida ham savol tuz.'
+          })
         );
+        collect(value);
       } catch (e) {
         errors.push(String(e.message || 'xato').slice(0, 120));
       }
     }
+  }
+
+  if (src.mode === 'topic') {
+    // Manba yo'q — bo'lish shart emas, bitta so'rov + kerak bo'lsa zaxira.
+    const r = await Promise.allSettled([generateBankCall(bankOpts({ count: SRC_BUTTONS + AI_BUTTONS, allowBeyond: true }))]);
+    trackErr(r[0]);
+    collect(settled(r[0]));
+    await topUpButtons(src.topic, 3);
   } else {
     // FIXED test bilan bir xil aniq bo'linish, PARALLEL: 7 ta manbaning
     // o'zidan (qat'iy), 3 ta shu mavzu bo'yicha AI'ning o'z bilimidan.
@@ -761,27 +771,10 @@ async function generateIndividualBank(source, lang) {
     collect(settled(results[0]));
     collect(settled(results[1]));
 
-    // Hamon yetmasa (masalan manba qismi kutilganidan kamroq qaytardi) —
-    // bitta qo'shimcha so'rov bilan farqni AI o'z bilimidan to'ldiradi.
-    if (bank.buttons.length < MIN_BUTTONS) {
-      const asked = bank.buttons.map((q) => '- ' + q.text).join('\n');
-      try {
-        collect(
-          await generateBankCall(
-            bankOpts({
-              mode: 'topic',
-              topic: topic,
-              count: MIN_BUTTONS - bank.buttons.length + 2,
-              temperature: 0.85,
-              allowBeyond: true,
-              variantNote: 'Quyidagilar allaqachon bor — TAKRORLAMA:\n' + asked
-            })
-          )
-        );
-      } catch (e) {
-        errors.push(String(e.message || 'xato').slice(0, 120));
-      }
-    }
+    // Hamon yetmasa (manba qismi kam qaytardi, so'rov xato berdi va h.k.) —
+    // bir necha marta (cheklangan) qo'shimcha so'rov bilan farqni AI
+    // o'z bilimidan to'ldiradi.
+    await topUpButtons(topic, 3);
   }
 
   // 8/9/10-slotlar (checkboxes/type/match) endi AI'dan ALOHIDA so'ralmaydi —
