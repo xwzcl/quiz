@@ -55,14 +55,19 @@ const config = {
   },
   // Telegram Login Widget orqali kirish (Google'ga qo'shimcha, ixtiyoriy) —
   // bot @BotFather orqali yaratiladi, domen /setdomain bilan bog'lanadi.
+  // Username maxfiy emas (ochiq @nom), shuning uchun standart qiymat sifatida
+  // yozib qo'yildi — token esa MAXFIY, faqat .env/Render orqali beriladi.
   telegram: {
     botToken: envStr(env.TELEGRAM_BOT_TOKEN),
-    botUsername: envStr(env.TELEGRAM_BOT_USERNAME).replace(/^@/, '')
+    botUsername: (envStr(env.TELEGRAM_BOT_USERNAME) || 'quizaiuzbot').replace(/^@/, '')
   },
   // Adminlar .env dagi ro'yxatdan olinadi. Birinchi ishga tushishda loyiha
   // egasi admin bo'lib turadi; keyinchalik ADMIN_EMAILS ga boshqalarni ham
-  // vergul bilan qo'shish mumkin.
-  admins: list(env.ADMIN_EMAILS || 'obidbekqobilov@gmail.com'),
+  // vergul bilan qo'shish mumkin. Admin Obidbek Qobilovning Telegram orqali
+  // ("@obidbek1988") kirishi ham avtomatik admin bo'lishi uchun, shu
+  // username'dan yasaladigan soxta email (qarang server/auth.js
+  // verifyTelegramAuth) ham standart ro'yxatga qo'shib qo'yilgan.
+  admins: list(env.ADMIN_EMAILS || 'obidbekqobilov@gmail.com,obidbek1988@telegram.quizai.uz'),
   allowDevLogin: bool(env.ALLOW_DEV_LOGIN),
 
   supabase: {
