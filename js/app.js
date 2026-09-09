@@ -99,6 +99,12 @@
     $$('#langSwitch button').forEach((b) => b.classList.toggle('is-on', b.dataset.lang === lang));
     if (QZ.editor) QZ.editor.render();
     if (QZ.play) QZ.play.relang();
+    // Google tugmasi Google'ning o'z skripti orqali BIR MARTA render
+    // qilinadi (gsiReady) — til almashtirilganda ham eski tilda qolib
+    // ketardi. Keyingi safar (yoki login oynasi hozir ochiq bo'lsa
+    // darhol) yangi tilda qayta chizilishi uchun majburlanadi.
+    gsiReady = false;
+    if (loginModal && !loginModal.hidden) setupGoogle();
   }
 
   /* ------------------------------------------------------------ mavzu */

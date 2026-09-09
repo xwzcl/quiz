@@ -59,8 +59,22 @@ const config = {
   // yozib qo'yildi — token esa MAXFIY, faqat .env/Render orqali beriladi.
   telegram: {
     botToken: envStr(env.TELEGRAM_BOT_TOKEN),
-    botUsername: (envStr(env.TELEGRAM_BOT_USERNAME) || 'quizaiuzbot').replace(/^@/, '')
+    botUsername: (envStr(env.TELEGRAM_BOT_USERNAME) || 'quizaiuzbot').replace(/^@/, ''),
+    // Bot orqali kelgan to'lov cheklari shu chat ID'ga yuboriladi (admin
+    // Obidbek Qobilov, @obidbek1988 — @userinfobot orqali olingan ID,
+    // maxfiy emas). Boshqa/qo'shimcha admin kerak bo'lsa TELEGRAM_ADMIN_CHAT_ID
+    // bilan ustidan yoziladi.
+    adminChatId: envStr(env.TELEGRAM_ADMIN_CHAT_ID) || '6580113791',
+    // "To'lov qildim" bosilganda ko'rsatiladigan karta/rekvizit matni —
+    // hali berilmagan, shuning uchun standart matn admin bilan bog'lanishni
+    // so'raydi. TELEGRAM_PAYMENT_INFO orqali o'zgartiring.
+    paymentInfo:
+      envStr(env.TELEGRAM_PAYMENT_INFO) ||
+      "To'lov rekvizitlari hali sozlanmagan — admin bilan bog'laning: @obidbek1988"
   },
+  // Bot javoblaridagi havolalar (masalan tayyor test linki) shu domenga
+  // qurilib beriladi.
+  siteUrl: (envStr(env.SITE_URL) || envStr(env.RENDER_EXTERNAL_URL) || 'https://quizai.uz').replace(/\/+$/, ''),
   // Adminlar .env dagi ro'yxatdan olinadi. Birinchi ishga tushishda loyiha
   // egasi admin bo'lib turadi; keyinchalik ADMIN_EMAILS ga boshqalarni ham
   // vergul bilan qo'shish mumkin. Admin Obidbek Qobilovning Telegram orqali
