@@ -268,13 +268,18 @@ function normQ(s) {
     .replace(/[^a-z0-9а-яёʻʼ']+/gi, ' ')
     .trim();
 }
-// Model bir xil faktni har xil so'z bilan qayta so'rasa ham (masalan
-// "Atamalarni moslashtiring" / "Atamalar va ta'riflarini moslashtiring")
-// savol matni farq qilib, oddiy matn taqqoslash buni ushlab qololmaydi —
-// shuning uchun asosiy MAZMUN (javob/juftliklar) bo'yicha taqqoslanadi. Bitta
-// AI javobi ICHIDA ham (bir so'rovda bir xil savol bir necha marta) va turli
-// so'rovlar orasida ham shu funksiya bilan dedup qilinadi.
+// MUHIM: avval bu yerda FAQAT javob (masalan "buttons" uchun to'g'ri
+// variant matni) solishtirilardi, savol matni umuman hisobga olinmasdi.
+// Bu tor/atama-asosli mavzularda (masalan bir nechta savolning to'g'ri
+// javobi bir xil "Titr"/"Subtitr" kabi atama bo'lsa) butunlay TURLI,
+// haqiqiy savollarni "bir xil" deb hisoblab, birinchisidan boshqasini
+// o'chirib tashlardi — savol banki 7-10 ta bo'lishi kerak bo'lsa ham,
+// dedup o'zi 2-3 taga tushirib qo'yardi. Shuning uchun endi savol MATNI
+// ham kalitga qo'shiladi — faqat savol matni HAM, javobi HAM bir xil
+// bo'lsagina dublikat hisoblanadi (masalan model bitta savolni bir necha
+// marta aynan takrorlasa).
 function dedupeKey(q) {
+  const qtext = normQ(q.text);
   if (q.type === 'match') {
     const pairs = (q.pairs || [])
       .map((p) => normQ(p.left) + '=' + normQ(p.right))
@@ -282,11 +287,11 @@ function dedupeKey(q) {
       .join(',');
     return 'match|' + pairs;
   }
-  if (q.type === 'type') return 'type|' + normQ(q.answer);
-  if (q.type === 'buttons') return 'buttons|' + normQ((q.options || [])[q.correct]);
+  if (q.type === 'type') return 'type|' + qtext + '=' + normQ(q.answer);
+  if (q.type === 'buttons') return 'buttons|' + qtext + '=' + normQ((q.options || [])[q.correct]);
   if (q.type === 'checkboxes')
-    return 'checkboxes|' + (q.correctSet || []).map((i) => normQ((q.options || [])[i])).sort().join(',');
-  return q.type + '|' + normQ(q.text);
+    return 'checkboxes|' + qtext + '=' + (q.correctSet || []).map((i) => normQ((q.options || [])[i])).sort().join(',');
+  return q.type + '|' + qtext;
 }
 
 function toQuestions(data, opts) {
