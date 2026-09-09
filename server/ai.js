@@ -190,14 +190,13 @@ async function callGemini(prompt, source, temperature, count) {
           responseMimeType: 'application/json',
           responseSchema: SCHEMA,
           maxOutputTokens: maxTokensFor(count),
-          // navoiy-ai.uz'dagi reasoning_effort="low" ekvivalenti — Gemini
-          // "ichida o'ylash" (thinking) tokenlarini o'chiradi. Aks holda
-          // model chiqish byudjetining bir qismini (yoki hammasini)
-          // ko'rinmas "fikrlash"ga sarflab, savollar massivini TO'LIQ
-          // yozib ulgurmay, javobni yarim yo'lda kesib qo'yishi mumkin edi
-          // — sessiya davomida ko'rilgan "10 ta so'ralsa 2-4 ta chiqishi"
-          // muammosining ehtimoliy asosiy sababi shu edi.
-          thinkingConfig: { thinkingBudget: 0 }
+          // navoiy-ai.uz aynan "reasoning_effort='low'" ishlatadi — bu
+          // fikrlashni BUTUNLAY o'chirish emas, balki PASAYTIRISH (past
+          // daraja). Avval bu yerda "thinkingBudget: 0" (to'liq o'chirish)
+          // qo'yilgan edi — bu ular ishlatgan sozlamadan qattiqroq va
+          // ehtimol sifatga (demak savol soniga ham) salbiy ta'sir qilgan.
+          // Endi aynan ularning qiymati — "low" — string sifatida beriladi.
+          thinkingConfig: { thinkingLevel: 'low' }
         }
       })
     }
