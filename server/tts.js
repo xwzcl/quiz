@@ -88,10 +88,20 @@ async function navoiySpeak(text, voiceOverride) {
   throw new Error('navoiy_no_audio');
 }
 
+// O'zbek lotin alifbosida "o'" va "g'" — bittalik harflar (oʻ/gʻ), ularning
+// rasmiy belgisi ʻ (U+02BB), lekin matnda odatda oddiy apostrof (') bilan
+// yoziladi. Azure'ning o'zbekcha ovozi ('sovg'a' so'zida bo'lgani kabi)
+// oddiy apostrofni noto'g'ri talaffuz qiladi ("sovgazmiz" kabi eshitiladi) —
+// TTS'ga yuborishdan oldin shu ikki digraf uchun to'g'ri Unicode belgiga
+// almashtiriladi, matndagi boshqa apostroflarga (masalan ismlarda) tegmaydi.
+function fixUzbekApostrophe(s) {
+  return String(s).replace(/([oOgG])'/g, '$1ʻ');
+}
+
 /* ----------------------------------------------------------------- API */
 async function speak(text, voice) {
   if (!config.tts.enabled) throw new Error('tts_not_configured');
-  const clean = String(text || '').replace(/\s+/g, ' ').trim().slice(0, MAX_CHARS);
+  const clean = fixUzbekApostrophe(String(text || '').replace(/\s+/g, ' ').trim().slice(0, MAX_CHARS));
   if (!clean) throw new Error('no_text');
   if (config.tts.provider === 'azure') return azureSpeak(clean, voice);
   if (config.tts.provider === 'navoiy') return navoiySpeak(clean, voice);

@@ -1583,7 +1583,11 @@
       // saqlangan testni tanlasa yoki yangi test tuzsa, server o'sha xonani
       // yangi savollar bilan qayta ishlatadi (restartRoom) va o'quvchilar
       // avtomatik yangi lobbiga qaytadi.
-      QZ.show('dash');
+      // Tugma nomi "Yangi quiz yaratish" — shunga mos ravishda darhol
+      // BO'SH yaratish ekraniga o'tadi (oldingi testdan qolgan savollar/
+      // sarlavha bilan emas), xuddi bosh sahifadagi "Test yaratish" kabi.
+      if (QZ.newDash) QZ.newDash();
+      else QZ.show('dash');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (state.code) {
         QZ.toast(
