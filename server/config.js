@@ -85,7 +85,10 @@ const config = {
     provider: (env.AI_PROVIDER || 'gemini').trim().toLowerCase(),
     gemini: {
       key: (env.GEMINI_API_KEY || '').trim(),
-      model: (env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim()
+      // navoiy-ai.uz shu modelni ishlatadi va yaxshi natija berayapti —
+      // bizniki (3.5-flash-lite) esa savol sonini kam qaytarish
+      // muammosi bilan kurashib turibdi. Moslashtirib ko'ramiz.
+      model: (env.GEMINI_MODEL || 'gemini-3.1-flash-lite').trim()
     }
   },
 
