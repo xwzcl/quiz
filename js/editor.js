@@ -1561,6 +1561,14 @@
       payload.text = pdfFile.text || '';
     }
 
+    // Kitobdan/Yillik reja/To'garak/Matn'dan haqiqiy manba matni bo'lsa —
+    // 7-buttons+checkbox+type+match shablon bo'yicha tuziladi (individual
+    // testdagi kabi), o'qituvchi "Savol turlari tartibini o'zgartirish"
+    // panelida moslashtirgan bo'lsa ham shu qiymatlar hisobga olinadi.
+    if (payload.mode === 'text' && typeof readIndividualSlotTemplate === 'function') {
+      payload.slotTemplate = readIndividualSlotTemplate();
+    }
+
     btn.disabled = true;
     status.className = 'ai-status is-busy';
     status.textContent = t('aiGenerating');

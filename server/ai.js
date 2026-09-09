@@ -7,6 +7,7 @@
 
 const config = require('./config');
 const QT = require('../js/qtypes');
+const QB = require('../js/qbank');
 
 const LANGS = {
   uz: "o'zbek tilida (lotin yozuvida)",
@@ -516,6 +517,60 @@ async function generateFilled(opts) {
   return out;
 }
 
+// Nechta qo'shimcha (hech qayerda ko'rsatilmaydigan) "buttons" savoli kerak —
+// shundan checkbox/type mahalliy yasaladi. Match esa KO'RINADIGAN (visible)
+// buttons'lardan olinadi — bu "yakuniy takrorlash" bo'lib, tabiiy va
+// qo'shimcha AI so'rovi talab qilmaydi.
+function extraForTemplate(template) {
+  return (template.indexOf('checkboxes') >= 0 ? 2 : 0) + (template.indexOf('type') >= 0 ? 1 : 0);
+}
+
+/**
+ * Kitobdan/Yillik reja/To'garak/Matn'dan FIXED test tuzganda ishlatiladi —
+ * individual testdagi bilan bir xil g'oya: AI'dan FAQAT "buttons" so'raladi
+ * (eng tez, eng ishonchli), checkbox/type/match esa MAHALLIY (kodda) shu
+ * savollardan yasaladi. `slotTemplate` — har slot uchun tur (odatda
+ * QBANK.SLOT_TEMPLATE: 7 buttons + checkboxes + type + match), o'qituvchi
+ * "Savol turlari tartibini o'zgartirish" panelida o'zgartirishi mumkin.
+ */
+async function generateFilledTemplated(opts, slotTemplate) {
+  const template = Array.isArray(slotTemplate) && slotTemplate.length ? slotTemplate : QB.SLOT_TEMPLATE;
+  const buttonSlots = template.filter((t) => t === 'buttons').length;
+  const needCheckbox = template.indexOf('checkboxes') >= 0;
+  const needType = template.indexOf('type') >= 0;
+  const needMatch = template.indexOf('match') >= 0;
+  const buttonsWant = Math.max(1, buttonSlots + extraForTemplate(template));
+
+  const btnOut = await generateFilled(Object.assign({}, opts, { count: buttonsWant, types: ['buttons'] }));
+  const pool = btnOut.questions.filter((q) => q.type === 'buttons');
+  const visible = pool.slice(0, buttonSlots);
+  const spare = pool.slice(buttonSlots);
+
+  const bank = { buttons: spare, checkboxes: [], type: [], match: [] };
+  if (needCheckbox) deriveCheckboxFromButtons(bank);
+  if (needType) deriveTypeFromButtons(bank);
+  if (needMatch) {
+    const matchBank = { buttons: visible, checkboxes: [], type: [], match: [] };
+    deriveMatchFromButtons(matchBank);
+    bank.match = matchBank.match;
+  }
+
+  // Shablon tartibida yig'ish — har slot o'z turidan navbat bilan oladi;
+  // kerakli tur tugab qolsa (masalan spare yetmagan bo'lsa) "buttons"ga
+  // almashtiriladi, shunda savollar SONI har doim shablon uzunligiga teng.
+  const queues = {
+    buttons: visible.slice(),
+    checkboxes: bank.checkboxes.slice(),
+    type: bank.type.slice(),
+    match: bank.match.slice()
+  };
+  const questions = template
+    .map((t) => (queues[t] && queues[t].length ? queues[t].shift() : queues.buttons.length ? queues.buttons.shift() : null))
+    .filter(Boolean);
+
+  return { title: btnOut.title, questions: questions, final: null };
+}
+
 /* --------------------------------------------- individual rejim uchun bank */
 // Individual (har o'quvchiga har xil) test uchun bitta kitob matnidan AI
 // so'rovi orqali FAQAT "buttons" turidagi savollar banki yig'iladi.
@@ -752,6 +807,7 @@ async function generateIndividualBank(source, lang) {
 module.exports = {
   generate,
   generateFilled,
+  generateFilledTemplated,
   generateIndividualBank,
   providerInfo: () => ({ provider: config.ai.provider, enabled: config.ai.enabled, pdfNative: config.ai.supportsPdfNative })
 };

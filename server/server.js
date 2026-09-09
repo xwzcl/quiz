@@ -460,6 +460,15 @@ async function api(req, res, url) {
       types: Array.isArray(body.types) ? body.types : null,
       time: Math.max(5, Math.min(120, parseInt(body.time, 10) || 20))
     };
+    // Kitobdan/Yillik reja/To'garak/Matn'dan FIXED test tuzganda: 7-buttons
+    // + checkboxes/type/match MAHALLIY yasaladigan shablon (individual
+    // testdagi kabi) — faqat "text" rejimida (haqiqiy manba matni bor
+    // holatda) va o'qituvchi shablonni o'zgartirgan/tasdiqlagan bo'lsa.
+    const ALLOWED_SLOTS = ['buttons', 'checkboxes', 'type', 'match'];
+    const slotTemplate =
+      mode === 'text' && Array.isArray(body.slotTemplate) && body.slotTemplate.length
+        ? body.slotTemplate.filter((t) => ALLOWED_SLOTS.indexOf(t) >= 0).slice(0, 20)
+        : null;
     if (mode === 'topic' && !opts.topic) return json(res, 400, { ok: false, error: 'no_topic' });
     if (mode === 'text' && opts.text.replace(/\s+/g, ' ').trim().length < 120)
       return json(res, 400, { ok: false, error: 'text_too_short' });
@@ -470,7 +479,7 @@ async function api(req, res, url) {
     if (mode === 'pdf' && !config.ai.supportsPdfNative) opts.pdf = '';
 
     try {
-      const out = await ai.generateFilled(opts);
+      const out = slotTemplate ? await ai.generateFilledTemplated(opts, slotTemplate) : await ai.generateFilled(opts);
       if (!out.questions.length && !out.final) return json(res, 502, { ok: false, error: 'empty_result' });
       // Muvaffaqiyatli generatsiya — sinov kvotasidan bittasi yechiladi.
       let left = access.remaining;
