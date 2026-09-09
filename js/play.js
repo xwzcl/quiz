@@ -1208,8 +1208,31 @@
     box.hidden = false;
   }
 
+  // G'olibga sovg'a videosi: har `renderFinal` chaqirilganda (yangi o'yin
+  // tugaganda) `m.giftVideo` bo'lsa qo'yiladi. Video yuklanmasa/xato bersa
+  // (sekin internet, brauzer bloklasa) shunchaki yashiriladi — natijalar
+  // ekranining o'zi bunga bog'liq bo'lmasin, hech qachon "qotib qolmasin".
+  function renderGiftVideo(url) {
+    const v = $('#finalGiftVideo');
+    if (!v) return;
+    if (!url) {
+      v.hidden = true;
+      return;
+    }
+    v.onerror = () => {
+      v.hidden = true;
+    };
+    if (v.dataset.src !== url) {
+      v.dataset.src = url;
+      v.src = url;
+    }
+    v.hidden = false;
+    v.play().catch(() => {});
+  }
+
   function renderFinal(m) {
     const r = m.ranking || [];
+    renderGiftVideo(m.giftVideo);
     const order = [1, 0, 2];
     $('#podium').innerHTML = order
       .filter((i) => r[i])

@@ -16,6 +16,20 @@ const MAX_PLAYERS = 100;
 const ROOM_TTL = 6 * 3600e3;
 const REVEAL_MIN_MS = 600; // hisoblagich 0 ga tushishi ko'rinsin
 
+// O'yin tugab, 1-o'rin e'lon qilingandan keyin barcha ishtirokchiga (host +
+// o'quvchilar) bir xil "sovg'a" videosi ko'rsatiladi — har safar tasodifiy
+// tanlanadi. "idle"/"talking" (kutish/gapirish holati) bu yerga kirmaydi,
+// faqat sovg'a/tabriklash animatsiyalari. navoiy-ai.uz'ning ochiq statik
+// papkasidan (server manba kodi shart emas, brauzer to'g'ridan-to'g'ri oladi).
+const GIFT_VIDEOS = [
+  'https://navoiy-ai.uz/static/videos/boy_gift.webm',
+  'https://navoiy-ai.uz/static/videos/girl_gift.webm',
+  'https://navoiy-ai.uz/static/videos/book.webm'
+];
+function pickGiftVideo() {
+  return GIFT_VIDEOS[(Math.random() * GIFT_VIDEOS.length) | 0];
+}
+
 // --- Avtomatik oqim (host hech narsa bosmaydi) ---
 // Hamma javob bergach natijani ko'rsatishdan oldingi kichik pauza:
 // o'yinchi o'z ballining muzlaganini ko'rib qolsin.
@@ -824,7 +838,7 @@ function finish(room, lastReveal) {
   clearTimeout(room.timer);
   room.phase = 'final';
   const board = ranking(room);
-  const msg = { t: 'final', ranking: board, title: room.title, total: totalQuestions(room) };
+  const msg = { t: 'final', ranking: board, title: room.title, total: totalQuestions(room), giftVideo: pickGiftVideo() };
   toHost(room, lastReveal && lastReveal.host ? Object.assign({ last: lastReveal.host }, msg) : msg);
   if (!lastReveal || typeof lastReveal.player !== 'function') {
     toPlayers(room, msg);
