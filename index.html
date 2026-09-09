@@ -633,10 +633,6 @@
             <span class="pill" id="finalTitlePill"></span>
           </p>
           <h2 class="final-msg" id="finalMsg"></h2>
-          <!-- G'olibga sovg'a videosi — har o'yin oxirida tasodifiy tanlanadi,
-               host va o'quvchilarda bir xil ko'rinadi. Yuklanmasa/xato bo'lsa
-               shunchaki yashiriladi — natijalar ekranini bloklamaydi. -->
-          <video class="final-gift-video" id="finalGiftVideo" hidden muted autoplay loop playsinline></video>
           <div class="podium" id="podium"></div>
           <div id="rankWrap" hidden>
             <h3 class="mini-title" data-i18n="fullRanking">To‘liq reyting</h3>
@@ -817,6 +813,16 @@
           <button class="btn btn-primary" id="quizEditSave" type="button">Saqlash</button>
         </div>
       </div>
+    </div>
+
+    <!-- ==================== G'OLIBGA SOVG'A VIDEOSI ====================
+         O'yin tugab 1-o'rin e'lon qilingach ekranga to'liq chiqadi (host va
+         o'quvchilarda bir xil) — video tugagach yoki bosilsa avtomatik
+         yopiladi. Yuklanmasa/xato bo'lsa shunchaki ko'rinmay qoladi,
+         natijalar ekranini hech qachon bloklamaydi. -->
+    <div class="gift-overlay" id="giftOverlay" hidden>
+      <button class="gift-close" id="giftCloseBtn" type="button" aria-label="Yopish">✕</button>
+      <video class="gift-video" id="finalGiftVideo" muted autoplay playsinline></video>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

@@ -24,7 +24,10 @@ const REVEAL_MIN_MS = 600; // hisoblagich 0 ga tushishi ko'rinsin
 const GIFT_VIDEOS = [
   'https://navoiy-ai.uz/static/videos/boy_gift.webm',
   'https://navoiy-ai.uz/static/videos/girl_gift.webm',
-  'https://navoiy-ai.uz/static/videos/book.webm'
+  'https://navoiy-ai.uz/static/videos/book.webm',
+  'https://navoiy-ai.uz/static/videos/Poet_gifting_PlayStation_5_console_202609070644.webm',
+  'https://navoiy-ai.uz/static/videos/Poet_gifting_house_202609070128.webm',
+  'https://navoiy-ai.uz/static/videos/Poet_gifting_new_smartphone_202609070128.webm'
 ];
 function pickGiftVideo() {
   return GIFT_VIDEOS[(Math.random() * GIFT_VIDEOS.length) | 0];

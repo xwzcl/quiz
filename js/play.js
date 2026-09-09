@@ -1209,26 +1209,40 @@
   }
 
   // G'olibga sovg'a videosi: har `renderFinal` chaqirilganda (yangi o'yin
-  // tugaganda) `m.giftVideo` bo'lsa qo'yiladi. Video yuklanmasa/xato bersa
-  // (sekin internet, brauzer bloklasa) shunchaki yashiriladi — natijalar
-  // ekranining o'zi bunga bog'liq bo'lmasin, hech qachon "qotib qolmasin".
-  function renderGiftVideo(url) {
+  // tugaganda) `m.giftVideo` bo'lsa ekranga TO'LIQ chiqadi (host va
+  // o'quvchilarda bir xil). Video tugagach yoki ✕ bosilsa avtomatik
+  // yopiladi. Yuklanmasa/xato bersa (sekin internet, brauzer bloklasa)
+  // shunchaki ko'rinmay qoladi — natijalar ekrani bunga bog'liq emas,
+  // hech qachon "qotib qolmaydi".
+  function closeGiftOverlay() {
+    const wrap = $('#giftOverlay');
     const v = $('#finalGiftVideo');
-    if (!v) return;
+    if (wrap) wrap.hidden = true;
+    if (v) {
+      try {
+        v.pause();
+      } catch (e) {}
+    }
+  }
+  function renderGiftVideo(url) {
+    const wrap = $('#giftOverlay');
+    const v = $('#finalGiftVideo');
+    if (!wrap || !v) return;
     if (!url) {
-      v.hidden = true;
+      closeGiftOverlay();
       return;
     }
-    v.onerror = () => {
-      v.hidden = true;
-    };
+    v.onerror = closeGiftOverlay;
+    v.onended = closeGiftOverlay;
     if (v.dataset.src !== url) {
       v.dataset.src = url;
       v.src = url;
     }
-    v.hidden = false;
+    wrap.hidden = false;
     v.play().catch(() => {});
   }
+  const giftCloseBtn = $('#giftCloseBtn');
+  if (giftCloseBtn) giftCloseBtn.addEventListener('click', closeGiftOverlay);
 
   function renderFinal(m) {
     const r = m.ranking || [];
