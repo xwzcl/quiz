@@ -73,14 +73,21 @@ async function verifyGoogleIdToken(idToken) {
   };
 }
 
+// Telegram email bermaydi — tizim (admin ro'yxati, kvota, Supabase) email
+// bo'yicha ishlagani uchun username/ID asosida BARQAROR soxta email
+// yasaladi (masalan "asdaqobilov@telegram.quizai.uz"). MUHIM: shu bitta
+// funksiya HAM Login Widget (server/auth.js), HAM Telegram bot
+// (server/telegramBot.js) tomonidan ishlatiladi — aks holda bitta odam
+// saytga va botga KIRGANDA turli email (demak turli hisob/kvota) hosil
+// bo'lib qolardi.
+function telegramEmail(id, username) {
+  const u = String(username || '').trim().toLowerCase();
+  return (u || 'id' + String(id)) + '@telegram.quizai.uz';
+}
+
 /**
  * Telegram Login Widget yuborgan ma'lumotni tekshiradi (rasmiy algoritm:
  * https://core.telegram.org/widgets/login#checking-authorization).
- * Telegram email bermaydi — tizim (admin ro'yxati, kvota, Supabase)
- * email bo'yicha ishlagani uchun username/ID asosida BARQAROR soxta
- * email yasaladi (masalan "asdaqobilov@telegram.quizai.uz"), shunda
- * admin panelida ham kim ekani taniqli bo'ladi, alohida email so'rash
- * shart emas.
  */
 function verifyTelegramAuth(data) {
   if (!config.telegram.botToken) throw new Error('telegram_not_configured');
@@ -107,7 +114,7 @@ function verifyTelegramAuth(data) {
   if (!id) throw new Error('bad_token');
   const username = String(raw.username || '').trim().toLowerCase();
   const name = [raw.first_name, raw.last_name].filter(Boolean).join(' ').trim() || (username ? '@' + username : 'Telegram foydalanuvchi');
-  const email = (username || 'id' + id) + '@telegram.quizai.uz';
+  const email = telegramEmail(id, username);
 
   return {
     sub: 'tg:' + id,
@@ -183,5 +190,5 @@ function getSession(token) {
 // o'zi tashlab yuboradi ("Chiqish" bosilganda).
 function dropSession() {}
 
-module.exports = { verifyGoogleIdToken, verifyTelegramAuth, isAllowed, isAdmin, createSession, getSession, dropSession };
+module.exports = { verifyGoogleIdToken, verifyTelegramAuth, telegramEmail, isAllowed, isAdmin, createSession, getSession, dropSession };
 

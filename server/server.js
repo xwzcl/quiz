@@ -18,6 +18,7 @@ const quizzes = require('./quizzes');
 const users = require('./users');
 const tts = require('./tts');
 const avatarFiles = require('./avatars');
+const telegramBot = require('./telegramBot');
 
 /* ------------------------------------------------------------ statik fayl */
 const MIME = {
@@ -431,6 +432,24 @@ async function api(req, res, url) {
       const code = msg === 'telegram_not_configured' ? 503 : 401;
       return json(res, code, { ok: false, error: msg });
     }
+  }
+
+  // Telegram bot (@quizaiuzbot) — barcha yangilanishlar shu yerga keladi
+  // (qarang server/telegramBot.js -> registerWebhook). Soxta so'rovlarni
+  // (bot tokenini bilmagan holda yuborilgan) ushlab qolish uchun Telegram
+  // o'zi qo'shadigan maxfiy header tekshiriladi.
+  if (url === '/api/telegram/webhook' && req.method === 'POST') {
+    if (!config.telegram.enabled) return json(res, 503, { ok: false, error: 'telegram_not_configured' });
+    const secret = req.headers['x-telegram-bot-api-secret-token'];
+    if (secret !== telegramBot.webhookSecret()) return json(res, 401, { ok: false, error: 'bad_secret' });
+    let body;
+    try {
+      body = await readBody(req, 1e6);
+    } catch (e) {
+      return json(res, 200, { ok: true }); // Telegram qayta yubormasin uchun 200 qaytariladi
+    }
+    telegramBot.handleUpdate(body); // fon rejimida — Telegram javobni tez kutadi
+    return json(res, 200, { ok: true });
   }
 
   if (url === '/api/auth/dev' && req.method === 'POST') {
@@ -1056,5 +1075,8 @@ server.listen(config.port, () => {
   if (!process.env.SESSION_SECRET)
     line("\x1b[33mSESSION_SECRET yo'q (.env) вЂ” standart qiymat ishlatilmoqda, production uchun o'zingizniki bilan almashtiring\x1b[0m");
   console.log('');
+  // Telegram bot webhookni ro'yxatdan o'tkazadi (fon rejimida — serverni
+  // ishga tushishini to'sib qo'ymaydi).
+  telegramBot.registerWebhook().catch((e) => console.error('[telegramBot.registerWebhook]', e.message));
 });
 
