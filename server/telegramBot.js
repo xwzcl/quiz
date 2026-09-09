@@ -113,7 +113,7 @@ function menuKeyboard() {
   return {
     inline_keyboard: [
       [{ text: '📝 Test yaratish', callback_data: 'menu_create' }],
-      [{ text: '💳 Tariflar', callback_data: 'menu_tariff' }],
+      [{ text: "🔔 Obuna bo'lish", callback_data: 'menu_tariff' }],
       [{ text: '📊 Mening kvotam', callback_data: 'menu_quota' }]
     ]
   };
@@ -155,7 +155,7 @@ async function handleMenu(chatId, key) {
     chatState.set(chatId, { step: 'await_amount' });
     return sendMessage(
       chatId,
-      '💳 <b>Tarif</b>\n\n<b>3000 so\'m — 30 ta test</b> yaratish huquqi (oddiy yoki individual, farqi yo\'q)\n\n' +
+      "🔔 <b>Obuna bo'lish</b>\n\n<b>3000 so'm — 30 ta test</b> yaratish huquqi (oddiy yoki individual, farqi yo'q)\n\n" +
         "Xohlagan summani to'lab, shunga mos kvota olishingiz ham mumkin. Nechchi so'mlik xarid qilmoqchisiz? Summani raqam bilan yozing (masalan: 3000)"
     );
   }
@@ -246,7 +246,7 @@ async function handleQuota(chatId, profile) {
   if (access.admin) return sendMessage(chatId, "Siz admin — cheklovsiz.");
   if (access.level === 'trial') {
     const left = Math.max(0, access.remaining || 0);
-    return sendMessage(chatId, left > 0 ? '📊 Sizda ' + left + " ta test yaratish huquqi qoldi." : "📊 Kvotangiz tugagan. /tariflar orqali sotib oling.");
+    return sendMessage(chatId, left > 0 ? '📊 Sizda ' + left + " ta test yaratish huquqi qoldi." : "📊 Kvotangiz tugagan. \"🔔 Obuna bo'lish\" orqali sotib oling.");
   }
   return sendMessage(chatId, '📊 Sizning huquqingiz: ' + access.level + (access.until ? ' (' + new Date(access.until).toLocaleDateString('uz-UZ') + ' gacha)' : ''));
 }
@@ -261,7 +261,7 @@ async function handleTopicText(chatId, profile, text) {
 
   const access = await accessFor(profile.email);
   if (!access.allowed) {
-    return sendMessage(chatId, "❌ Sinov limiti tugagan yoki ruhsat yo'q. \"💳 Tariflar\" orqali kvota sotib oling.", { reply_markup: menuKeyboard() });
+    return sendMessage(chatId, "❌ Sinov limiti tugagan yoki ruhsat yo'q. \"🔔 Obuna bo'lish\" orqali kvota sotib oling.", { reply_markup: menuKeyboard() });
   }
 
   await sendMessage(chatId, '⏳ Test tuzilyapti, biroz kuting (30-60 soniya)...');
