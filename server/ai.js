@@ -147,6 +147,9 @@ ${opts.variantNote ? opts.variantNote + '\n' : ''}Qo'shimcha talablar:
 - Bitta savol ichidagi barcha variantlar (options) bir-biriga YAQIN UZUNLIKDA bo'lsin — to'g'ri javob
   boshqalardan sezilarli uzun yoki qisqa bo'lib, o'zini fosh qilmasin. "hammasi to'g'ri" kabi variantlar bo'lmasin.
 - Noto'g'ri variantlar ham ishonarli bo'lsin.
+- Har bir savolni yozgandan keyin to'g'ri javobni O'ZING IKKI MARTA TEKSHIR — xato yoki noaniq
+  savol/javob qo'ymaslikka alohida e'tibor ber. Bu maktab o'quvchilari uchun, xato ma'lumot
+  berish mumkin emas.
 - "explain" maydoniga to'g'ri javob nega to'g'riligini bir jumlada yoz.
 - Oxirida MAJBURIY: "final" obyekti — aynan 4 ta juftlik (pairs) bo'lgan moslashtirish savoli.
   Juftliklar ham ${opts.mode === 'topic' ? 'mavzuga' : 'manba matniga'} asoslangan bo'lsin (masalan: atama -> ta'rif, sana -> voqea).
@@ -156,7 +159,17 @@ Javobni FAQAT JSON obyekt sifatida qaytar, hech qanday izoh yoki markdown bo'lma
 
 /* ------------------------------------------------------------- provayderlar */
 
-async function callGemini(prompt, source, temperature) {
+// Savol soniga qarab chiqish tokeni chegarasi — navoiy-ai.uz'dagi shu
+// formuladan olingan (300-2200 oralig'i). Bu ikki narsani ta'minlaydi:
+// (1) model javobni o'rtada "kesib" qo'ymaydi (juda kam maxOutputTokens
+// bilan uzun JSON massiv yozib ulgurmay qolishi mumkin edi), (2) xarajat
+// nazoratda qoladi (cheksiz emas).
+function maxTokensFor(count) {
+  const n = Math.max(1, Math.min(20, parseInt(count, 10) || 6));
+  return Math.max(300, Math.min(2200, n * 180 + 300));
+}
+
+async function callGemini(prompt, source, temperature, count) {
   const { key, model } = config.ai.gemini;
   const parts = [{ text: prompt }];
   if (source && source.text) parts.push({ text: '\n\n--- MANBA MATN BOSHI ---\n' + source.text + '\n--- MANBA MATN OXIRI ---' });
@@ -175,7 +188,16 @@ async function callGemini(prompt, source, temperature) {
         generationConfig: {
           temperature: temperature != null ? temperature : (source ? 0.35 : 0.8),
           responseMimeType: 'application/json',
-          responseSchema: SCHEMA
+          responseSchema: SCHEMA,
+          maxOutputTokens: maxTokensFor(count),
+          // navoiy-ai.uz'dagi reasoning_effort="low" ekvivalenti — Gemini
+          // "ichida o'ylash" (thinking) tokenlarini o'chiradi. Aks holda
+          // model chiqish byudjetining bir qismini (yoki hammasini)
+          // ko'rinmas "fikrlash"ga sarflab, savollar massivini TO'LIQ
+          // yozib ulgurmay, javobni yarim yo'lda kesib qo'yishi mumkin edi
+          // — sessiya davomida ko'rilgan "10 ta so'ralsa 2-4 ta chiqishi"
+          // muammosining ehtimoliy asosiy sababi shu edi.
+          thinkingConfig: { thinkingBudget: 0 }
         }
       })
     }
@@ -381,7 +403,7 @@ async function generate(opts) {
   // 500/503 = server band). Bu holatda foydalanuvchiga xato ko'rsatmasdan,
   // bir necha soniya kutib qayta urinamiz — "Generatsiya bo'lmadi" xabari
   // asosan shu sababdan chiqardi.
-  raw = await withRetry(() => callGemini(prompt, source, opts.temperature));
+  raw = await withRetry(() => callGemini(prompt, source, opts.temperature, opts.count));
 
   return toQuestions(parseJson(raw), opts);
 }
