@@ -1155,6 +1155,9 @@
       for (let i = top.length - 1; i >= 0; i--) {
         const p = top[i];
         lines.push(place[i] + ' — ' + p.nick + '! ' + p.score + ' ball!');
+        // 1-o'rin (i===0) aytilgandan keyin g'olibga sovg'a haqida aytiladi —
+        // video shundan KEYIN chiqadi (qarang onFinal: TTS tugagach ko'rsatiladi).
+        if (i === 0) lines.push(p.nick + ", sizga sovg'amiz bor!");
       }
       lines.push('Barchangizni tabriklaymiz!');
       try {
