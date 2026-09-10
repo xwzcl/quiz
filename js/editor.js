@@ -782,7 +782,7 @@
     try {
       const r = await fetch('/api/books/toc');
       const d = await r.json();
-      if (!d.ok) throw new Error('bad');
+      if (!d.ok) throw new Error(d.detail || d.error || 'bad');
       bookToc = linkCombinedGradeBooks(d.toc.subjects || d.toc);
       bookTocLoaded = true;
       status.textContent = '';
@@ -793,7 +793,7 @@
           .map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>')
           .join('');
     } catch (e) {
-      status.textContent = 'Kitoblar ro‘yxatini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+      status.textContent = 'Kitoblar ro‘yxatini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring. [' + e.message + ']';
     }
   }
 
@@ -1000,7 +1000,7 @@
     try {
       const r = await fetch('/api/books/yillik-reja');
       const d = await r.json();
-      if (!d.ok) throw new Error('bad');
+      if (!d.ok) throw new Error(d.detail || d.error || 'bad');
       yillikToc = d.reja.subjects || d.reja;
       yillikTocLoaded = true;
       status.textContent = '';
@@ -1011,7 +1011,7 @@
           .map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>')
           .join('');
     } catch (e) {
-      status.textContent = 'Yillik rejani yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+      status.textContent = 'Yillik rejani yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring. [' + e.message + ']';
     }
   }
 
@@ -1271,7 +1271,7 @@
     try {
       const r = await fetch('/api/books/togarak');
       const d = await r.json();
-      if (!d.ok) throw new Error('bad');
+      if (!d.ok) throw new Error(d.detail || d.error || 'bad');
       togarakToc = d.togarak.subjects || d.togarak;
       togarakTocLoaded = true;
       status.textContent = '';
@@ -1282,7 +1282,7 @@
           .map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>')
           .join('');
     } catch (e) {
-      status.textContent = 'To‘garak ro‘yxatini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+      status.textContent = 'To‘garak ro‘yxatini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring. [' + e.message + ']';
     }
   }
 
