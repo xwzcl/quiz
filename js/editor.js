@@ -1132,14 +1132,11 @@
       // oraliq TOR va ishonchli (masalan 184-198), shuning uchun bir nechta
       // dars shu oraliqqa baravar yopishtirilmaydi: har birining o'z mavzu
       // nomi bo'yicha aynan shu tor oraliq ICHIDA qidiriladi (topilsa "🔎"
-      // aniq bet). Faqat qidiruv hech narsa topmasa (kamdan-kam), eski
-      // "taxminiy (approx)" oraliqqa qaytiladi (`fallback`) — bo'sh
-      // qoldirilmaydi, chunki kamida shu ikki bet oralig'ida ekani aniq.
-      // Faqat BITTA tomon (oldingi YOKI keyingi) ma'lum bo'lsa, oraliq
-      // noaniqroq (kengroq taxmin) bo'lgani uchun fallback berilmaydi —
-      // topilmasa "AI mavzu asosida" holatiga tushadi.
+      // aniq bet). Aniq topilmasa — taxminiy (bir xil bo'lib qolishi
+      // mumkin) oraliqqa QAYTMAYMIZ, "AI mavzu asosida" rejimiga tushadi
+      // (qarang resolveYillikRanges/resolveRangesForList).
       if (prevTo != null && nextFrom != null && nextFrom > prevTo) {
-        resolved[i] = { searchMin: prevTo, searchMax: nextFrom, fallback: { from: prevTo, to: nextFrom, approx: true } };
+        resolved[i] = { searchMin: prevTo, searchMax: nextFrom };
       } else if (prevTo != null || nextFrom != null) {
         resolved[i] = {
           searchMin: prevTo != null ? prevTo : Math.max(1, nextFrom - 25),
@@ -1164,10 +1161,12 @@
     const searches = base.map((r, i) => {
       if (r && r.from == null && !list[i].lesson.assessment) {
         return searchBookForTopic(file, list[i].lesson.topic, r).then((found) => {
-          // Topilmasa: ikkala chegara ham ma'lum bo'lgan holatda (fallback
-          // bor) eski taxminiy oraliqqa qaytiladi, aks holda "AI mavzu
-          // asosida" holatiga tushadi (null).
-          base[i] = found || r.fallback || null;
+          // Aniq mos bet topilmasa — taxminiy (ehtimol boshqa darslar bilan
+          // bir xil) oraliqqa QAYTMAYMIZ, chunki bir nechta dars bir xil
+          // matndan bir xilga o'xshash savol olib qolishi mumkin edi.
+          // Buning o'rniga "AI mavzu asosida" (har dars nomi o'ziga xos
+          // bo'lgani uchun savollar ham farqli chiqadi).
+          base[i] = found || null;
         });
       }
       return null;
@@ -1347,7 +1346,10 @@
         if (r && r.from == null && !list[globalI].lesson.assessment) {
           searches.push(
             searchBookForTopic(run.file, list[globalI].lesson.topic, r).then((found) => {
-              ranges[globalI] = found || r.fallback || null;
+              // Yillik reja bilan bir xil qoida: aniq topilmasa taxminiy
+              // (boshqa dars bilan bir xil bo'lishi mumkin) oraliqqa
+              // qaytmasdan, "AI mavzu asosida" rejimiga tushadi.
+              ranges[globalI] = found || null;
             })
           );
         }
