@@ -28,11 +28,21 @@ function fetchJson(url, headers) {
   });
 }
 
+// navoiy-ai.uz — biz boshqarmaydigan tashqi sayt, vaqti-vaqti bilan
+// o'zi ham uzilib qolishi mumkin. Kesh muddati o'tgan bo'lsa ham, yangi
+// so'rov xato bersa ESKI (stale) ma'lumot bilan davom etamiz — mundarija
+// deyarli o'zgarmaydi, shuning uchun bir soat eskirgan ro'yxat ko'rsatish
+// "Yuklab bo'lmadi" xatosi bilan foydalanuvchini to'sib qo'yishdan yaxshiroq.
 async function getToc() {
   if (tocCache && Date.now() - tocCache.at < TOC_TTL) return tocCache.data;
-  const data = await fetchJson(TOC_URL);
-  tocCache = { at: Date.now(), data: data };
-  return data;
+  try {
+    const data = await fetchJson(TOC_URL);
+    tocCache = { at: Date.now(), data: data };
+    return data;
+  } catch (e) {
+    if (tocCache) return tocCache.data;
+    throw e;
+  }
 }
 
 // "📅 Yillik reja" paneli uchun: fan -> sinf -> chorak/yarim yillik bo'lim ->
@@ -40,9 +50,14 @@ async function getToc() {
 // bir nechta bandga tegishli bo'lsa ham to'g'ri matn olinadi).
 async function getYillikReja() {
   if (yillikCache && Date.now() - yillikCache.at < TOC_TTL) return yillikCache.data;
-  const data = await fetchJson(YILLIK_URL);
-  yillikCache = { at: Date.now(), data: data };
-  return data;
+  try {
+    const data = await fetchJson(YILLIK_URL);
+    yillikCache = { at: Date.now(), data: data };
+    return data;
+  } catch (e) {
+    if (yillikCache) return yillikCache.data;
+    throw e;
+  }
 }
 
 // "🚀 To'garak" paneli uchun: fan -> to'garak guruhi (masalan "5-7" ->
@@ -53,9 +68,14 @@ async function getYillikReja() {
 // bunday darslar AI o'z bilimidan (mavzu rejimida) test tuzadi.
 async function getTogarak() {
   if (togarakCache && Date.now() - togarakCache.at < TOC_TTL) return togarakCache.data;
-  const data = await fetchJson(TOGARAK_URL);
-  togarakCache = { at: Date.now(), data: data };
-  return data;
+  try {
+    const data = await fetchJson(TOGARAK_URL);
+    togarakCache = { at: Date.now(), data: data };
+    return data;
+  } catch (e) {
+    if (togarakCache) return togarakCache.data;
+    throw e;
+  }
 }
 
 async function getBookPages(file) {

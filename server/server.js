@@ -174,7 +174,7 @@ async function api(req, res, url) {
       return json(res, 200, { ok: true, toc: toc });
     } catch (e) {
       console.error('[books.toc]', e.message);
-      return json(res, 502, { ok: false, error: 'books_unavailable' });
+      return json(res, 502, { ok: false, error: 'books_unavailable', detail: String(e.message).slice(0, 200) });
     }
   }
 
@@ -184,7 +184,7 @@ async function api(req, res, url) {
       return json(res, 200, { ok: true, reja: reja });
     } catch (e) {
       console.error('[books.yillikReja]', e.message);
-      return json(res, 502, { ok: false, error: 'yillik_reja_unavailable' });
+      return json(res, 502, { ok: false, error: 'yillik_reja_unavailable', detail: String(e.message).slice(0, 200) });
     }
   }
 
@@ -194,7 +194,7 @@ async function api(req, res, url) {
       return json(res, 200, { ok: true, togarak: data });
     } catch (e) {
       console.error('[books.togarak]', e.message);
-      return json(res, 502, { ok: false, error: 'togarak_unavailable' });
+      return json(res, 502, { ok: false, error: 'togarak_unavailable', detail: String(e.message).slice(0, 200) });
     }
   }
 

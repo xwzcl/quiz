@@ -782,7 +782,7 @@
     try {
       const r = await fetch('/api/books/toc');
       const d = await r.json();
-      if (!d.ok) throw new Error('bad');
+      if (!d.ok) throw new Error(d.detail || d.error || 'bad');
       bookToc = linkCombinedGradeBooks(d.toc.subjects || d.toc);
       bookTocLoaded = true;
       status.textContent = '';
@@ -793,7 +793,7 @@
           .map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>')
           .join('');
     } catch (e) {
-      status.textContent = 'Kitoblar ro‘yxatini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+      status.textContent = 'Kitoblar ro‘yxatini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring. [' + e.message + ']';
     }
   }
 
@@ -1000,7 +1000,7 @@
     try {
       const r = await fetch('/api/books/yillik-reja');
       const d = await r.json();
-      if (!d.ok) throw new Error('bad');
+      if (!d.ok) throw new Error(d.detail || d.error || 'bad');
       yillikToc = d.reja.subjects || d.reja;
       yillikTocLoaded = true;
       status.textContent = '';
@@ -1011,7 +1011,7 @@
           .map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>')
           .join('');
     } catch (e) {
-      status.textContent = 'Yillik rejani yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+      status.textContent = 'Yillik rejani yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring. [' + e.message + ']';
     }
   }
 
@@ -1128,16 +1128,15 @@
           break;
         }
       }
-      // Ikkala tomondan ham (oldingi VA keyingi) ma'lum chegara bo'lmasa —
-      // bet taxmin qilmaymiz (bitta tomonlama taxmin ko'pincha mutlaqo
-      // aloqasiz betga olib kelardi, masalan dasturlash mavzusi multimedia
-      // bo'limining betiga bog'lanib qolgan holat). Buning o'rniga
-      // kitobning shu atrofidagi (ma'lum bo'lgan bet bor bo'lsa) matnidan
-      // mavzu nomi bo'yicha QIDIRISH uchun oraliq taklif qilamiz
-      // (resolveYillikRanges() shundan foydalanib searchBookForTopic()
-      // chaqiradi).
+      // Ikkala tomondan ham (oldingi VA keyingi) ma'lum chegara bo'lsa —
+      // oraliq TOR va ishonchli (masalan 184-198), shuning uchun bir nechta
+      // dars shu oraliqqa baravar yopishtirilmaydi: har birining o'z mavzu
+      // nomi bo'yicha aynan shu tor oraliq ICHIDA qidiriladi (topilsa "🔎"
+      // aniq bet). Aniq topilmasa — taxminiy (bir xil bo'lib qolishi
+      // mumkin) oraliqqa QAYTMAYMIZ, "AI mavzu asosida" rejimiga tushadi
+      // (qarang resolveYillikRanges/resolveRangesForList).
       if (prevTo != null && nextFrom != null && nextFrom > prevTo) {
-        resolved[i] = { from: prevTo, to: nextFrom, approx: true };
+        resolved[i] = { searchMin: prevTo, searchMax: nextFrom };
       } else if (prevTo != null || nextFrom != null) {
         resolved[i] = {
           searchMin: prevTo != null ? prevTo : Math.max(1, nextFrom - 25),
@@ -1162,7 +1161,12 @@
     const searches = base.map((r, i) => {
       if (r && r.from == null && !list[i].lesson.assessment) {
         return searchBookForTopic(file, list[i].lesson.topic, r).then((found) => {
-          base[i] = found; // topilmasa null — pastda "AI mavzu asosida" bo'ladi
+          // Aniq mos bet topilmasa — taxminiy (ehtimol boshqa darslar bilan
+          // bir xil) oraliqqa QAYTMAYMIZ, chunki bir nechta dars bir xil
+          // matndan bir xilga o'xshash savol olib qolishi mumkin edi.
+          // Buning o'rniga "AI mavzu asosida" (har dars nomi o'ziga xos
+          // bo'lgani uchun savollar ham farqli chiqadi).
+          base[i] = found || null;
         });
       }
       return null;
@@ -1271,7 +1275,7 @@
     try {
       const r = await fetch('/api/books/togarak');
       const d = await r.json();
-      if (!d.ok) throw new Error('bad');
+      if (!d.ok) throw new Error(d.detail || d.error || 'bad');
       togarakToc = d.togarak.subjects || d.togarak;
       togarakTocLoaded = true;
       status.textContent = '';
@@ -1282,7 +1286,7 @@
           .map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>')
           .join('');
     } catch (e) {
-      status.textContent = 'To‘garak ro‘yxatini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+      status.textContent = 'To‘garak ro‘yxatini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring. [' + e.message + ']';
     }
   }
 
@@ -1342,7 +1346,10 @@
         if (r && r.from == null && !list[globalI].lesson.assessment) {
           searches.push(
             searchBookForTopic(run.file, list[globalI].lesson.topic, r).then((found) => {
-              ranges[globalI] = found;
+              // Yillik reja bilan bir xil qoida: aniq topilmasa taxminiy
+              // (boshqa dars bilan bir xil bo'lishi mumkin) oraliqqa
+              // qaytmasdan, "AI mavzu asosida" rejimiga tushadi.
+              ranges[globalI] = found || null;
             })
           );
         }
