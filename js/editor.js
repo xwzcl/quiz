@@ -1128,16 +1128,18 @@
           break;
         }
       }
-      // Ikkala tomondan ham (oldingi VA keyingi) ma'lum chegara bo'lmasa —
-      // bet taxmin qilmaymiz (bitta tomonlama taxmin ko'pincha mutlaqo
-      // aloqasiz betga olib kelardi, masalan dasturlash mavzusi multimedia
-      // bo'limining betiga bog'lanib qolgan holat). Buning o'rniga
-      // kitobning shu atrofidagi (ma'lum bo'lgan bet bor bo'lsa) matnidan
-      // mavzu nomi bo'yicha QIDIRISH uchun oraliq taklif qilamiz
-      // (resolveYillikRanges() shundan foydalanib searchBookForTopic()
-      // chaqiradi).
+      // Ikkala tomondan ham (oldingi VA keyingi) ma'lum chegara bo'lsa —
+      // oraliq TOR va ishonchli (masalan 184-198), shuning uchun bir nechta
+      // dars shu oraliqqa baravar yopishtirilmaydi: har birining o'z mavzu
+      // nomi bo'yicha aynan shu tor oraliq ICHIDA qidiriladi (topilsa "🔎"
+      // aniq bet). Faqat qidiruv hech narsa topmasa (kamdan-kam), eski
+      // "taxminiy (approx)" oraliqqa qaytiladi (`fallback`) — bo'sh
+      // qoldirilmaydi, chunki kamida shu ikki bet oralig'ida ekani aniq.
+      // Faqat BITTA tomon (oldingi YOKI keyingi) ma'lum bo'lsa, oraliq
+      // noaniqroq (kengroq taxmin) bo'lgani uchun fallback berilmaydi —
+      // topilmasa "AI mavzu asosida" holatiga tushadi.
       if (prevTo != null && nextFrom != null && nextFrom > prevTo) {
-        resolved[i] = { from: prevTo, to: nextFrom, approx: true };
+        resolved[i] = { searchMin: prevTo, searchMax: nextFrom, fallback: { from: prevTo, to: nextFrom, approx: true } };
       } else if (prevTo != null || nextFrom != null) {
         resolved[i] = {
           searchMin: prevTo != null ? prevTo : Math.max(1, nextFrom - 25),
@@ -1162,7 +1164,10 @@
     const searches = base.map((r, i) => {
       if (r && r.from == null && !list[i].lesson.assessment) {
         return searchBookForTopic(file, list[i].lesson.topic, r).then((found) => {
-          base[i] = found; // topilmasa null — pastda "AI mavzu asosida" bo'ladi
+          // Topilmasa: ikkala chegara ham ma'lum bo'lgan holatda (fallback
+          // bor) eski taxminiy oraliqqa qaytiladi, aks holda "AI mavzu
+          // asosida" holatiga tushadi (null).
+          base[i] = found || r.fallback || null;
         });
       }
       return null;
@@ -1342,7 +1347,7 @@
         if (r && r.from == null && !list[globalI].lesson.assessment) {
           searches.push(
             searchBookForTopic(run.file, list[globalI].lesson.topic, r).then((found) => {
-              ranges[globalI] = found;
+              ranges[globalI] = found || r.fallback || null;
             })
           );
         }
