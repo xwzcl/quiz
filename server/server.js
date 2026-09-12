@@ -560,6 +560,67 @@ async function api(req, res, url) {
     }
   }
 
+  /* ================================================== TASHQI (shaxsiy) API
+     Boshqa saytdan (login/kvota talab qilinmasdan) bitta so'rov bilan test
+     tuzish va saqlash: AI generatsiya + saqlash birlashtirilgan, natijada
+     tayyor test havolasi (`/t/<slug>`) qaytadi. Faqat EXTERNAL_API_KEY
+     bilan (Bearer) chaqiriladi — boshqalarga tarqatilmaydi, faqat shaxsiy
+     ishlatish uchun, kvota tekshirilmaydi. */
+  if (url === '/api/external/create-quiz' && req.method === 'POST') {
+    if (!config.externalApiKey) return json(res, 503, { ok: false, error: 'external_api_disabled' });
+    const auth2 = String(req.headers['authorization'] || '').replace(/^Bearer\s+/i, '').trim();
+    if (!auth2 || auth2 !== config.externalApiKey) return json(res, 401, { ok: false, error: 'bad_key' });
+    if (!config.ai.enabled) return json(res, 503, { ok: false, error: 'ai_not_configured' });
+
+    let body;
+    try {
+      body = await readBody(req, 500e3);
+    } catch (e) {
+      return json(res, 413, { ok: false, error: 'bad_request' });
+    }
+
+    const mode = body.mode === 'text' ? 'text' : 'topic';
+    const opts = {
+      mode: mode,
+      topic: String(body.topic || '').slice(0, 300),
+      title: String(body.title || '').slice(0, 200),
+      text: String(body.text || '').slice(0, 120000),
+      pdf: '',
+      count: Math.max(1, Math.min(20, parseInt(body.count, 10) || 6)),
+      lang: ['uz', 'ru', 'en'].indexOf(body.lang) >= 0 ? body.lang : 'uz',
+      types: Array.isArray(body.types) ? body.types : null,
+      time: Math.max(5, Math.min(120, parseInt(body.time, 10) || 20))
+    };
+    if (mode === 'topic' && !opts.topic) return json(res, 400, { ok: false, error: 'no_topic' });
+    if (mode === 'text' && opts.text.replace(/\s+/g, ' ').trim().length < 120)
+      return json(res, 400, { ok: false, error: 'text_too_short' });
+
+    try {
+      const out = await ai.generateFilled(opts);
+      if (!out.questions.length) return json(res, 502, { ok: false, error: 'empty_result' });
+      const row = await quizzes.saveQuiz({
+        mode: 'fixed',
+        title: body.title || out.title || opts.topic,
+        grade: parseInt(body.grade, 10),
+        subject: body.subject,
+        topic: opts.topic || body.title || out.title,
+        source: mode,
+        teacherEmail: 'api@quizai.uz',
+        questions: out.questions
+      });
+      return json(res, 200, {
+        ok: true,
+        slug: row.slug,
+        link: config.siteUrl + '/t/' + row.slug,
+        title: out.title,
+        count: out.questions.length
+      });
+    } catch (e) {
+      console.error('[external.create-quiz]', e.message);
+      return json(res, 502, { ok: false, error: 'ai_failed', detail: String(e.message).slice(0, 200) });
+    }
+  }
+
   /* ==================================================== MEN (ruhsat holati) */
   if (url === '/api/me' && req.method === 'GET') {
     const token = new URL(req.url, 'http://x').searchParams.get('token');
