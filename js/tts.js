@@ -165,11 +165,14 @@
   }
 
   // Bir nechta jumlani navbat bilan (birinchisi tugagach ikkinchisi) o'qish.
+  // MUHIM: bitta jumla tasodifan ishlamay qolsa (masalan tarmoq xatosi)
+  // ham qolganlarini o'qishga urinib ko'ramiz — aks holda (masalan
+  // "3-o'rin" gapida xato bo'lsa) ism va sovg'a haqidagi gaplar umuman
+  // aytilmay, sovg'a videosi kutilganidan ANCHA ERTA boshlanib qolardi.
   async function sayLines(lines) {
     for (let i = 0; i < lines.length; i++) {
       if (muted) return;
-      const ok = await say(lines[i]);
-      if (!ok) return; // ovoz umuman ishlamasa — davom etmaymiz
+      await say(lines[i]);
       await new Promise((r) => setTimeout(r, 220));
     }
   }
