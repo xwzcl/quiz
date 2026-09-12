@@ -75,6 +75,11 @@ const config = {
   // Bot javoblaridagi havolalar (masalan tayyor test linki) shu domenga
   // qurilib beriladi.
   siteUrl: (envStr(env.SITE_URL) || envStr(env.RENDER_EXTERNAL_URL) || 'https://quizai.uz').replace(/\/+$/, ''),
+  // Shaxsiy (faqat o'zi uchun, boshqalarga tarqatilmaydi) tashqi API kaliti —
+  // boshqa saytdan kvota/login talab qilmasdan test yaratish uchun (qarang
+  // server/server.js /api/external/create-quiz). Bo'sh bo'lsa bu endpoint
+  // butunlay o'chirilgan bo'ladi.
+  externalApiKey: envStr(env.EXTERNAL_API_KEY),
   // Adminlar .env dagi ro'yxatdan olinadi. Birinchi ishga tushishda loyiha
   // egasi admin bo'lib turadi; keyinchalik ADMIN_EMAILS ga boshqalarni ham
   // vergul bilan qo'shish mumkin. Admin Obidbek Qobilovning Telegram orqali
