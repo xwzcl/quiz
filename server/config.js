@@ -73,8 +73,12 @@ const config = {
       "To'lov rekvizitlari hali sozlanmagan — admin bilan bog'laning: @obidbek1988"
   },
   // Bot javoblaridagi havolalar (masalan tayyor test linki) shu domenga
-  // qurilib beriladi.
-  siteUrl: (envStr(env.SITE_URL) || envStr(env.RENDER_EXTERNAL_URL) || 'https://quizai.uz').replace(/\/+$/, ''),
+  // qurilib beriladi. MUHIM: Render avtomatik RENDER_EXTERNAL_URL'ni
+  // o'zining ichki onrender.com manziliga o'rnatadi — buni ustun qilib
+  // olsak, havolalar quizai.uz o'rniga shu ichki manzilga chiqib qolardi.
+  // Shuning uchun faqat SITE_URL (aniq belgilangan bo'lsa) yoki standart
+  // quizai.uz ishlatiladi, RENDER_EXTERNAL_URL'ga qaralmaydi.
+  siteUrl: (envStr(env.SITE_URL) || 'https://quizai.uz').replace(/\/+$/, ''),
   // Shaxsiy (faqat o'zi uchun, boshqalarga tarqatilmaydi) tashqi API kaliti —
   // boshqa saytdan kvota/login talab qilmasdan test yaratish uchun (qarang
   // server/server.js /api/external/create-quiz). Bo'sh bo'lsa bu endpoint
