@@ -124,9 +124,9 @@
     state.screen = id;
   }
 
-  // Host o'yin ekranida (screen-host) logotipni bossa — sahifadan chiqib
-  // ketmasin (o'yin holati yo'qolmasin), buning o'rniga F11 kabi to'liq
-  // ekranga o'tadi/qaytadi.
+  // Host aktiv xonada (lobbi/savol/natija — istalgan holatda) logotipni
+  // bossa — sahifadan chiqib ketmasin (o'yin holati yo'qolmasin), buning
+  // o'rniga F11 kabi to'liq ekranga o'tadi/qaytadi.
   function toggleFullscreen() {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
     else document.exitFullscreen().catch(() => {});
@@ -791,7 +791,7 @@
       el.addEventListener('click', (e) => {
         e.preventDefault();
         const to = el.dataset.nav;
-        if (to === 'home' && state.role === 'host' && state.screen === 'host') toggleFullscreen();
+        if (to === 'home' && state.role === 'host' && state.code) toggleFullscreen();
         else if (to === 'home') goHome();
         else show(to);
       })
