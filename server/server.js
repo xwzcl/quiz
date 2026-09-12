@@ -19,6 +19,7 @@ const users = require('./users');
 const tts = require('./tts');
 const avatarFiles = require('./avatars');
 const telegramBot = require('./telegramBot');
+const QB = require('../js/qbank');
 
 /* ------------------------------------------------------------ statik fayl */
 const MIME = {
@@ -579,32 +580,63 @@ async function api(req, res, url) {
       return json(res, 413, { ok: false, error: 'bad_request' });
     }
 
-    const mode = body.mode === 'text' ? 'text' : 'topic';
-    const opts = {
-      mode: mode,
-      topic: String(body.topic || '').slice(0, 300),
-      title: String(body.title || '').slice(0, 200),
-      text: String(body.text || '').slice(0, 120000),
-      pdf: '',
-      count: Math.max(1, Math.min(20, parseInt(body.count, 10) || 6)),
-      lang: ['uz', 'ru', 'en'].indexOf(body.lang) >= 0 ? body.lang : 'uz',
-      types: Array.isArray(body.types) ? body.types : null,
-      time: Math.max(5, Math.min(120, parseInt(body.time, 10) || 20))
-    };
-    if (mode === 'topic' && !opts.topic) return json(res, 400, { ok: false, error: 'no_topic' });
-    if (mode === 'text' && opts.text.replace(/\s+/g, ' ').trim().length < 120)
+    const testMode = body.testMode === 'individual' ? 'individual' : 'fixed';
+    const srcMode = body.mode === 'text' ? 'text' : 'topic';
+    const topic = String(body.topic || '').slice(0, 300);
+    const title = String(body.title || '').slice(0, 200);
+    const text = String(body.text || '').slice(0, 120000);
+    if (srcMode === 'topic' && !topic) return json(res, 400, { ok: false, error: 'no_topic' });
+    if (srcMode === 'text' && text.replace(/\s+/g, ' ').trim().length < 120)
       return json(res, 400, { ok: false, error: 'text_too_short' });
 
     try {
+      if (testMode === 'individual') {
+        // Individual (har o'quvchiga o'z tartibida) test: bir marta AI
+        // generatsiya qilib SAQLAYDI — havola qayta ochilganda AYNAN SHU
+        // bank ishlatiladi, har safar qayta generatsiya QILINMAYDI
+        // (masalan video tagiga qo'yilib, ko'p marta ochiladigan havola
+        // uchun kerak).
+        const source = srcMode === 'text' ? { mode: 'text', text: text } : { mode: 'topic', topic: topic };
+        const bank = await ai.generateIndividualBank(source, ['uz', 'ru', 'en'].indexOf(body.lang) >= 0 ? body.lang : 'uz');
+        const row = await quizzes.saveQuiz({
+          mode: 'individual',
+          title: title || topic || 'Individual test',
+          grade: parseInt(body.grade, 10),
+          subject: body.subject,
+          topic: topic || title,
+          source: srcMode,
+          teacherEmail: 'api@quizai.uz',
+          bank: bank,
+          slotTemplate: QB.SLOT_TEMPLATE
+        });
+        return json(res, 200, {
+          ok: true,
+          slug: row.slug,
+          link: config.siteUrl + '/t/' + row.slug,
+          title: row.title
+        });
+      }
+
+      const opts = {
+        mode: srcMode,
+        topic: topic,
+        title: title,
+        text: text,
+        pdf: '',
+        count: Math.max(1, Math.min(20, parseInt(body.count, 10) || 6)),
+        lang: ['uz', 'ru', 'en'].indexOf(body.lang) >= 0 ? body.lang : 'uz',
+        types: Array.isArray(body.types) ? body.types : null,
+        time: Math.max(5, Math.min(120, parseInt(body.time, 10) || 20))
+      };
       const out = await ai.generateFilled(opts);
       if (!out.questions.length) return json(res, 502, { ok: false, error: 'empty_result' });
       const row = await quizzes.saveQuiz({
         mode: 'fixed',
-        title: body.title || out.title || opts.topic,
+        title: title || out.title || topic,
         grade: parseInt(body.grade, 10),
         subject: body.subject,
-        topic: opts.topic || body.title || out.title,
-        source: mode,
+        topic: topic || title || out.title,
+        source: srcMode,
         teacherEmail: 'api@quizai.uz',
         questions: out.questions
       });
@@ -616,7 +648,7 @@ async function api(req, res, url) {
         count: out.questions.length
       });
     } catch (e) {
-      console.error('[external.create-quiz]', e.message);
+      console.error('[external.create-quiz]', e.message, e.detail || '');
       return json(res, 502, { ok: false, error: 'ai_failed', detail: String(e.message).slice(0, 200) });
     }
   }
