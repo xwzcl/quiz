@@ -1149,8 +1149,9 @@
     if (state.role === 'host') {
       // TTS ba'zan (brauzer ovoz ro'yxati yuklanmasa) hech qachon
       // tugamasligi mumkin — video shu sabab abadiy kutib qolmasin
-      // deb, eng ko'pi bilan 20 soniya kutiladi.
-      await Promise.race([announceWinners(m.ranking), new Promise((r) => setTimeout(r, 20000))]);
+      // deb, eng ko'pi bilan 30 soniya kutiladi (5 gapgacha, sekin
+      // tarmoqda ham to'liq eshitilishi uchun 20 soniyadan ko'tarildi).
+      await Promise.race([announceWinners(m.ranking), new Promise((r) => setTimeout(r, 30000))]);
       renderGiftVideo(m.giftVideo, restoreMusicAfterGift);
     }
   }
@@ -1321,9 +1322,10 @@
       })
       .join('');
 
-    // Faqat top 10: 1-2-3 podiumda, 4-10 (yana 7 tasi) pastdagi ro'yxatda.
+    // 1-2-3 podiumda, qolgan BARCHA o'yinchilar (4-o'rindan boshlab)
+    // pastdagi "To'liq reyting" ro'yxatida.
     $('#rankList').innerHTML = r
-      .slice(3, 10)
+      .slice(3)
       .map(
         (p) =>
           '<li' + (state.you && p.pid === state.you.pid ? ' class="is-you"' : '') + '>' +
