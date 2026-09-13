@@ -719,9 +719,12 @@ function reveal(room) {
   });
 
   // Host har o'quvchining nima javob berganini ko'rishi uchun ro'yxat:
-  // individual rejimda вЂ” har kimning o'z savoli bilan, yozma javobda вЂ”
-  // kim aynan qanday so'z yozgani bilan. O'quvchi ekraniga yuborilmaydi.
-  const wantDetails = individual || sampleQ.type === 'type';
+  // oddiy (fixed) rejimda вЂ” yozma javobda kim aynan qanday so'z yozgani
+  // bilan. Individual rejimda esa FAQAT 9/10-slot (yozib javob/moslashtirish)
+  // uchun вЂ” 1-8-slot (tugma) javoblari ko'chirishga qarshi hostda ATAYLAB
+  // ko'rsatilmaydi (proyektorda hammaga ko'rinadi). O'quvchi ekraniga bu
+  // ro'yxat umuman yuborilmaydi вЂ” shaxsiy natija alohida kanal bilan boradi.
+  const wantDetails = individual ? sampleQ.type === 'type' || sampleQ.type === 'match' : sampleQ.type === 'type';
   const playerDetails = wantDetails
     ? board.map((b) => {
         const p = room.players.get(b.pid);
@@ -786,13 +789,19 @@ function reveal(room) {
   // Host hech narsa bosmasligi uchun вЂ” keyingi savol o'zi ochiladi
   const autoMs = AUTO_NEXT_MS;
 
+  // Individual rejimda 1-8-slot (tugma) javobi hostda (proyektorda) ATAYLAB
+  // ko'rsatilmaydi вЂ” faqat 9/10-slot (yozib javob/moslashtirish) uchun
+  // ko'rsatiladi. O'quvchining o'z ekraniga bu cheklov taalluqli emas
+  // (pastda, har kimga alohida yuboriladigan xabarda hamon bor).
+  const hideFromHost = individual && sampleQ.type !== 'type' && sampleQ.type !== 'match';
+
   toHost(room, {
     t: 'reveal',
     index: room.index,
     isLast: isLast,
     scored: scored,
     individual: individual,
-    answer: QT.answerView(sampleQ),
+    answer: hideFromHost ? null : QT.answerView(sampleQ),
     tally: tally,
     answered: answered,
     players: active,
