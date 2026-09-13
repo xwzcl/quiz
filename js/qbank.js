@@ -193,6 +193,29 @@
     return q;
   }
 
+  // Bir xil turdagi savollar (masalan 1-8-slot, hammasi "buttons") o'zaro
+  // qaysi BOSQICHDA (index) kelishini har o'quvchi uchun mustaqil
+  // aralashtiradi — vaqt/ball turga bog'liq bo'lgani uchun (TIME_BY_TYPE,
+  // POINTS_BY_SLOT allaqachon har savolning o'zida qotib qolgan) bu xavfsiz:
+  // faqat "kim qaysi bosqichda qaysi savolni ko'rishi" farqlanadi, shuning
+  // uchun qo'shni partadagi ikkovi bir vaqtda turli savolda bo'ladi.
+  // "type"/"match" (9-, 10-slot) yagona bo'lgani uchun bu ularga tegmaydi.
+  function shufflePlayerOrder(list) {
+    const out = list.slice();
+    const groups = new Map();
+    list.forEach((q, i) => {
+      if (!groups.has(q.type)) groups.set(q.type, []);
+      groups.get(q.type).push(i);
+    });
+    groups.forEach((idxs) => {
+      if (idxs.length < 2) return;
+      const order = shuffleIdx(idxs.length);
+      const items = idxs.map((pos) => list[pos]);
+      idxs.forEach((pos, k) => (out[pos] = items[order[k]]));
+    });
+    return out;
+  }
+
   // Bitta o'quvchiga tegishli to'plam: savollar mazmuni bazaviy to'plamdan
   // (barcha o'quvchida bir xil), lekin variantlar tartibi shu yerda HAR
   // BIR o'quvchi uchun mustaqil qayta aralashtiriladi — nusxa o'ziga xos
@@ -200,7 +223,7 @@
   function buildPlayerSet(deck, seq) {
     if (deck && deck.variants && deck.variants.length) {
       const i = Math.abs(parseInt(seq, 10) || 0) % deck.variants.length;
-      return deck.variants[i].map((q) => shuffleClonedOptions(cloneQ(q)));
+      return shufflePlayerOrder(deck.variants[i]).map((q) => shuffleClonedOptions(cloneQ(q)));
     }
     return deck.template.map((type, i) => shuffleClonedOptions(buildQuestion(type, nextFromDeck(deck, type), i)));
   }

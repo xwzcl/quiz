@@ -875,6 +875,28 @@
     const q = g.q;
     const a = m.answer;
     if (window.SFX) SFX.correct();
+    // Individual rejimda 1-8-slot (tugma) uchun server ATAYLAB `answer: null`
+    // yuboradi (ko'chirishga qarshi — proyektorda hammaga ko'rinadigan hostda
+    // to'g'ri javob ko'rsatilmaydi). Bunday holda faqat progress/mini-reyting
+    // ko'rsatiladi, javob bilan bog'liq bo'laklar butunlay o'tkazib yuboriladi.
+    if (!a) {
+      $$('#hStage .host-ans').forEach((el) => {
+        el.classList.remove('is-correct', 'is-wrong');
+        const tl = el.querySelector('.tally');
+        if (tl) tl.hidden = true;
+      });
+      $('#hCorrect').innerHTML = '';
+      $('#hExplain').textContent = '';
+      $('#hExplain').hidden = true;
+      $('#hMiniBoard').innerHTML = miniBoard(m.top);
+      const detWrap = $('#hPlayerDetailsWrap');
+      if (detWrap) detWrap.hidden = true;
+      $('#hNextBtn').textContent = m.isLast ? t('showResults') : t('nextQ');
+      startAutoNext(m);
+      $('#hRevealBox').hidden = false;
+      $('#hSkipBtn').hidden = true;
+      return;
+    }
     if (q.type === 'buttons' || q.type === 'checkboxes') {
       const right = q.type === 'buttons' ? [a.correct] : a.correctSet;
       $$('#hStage .host-ans').forEach((el, i) => {

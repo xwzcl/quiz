@@ -355,7 +355,19 @@ function shuffledIdx(n) {
 }
 
 function permuteQuestion(q) {
-  if (!q || (q.type !== 'buttons' && q.type !== 'checkboxes')) return q;
+  if (!q) return q;
+  // "match" (moslashtirish): grading matn bo'yicha (chap->o'ng nomi) ishlaydi,
+  // joylashuv tartibiga bog'liq emas — shuning uchun bu yerda pairs'ni
+  // o'zgartirish shart emas. Lekin nextQuestion() bazaviy `q` bilan REFERENCE
+  // tengligini tekshirib, teng bo'lsa BARCHA o'yinchiga (va hostga) bitta
+  // umumiy publicView() natijasini (demak bitta umumiy aralashtirilgan
+  // o'ng ustun tartibini) yuborardi — shu sabab moslashtirish savolida
+  // hamma bir xil tartibni ko'rib, qo'shni ekrandan ko'chirish mumkin edi.
+  // Shunchaki YANGI (boshqa reference) nusxa qaytarish shu yo'lni yopadi:
+  // har o'yinchi uchun publicView() alohida chaqiriladi va o'ng ustun
+  // MUSTAQIL ravishda qayta aralashtiriladi.
+  if (q.type === 'match') return Object.assign({}, q);
+  if (q.type !== 'buttons' && q.type !== 'checkboxes') return q;
   const opts = Array.isArray(q.options) ? q.options : null;
   if (!opts || opts.length < 2) return q;
   const idx = shuffledIdx(opts.length);
@@ -707,9 +719,12 @@ function reveal(room) {
   });
 
   // Host har o'quvchining nima javob berganini ko'rishi uchun ro'yxat:
-  // individual rejimda вЂ” har kimning o'z savoli bilan, yozma javobda вЂ”
-  // kim aynan qanday so'z yozgani bilan. O'quvchi ekraniga yuborilmaydi.
-  const wantDetails = individual || sampleQ.type === 'type';
+  // oddiy (fixed) rejimda вЂ” yozma javobda kim aynan qanday so'z yozgani
+  // bilan. Individual rejimda esa FAQAT 9/10-slot (yozib javob/moslashtirish)
+  // uchun вЂ” 1-8-slot (tugma) javoblari ko'chirishga qarshi hostda ATAYLAB
+  // ko'rsatilmaydi (proyektorda hammaga ko'rinadi). O'quvchi ekraniga bu
+  // ro'yxat umuman yuborilmaydi вЂ” shaxsiy natija alohida kanal bilan boradi.
+  const wantDetails = individual ? sampleQ.type === 'type' || sampleQ.type === 'match' : sampleQ.type === 'type';
   const playerDetails = wantDetails
     ? board.map((b) => {
         const p = room.players.get(b.pid);
@@ -774,13 +789,19 @@ function reveal(room) {
   // Host hech narsa bosmasligi uchun вЂ” keyingi savol o'zi ochiladi
   const autoMs = AUTO_NEXT_MS;
 
+  // Individual rejimda 1-8-slot (tugma) javobi hostda (proyektorda) ATAYLAB
+  // ko'rsatilmaydi вЂ” faqat 9/10-slot (yozib javob/moslashtirish) uchun
+  // ko'rsatiladi. O'quvchining o'z ekraniga bu cheklov taalluqli emas
+  // (pastda, har kimga alohida yuboriladigan xabarda hamon bor).
+  const hideFromHost = individual && sampleQ.type !== 'type' && sampleQ.type !== 'match';
+
   toHost(room, {
     t: 'reveal',
     index: room.index,
     isLast: isLast,
     scored: scored,
     individual: individual,
-    answer: QT.answerView(sampleQ),
+    answer: hideFromHost ? null : QT.answerView(sampleQ),
     tally: tally,
     answered: answered,
     players: active,
