@@ -715,6 +715,10 @@
       toast('Ruhsat yo‘q: sinov limiti tugagan yoki muddat o‘tgan. Administrator bilan bog‘laning.', 'bad');
       return;
     }
+    if (m.code === 'need_team') {
+      toast('Avval guruhingizni tanlang.', 'bad');
+      return;
+    }
     const map = {
       bad_code: 'errBadCode',
       in_progress: 'errInProgress',

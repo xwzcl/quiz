@@ -323,6 +323,16 @@
             <div class="ai-form" id="individualTypesGrid"></div>
           </details>
 
+          <div class="team-mode-pick">
+            <label for="teamCountSel">⚔️ Guruhli bilim jangi</label>
+            <select id="teamCountSel">
+              <option value="0">Yo‘q — oddiy o‘yin</option>
+              <option value="2">2 guruh</option>
+              <option value="3">3 guruh</option>
+              <option value="4">4 guruh</option>
+            </select>
+          </div>
+
           <div class="dash-foot">
             <span class="pill" id="qCountPill">0</span>
             <p class="err-line" id="dashErr" role="alert"></p>
@@ -536,7 +546,8 @@
             </div>
           </div>
           <aside class="host-side">
-            <h3 class="mini-title" data-i18n="miniBoard">Yetakchilar (top 10)</h3>
+            <div class="team-cols" id="hTeamCols" hidden></div>
+            <h3 class="mini-title" id="hMiniBoardTitle" data-i18n="miniBoard">Yetakchilar (top 10)</h3>
             <ol class="mini-board" id="hMiniBoard"><li class="empty-note">—</li></ol>
           </aside>
         </div>
@@ -558,6 +569,10 @@
           </div>
           <p class="field-label" data-i18n="avatarLabel">Avatar tanlang</p>
           <div class="avatar-grid" id="avatarGrid"></div>
+          <div class="team-pick-wrap" id="teamPickWrap" hidden>
+            <p class="field-label">Guruhingizni tanlang</p>
+            <div class="team-pick-grid" id="teamPickGrid"></div>
+          </div>
           <button class="btn btn-primary btn-lg" id="readyBtn" type="button" data-i18n="ready">Tayyor</button>
         </div>
       </section>
@@ -601,6 +616,8 @@
             </div>
           </div>
           <div class="progress"><span id="pProgress"></span></div>
+
+          <div class="team-cols team-cols-sm" id="pTeamCols" hidden></div>
 
           <div class="q-head">
             <span class="qtype-chip" id="pQType"></span>

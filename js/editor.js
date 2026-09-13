@@ -2232,10 +2232,16 @@
       err.textContent = '';
       if (!QZ.requireHost()) return;
       state.role = 'host';
+      const teamSel = $('#teamCountSel');
+      const teamCount = teamSel ? parseInt(teamSel.value, 10) || 0 : 0;
       QZ.send({
         t: 'host_create',
         token: state.session.token,
-        quiz: { title: ($('#quizTitle').value || '').trim(), questions: list }
+        quiz: {
+          title: ($('#quizTitle').value || '').trim(),
+          questions: list,
+          teamCount: teamCount || undefined
+        }
       });
     });
 

@@ -58,7 +58,29 @@
       if (nick) QZ.tts.sayQueued(nick + ', xush kelibsiz!');
     });
   }
+  // O'quvchi tanlagan guruh (profil yuborilmaguncha shu yerda lokal saqlanadi).
+  let myTeam = null;
+  function renderTeamPick(m) {
+    const wrap = $('#teamPickWrap');
+    const grid = $('#teamPickGrid');
+    if (!wrap || !grid) return;
+    const teams = m && m.teamCount ? m.teams : null;
+    wrap.hidden = !teams;
+    if (!teams) {
+      myTeam = null;
+      return;
+    }
+    grid.innerHTML = teams
+      .map(
+        (tm) =>
+          '<button type="button" class="team-pick-btn' + (myTeam === tm.id ? ' is-on' : '') + '" data-team="' +
+          tm.id + '" style="--tc:' + esc(tm.color) + '">' + esc(tm.name) + '</button>'
+      )
+      .join('');
+  }
+
   function renderLobby(m) {
+    renderTeamPick(m);
     const n = m.players.length;
     if (state.role === 'host' && lastLobbyCount >= 0 && n > lastLobbyCount) {
       try {
@@ -70,8 +92,16 @@
     } catch (e) {}
     lastLobbyCount = n;
     state.lastLobby = m;
+    // Guruhli jangda har o'yinchi chipi o'z guruhi rangida chegaralanadi —
+    // hali o'yin boshlanmasdan kim qaysi guruhda ekani ko'rinib tursin.
     const chips = m.players
-      .map((p) => '<span class="player-chip">' + window.avatarBadge(p.avatar, 34) + esc(p.nick) + '</span>')
+      .map((p) => {
+        const tm = m.teams && p.team ? m.teams.find((x) => x.id === p.team) : null;
+        return (
+          '<span class="player-chip' + (tm ? ' has-team' : '') + '"' + (tm ? ' style="--tc:' + tm.color + '"' : '') + '>' +
+          window.avatarBadge(p.avatar, 34) + esc(p.nick) + '</span>'
+        );
+      })
       .join('');
     $('#lobbyGrid').innerHTML = chips;
     $('#pLobbyGrid').innerHTML = chips;
@@ -345,7 +375,48 @@
   }
 
   /* =============================================================== QUESTION */
+  // Guruhli jang: nechta guruh bo'lsa shuncha "yonadigan" ustun (balandligi
+  // ball bo'yicha) — hostda progress yonida, o'quvchida savol ustida. Har
+  // ustunda a'zolarning shu savoldagi natijasi (yashil=to'g'ri, qizil=xato)
+  // ko'rinadi — javob MATNI emas, faqat natija (ko'chirishga qarshi).
+  function renderTeamCols(teams) {
+    const hostWrap = $('#hTeamCols');
+    const hostTitle = $('#hMiniBoardTitle');
+    const hostBoard = $('#hMiniBoard');
+    const playerWrap = $('#pTeamCols');
+    const has = Array.isArray(teams) && teams.length > 0;
+    if (hostWrap) hostWrap.hidden = !has;
+    if (hostTitle) hostTitle.hidden = has;
+    if (hostBoard) hostBoard.hidden = has;
+    if (playerWrap) playerWrap.hidden = !has;
+    if (!has) return;
+    const max = Math.max(1, ...teams.map((tm) => tm.score || 0));
+    const html = teams
+      .map((tm) => {
+        const pct = Math.max(6, Math.round(((tm.score || 0) / max) * 100));
+        const members = (tm.members || [])
+          .map(
+            (mm) =>
+              '<span class="team-mem' + (mm.answered ? (mm.correct ? ' is-good' : ' is-bad') : '') + '" title="' +
+              esc(mm.nick) + '">' + window.avatarBadge(mm.avatar, 20) + '</span>'
+          )
+          .join('');
+        return (
+          '<div class="team-col" style="--tc:' + esc(tm.color) + '">' +
+          '<div class="team-col-bar-wrap"><div class="team-col-bar" style="height:' + pct + '%"></div></div>' +
+          '<b class="team-col-score">' + tm.score + '</b>' +
+          '<span class="team-col-name">' + esc(tm.name) + '</span>' +
+          '<div class="team-col-mems">' + members + '</div>' +
+          '</div>'
+        );
+      })
+      .join('');
+    if (hostWrap) hostWrap.innerHTML = html;
+    if (playerWrap) playerWrap.innerHTML = html;
+  }
+
   function onQuestion(m) {
+    renderTeamCols(m.teams);
     // Ismi hali yo'q o'quvchi (o'yin paytida kirgan) — savol ekrani ism/avatar
     // ekranini bosib ketmasin. Server ham `profile` kelmaguncha savol yubormaydi;
     // bu qo'shimcha himoya.
@@ -831,6 +902,7 @@
     state.lastReveal = m;
     stopTicker();
     drain();
+    renderTeamCols(m.teams);
     if (state.role === 'host') revealHost(m);
     else revealPlayer(m);
   }
@@ -1160,6 +1232,7 @@
     stopAutoNext();
     state.lastFinal = m;
     renderFinal(m);
+    renderTeamCols(m.teams);
     QZ.show('final');
     startConfetti();
     // Sovg'a videosi FAQAT hostda ko'rsatiladi (o'quvchilarda umuman
@@ -1173,7 +1246,7 @@
       // tugamasligi mumkin — video shu sabab abadiy kutib qolmasin
       // deb, eng ko'pi bilan 30 soniya kutiladi (5 gapgacha, sekin
       // tarmoqda ham to'liq eshitilishi uchun 20 soniyadan ko'tarildi).
-      await Promise.race([announceWinners(m.ranking), new Promise((r) => setTimeout(r, 30000))]);
+      await Promise.race([announceWinners(m.ranking, m.teams), new Promise((r) => setTimeout(r, 30000))]);
       renderGiftVideo(m.giftVideo, restoreMusicAfterGift);
     }
   }
@@ -1192,8 +1265,24 @@
   // Musiqa shu e'lon boshida pasayadi (gap ustidan yangramaydi) — TTS
   // tugagandan keyin ham PASAYGAN holda qoladi, chunki keyin sovg'a videosi
   // o'z ovozi bilan ko'rsatiladi (qarang onFinal/restoreMusicAfterGift).
-  async function announceWinners(ranking) {
+  async function announceWinners(ranking, teams) {
     if (QZ.music) QZ.music.duckStart();
+    // Guruhli jang: individual o'rinlar o'rniga G'OLIB GURUH e'lon qilinadi
+    // (sovg'a videosi ham shu guruhga bag'ishlanadi).
+    if (QZ.tts && Array.isArray(teams) && teams.length) {
+      const topTeams = teams.slice(0, 3);
+      const lines = ["Diqqat! O'yin tugadi. Guruhlar natijasini e'lon qilamiz."];
+      const place = ["Va g'olib guruh", 'Ikkinchi o‘rin', 'Uchinchi o‘rin'];
+      for (let i = topTeams.length - 1; i >= 0; i--) {
+        const tm = topTeams[i];
+        lines.push(place[i] + ' — ' + tm.name + '! ' + tm.score + ' ball!');
+        if (i === 0) lines.push(tm.name + ", sizlarga sovg'amiz bor, tabriklaymiz!");
+      }
+      try {
+        await QZ.tts.sayLines(lines);
+      } catch (e) {}
+      return;
+    }
     if (QZ.tts && Array.isArray(ranking) && ranking.length) {
       const top = ranking.slice(0, 3);
       // Talaffuz: "yakunlandi" azure ovozida noto'g'ri eshitilardi —
@@ -1516,6 +1605,12 @@
       renderAvatarGrid();
       renderNickPreview();
     });
+    $('#teamPickGrid').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-team]');
+      if (!b) return;
+      myTeam = parseInt(b.dataset.team, 10) || null;
+      renderTeamPick(state.lastLobby);
+    });
     $('#readyBtn').addEventListener('click', () => {
       if (!state.you) return;
       const nick = ($('#nickInput').value || '').trim().slice(0, 28);
@@ -1523,13 +1618,19 @@
         $('#nickInput').focus();
         return;
       }
+      // Guruhli jang xonasida guruh tanlanmasa kirish taqiqlanadi.
+      if (state.lastLobby && state.lastLobby.teamCount && !myTeam) {
+        QZ.toast(t('pickTeamFirst') || "Avval guruhingizni tanlang", 'bad');
+        return;
+      }
       state.you.nick = nick;
-      QZ.send({ t: 'profile', nick: nick, avatar: state.you.avatar });
+      QZ.send({ t: 'profile', nick: nick, avatar: state.you.avatar, team: myTeam || undefined });
       QZ.show('plobby');
     });
     $('#pEditBtn').addEventListener('click', () => {
       renderAvatarGrid();
       renderNickPreview();
+      renderTeamPick(state.lastLobby);
       $('#nickInput').value = state.you ? state.you.nick : '';
       QZ.show('nick');
     });
