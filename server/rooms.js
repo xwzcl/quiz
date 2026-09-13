@@ -355,7 +355,19 @@ function shuffledIdx(n) {
 }
 
 function permuteQuestion(q) {
-  if (!q || (q.type !== 'buttons' && q.type !== 'checkboxes')) return q;
+  if (!q) return q;
+  // "match" (moslashtirish): grading matn bo'yicha (chap->o'ng nomi) ishlaydi,
+  // joylashuv tartibiga bog'liq emas — shuning uchun bu yerda pairs'ni
+  // o'zgartirish shart emas. Lekin nextQuestion() bazaviy `q` bilan REFERENCE
+  // tengligini tekshirib, teng bo'lsa BARCHA o'yinchiga (va hostga) bitta
+  // umumiy publicView() natijasini (demak bitta umumiy aralashtirilgan
+  // o'ng ustun tartibini) yuborardi — shu sabab moslashtirish savolida
+  // hamma bir xil tartibni ko'rib, qo'shni ekrandan ko'chirish mumkin edi.
+  // Shunchaki YANGI (boshqa reference) nusxa qaytarish shu yo'lni yopadi:
+  // har o'yinchi uchun publicView() alohida chaqiriladi va o'ng ustun
+  // MUSTAQIL ravishda qayta aralashtiriladi.
+  if (q.type === 'match') return Object.assign({}, q);
+  if (q.type !== 'buttons' && q.type !== 'checkboxes') return q;
   const opts = Array.isArray(q.options) ? q.options : null;
   if (!opts || opts.length < 2) return q;
   const idx = shuffledIdx(opts.length);
