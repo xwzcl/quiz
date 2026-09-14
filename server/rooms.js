@@ -857,12 +857,6 @@ function reveal(room) {
   // Host hech narsa bosmasligi uchun вЂ” keyingi savol o'zi ochiladi
   const autoMs = AUTO_NEXT_MS;
 
-  // Individual rejimda 1-8-slot (tugma) javobi hostda (proyektorda) ATAYLAB
-  // ko'rsatilmaydi вЂ” faqat 9/10-slot (yozib javob/moslashtirish) uchun
-  // ko'rsatiladi. O'quvchining o'z ekraniga bu cheklov taalluqli emas
-  // (pastda, har kimga alohida yuboriladigan xabarda hamon bor).
-  const hideFromHost = individual && sampleQ.type !== 'type' && sampleQ.type !== 'match';
-
   toHost(room, {
     t: 'reveal',
     index: room.index,
