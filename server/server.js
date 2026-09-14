@@ -899,6 +899,7 @@ function sendCurrentState(room, p, sock) {
         endsAt: room.qEnd,
         isLast: room.index === total - 1,
         isFinal: q.type === 'match',
+        teams: room.teamCount ? R.teamBoard(room) : null,
         q: require('../js/qtypes').publicView(q)
       });
     R.pushTyped(room);
@@ -906,6 +907,7 @@ function sendCurrentState(room, p, sock) {
     R.send(sock, {
       t: 'final',
       ranking: R.ranking(room),
+      teams: room.teamCount ? R.teamBoard(room) : null,
       title: room.title,
       total: R.totalQuestions(room)
     });

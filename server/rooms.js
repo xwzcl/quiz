@@ -586,6 +586,7 @@ function nextQuestionIndividual(room, total) {
   const isLast = room.index === total - 1;
   room.qStart = nowMs();
   room.qEnd = room.qStart + sample.time * 1000;
+  const teams = room.teamCount ? teamBoard(room) : null;
 
   room.players.forEach((p) => {
     const q = (p.questions || [])[room.index];
@@ -599,6 +600,7 @@ function nextQuestionIndividual(room, total) {
       isLast: isLast,
       isFinal: q.type === 'match',
       variant: QB.variantLabel(p.variant),
+      teams: teams,
       q: QT.publicView(q)
     });
   });
@@ -611,6 +613,7 @@ function nextQuestionIndividual(room, total) {
     isLast: isLast,
     isFinal: sample.type === 'match',
     individual: true,
+    teams: teams,
     q: QT.publicView(sample)
   });
   toHost(room, { t: 'answered', n: 0, total: activeCount(room) });
@@ -1005,6 +1008,7 @@ function resyncHost(room, sock) {
     isLast: room.index === total - 1,
     isFinal: sampleQ.type === 'match',
     individual: individual,
+    teams: room.teamCount ? teamBoard(room) : null,
     q: QT.publicView(sampleQ)
   });
   let answered = 0;
