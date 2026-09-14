@@ -97,16 +97,34 @@
     state.lastLobby = m;
     // Guruhli jangda har o'yinchi chipi o'z guruhi rangida chegaralanadi —
     // hali o'yin boshlanmasdan kim qaysi guruhda ekani ko'rinib tursin.
-    const chips = m.players
-      .map((p) => {
-        const tm = m.teams && p.team ? m.teams.find((x) => x.id === p.team) : null;
-        return (
-          '<span class="player-chip' + (tm ? ' has-team' : '') + '"' + (tm ? ' style="--tc:' + tm.color + '"' : '') + '>' +
-          window.avatarBadge(p.avatar, 34) + esc(p.nick) + '</span>'
-        );
-      })
-      .join('');
-    $('#lobbyGrid').innerHTML = chips;
+    function chipHtml(p) {
+      const tm = m.teams && p.team ? m.teams.find((x) => x.id === p.team) : null;
+      return (
+        '<span class="player-chip' + (tm ? ' has-team' : '') + '"' + (tm ? ' style="--tc:' + tm.color + '"' : '') + '>' +
+        window.avatarBadge(p.avatar, 34) + esc(p.nick) + '</span>'
+      );
+    }
+    const chips = m.players.map(chipHtml).join('');
+    // Hostda guruhli jang bo'lsa — o'yinchilar TEKISLAB emas, guruh-guruh
+    // (nomi va rangi bilan) ko'rsatiladi, shu guruhga kim qo'shilganini
+    // darhol ko'rish uchun. O'quvchining o'z ekranida oddiy tekis ro'yxat
+    // (rang bilan chegaralangan) qoladi — u faqat o'zinikini biladi.
+    if (m.teamCount && m.teams) {
+      const groupsHtml = m.teams
+        .map((tm) => {
+          const mine = m.players.filter((p) => p.team === tm.id);
+          return (
+            '<div class="lobby-team-group" style="--tc:' + tm.color + '">' +
+            '<h4 class="lobby-team-name">' + esc(tm.name) + ' (' + mine.length + ')</h4>' +
+            '<div class="player-grid">' + (mine.length ? mine.map(chipHtml).join('') : '<span class="empty-note">—</span>') + '</div>' +
+            '</div>'
+          );
+        })
+        .join('');
+      $('#lobbyGrid').innerHTML = groupsHtml;
+    } else {
+      $('#lobbyGrid').innerHTML = chips;
+    }
     $('#pLobbyGrid').innerHTML = chips;
     $('#lobbyCount').textContent = m.players.length;
     $('#pLobbyCount').textContent = m.players.length;
