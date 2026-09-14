@@ -2095,15 +2095,18 @@
         state.indivMeta = meta;
 
         // Saqlangan test bo'lsa — aynan o'sha bank ishlatiladi (AI chaqirilmaydi)
+        const teamSel = $('#teamCountSel');
+        const teamCount = teamSel ? parseInt(teamSel.value, 10) || 0 : 0;
         const quiz = indiv
           ? {
               title: title,
               bookTopic: { mode: indiv.mode, text: indiv.text, topic: indiv.topic, title: indiv.title, file: indiv.bookTitle },
               slotTemplate: slotTemplate,
               slotTimes: slotTimes,
-              lang: $('#aiLang') ? $('#aiLang').value : 'uz'
+              lang: $('#aiLang') ? $('#aiLang').value : 'uz',
+              teamCount: teamCount || undefined
             }
-          : { title: title, savedSlug: savedIndividual.slug, slotTemplate: slotTemplate, slotTimes: slotTimes };
+          : { title: title, savedSlug: savedIndividual.slug, slotTemplate: slotTemplate, slotTimes: slotTimes, teamCount: teamCount || undefined };
 
         QZ.send({ t: 'host_create', token: state.session.token, quiz: quiz });
       }
@@ -2117,7 +2120,9 @@
       function startFromSavedSlug(slug) {
         if (!QZ.requireHost()) return;
         state.role = 'host';
-        QZ.send({ t: 'host_create', token: state.session.token, quiz: { savedSlug: slug } });
+        const teamSel = $('#teamCountSel');
+        const teamCount = teamSel ? parseInt(teamSel.value, 10) || 0 : 0;
+        QZ.send({ t: 'host_create', token: state.session.token, quiz: { savedSlug: slug, teamCount: teamCount || undefined } });
       }
 
       // Tugma bosilgandan to natija tayyor bo'lguncha (mavzu matni yuklanishi
