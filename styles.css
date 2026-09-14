@@ -1912,6 +1912,24 @@ input[type='range']::-moz-range-thumb {
   max-height: calc(100vh - 110px);
   overflow-y: auto;
 }
+/* Guruhli bilim jangi: katta ekranda (proyektor/interaktiv doska) ustunlar
+   ko'proq joy egallashi uchun butun sahifa kengroq ochiladi va o'ng panel
+   deyarli yarim ekranni egallaydi. */
+.game-wrap-split.team-mode {
+  max-width: min(98vw, 1900px);
+  grid-template-columns: 1fr 1.05fr;
+  gap: 22px;
+}
+.game-wrap-split.team-mode .host-side {
+  padding: 22px 20px 16px;
+  background: radial-gradient(120% 140% at 50% -10%, color-mix(in srgb, var(--accent, #6366f1) 8%, var(--surface)), var(--surface));
+}
+@media (min-width: 1400px) {
+  .game-wrap-split.team-mode .host-side {
+    top: 24px;
+    max-height: calc(100vh - 48px);
+  }
+}
 .host-side .mini-title {
   margin-top: 0;
   font-size: 16px;
@@ -3446,63 +3464,133 @@ button.ans:hover:not(:disabled) {
   border-radius: 50%;
 }
 
-/* Hostning (proyektor, katta ekran) guruh ustunlari — o'quvchinikidan
-   kattaroq, har a'zoning ismi + shu savolda necha ball qo'shgani aniq
-   yozib chiqiladi (kim guruhni orqaga tortayotgani darhol ko'rinsin). */
+/* Hostning (proyektor, 65" interaktiv doska) guruh ustunlari — shisha
+   effektli (glass) kartalar, guruh rangida porlash (glow), yetakchi
+   guruhda toj, va har a'zoning shu savolda necha ball qo'shgani (yashil
+   yonib-o'chishi bilan) aniq yozib chiqiladi. Yaxshi kompyuterlar uchun
+   (i5/8GB) mo'ljallangan — animatsiyalar bemalol ishlaydi. */
 #hTeamCols.team-cols {
   height: auto;
   align-items: stretch;
+  gap: clamp(12px, 1.6vw, 26px);
 }
 .team-col-lg {
-  max-width: 170px;
+  max-width: none;
+  flex: 1 1 0;
+  position: relative;
+  padding: clamp(14px, 1.6vw, 26px) clamp(10px, 1.2vw, 18px) clamp(12px, 1.4vw, 20px);
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--tc, #888) 35%, var(--line));
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--tc, #888) 14%, var(--surface)), var(--surface) 60%);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--tc, #888) 18%, transparent) inset,
+    0 18px 40px -20px color-mix(in srgb, var(--tc, #888) 55%, transparent);
+  transition: box-shadow 0.4s ease, transform 0.3s ease;
+}
+.team-col-lg.is-leader {
+  border-color: color-mix(in srgb, var(--tc, #888) 70%, white);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--tc, #888) 40%, transparent) inset,
+    0 0 0 3px color-mix(in srgb, var(--tc, #888) 30%, transparent),
+    0 24px 55px -18px color-mix(in srgb, var(--tc, #888) 75%, transparent);
+  transform: translateY(-4px);
+}
+.team-crown {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(20px, 2vw, 30px);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  animation: crown-bob 2.2s ease-in-out infinite;
+}
+@keyframes crown-bob {
+  0%, 100% { transform: translateX(-50%) translateY(0) rotate(-4deg); }
+  50% { transform: translateX(-50%) translateY(-5px) rotate(4deg); }
 }
 .team-col-lg .team-col-bar-wrap {
-  min-height: 110px;
+  min-height: clamp(90px, 14vh, 190px);
+}
+.team-col-lg .team-col-bar {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--tc, #888) 92%, white 10%), var(--tc, #888) 55%, color-mix(in srgb, var(--tc, #888) 60%, black));
+  box-shadow: 0 0 22px 3px color-mix(in srgb, var(--tc, #888) 65%, transparent);
+  position: relative;
+  overflow: hidden;
+}
+.team-col-lg .team-col-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.35) 48%, transparent 66%);
+  background-size: 220% 220%;
+  animation: bar-shine 3.4s linear infinite;
+}
+@keyframes bar-shine {
+  0% { background-position: 120% 0; }
+  100% { background-position: -60% 0; }
 }
 .team-col-lg .team-col-score {
-  font-size: 28px;
+  font-size: clamp(24px, 3vw, 46px);
   font-weight: 900;
   line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--tc, #888) 45%, transparent);
 }
 .team-col-total {
-  font-size: 10.5px;
+  font-size: clamp(10px, 0.9vw, 13px);
   opacity: 0.6;
   margin-top: -2px;
 }
 .team-col-lg .team-col-name {
-  font-size: 15px;
+  font-size: clamp(14px, 1.5vw, 20px);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 .team-mem-list {
   list-style: none;
-  margin: 6px 0 0;
+  margin: clamp(6px, 1vh, 12px) 0 0;
   padding: 0;
   width: 100%;
-  max-height: 220px;
+  max-height: 40vh;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: clamp(4px, 0.6vh, 8px);
 }
 .team-mem-row {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  background: var(--surface);
+  gap: 8px;
+  padding: clamp(4px, 0.7vh, 9px) clamp(8px, 1vw, 14px);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  backdrop-filter: blur(6px);
   border: 1px solid var(--line);
-  font-size: 12.5px;
+  font-size: clamp(12px, 1.1vw, 15.5px);
   opacity: 0.55;
+  transition: background 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
 }
 .team-mem-row.is-good {
   opacity: 1;
-  background: color-mix(in srgb, #22c55e 20%, var(--surface));
+  background: color-mix(in srgb, #22c55e 22%, var(--surface));
   border-color: #22c55e;
+  animation: mem-flash-good 0.7s ease;
 }
 .team-mem-row.is-bad {
   opacity: 1;
-  background: color-mix(in srgb, #ef4444 20%, var(--surface));
+  background: color-mix(in srgb, #ef4444 22%, var(--surface));
   border-color: #ef4444;
+  animation: mem-flash-bad 0.7s ease;
+}
+@keyframes mem-flash-good {
+  0% { background: color-mix(in srgb, #22c55e 70%, var(--surface)); box-shadow: 0 0 0 3px color-mix(in srgb, #22c55e 55%, transparent); }
+  100% { background: color-mix(in srgb, #22c55e 22%, var(--surface)); box-shadow: none; }
+}
+@keyframes mem-flash-bad {
+  0% { background: color-mix(in srgb, #ef4444 65%, var(--surface)); box-shadow: 0 0 0 3px color-mix(in srgb, #ef4444 50%, transparent); }
+  100% { background: color-mix(in srgb, #ef4444 22%, var(--surface)); box-shadow: none; }
 }
 .team-mem-name {
   flex: 1;
@@ -3512,13 +3600,21 @@ button.ans:hover:not(:disabled) {
   font-weight: 700;
 }
 .team-mem-gain {
-  font-size: 13px;
+  font-size: clamp(12.5px, 1.1vw, 16px);
 }
 .team-mem-row.is-good .team-mem-gain {
   color: #16a34a;
 }
 .team-mem-row.is-bad .team-mem-gain {
   color: #dc2626;
+}
+@media (prefers-reduced-motion: reduce) {
+  .team-crown,
+  .team-col-lg .team-col-bar::after,
+  .team-mem-row.is-good,
+  .team-mem-row.is-bad {
+    animation: none;
+  }
 }
 
 @media (max-width: 960px) {

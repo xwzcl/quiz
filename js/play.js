@@ -419,6 +419,10 @@
     if (hostTitle) hostTitle.hidden = has;
     if (hostBoard) hostBoard.hidden = has;
     if (playerWrap) playerWrap.hidden = !has;
+    // Guruh jangida hostning katta ekrani (proyektor/65" doska) ustunlarga
+    // ko'proq joy bersin — reyting paneli kengroq bo'ladi.
+    const splitWrap = hostWrap && hostWrap.closest('.game-wrap-split');
+    if (splitWrap) splitWrap.classList.toggle('team-mode', has);
     if (!has) return;
     // Guruhlar soni teng bo'lmasligi mumkin (masalan 4 va 5 kishi) — shuning
     // uchun ustun balandligi va asosiy raqam YIG'INDI emas, O'RTACHA ball
@@ -450,9 +454,11 @@
     // Host (katta, proyektor) ekrani: har a'zoning ismi + shu savolda necha
     // ball QO'SHGANI (yoki xato bo'lsa +0) aniq yozib chiqiladi — kim guruhni
     // orqaga tortayotgani darhol ko'rinsin.
+    const anyScore = teams.some((tm) => avgOf(tm) > 0);
     const hostHtml = teams
       .map((tm) => {
         const pct = Math.max(6, Math.round((avgOf(tm) / max) * 100));
+        const isLeader = anyScore && tm.rank === 1;
         const members = (tm.members || [])
           .slice()
           .sort((a, b) => (b.gain || 0) - (a.gain || 0))
@@ -464,7 +470,8 @@
           )
           .join('');
         return (
-          '<div class="team-col team-col-lg" style="--tc:' + esc(tm.color) + '">' +
+          '<div class="team-col team-col-lg' + (isLeader ? ' is-leader' : '') + '" style="--tc:' + esc(tm.color) + '">' +
+          (isLeader ? '<span class="team-crown" aria-hidden="true">👑</span>' : '') +
           '<div class="team-col-bar-wrap"><div class="team-col-bar" style="height:' + pct + '%"></div></div>' +
           '<span class="team-col-name">' + esc(tm.name) + '</span>' +
           '<b class="team-col-score">' + avgOf(tm) + '</b>' +
