@@ -965,6 +965,7 @@
         subject: o.subject,
         page: o.from,
         to: o.to,
+        requiredConcepts: o.requiredConcepts || null,
         displayTitle: (o.grade ? o.grade + '-sinf: ' : '') + o.title + (o.from ? ' (' + o.from + '-bet)' : '')
       };
       if (status) status.textContent = '“' + bookTopicData.fullLabel + '” tayyor (' + Math.round(d.text.length / 1000) + 'k belgi).';
@@ -1243,7 +1244,7 @@
       const fullLabel =
         section.section + ', ' + lesson.n + '-dars: ' + lesson.topic +
         ' — ' + mark + range.from + '–' + (range.to - 1) + '-bet';
-      return fetchTopicText({ file: file, title: lesson.topic, fullLabel: fullLabel, from: range.from, to: range.to, grade: grade, subject: subject, statusSel: '#yillikStatus' });
+      return fetchTopicText({ file: file, title: lesson.topic, fullLabel: fullLabel, from: range.from, to: range.to, grade: grade, subject: subject, statusSel: '#yillikStatus', requiredConcepts: lesson.asosiy_tushunchalar });
     }
     // Bet aniqlanmagan — kitob matni o'rniga AI mavzu nomidan (umumiy
     // bilimi asosida) test tuzadi, xato betga bog'lab qo'yishdan ko'ra.
@@ -1257,6 +1258,7 @@
       subject: subject,
       page: null,
       to: null,
+      requiredConcepts: lesson.asosiy_tushunchalar || null,
       displayTitle: (grade ? grade + '-sinf: ' : '') + lesson.topic
     };
     const status = $('#yillikStatus');
@@ -1447,7 +1449,7 @@
         groupLabel + ', ' + section.section + ', ' + lesson.n + '-dars: ' + lesson.topic +
         ' — ' + mark + range.from + '–' + (range.to - 1) + '-bet';
       const grade = (group.grades && group.grades[0]) || '';
-      return fetchTopicText({ file: file, title: lesson.topic, fullLabel: fullLabel, from: range.from, to: range.to, grade: grade, subject: subject, statusSel: '#togarakStatus' });
+      return fetchTopicText({ file: file, title: lesson.topic, fullLabel: fullLabel, from: range.from, to: range.to, grade: grade, subject: subject, statusSel: '#togarakStatus', requiredConcepts: lesson.asosiy_tushunchalar });
     }
     // Kitob yo'q (masalan "AI & Automation") yoki bet topilmadi — AI mavzu
     // nomidan (umumiy bilimi asosida) test tuzadi.
@@ -1462,6 +1464,7 @@
       subject: subject,
       page: null,
       to: null,
+      requiredConcepts: lesson.asosiy_tushunchalar || null,
       displayTitle: groupLabel + ': ' + lesson.topic
     };
     const status = $('#togarakStatus');
@@ -1570,6 +1573,12 @@
         // Manba yetarli bo'lmasa AI o'z bilimidan qo'shimcha savol tuzadi —
         // "qaysi mavzu" ekanini bilishi uchun dars nomi ham yuboriladi.
         payload.title = bookTopicData.title;
+      }
+      // Yillik reja/To'garak darsining "asosiy_tushunchalar" (majburiy
+      // tayanch tushunchalari) bo'lsa — AI'ga savollar shularga urg'u
+      // bersin deb aniq ko'rsatma sifatida yuboriladi.
+      if (Array.isArray(bookTopicData.requiredConcepts) && bookTopicData.requiredConcepts.length) {
+        payload.requiredConcepts = bookTopicData.requiredConcepts;
       }
       $('#quizTitle').value = bookTopicData.displayTitle;
     } else {

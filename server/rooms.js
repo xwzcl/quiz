@@ -71,7 +71,13 @@ function teamBoard(room) {
       correct: p.last ? p.last.correct : false
     });
   });
-  list.sort((a, b) => b.score - a.score);
+  // Guruhlar soni teng bo'lmasligi mumkin (masalan 1-guruhda 4, 2-guruhda
+  // 5 kishi) — shu sabab yig'indi (score) EMAS, O'RTACHA ball (score /
+  // a'zolar soni) bo'yicha reyting va ustun balandligi belgilanadi. Aks
+  // holda ko'proq odam bo'lgan guruh, hammasi teng yaxshi ishlasa ham,
+  // faqat sonining ko'pligi uchun g'olib chiqib qolardi.
+  list.forEach((t) => (t.avg = t.members.length ? Math.round(t.score / t.members.length) : 0));
+  list.sort((a, b) => b.avg - a.avg || b.score - a.score);
   list.forEach((t, i) => (t.rank = i + 1));
   return list;
 }
@@ -580,6 +586,7 @@ function nextQuestionIndividual(room, total) {
   const isLast = room.index === total - 1;
   room.qStart = nowMs();
   room.qEnd = room.qStart + sample.time * 1000;
+  const teams = room.teamCount ? teamBoard(room) : null;
 
   room.players.forEach((p) => {
     const q = (p.questions || [])[room.index];
@@ -593,6 +600,7 @@ function nextQuestionIndividual(room, total) {
       isLast: isLast,
       isFinal: q.type === 'match',
       variant: QB.variantLabel(p.variant),
+      teams: teams,
       q: QT.publicView(q)
     });
   });
@@ -605,6 +613,7 @@ function nextQuestionIndividual(room, total) {
     isLast: isLast,
     isFinal: sample.type === 'match',
     individual: true,
+    teams: teams,
     q: QT.publicView(sample)
   });
   toHost(room, { t: 'answered', n: 0, total: activeCount(room) });
@@ -999,6 +1008,7 @@ function resyncHost(room, sock) {
     isLast: room.index === total - 1,
     isFinal: sampleQ.type === 'match',
     individual: individual,
+    teams: room.teamCount ? teamBoard(room) : null,
     q: QT.publicView(sampleQ)
   });
   let answered = 0;

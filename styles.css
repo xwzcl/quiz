@@ -2695,6 +2695,18 @@ button.ans:hover:not(:disabled) {
 .pod.is-you .pod-nick {
   color: var(--brand);
 }
+/* Guruhli jang yakunida o'yinchi avatari o'rniga guruh rangidagi doira. */
+.pod-team-av {
+  display: inline-block;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--tc, #888) 85%, white), var(--tc, #888));
+  box-shadow: 0 0 14px 2px color-mix(in srgb, var(--tc, #888) 55%, transparent);
+}
+.pod[style*="--tc"] .pod-nick {
+  color: var(--tc, inherit);
+}
 .final-actions {
   display: flex;
   gap: 10px;
@@ -3451,6 +3463,11 @@ button.ans:hover:not(:disabled) {
   font-size: 28px;
   font-weight: 900;
   line-height: 1;
+}
+.team-col-total {
+  font-size: 10.5px;
+  opacity: 0.6;
+  margin-top: -2px;
 }
 .team-col-lg .team-col-name {
   font-size: 15px;

@@ -539,6 +539,23 @@ async function api(req, res, url) {
       if (slotTemplate) opts.types = ['buttons'];
     }
 
+    // Yillik reja/To'garak darsining "asosiy_tushunchalar" (majburiy tayanch
+    // tushunchalar) ro'yxati bo'lsa — AI'ga aniq ko'rsatma sifatida beriladi,
+    // savollar shu tushunchalarga urg'u bersin (darsning "yangi bilim"
+    // qismi aynan shu — mashq/eslatma emas, asosiy nazariya).
+    if (Array.isArray(body.requiredConcepts) && body.requiredConcepts.length) {
+      const concepts = body.requiredConcepts
+        .slice(0, 15)
+        .map((s) => String(s || '').slice(0, 160))
+        .filter(Boolean);
+      if (concepts.length) {
+        const note =
+          "Bu darsning asosiy (majburiy) tushunchalari: " + concepts.join(', ') +
+          ". Savollarning katta qismi aynan shu tushunchalarga asoslangan bo'lsin.";
+        opts.variantNote = opts.variantNote ? opts.variantNote + '\n' + note : note;
+      }
+    }
+
     try {
       const out = slotTemplate && !isMore ? await ai.generateFilledTemplated(opts, slotTemplate) : await ai.generateFilled(opts);
       if (!out.questions.length && !out.final) return json(res, 502, { ok: false, error: 'empty_result' });
@@ -882,6 +899,7 @@ function sendCurrentState(room, p, sock) {
         endsAt: room.qEnd,
         isLast: room.index === total - 1,
         isFinal: q.type === 'match',
+        teams: room.teamCount ? R.teamBoard(room) : null,
         q: require('../js/qtypes').publicView(q)
       });
     R.pushTyped(room);
@@ -889,6 +907,7 @@ function sendCurrentState(room, p, sock) {
     R.send(sock, {
       t: 'final',
       ranking: R.ranking(room),
+      teams: room.teamCount ? R.teamBoard(room) : null,
       title: room.title,
       total: R.totalQuestions(room)
     });

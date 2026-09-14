@@ -633,6 +633,7 @@
         if (state.you) {
           state.you.nick = m.nick;
           state.you.avatar = m.avatar;
+          state.you.team = m.team || null;
         }
         QZ.play.renderYouCard();
         break;
