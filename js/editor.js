@@ -738,6 +738,10 @@
   // Saqlangan testni TAHRIRLASH uchun ochilganda shu yerda uning havolasi
   // turadi — "O'zgarishlarni saqlash" shu slugning ustiga yozadi.
   let editingSlug = null;
+  // Kitobdan/Yillik reja/To'garak'dan AI orqali tuzilgan (oddiy) test avtomat
+  // saqlanadi — birinchi generatsiyada yaratilgan slug shu yerda turadi, shunda
+  // qayta generatsiya qilinsa YANGI yozuv ochilmasdan, O'SHA yozuv yangilanadi.
+  let fixedAutoSlug = null;
 
   // "Yillik reja" (navoiy-ai.uz) — fan -> sinf -> chorak/yarim yillik -> darslar.
   let yillikToc = null;
@@ -1636,6 +1640,9 @@
       switchTab('manual');
       $('#qList').scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (QZ.refreshMe) QZ.refreshMe();
+      // Kitobdan/Yillik reja/To'garak'dan tuzilgan (oddiy) test — o'qituvchi
+      // "Havola bilan saqlash"ni bosishini kutmasdan avtomat saqlanadi.
+      if (aiSource === 'book' && !editingSlug) saveFixedLink(true);
     } catch (e) {
       if (String(e.message) === 'no_access') {
         status.className = 'ai-status is-bad';
@@ -1882,12 +1889,18 @@
        tuzilgan test ham shu tugma bilan saqlanadi).
        Faqat ro'yxat BO'SH bo'lib, manba individual test uchun tanlangan
        bo'lsa — individual test savollari host lobbisida tayyor bo'lgach
-       saqlanadi (shunda aynan o'sha savollar yoziladi). */
-    $('#saveLinkBtn').addEventListener('click', async () => {
+       saqlanadi (shunda aynan o'sha savollar yoziladi).
+       `auto` = true bo'lsa — Kitobdan/Yillik reja/To'garak'dan generatsiya
+       qilingandan so'ng AVTOMAT chaqiriladi (tugma bosilmasdan), holat
+       matnida "⚡ Avtomat saqlandi" deb ko'rsatiladi. Bir marta saqlangan
+       bo'lsa, keyingi avtomat chaqiruvlar (masalan qayta generatsiya
+       qilinsa) YANGI yozuv OCHMAY, `fixedAutoSlug`ning ustiga yozadi. */
+    async function saveFixedLink(auto) {
       const status = $('#saveLinkStatus');
       const list = qs().filter((q) => QT.isComplete(q));
 
       if (!list.length) {
+        if (auto) return;
         status.textContent = getIndividualSource()
           ? 'Individual testni saqlash uchun “Individual test boshlash” tugmasini bosing — savollar tayyor bo‘lgach, ko‘rib chiqib saqlash tugmasi chiqadi. Oddiy test uchun avval “Generatsiya qilish”ni bosing.'
           : 'Avval savol qo‘shing yoki “Generatsiya qilish”ni bosing.';
@@ -1905,11 +1918,14 @@
         source: sourceTab,
         questions: list
       };
+      if (auto && fixedAutoSlug) body.slug = fixedAutoSlug;
 
-      if (!QZ.requireHost()) return;
+      if (auto) {
+        if (!state.session) return;
+      } else if (!QZ.requireHost()) return;
       status.textContent = 'Saqlanmoqda...';
       try {
-        const r = await fetch('/api/quizzes/save', {
+        const r = await fetch('/api/quizzes/' + (auto && fixedAutoSlug ? 'update' : 'save'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(Object.assign({ token: state.session.token }, body))
@@ -1917,16 +1933,22 @@
         const d = await r.json();
         if (!d.ok) throw new Error(d.error || 'fail');
         invalidateSavedMap();
-        const link = location.origin + '/t/' + d.slug;
-        status.innerHTML = 'Havola tayyor: <a href="' + esc(link) + '" target="_blank">' + esc(link) + '</a>';
-        try {
-          await navigator.clipboard.writeText(link);
-          status.innerHTML += ' (nusxalandi)';
-        } catch (e) {}
+        if (auto) fixedAutoSlug = d.slug || fixedAutoSlug;
+        const link = location.origin + '/t/' + (d.slug || fixedAutoSlug);
+        status.innerHTML =
+          (auto ? '⚡ Avtomat saqlandi: ' : 'Havola tayyor: ') +
+          '<a href="' + esc(link) + '" target="_blank">' + esc(link) + '</a>';
+        if (!auto) {
+          try {
+            await navigator.clipboard.writeText(link);
+            status.innerHTML += ' (nusxalandi)';
+          } catch (e) {}
+        }
       } catch (e) {
-        status.textContent = 'Saqlab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+        if (!auto) status.textContent = 'Saqlab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
       }
-    });
+    }
+    $('#saveLinkBtn').addEventListener('click', () => saveFixedLink(false));
 
     /* Saqlangan testni tahrirlash: o'zgarishlar AYNAN shu havolaning ustiga
        yoziladi (yangi test yaratilmaydi), shuning uchun /t/... link o'zgarmaydi.
@@ -2448,6 +2470,7 @@
     if ($('#aiStatus')) $('#aiStatus').hidden = false;
     savedIndividual = null;
     editingSlug = null;
+    fixedAutoSlug = null;
     if ($('#updateQuizBtn')) $('#updateQuizBtn').hidden = true;
     if ($('#saveLinkStatus')) $('#saveLinkStatus').textContent = '';
     // Saqlangan testlar paneli "Test yaratish"da endi umuman ko'rinmaydi —

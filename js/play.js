@@ -257,6 +257,10 @@
       $('#saveIndivBtn').hidden = false;
       $('#saveIndivBtn').disabled = false;
       $('#copyIndivLinkBtn').hidden = true;
+      // Kitobdan/Yillik reja/To'garak'dan tuzilgan individual test (guruh
+      // bilim jangi ham shu asosda) — o'qituvchi tugma bosishini kutmasdan
+      // avtomat saqlanadi.
+      if (['book', 'yillik', 'togarak'].indexOf(meta.source) >= 0) saveIndividual(true);
     }
   }
 
@@ -276,13 +280,19 @@
     if (state.indivMeta) state.indivMeta.slug = slug;
   }
 
-  async function saveIndividual() {
+  // `auto` = true bo'lsa — Kitobdan/Yillik reja/To'garak'dan yaratilgan
+  // individual test (yoki shu asosdagi guruh bilim jangi) uchun tugma
+  // bosilmasdan avtomat chaqiriladi. Serverning /api/quizzes/save yo'li
+  // xona allaqachon saqlangan bo'lsa (`room.savedSlug`) qayta yozmasdan
+  // o'shani qaytaradi — shuning uchun bu funksiya bir necha marta xavfsiz
+  // chaqirilishi mumkin.
+  async function saveIndividual(auto) {
     const btn = $('#saveIndivBtn');
     const st = $('#indivSaveStatus');
     if (!state.session || !state.code) return;
     const meta = state.indivMeta || {};
-    btn.disabled = true;
-    st.textContent = 'Saqlanmoqda...';
+    if (btn) btn.disabled = true;
+    if (st) st.textContent = auto ? '⚡ Avtomat saqlanmoqda...' : 'Saqlanmoqda...';
     try {
       const r = await fetch('/api/quizzes/save', {
         method: 'POST',
@@ -305,14 +315,16 @@
       const d = await r.json();
       if (!d.ok) throw new Error(d.error || 'fail');
       if (QZ.invalidateSavedMap) QZ.invalidateSavedMap();
-      showSavedLink(d.slug, 'Saqlandi.');
-      try {
-        await navigator.clipboard.writeText(savedLink);
-        st.innerHTML += ' (nusxalandi)';
-      } catch (e) {}
+      showSavedLink(d.slug, auto ? '⚡ Avtomat saqlandi.' : 'Saqlandi.');
+      if (!auto) {
+        try {
+          await navigator.clipboard.writeText(savedLink);
+          st.innerHTML += ' (nusxalandi)';
+        } catch (e) {}
+      }
     } catch (e) {
-      btn.disabled = false;
-      st.textContent = 'Saqlab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+      if (btn) btn.disabled = false;
+      if (st) st.textContent = 'Saqlab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
     }
   }
 
@@ -1764,7 +1776,7 @@
     });
     /* individual testni saqlash + havolani nusxalash */
     const saveIndivBtn = $('#saveIndivBtn');
-    if (saveIndivBtn) saveIndivBtn.addEventListener('click', saveIndividual);
+    if (saveIndivBtn) saveIndivBtn.addEventListener('click', () => saveIndividual(false));
     const copyIndivBtn = $('#copyIndivLinkBtn');
     if (copyIndivBtn)
       copyIndivBtn.addEventListener('click', () => {
