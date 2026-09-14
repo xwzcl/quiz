@@ -55,7 +55,10 @@
       // qilinmaydi; faqat lobbi kutayotgan paytda qo'shilganlar aytiladi.
       if (first || m.phase !== 'lobby' || !canSay) return;
       const nick = nickForVoice(p.nick);
-      if (nick) QZ.tts.sayQueued(nick + ', xush kelibsiz!');
+      if (!nick) return;
+      // Guruhli jang bo'lsa — necha-guruhligi ham aytiladi.
+      const tm = m.teams && p.team ? m.teams.find((x) => x.id === p.team) : null;
+      QZ.tts.sayQueued(nick + (tm ? ', ' + tm.name : '') + ', xush kelibsiz!');
     });
   }
   // O'quvchi tanlagan guruh (profil yuborilmaguncha shu yerda lokal saqlanadi).
