@@ -841,9 +841,11 @@ function err(sock, code, detail) {
 async function handleHostCreate(ctx, sock, session, quiz, existingRoom) {
   const fresh = await R.createRoom(session, quiz);
   if (!fresh) return err(sock, 'empty_quiz');
-  // Guruhli bilim jangi: faqat "fixed" testga qo'shiladigan ixtiyoriy
-  // ustama (2-4 guruh) — host tanlagan bo'lsa shu yerda yoqiladi.
-  if (fresh.mode === 'fixed' && quiz && quiz.teamCount) R.enableTeams(fresh, quiz.teamCount);
+  // Guruhli bilim jangi: "fixed" YOKI "individual" testga qo'shiladigan
+  // ixtiyoriy ustama (2-4 guruh) — host tanlagan bo'lsa shu yerda yoqiladi.
+  // Ball baribir har o'quvchining o'zidan hisoblanadi (savol mazmuni bir
+  // xil bo'lishi shart emas), keyin guruh bo'yicha yig'iladi.
+  if ((fresh.mode === 'fixed' || fresh.mode === 'individual') && quiz && quiz.teamCount) R.enableTeams(fresh, quiz.teamCount);
   // Host boshqa test tanlasa/takrorlasa, agar eski xonasida odam bo'lsa вЂ”
   // o'sha xonani (kod, o'yinchilar) saqlab, faqat mazmunini yangilaymiz,
   // hech kim chiqib ketmasin. Odam bo'lmasa oddiy yangi xona ochilaveradi.
