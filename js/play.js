@@ -44,6 +44,15 @@
       .trim()
       .slice(0, 40);
   }
+  // TTS raqamni ("1") sonlik ("bir") deb o'qiydi, tartib ("birinchi") emas —
+  // shuning uchun "1-guruh" ovozda "bir guruh" bo'lib eshitilardi. Guruh
+  // nomini OVOZ uchun tartib sonli so'zga almashtiradi; ekrandagi yozuv
+  // ("1-guruh") o'zgarmaydi, faqat gapirishda shu ishlatiladi.
+  const TEAM_ORDINAL_WORDS = ['', 'birinchi', 'ikkinchi', 'uchinchi', "to'rtinchi"];
+  function teamNameForVoice(tm) {
+    if (!tm) return '';
+    return (TEAM_ORDINAL_WORDS[tm.id] || tm.name) + ' guruh';
+  }
   function greetNewPlayers(m) {
     if (state.role !== 'host') return;
     const first = lastLobbyCount < 0;
@@ -58,7 +67,7 @@
       if (!nick) return;
       // Guruhli jang bo'lsa — necha-guruhligi ham aytiladi.
       const tm = m.teams && p.team ? m.teams.find((x) => x.id === p.team) : null;
-      QZ.tts.sayQueued(nick + (tm ? ', ' + tm.name : '') + ', xush kelibsiz!');
+      QZ.tts.sayQueued(nick + (tm ? ', ' + teamNameForVoice(tm) : '') + ', xush kelibsiz!');
     });
   }
   // O'quvchi tanlagan guruh (profil yuborilmaguncha shu yerda lokal saqlanadi).
@@ -411,11 +420,16 @@
     if (hostBoard) hostBoard.hidden = has;
     if (playerWrap) playerWrap.hidden = !has;
     if (!has) return;
-    const max = Math.max(1, ...teams.map((tm) => tm.score || 0));
+    // Guruhlar soni teng bo'lmasligi mumkin (masalan 4 va 5 kishi) — shuning
+    // uchun ustun balandligi va asosiy raqam YIG'INDI emas, O'RTACHA ball
+    // (server allaqachon hisoblab yuboradi: tm.avg) bo'yicha — son ko'pligi
+    // g'alaba keltirmasin. Jami ball kichikroq, ikkinchi darajali sifatida.
+    const avgOf = (tm) => (Number.isFinite(tm.avg) ? tm.avg : tm.score || 0);
+    const max = Math.max(1, ...teams.map(avgOf));
     // O'quvchi ekrani: joy tor — faqat avatar rangli halqa (kim to'g'ri/xato).
     const playerHtml = teams
       .map((tm) => {
-        const pct = Math.max(6, Math.round(((tm.score || 0) / max) * 100));
+        const pct = Math.max(6, Math.round((avgOf(tm) / max) * 100));
         const members = (tm.members || [])
           .map(
             (mm) =>
@@ -426,7 +440,7 @@
         return (
           '<div class="team-col" style="--tc:' + esc(tm.color) + '">' +
           '<div class="team-col-bar-wrap"><div class="team-col-bar" style="height:' + pct + '%"></div></div>' +
-          '<b class="team-col-score">' + tm.score + '</b>' +
+          '<b class="team-col-score">' + avgOf(tm) + '</b>' +
           '<span class="team-col-name">' + esc(tm.name) + '</span>' +
           '<div class="team-col-mems">' + members + '</div>' +
           '</div>'
@@ -438,7 +452,7 @@
     // orqaga tortayotgani darhol ko'rinsin.
     const hostHtml = teams
       .map((tm) => {
-        const pct = Math.max(6, Math.round(((tm.score || 0) / max) * 100));
+        const pct = Math.max(6, Math.round((avgOf(tm) / max) * 100));
         const members = (tm.members || [])
           .slice()
           .sort((a, b) => (b.gain || 0) - (a.gain || 0))
@@ -453,7 +467,8 @@
           '<div class="team-col team-col-lg" style="--tc:' + esc(tm.color) + '">' +
           '<div class="team-col-bar-wrap"><div class="team-col-bar" style="height:' + pct + '%"></div></div>' +
           '<span class="team-col-name">' + esc(tm.name) + '</span>' +
-          '<b class="team-col-score">' + tm.score + '</b>' +
+          '<b class="team-col-score">' + avgOf(tm) + '</b>' +
+          '<span class="team-col-total">jami: ' + (tm.score || 0) + '</span>' +
           '<ul class="team-mem-list">' + members + '</ul>' +
           '</div>'
         );
@@ -1323,8 +1338,10 @@
       const place = ["Va g'olib guruh", 'Ikkinchi o‘rin', 'Uchinchi o‘rin'];
       for (let i = topTeams.length - 1; i >= 0; i--) {
         const tm = topTeams[i];
-        lines.push(place[i] + ' — ' + tm.name + '! ' + tm.score + ' ball!');
-        if (i === 0) lines.push(tm.name + ", sizlarga sovg'amiz bor, tabriklaymiz!");
+        const voiceName = teamNameForVoice(tm);
+        const avgScore = Number.isFinite(tm.avg) ? tm.avg : tm.score;
+        lines.push(place[i] + ' — ' + voiceName + '! O‘rtacha ' + avgScore + ' ball!');
+        if (i === 0) lines.push(voiceName + ", sizlarga sovg'amiz bor, tabriklaymiz!");
       }
       try {
         await QZ.tts.sayLines(lines);

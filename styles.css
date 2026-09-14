@@ -3452,6 +3452,11 @@ button.ans:hover:not(:disabled) {
   font-weight: 900;
   line-height: 1;
 }
+.team-col-total {
+  font-size: 10.5px;
+  opacity: 0.6;
+  margin-top: -2px;
+}
 .team-col-lg .team-col-name {
   font-size: 15px;
 }
