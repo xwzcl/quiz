@@ -38,7 +38,9 @@ function pickGiftVideo() {
    bir xil keladi (Fixed'dagidek), lekin ball GURUH bo'yicha yig'iladi.
    O'quvchi lobbi bosqichida (profil/nik yuborishda) guruhini tanlaydi. */
 const TEAM_COLORS = ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b'];
-const TEAM_NAMES = ["Qizil guruh", "Ko'k guruh", "Yashil guruh", "Sariq guruh"];
+// Nomlar raqamli (1-guruh, 2-guruh...) — rang esa faqat vizual ajratish
+// uchun (chegara/fon), nomga aralashtirilmaydi.
+const TEAM_NAMES = ['1-guruh', '2-guruh', '3-guruh', '4-guruh'];
 
 function enableTeams(room, count) {
   const n = Math.max(2, Math.min(4, parseInt(count, 10) || 0));

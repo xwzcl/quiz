@@ -55,7 +55,10 @@
       // qilinmaydi; faqat lobbi kutayotgan paytda qo'shilganlar aytiladi.
       if (first || m.phase !== 'lobby' || !canSay) return;
       const nick = nickForVoice(p.nick);
-      if (nick) QZ.tts.sayQueued(nick + ', xush kelibsiz!');
+      if (!nick) return;
+      // Guruhli jang bo'lsa — necha-guruhligi ham aytiladi.
+      const tm = m.teams && p.team ? m.teams.find((x) => x.id === p.team) : null;
+      QZ.tts.sayQueued(nick + (tm ? ', ' + tm.name : '') + ', xush kelibsiz!');
     });
   }
   // O'quvchi tanlagan guruh (profil yuborilmaguncha shu yerda lokal saqlanadi).
@@ -94,16 +97,34 @@
     state.lastLobby = m;
     // Guruhli jangda har o'yinchi chipi o'z guruhi rangida chegaralanadi —
     // hali o'yin boshlanmasdan kim qaysi guruhda ekani ko'rinib tursin.
-    const chips = m.players
-      .map((p) => {
-        const tm = m.teams && p.team ? m.teams.find((x) => x.id === p.team) : null;
-        return (
-          '<span class="player-chip' + (tm ? ' has-team' : '') + '"' + (tm ? ' style="--tc:' + tm.color + '"' : '') + '>' +
-          window.avatarBadge(p.avatar, 34) + esc(p.nick) + '</span>'
-        );
-      })
-      .join('');
-    $('#lobbyGrid').innerHTML = chips;
+    function chipHtml(p) {
+      const tm = m.teams && p.team ? m.teams.find((x) => x.id === p.team) : null;
+      return (
+        '<span class="player-chip' + (tm ? ' has-team' : '') + '"' + (tm ? ' style="--tc:' + tm.color + '"' : '') + '>' +
+        window.avatarBadge(p.avatar, 34) + esc(p.nick) + '</span>'
+      );
+    }
+    const chips = m.players.map(chipHtml).join('');
+    // Hostda guruhli jang bo'lsa — o'yinchilar TEKISLAB emas, guruh-guruh
+    // (nomi va rangi bilan) ko'rsatiladi, shu guruhga kim qo'shilganini
+    // darhol ko'rish uchun. O'quvchining o'z ekranida oddiy tekis ro'yxat
+    // (rang bilan chegaralangan) qoladi — u faqat o'zinikini biladi.
+    if (m.teamCount && m.teams) {
+      const groupsHtml = m.teams
+        .map((tm) => {
+          const mine = m.players.filter((p) => p.team === tm.id);
+          return (
+            '<div class="lobby-team-group" style="--tc:' + tm.color + '">' +
+            '<h4 class="lobby-team-name">' + esc(tm.name) + ' (' + mine.length + ')</h4>' +
+            '<div class="player-grid">' + (mine.length ? mine.map(chipHtml).join('') : '<span class="empty-note">—</span>') + '</div>' +
+            '</div>'
+          );
+        })
+        .join('');
+      $('#lobbyGrid').innerHTML = groupsHtml;
+    } else {
+      $('#lobbyGrid').innerHTML = chips;
+    }
     $('#pLobbyGrid').innerHTML = chips;
     $('#lobbyCount').textContent = m.players.length;
     $('#pLobbyCount').textContent = m.players.length;
@@ -391,7 +412,8 @@
     if (playerWrap) playerWrap.hidden = !has;
     if (!has) return;
     const max = Math.max(1, ...teams.map((tm) => tm.score || 0));
-    const html = teams
+    // O'quvchi ekrani: joy tor — faqat avatar rangli halqa (kim to'g'ri/xato).
+    const playerHtml = teams
       .map((tm) => {
         const pct = Math.max(6, Math.round(((tm.score || 0) / max) * 100));
         const members = (tm.members || [])
@@ -411,8 +433,34 @@
         );
       })
       .join('');
-    if (hostWrap) hostWrap.innerHTML = html;
-    if (playerWrap) playerWrap.innerHTML = html;
+    // Host (katta, proyektor) ekrani: har a'zoning ismi + shu savolda necha
+    // ball QO'SHGANI (yoki xato bo'lsa +0) aniq yozib chiqiladi — kim guruhni
+    // orqaga tortayotgani darhol ko'rinsin.
+    const hostHtml = teams
+      .map((tm) => {
+        const pct = Math.max(6, Math.round(((tm.score || 0) / max) * 100));
+        const members = (tm.members || [])
+          .slice()
+          .sort((a, b) => (b.gain || 0) - (a.gain || 0))
+          .map(
+            (mm) =>
+              '<li class="team-mem-row' + (mm.answered ? (mm.correct ? ' is-good' : ' is-bad') : '') + '">' +
+              window.avatarBadge(mm.avatar, 26) + '<span class="team-mem-name">' + esc(mm.nick) + '</span>' +
+              '<b class="team-mem-gain">' + (mm.answered ? '+' + (mm.gain || 0) : '···') + '</b></li>'
+          )
+          .join('');
+        return (
+          '<div class="team-col team-col-lg" style="--tc:' + esc(tm.color) + '">' +
+          '<div class="team-col-bar-wrap"><div class="team-col-bar" style="height:' + pct + '%"></div></div>' +
+          '<span class="team-col-name">' + esc(tm.name) + '</span>' +
+          '<b class="team-col-score">' + tm.score + '</b>' +
+          '<ul class="team-mem-list">' + members + '</ul>' +
+          '</div>'
+        );
+      })
+      .join('');
+    if (hostWrap) hostWrap.innerHTML = hostHtml;
+    if (playerWrap) playerWrap.innerHTML = playerHtml;
   }
 
   function onQuestion(m) {
