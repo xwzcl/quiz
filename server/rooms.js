@@ -547,12 +547,12 @@ function nextQuestion(room) {
   try {
     nextQuestionInner(room);
   } catch (e) {
-    console.error('[nextQuestion] kutilmagan xato, xona yakunga o‘tkazildi:', e.message, e.stack);
-    try {
-      finish(room);
-    } catch (e2) {
-      console.error('[nextQuestion] finish ham xato berdi:', e2.message);
-    }
+    // Testni majburan yakunlab qo'ymaymiz — o'quvchilar hali javob
+    // bermagan savollar bo'lishi mumkin. Xona holati (phase/index)
+    // qanday bo'lsa shundayligicha qoladi: host "Vaqtni tugatish"/
+    // "Keyingi savol" tugmasini qayta bossa yoki o'quvchi sahifani
+    // yangilasa (F5/rejoin), joriy holatga qaytib, o'yin davom etadi.
+    console.error('[nextQuestion] kutilmagan xato (xona davom etishi mumkin, F5/qayta urinish bilan):', e.message, e.stack);
   }
 }
 
@@ -748,12 +748,11 @@ function reveal(room) {
   try {
     revealInner(room);
   } catch (e) {
-    console.error('[reveal] kutilmagan xato, xona yakunga o‘tkazildi:', e.message, e.stack);
-    try {
-      finish(room);
-    } catch (e2) {
-      console.error('[reveal] finish ham xato berdi:', e2.message);
-    }
+    // Testni majburan yakunlab qo'ymaymiz (bu qolgan savollarni tashlab
+    // yuborardi) — xona 'question' bosqichida qoladi, host "Vaqtni
+    // tugatish"ni qayta bossa yoki o'quvchi sahifani yangilasa (F5/
+    // rejoin), joriy savolga qaytib, o'yin davom etadi.
+    console.error('[reveal] kutilmagan xato (xona davom etishi mumkin, F5/qayta urinish bilan):', e.message, e.stack);
   }
 }
 
