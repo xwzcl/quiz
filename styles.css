@@ -3433,9 +3433,83 @@ button.ans:hover:not(:disabled) {
   box-shadow: 0 0 0 2px #ef4444;
   border-radius: 50%;
 }
+
+/* Hostning (proyektor, katta ekran) guruh ustunlari — o'quvchinikidan
+   kattaroq, har a'zoning ismi + shu savolda necha ball qo'shgani aniq
+   yozib chiqiladi (kim guruhni orqaga tortayotgani darhol ko'rinsin). */
+#hTeamCols.team-cols {
+  height: auto;
+  align-items: stretch;
+}
+.team-col-lg {
+  max-width: 170px;
+}
+.team-col-lg .team-col-bar-wrap {
+  min-height: 110px;
+}
+.team-col-lg .team-col-score {
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+}
+.team-col-lg .team-col-name {
+  font-size: 15px;
+}
+.team-mem-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  width: 100%;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.team-mem-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  opacity: 0.55;
+}
+.team-mem-row.is-good {
+  opacity: 1;
+  background: color-mix(in srgb, #22c55e 20%, var(--surface));
+  border-color: #22c55e;
+}
+.team-mem-row.is-bad {
+  opacity: 1;
+  background: color-mix(in srgb, #ef4444 20%, var(--surface));
+  border-color: #ef4444;
+}
+.team-mem-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.team-mem-gain {
+  font-size: 13px;
+}
+.team-mem-row.is-good .team-mem-gain {
+  color: #16a34a;
+}
+.team-mem-row.is-bad .team-mem-gain {
+  color: #dc2626;
+}
+
 @media (max-width: 960px) {
   .team-cols:not(.team-cols-sm) {
     height: 160px;
+  }
+  #hTeamCols.team-cols {
+    height: auto;
   }
 }
 

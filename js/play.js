@@ -412,7 +412,8 @@
     if (playerWrap) playerWrap.hidden = !has;
     if (!has) return;
     const max = Math.max(1, ...teams.map((tm) => tm.score || 0));
-    const html = teams
+    // O'quvchi ekrani: joy tor — faqat avatar rangli halqa (kim to'g'ri/xato).
+    const playerHtml = teams
       .map((tm) => {
         const pct = Math.max(6, Math.round(((tm.score || 0) / max) * 100));
         const members = (tm.members || [])
@@ -432,8 +433,34 @@
         );
       })
       .join('');
-    if (hostWrap) hostWrap.innerHTML = html;
-    if (playerWrap) playerWrap.innerHTML = html;
+    // Host (katta, proyektor) ekrani: har a'zoning ismi + shu savolda necha
+    // ball QO'SHGANI (yoki xato bo'lsa +0) aniq yozib chiqiladi — kim guruhni
+    // orqaga tortayotgani darhol ko'rinsin.
+    const hostHtml = teams
+      .map((tm) => {
+        const pct = Math.max(6, Math.round(((tm.score || 0) / max) * 100));
+        const members = (tm.members || [])
+          .slice()
+          .sort((a, b) => (b.gain || 0) - (a.gain || 0))
+          .map(
+            (mm) =>
+              '<li class="team-mem-row' + (mm.answered ? (mm.correct ? ' is-good' : ' is-bad') : '') + '">' +
+              window.avatarBadge(mm.avatar, 26) + '<span class="team-mem-name">' + esc(mm.nick) + '</span>' +
+              '<b class="team-mem-gain">' + (mm.answered ? '+' + (mm.gain || 0) : '···') + '</b></li>'
+          )
+          .join('');
+        return (
+          '<div class="team-col team-col-lg" style="--tc:' + esc(tm.color) + '">' +
+          '<div class="team-col-bar-wrap"><div class="team-col-bar" style="height:' + pct + '%"></div></div>' +
+          '<span class="team-col-name">' + esc(tm.name) + '</span>' +
+          '<b class="team-col-score">' + tm.score + '</b>' +
+          '<ul class="team-mem-list">' + members + '</ul>' +
+          '</div>'
+        );
+      })
+      .join('');
+    if (hostWrap) hostWrap.innerHTML = hostHtml;
+    if (playerWrap) playerWrap.innerHTML = playerHtml;
   }
 
   function onQuestion(m) {
