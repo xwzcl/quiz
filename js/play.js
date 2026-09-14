@@ -1482,40 +1482,59 @@
   if (giftCloseBtn) giftCloseBtn.addEventListener('click', closeGiftOverlay);
 
   function renderFinal(m) {
-    const r = m.ranking || [];
+    // Guruhli jang bo'lsa — podium va reyting O'YINCHI emas, GURUH bo'yicha
+    // chiqadi (o'rtacha ball, qarang teamBoard). Guruhlar odatda 2-4 ta —
+    // hammasi podiumga sig'adi, alohida "to'liq reyting" kerak emas.
+    const teams = Array.isArray(m.teams) && m.teams.length ? m.teams : null;
+    const r = teams || m.ranking || [];
     const order = [1, 0, 2];
     $('#podium').innerHTML = order
       .filter((i) => r[i])
       .map((i) => {
         const p = r[i];
+        const scoreVal = teams ? (Number.isFinite(p.avg) ? p.avg : p.score) : p.score;
+        const isMine = teams
+          ? state.role === 'player' && state.you && state.you.team === p.id
+          : state.you && p.pid === state.you.pid;
+        const av = teams
+          ? '<span class="pod-av pod-team-av" style="--tc:' + esc(p.color) + '"></span>'
+          : '<span class="pod-av">' + window.avatarBadge(p.avatar, 58) + '</span>';
         return (
-          '<div class="pod pod-' + p.rank + (state.you && p.pid === state.you.pid ? ' is-you' : '') + '">' +
-          '<span class="pod-av">' + window.avatarBadge(p.avatar, 58) + '</span>' +
-          '<b class="pod-nick">' + esc(p.nick) + '</b>' +
-          '<span class="pod-score">' + p.score + ' ' + esc(t('points')) + '</span>' +
+          '<div class="pod pod-' + p.rank + (isMine ? ' is-you' : '') + '"' +
+          (teams ? ' style="--tc:' + esc(p.color) + '"' : '') + '>' +
+          av +
+          '<b class="pod-nick">' + esc(teams ? p.name : p.nick) + '</b>' +
+          '<span class="pod-score">' + scoreVal + ' ' + esc(t('points')) + '</span>' +
           '<div class="pod-block"><span>' + p.rank + '</span></div></div>'
         );
       })
       .join('');
 
-    // 1-2-3 podiumda, qolgan BARCHA o'yinchilar (4-o'rindan boshlab)
-    // pastdagi "To'liq reyting" ro'yxatida.
-    $('#rankList').innerHTML = r
-      .slice(3)
-      .map(
-        (p) =>
-          '<li' + (state.you && p.pid === state.you.pid ? ' class="is-you"' : '') + '>' +
-          '<span class="rank-num">' + p.rank + '</span>' +
-          window.avatarBadge(p.avatar, 32) +
-          '<span class="rank-nick">' + esc(p.nick) + '</span>' +
-          '<b>' + p.score + ' ' + esc(t('points')) + '</b></li>'
-      )
-      .join('');
-    $('#rankWrap').hidden = r.length <= 3;
+    if (teams) {
+      $('#rankList').innerHTML = '';
+      $('#rankWrap').hidden = true;
+    } else {
+      // 1-2-3 podiumda, qolgan BARCHA o'yinchilar (4-o'rindan boshlab)
+      // pastdagi "To'liq reyting" ro'yxatida.
+      $('#rankList').innerHTML = r
+        .slice(3)
+        .map(
+          (p) =>
+            '<li' + (state.you && p.pid === state.you.pid ? ' class="is-you"' : '') + '>' +
+            '<span class="rank-num">' + p.rank + '</span>' +
+            window.avatarBadge(p.avatar, 32) +
+            '<span class="rank-nick">' + esc(p.nick) + '</span>' +
+            '<b>' + p.score + ' ' + esc(t('points')) + '</b></li>'
+        )
+        .join('');
+      $('#rankWrap').hidden = r.length <= 3;
+    }
     renderFinalLast(m.last);
 
     let msg = t('thanks');
-    if (state.role === 'player' && state.you) {
+    if (teams) {
+      if (r[0]) msg = '🏆 ' + r[0].name + ' — o‘rtacha ' + (Number.isFinite(r[0].avg) ? r[0].avg : r[0].score) + ' ' + t('points');
+    } else if (state.role === 'player' && state.you) {
       const me = r.find((x) => x.pid === state.you.pid);
       if (me) msg = t('youFinished') + ': ' + me.rank + ' ' + t('place') + ' · ' + me.score + ' ' + t('points');
     } else if (r[0]) {
