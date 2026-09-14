@@ -537,7 +537,26 @@ function startGame(room) {
   nextQuestion(room);
 }
 
+// Kutilmagan xato (masalan noaniq/singan savol ma'lumoti) butun xonani
+// abadiy "qotib qolgan" holatda qoldirib yubormasin deb, nextQuestion/reveal
+// har doim shu himoya qatlami orqali chaqiriladi — ichkarida xato chiqsa,
+// server yiqilib boshqa xonalarni ham to'xtatib qo'ymaydi, shu xona esa
+// darhol yakuniy natijaga o'tkaziladi (davom eta olmasa ham, hech bo'lmasa
+// abadiy osilib qolmaydi).
 function nextQuestion(room) {
+  try {
+    nextQuestionInner(room);
+  } catch (e) {
+    console.error('[nextQuestion] kutilmagan xato, xona yakunga o‘tkazildi:', e.message, e.stack);
+    try {
+      finish(room);
+    } catch (e2) {
+      console.error('[nextQuestion] finish ham xato berdi:', e2.message);
+    }
+  }
+}
+
+function nextQuestionInner(room) {
   clearTimeout(room.timer);
   room.index++;
   const total = totalQuestions(room);
@@ -726,6 +745,19 @@ function maybeRevealEarly(room) {
 }
 
 function reveal(room) {
+  try {
+    revealInner(room);
+  } catch (e) {
+    console.error('[reveal] kutilmagan xato, xona yakunga o‘tkazildi:', e.message, e.stack);
+    try {
+      finish(room);
+    } catch (e2) {
+      console.error('[reveal] finish ham xato berdi:', e2.message);
+    }
+  }
+}
+
+function revealInner(room) {
   if (room.phase !== 'question') return;
   clearTimeout(room.timer);
   room.phase = 'reveal';
