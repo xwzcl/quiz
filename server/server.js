@@ -9,6 +9,19 @@ const fs = require('fs');
 const path = require('path');
 const { WebSocketServer } = require('ws');
 
+// Oxirgi himoya qatlami: har qanday kutilmagan xato (kod xatosi, kutilmagan
+// ma'lumot va h.k.) BUTUN SERVER JARAYONINI yiqitib, shu paytda ishlab
+// turgan HAMMA xonani (barcha sinf/o'qituvchilarniki) bir zumda "qotib
+// qolgan" holatga tashlab qo'ymasin deb — bu yerda faqat log yozib,
+// jarayon davom etadi. Asosiy himoya har bir WS xabarining o'zida (qarang
+// sock.on('message')), bu esa shundan qochib ketgan har qanday holat uchun.
+process.on('uncaughtException', (e) => {
+  console.error('[uncaughtException]', e && e.message, e && e.stack);
+});
+process.on('unhandledRejection', (e) => {
+  console.error('[unhandledRejection]', e && e.message, e && e.stack);
+});
+
 const config = require('./config');
 const auth = require('./auth');
 const ai = require('./ai');
@@ -814,7 +827,17 @@ wss.on('connection', (sock) => {
     } catch (e) {
       return;
     }
-    handle(ctx, sock, m);
+    // MUHIM: `handle()` ichida (masalan noaniq/kutilmagan javob ma'lumoti
+    // sabab) kutilmagan xato chiqsa, bu yerda ushlanmasa BUTUN SERVER
+    // JARAYONI yiqilib, shu paytda ishlab turgan BARCHA xonalar (boshqa
+    // sinf/o'qituvchilarniki ham) bir zumda "qotib qolar" edi. Shuning
+    // uchun har bir xabar alohida himoyalangan — bittasi xato bersa ham
+    // faqat o'sha so'rov e'tiborsiz qoldiriladi, server ishlashda davom etadi.
+    try {
+      handle(ctx, sock, m);
+    } catch (e) {
+      console.error('[ws.message]', m && m.t, e.message, e.stack);
+    }
   });
 
   sock.on('close', () => {
