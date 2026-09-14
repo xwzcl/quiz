@@ -818,6 +818,16 @@
       if (state.session) newDash();
       else openLogin();
     });
+    // "Guruh bilim jangi" — bir xil test yaratish oynasini ochadi, faqat
+    // guruh sonini oldindan 2 ga o'rnatib qo'yadi (host xohlasa 3/4ga
+    // o'zgartiradi). Boshlash tugmasi shu tanlovni o'qib guruh rejimini yoqadi.
+    $('#topTeamBtn').addEventListener('click', () => {
+      if (!state.session) return openLogin();
+      newDash();
+      const sel = $('#teamCountSel');
+      if (sel) sel.value = '2';
+      toast("Guruh sonini tanlab, savollarni tayyorlab \"O'yinni boshlash\"ni bosing", 'ok');
+    });
     $('#topSavedBtn').addEventListener('click', () => {
       if (!state.session) return openLogin();
       enterDash();
