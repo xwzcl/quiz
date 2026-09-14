@@ -1349,6 +1349,9 @@ input[type='range']::-moz-range-thumb {
   font-weight: 600;
   animation: pop 0.3s ease;
 }
+.player-chip.has-team {
+  border: 2px solid var(--tc, var(--line));
+}
 @keyframes pop {
   from {
     transform: scale(0.85);
@@ -3287,5 +3290,133 @@ button.ans:hover:not(:disabled) {
 }
 .play-foot .btn:hover {
   opacity: 1;
+}
+
+/* ==================================================== Guruhli bilim jangi */
+.team-mode-pick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+.team-mode-pick label {
+  font-weight: 600;
+  color: var(--muted, inherit);
+}
+.team-mode-pick select {
+  padding: 8px 12px;
+  border-radius: var(--r-md, 10px);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+.team-pick-wrap {
+  margin: 14px 0;
+}
+.team-pick-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.team-pick-btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--tc, var(--line));
+  background: color-mix(in srgb, var(--tc, #888) 12%, transparent);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.team-pick-btn:hover {
+  transform: translateY(-1px);
+}
+.team-pick-btn.is-on {
+  background: var(--tc, #888);
+  color: #fff;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc, #888) 35%, transparent);
+}
+
+/* Yonadigan guruh ustunlari — hostda savol yonida, o'quvchida savol ustida. */
+.team-cols {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  justify-content: center;
+  padding: 8px 4px 4px;
+}
+.team-cols-sm {
+  height: 96px;
+}
+.team-cols:not(.team-cols-sm) {
+  height: 220px;
+  margin-bottom: 18px;
+}
+.team-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  max-width: 120px;
+  min-width: 54px;
+  height: 100%;
+}
+.team-col-bar-wrap {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.team-col-bar {
+  width: 60%;
+  min-width: 18px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, var(--tc, #888), color-mix(in srgb, var(--tc, #888) 55%, black));
+  box-shadow: 0 0 14px 2px color-mix(in srgb, var(--tc, #888) 70%, transparent);
+  transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.team-col-score {
+  font-size: 15px;
+}
+.team-col-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tc, inherit);
+  text-align: center;
+  line-height: 1.15;
+}
+.team-col-mems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  justify-content: center;
+  max-width: 100%;
+}
+.team-mem {
+  opacity: 0.45;
+  border-radius: 50%;
+  line-height: 0;
+}
+.team-mem.is-good {
+  opacity: 1;
+  box-shadow: 0 0 0 2px #22c55e;
+  border-radius: 50%;
+}
+.team-mem.is-bad {
+  opacity: 1;
+  box-shadow: 0 0 0 2px #ef4444;
+  border-radius: 50%;
+}
+@media (max-width: 960px) {
+  .team-cols:not(.team-cols-sm) {
+    height: 160px;
+  }
 }
 

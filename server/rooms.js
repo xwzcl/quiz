@@ -33,6 +33,47 @@ function pickGiftVideo() {
   return GIFT_VIDEOS[(Math.random() * GIFT_VIDEOS.length) | 0];
 }
 
+/* ============================================================ Guruhli jang
+   "Fixed" testning ustiga qo'shiladigan ixtiyoriy rejim: savollar hammaga
+   bir xil keladi (Fixed'dagidek), lekin ball GURUH bo'yicha yig'iladi.
+   O'quvchi lobbi bosqichida (profil/nik yuborishda) guruhini tanlaydi. */
+const TEAM_COLORS = ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b'];
+const TEAM_NAMES = ["Qizil guruh", "Ko'k guruh", "Yashil guruh", "Sariq guruh"];
+
+function enableTeams(room, count) {
+  const n = Math.max(2, Math.min(4, parseInt(count, 10) || 0));
+  if (!n) return;
+  room.teamCount = n;
+  room.teams = Array.from({ length: n }, (_, i) => ({ id: i + 1, name: TEAM_NAMES[i], color: TEAM_COLORS[i] }));
+}
+
+// Har guruhning joriy balli (a'zolarining ball yig'indisi) va shu SAVOLDAGI
+// har a'zoning natijasi (kim qo'shdi, kim 0 oldi) вЂ” to'g'ri javobning O'ZI
+// bermasdan, faqat kimning necha ball olganini ko'rsatadi (ko'chirishga
+// qarshi: hostda javob matni chiqmaydi, faqat natija).
+function teamBoard(room) {
+  if (!room.teamCount) return null;
+  const list = room.teams.map((t) => Object.assign({ score: 0, members: [] }, t));
+  const byId = new Map(list.map((t) => [t.id, t]));
+  room.players.forEach((p) => {
+    if (!isActive(p) || !p.team) return;
+    const t = byId.get(p.team);
+    if (!t) return;
+    t.score += p.score;
+    t.members.push({
+      pid: p.pid,
+      nick: p.nick,
+      avatar: p.avatar,
+      gain: p.last ? p.last.gain : 0,
+      answered: p.last ? p.last.answered : false,
+      correct: p.last ? p.last.correct : false
+    });
+  });
+  list.sort((a, b) => b.score - a.score);
+  list.forEach((t, i) => (t.rank = i + 1));
+  return list;
+}
+
 // --- Avtomatik oqim (host hech narsa bosmaydi) ---
 // Hamma javob bergach natijani ko'rsatishdan oldingi kichik pauza:
 // o'yinchi o'z ballining muzlaganini ko'rib qolsin.
@@ -236,6 +277,10 @@ function restartRoom(oldRoom, newRoom) {
   oldRoom.savedSlug = newRoom.savedSlug;
   oldRoom.aiSource = newRoom.aiSource;
   oldRoom.aiLang = newRoom.aiLang;
+  // Guruhli jang sozlamasi ham yangi test bilan almashadi (agar yangisida
+  // bo'lmasa — o'chadi, o'quvchilar guruhni qaytadan tanlashi kerak bo'ladi).
+  oldRoom.teamCount = newRoom.teamCount || 0;
+  oldRoom.teams = newRoom.teams || null;
   oldRoom.phase = 'lobby';
   oldRoom.index = -1;
   oldRoom.qStart = 0;
@@ -250,6 +295,9 @@ function restartRoom(oldRoom, newRoom) {
     p.last = null;
     p.questions = null;
     p.variant = null;
+    // Yangi testda guruh soni boshqacha bo'lishi mumkin — xavfsizroq yo'l:
+    // hamma qaytadan guruhini tanlaydi (profil ekrani buni talab qiladi).
+    p.team = null;
   });
   rooms.delete(newRoom.code);
   return oldRoom;
@@ -318,9 +366,13 @@ function lobbyMsg(room) {
     // 'lobby') va "o'yin davom etyapti, shunchaki ro'yxat yangilandi"
     // (phase 'question'/'reveal'/'final') holatlarini ajratadi.
     phase: room.phase,
+    // Guruhli jang: nechta guruh borligi va ularning nomi/rangi — o'quvchi
+    // nik/avatar ekranida shundan birini tanlaydi (tanlamasa kirolmaydi).
+    teamCount: room.teamCount || 0,
+    teams: room.teams || null,
     players: Array.from(room.players.values())
       .filter(isActive)
-      .map((p) => ({ pid: p.pid, nick: p.nick, avatar: p.avatar }))
+      .map((p) => ({ pid: p.pid, nick: p.nick, avatar: p.avatar, team: p.team || null }))
   };
 }
 function pushLobby(room) {
@@ -444,7 +496,10 @@ function addPlayer(room, sock) {
     // Uzilganda qo'yiladigan o'chirish taymeri (rejoin bo'lsa bekor qilinadi).
     dropTimer: null,
     ans: null,
-    last: null
+    last: null,
+    // Guruhli jang xonasida tanlangan guruh raqami (1-4). Boshqa rejimlarda
+    // hech qachon o'rnatilmaydi.
+    team: null
   };
   // O'yin allaqachon boshlangan bo'lsa (kechikib qo'shilgan o'yinchi) —
   // unga ham darhol o'z savollar to'plami tayinlanadi.
@@ -500,6 +555,7 @@ function nextQuestion(room) {
     endsAt: room.qEnd,
     isLast: isLast,
     isFinal: q.type === 'match',
+    teams: room.teamCount ? teamBoard(room) : null,
     q: QT.publicView(q)
   };
   toHost(room, base);
@@ -663,14 +719,19 @@ function reveal(room) {
   clearTimeout(room.timer);
   room.phase = 'reveal';
   const individual = room.mode === 'individual';
+  const teamMode = !!room.teamCount;
   const total = totalQuestions(room);
   const sampleQ = individual ? room.hostSample[room.index] : room.questions[room.index];
   const isLast = room.index === total - 1;
   const scored = QT.TYPES[sampleQ.type].scored;
 
-  // individual rejimda har o'quvchining savoli boshqa bo'lgani uchun
-  // variant bo'yicha umumiy tally (kim nechta X tanladi) ma'nosiz вЂ” o'chiriladi
-  const tally = !individual && (sampleQ.type === 'buttons' || sampleQ.type === 'checkboxes') ? sampleQ.options.map(() => 0) : null;
+  // individual rejimda har o'quvchining savoli boshqa bo'lgani uchun, guruhli
+  // jangda esa javob umuman ko'rsatilmagani uchun вЂ” variant bo'yicha umumiy
+  // tally (kim nechta X tanladi) ma'nosiz/kerak emas, o'chiriladi.
+  const tally =
+    !individual && !teamMode && (sampleQ.type === 'buttons' || sampleQ.type === 'checkboxes')
+      ? sampleQ.options.map(() => 0)
+      : null;
 
   room.players.forEach((p) => {
     p.last = { answered: false, correct: false, gain: 0, ratio: 0, frozen: 0, detail: {} };
@@ -746,6 +807,13 @@ function reveal(room) {
       })
     : null;
 
+  // Individual va Guruhli jang rejimida tugma/checkbox javobi hostda
+  // (proyektorda) ATAYLAB ko'rsatilmaydi вЂ” faqat "yozib javob"/"moslashtirish"
+  // turlarida ko'rsatiladi. O'quvchining o'z ekraniga bu cheklov taalluqli
+  // emas (pastda, har kimga alohida yuboriladigan xabarda hamon bor).
+  const hideFromHost = (individual || teamMode) && sampleQ.type !== 'type' && sampleQ.type !== 'match';
+  const teams = teamMode ? teamBoard(room) : null;
+
   // Oxirgi savol uchun alohida "javob" ekrani KO'RSATILMAYDI: javob, izoh va
   // o'quvchining shu savoldagi natijasi to'g'ridan-to'g'ri YAKUNIY natija
   // ekranida chiqadi (host ekranida ham, o'quvchida ham).
@@ -755,7 +823,7 @@ function reveal(room) {
         index: room.index,
         scored: scored,
         individual: individual,
-        answer: QT.answerView(sampleQ),
+        answer: hideFromHost ? null : QT.answerView(sampleQ),
         tally: tally,
         answered: answered,
         players: active,
@@ -789,12 +857,6 @@ function reveal(room) {
   // Host hech narsa bosmasligi uchun вЂ” keyingi savol o'zi ochiladi
   const autoMs = AUTO_NEXT_MS;
 
-  // Individual rejimda 1-8-slot (tugma) javobi hostda (proyektorda) ATAYLAB
-  // ko'rsatilmaydi вЂ” faqat 9/10-slot (yozib javob/moslashtirish) uchun
-  // ko'rsatiladi. O'quvchining o'z ekraniga bu cheklov taalluqli emas
-  // (pastda, har kimga alohida yuboriladigan xabarda hamon bor).
-  const hideFromHost = individual && sampleQ.type !== 'type' && sampleQ.type !== 'match';
-
   toHost(room, {
     t: 'reveal',
     index: room.index,
@@ -806,6 +868,7 @@ function reveal(room) {
     answered: answered,
     players: active,
     top: top,
+    teams: teams,
     autoNextMs: autoMs,
     playerDetails: playerDetails
   });
@@ -820,6 +883,7 @@ function reveal(room) {
       scored: scored,
       answer: QT.answerView(q),
       top: top,
+      teams: teams,
       autoNextMs: autoMs,
       me: {
         answered: p.last.answered,
@@ -870,7 +934,8 @@ function finish(room, lastReveal) {
   clearTimeout(room.timer);
   room.phase = 'final';
   const board = ranking(room);
-  const msg = { t: 'final', ranking: board, title: room.title, total: totalQuestions(room), giftVideo: pickGiftVideo() };
+  const teams = room.teamCount ? teamBoard(room) : null;
+  const msg = { t: 'final', ranking: board, teams: teams, title: room.title, total: totalQuestions(room), giftVideo: pickGiftVideo() };
   toHost(room, lastReveal && lastReveal.host ? Object.assign({ last: lastReveal.host }, msg) : msg);
   if (!lastReveal || typeof lastReveal.player !== 'function') {
     toPlayers(room, msg);
@@ -989,6 +1054,8 @@ module.exports = {
   send,
   activeCount,
   totalQuestions,
+  enableTeams,
+  teamBoard,
   MAX_PLAYERS
 };
 

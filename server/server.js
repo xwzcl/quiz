@@ -841,6 +841,9 @@ function err(sock, code, detail) {
 async function handleHostCreate(ctx, sock, session, quiz, existingRoom) {
   const fresh = await R.createRoom(session, quiz);
   if (!fresh) return err(sock, 'empty_quiz');
+  // Guruhli bilim jangi: faqat "fixed" testga qo'shiladigan ixtiyoriy
+  // ustama (2-4 guruh) — host tanlagan bo'lsa shu yerda yoqiladi.
+  if (fresh.mode === 'fixed' && quiz && quiz.teamCount) R.enableTeams(fresh, quiz.teamCount);
   // Host boshqa test tanlasa/takrorlasa, agar eski xonasida odam bo'lsa вЂ”
   // o'sha xonani (kod, o'yinchilar) saqlab, faqat mazmunini yangilaymiz,
   // hech kim chiqib ketmasin. Odam bo'lmasa oddiy yangi xona ochilaveradi.
@@ -1129,11 +1132,18 @@ function handle(ctx, sock, m) {
 
     case 'profile': {
       if (ctx.role !== 'player' || !ctx.player) return;
+      // Guruhli jang xonasida guruh tanlanmasa kirish rad etiladi (nik/avatar
+      // ham saqlanmaydi) — o'quvchi avval guruhini tanlashi shart.
+      if (ctx.room && ctx.room.teamCount) {
+        const team = parseInt(m.team, 10);
+        if (!Number.isInteger(team) || team < 1 || team > ctx.room.teamCount) return err(sock, 'need_team');
+        ctx.player.team = team;
+      }
       const had = !!ctx.player.nick;
       const nick = String(m.nick || '').trim().slice(0, 28);
       if (nick) ctx.player.nick = nick;
       if (typeof m.avatar === 'string' && m.avatar.length < 24) ctx.player.avatar = m.avatar;
-      R.send(sock, { t: 'profile_ok', nick: ctx.player.nick, avatar: ctx.player.avatar });
+      R.send(sock, { t: 'profile_ok', nick: ctx.player.nick, avatar: ctx.player.avatar, team: ctx.player.team || null });
       R.pushLobby(ctx.room);
       // Ism BIRINCHI marta kiritildi va o'yin allaqachon ketayotgan bo'lsa —
       // o'quvchi shu yerda joriy savolga (yoki yakuniy natijaga) qo'shiladi.
