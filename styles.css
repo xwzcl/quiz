@@ -1352,6 +1352,30 @@ input[type='range']::-moz-range-thumb {
 .player-chip.has-team {
   border: 2px solid var(--tc, var(--line));
 }
+/* Hostning lobbi ro'yxatida: har chipda bitta o'quvchini chiqarib
+   yuborish tugmasi (o'quvchining o'z ekranida bu chiqmaydi). */
+.player-chip-host {
+  padding-right: 5px;
+}
+.player-kick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.player-kick:hover {
+  background: var(--bad);
+  color: #fff;
+}
 .lobby-team-group {
   border: 2px solid var(--tc, var(--line));
   border-radius: var(--r-lg, 14px);

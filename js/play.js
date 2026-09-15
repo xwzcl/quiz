@@ -113,6 +113,18 @@
         window.avatarBadge(p.avatar, 34) + esc(p.nick) + '</span>'
       );
     }
+    // Hostning o'zi ko'radigan chipda "✕" tugma qo'shiladi — bosilsa shu
+    // o'quvchi xonadan chiqarib yuboriladi (tartib buzganda, xato ism bilan
+    // kirganda va h.k.). O'quvchining o'z ekranida bu tugma chiqmaydi.
+    function chipHtmlHost(p) {
+      const tm = m.teams && p.team ? m.teams.find((x) => x.id === p.team) : null;
+      return (
+        '<span class="player-chip player-chip-host' + (tm ? ' has-team' : '') + '"' + (tm ? ' style="--tc:' + tm.color + '"' : '') + '>' +
+        window.avatarBadge(p.avatar, 34) + esc(p.nick) +
+        '<button type="button" class="player-kick" data-kick-pid="' + esc(p.pid) + '" data-kick-nick="' + esc(p.nick) +
+        '" title="Xonadan chiqarib yuborish">✕</button></span>'
+      );
+    }
     const chips = m.players.map(chipHtml).join('');
     // Hostda guruhli jang bo'lsa — o'yinchilar TEKISLAB emas, guruh-guruh
     // (nomi va rangi bilan) ko'rsatiladi, shu guruhga kim qo'shilganini
@@ -125,14 +137,14 @@
           return (
             '<div class="lobby-team-group" style="--tc:' + tm.color + '">' +
             '<h4 class="lobby-team-name">' + esc(tm.name) + ' (' + mine.length + ')</h4>' +
-            '<div class="player-grid">' + (mine.length ? mine.map(chipHtml).join('') : '<span class="empty-note">—</span>') + '</div>' +
+            '<div class="player-grid">' + (mine.length ? mine.map(chipHtmlHost).join('') : '<span class="empty-note">—</span>') + '</div>' +
             '</div>'
           );
         })
         .join('');
       $('#lobbyGrid').innerHTML = groupsHtml;
     } else {
-      $('#lobbyGrid').innerHTML = chips;
+      $('#lobbyGrid').innerHTML = m.players.map(chipHtmlHost).join('');
     }
     $('#pLobbyGrid').innerHTML = chips;
     $('#lobbyCount').textContent = m.players.length;
@@ -1788,6 +1800,18 @@
           .writeText(savedLink)
           .then(() => QZ.toast(t('copied'), 'ok'))
           .catch(() => {});
+      });
+
+    // Hostning lobbi ro'yxatida bitta o'quvchini chiqarib yuborish (✕ tugma).
+    const lobbyGridEl = $('#lobbyGrid');
+    if (lobbyGridEl)
+      lobbyGridEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.player-kick');
+        if (!btn) return;
+        const pid = btn.dataset.kickPid;
+        if (!pid) return;
+        if (!window.confirm((btn.dataset.kickNick || 'Bu o‘quvchi') + ' xonadan chiqarib yuborilsinmi?')) return;
+        QZ.send({ t: 'kick_player', pid: pid });
       });
 
     $('#hSkipBtn').addEventListener('click', () => QZ.send({ t: 'host_skip' }));

@@ -1036,6 +1036,28 @@ function handle(ctx, sock, m) {
       if (ctx.role !== 'host' || !ctx.room) return;
       return R.hostNext(ctx.room);
 
+    // Host bir o'quvchini xonadan chiqarib yuborishi (masalan tartib
+    // buzganda) — xona bosqichi qanday bo'lishidan qat'i nazar ishlaydi.
+    case 'kick_player': {
+      if (ctx.role !== 'host' || !ctx.room) return;
+      const room = ctx.room;
+      const p = room.players.get(m.pid);
+      if (!p) return;
+      if (p.sock) {
+        R.send(p.sock, { t: 'kicked' });
+        try {
+          p.sock.close();
+        } catch (e) {}
+      }
+      R.cancelDrop(p);
+      room.players.delete(p.pid);
+      R.pushLobby(room);
+      // Qolganlar allaqachon javob bergan bo'lsa, chiqarilgan o'quvchini
+      // kutib savol ochiq qolib ketmasin.
+      R.maybeRevealEarly(room);
+      return;
+    }
+
     // Individual test bankidan mos kelmagan bitta savolni o'chirish вЂ”
     // faqat o'yin boshlanmasdan oldin (lobbi bosqichida).
     case 'host_remove_bank_q': {
