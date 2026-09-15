@@ -2663,6 +2663,8 @@ button.ans:hover:not(:disabled) {
   justify-content: center;
   gap: 12px;
   margin-bottom: 34px;
+  /* G'olib guruhning katta toji yuqoriga chiqib turadi — joy kerak. */
+  padding-top: 46px;
 }
 .pod {
   display: flex;
@@ -2708,10 +2710,12 @@ button.ans:hover:not(:disabled) {
   border: 1px solid var(--line);
   border-bottom: none;
   font-family: var(--display);
-  font-size: 30px;
+  font-size: 21px;
   font-weight: 600;
   color: var(--muted);
   margin-top: 6px;
+  padding: 0 6px;
+  white-space: nowrap;
 }
 .pod-1 .pod-block {
   height: 130px;
@@ -2743,12 +2747,13 @@ button.ans:hover:not(:disabled) {
 }
 .pod-crown {
   position: absolute;
-  top: -24px;
+  top: -40px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 28px;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  font-size: clamp(38px, 7vw, 64px);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 18px rgba(245, 177, 0, 0.65));
   animation: crown-bob 2.2s ease-in-out infinite;
+  z-index: 2;
 }
 /* Guruhli jang yakunida o'yinchi avatari o'rniga guruh rangidagi doira. */
 .pod-team-av {
@@ -3090,7 +3095,7 @@ button.ans:hover:not(:disabled) {
     gap: 6px;
   }
   .pod-block {
-    font-size: 22px;
+    font-size: 15px;
   }
   .game-top {
     flex-wrap: wrap;

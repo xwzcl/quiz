@@ -1548,6 +1548,18 @@
   const giftCloseBtn = $('#giftCloseBtn');
   if (giftCloseBtn) giftCloseBtn.addEventListener('click', closeGiftOverlay);
 
+  // Podium pedestalidagi katta raqam ("1", "2"...) yolg'iz o'zi nima
+  // ekani noaniq bo'lishi mumkin — "1-o'rin"/"2-o'rin" deb yozib qo'yamiz.
+  function ordinalPlace(rank) {
+    const lg = QZ.lang ? QZ.lang() : 'uz';
+    if (lg === 'ru') return rank + '-е ' + t('place');
+    if (lg === 'en') {
+      const suf = rank === 1 ? 'st' : rank === 2 ? 'nd' : rank === 3 ? 'rd' : 'th';
+      return rank + suf + ' ' + t('place');
+    }
+    return rank + '-' + t('place');
+  }
+
   function renderFinal(m) {
     // Guruhli jang bo'lsa — podium va reyting O'YINCHI emas, GURUH bo'yicha
     // chiqadi (o'rtacha ball, qarang teamBoard). Guruhlar odatda 2-4 ta —
@@ -1575,7 +1587,7 @@
           av +
           '<b class="pod-nick">' + esc(teams ? p.name : p.nick) + '</b>' +
           '<span class="pod-score">' + scoreVal + ' ' + esc(t('points')) + '</span>' +
-          '<div class="pod-block"><span>' + p.rank + '</span></div></div>'
+          '<div class="pod-block"><span>' + esc(ordinalPlace(p.rank)) + '</span></div></div>'
         );
       })
       .join('');
