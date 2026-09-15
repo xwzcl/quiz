@@ -1518,9 +1518,12 @@
         const av = teams
           ? '<span class="pod-av pod-team-av" style="--tc:' + esc(p.color) + '"></span>'
           : '<span class="pod-av">' + window.avatarBadge(p.avatar, 58) + '</span>';
+        // Guruhli jangda yutgan (1-o'rin) guruh boshiga toj kiyadi.
+        const crown = teams && p.rank === 1 ? '<span class="pod-crown" aria-hidden="true">👑</span>' : '';
         return (
           '<div class="pod pod-' + p.rank + (isMine ? ' is-you' : '') + '"' +
           (teams ? ' style="--tc:' + esc(p.color) + '"' : '') + '>' +
+          crown +
           av +
           '<b class="pod-nick">' + esc(teams ? p.name : p.nick) + '</b>' +
           '<span class="pod-score">' + scoreVal + ' ' + esc(t('points')) + '</span>' +
