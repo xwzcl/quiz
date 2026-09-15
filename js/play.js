@@ -203,6 +203,32 @@
     btn.textContent = "➕ Yana savol qo‘shish (AI'dan)";
   }
 
+  // Individual/guruhli test bankiga "Yana savol qo'shish" AYNI shu mavzuda
+  // hech narsa topa olmasa ('no_new_questions'/'more_failed') — bir marta
+  // OLDINGI mavzudan (kitob mundarijasi/yillik reja/to'garak, editor.js
+  // hisoblaydi) qo'shib ko'rishga harakat qiladi, xuddi oddiy testdagi
+  // "Yana savol qo'shish" kabi. `true` qaytarsa — xato ushlab qolindi (yangi
+  // so'rov yuborildi, natija keyinroq keladi), `false` bo'lsa — chinakam
+  // muvaffaqiyatsizlik, xato oddiy tartibda ko'rsatilsin.
+  let bankMoreFallbackTried = false;
+  async function handleMoreBankErr(code) {
+    if (!bankMoreFallbackTried && (code === 'no_new_questions' || code === 'more_failed')) {
+      bankMoreFallbackTried = true;
+      const prev = QZ.editor && QZ.editor.getPreviousTopicSource ? await QZ.editor.getPreviousTopicSource() : null;
+      if (prev) {
+        const btn = $('#moreBankQBtn');
+        if (btn) btn.textContent = 'Oldingi mavzudan qo‘shilmoqda...';
+        QZ.send({
+          t: 'host_more_bank_q_from',
+          source: { mode: prev.mode, text: prev.text || '', topic: prev.topic || '', title: prev.title }
+        });
+        return true;
+      }
+    }
+    resetMoreBankBtn();
+    return false;
+  }
+
   // Individual test yaratilganda: o'qituvchi o'quvchilarga berishdan oldin
   // AI generatsiya qilgan barcha savol variantlarini ko'rib chiqishi uchun.
   function renderReview(bank) {
@@ -1702,6 +1728,7 @@
     const moreBankQBtn = $('#moreBankQBtn');
     if (moreBankQBtn) {
       moreBankQBtn.addEventListener('click', () => {
+        bankMoreFallbackTried = false;
         moreBankQBtn.disabled = true;
         moreBankQBtn.textContent = 'Qo‘shilmoqda...';
         QZ.send({ t: 'host_more_bank_q' });
@@ -1894,6 +1921,7 @@
     renderReview: renderReview,
     setCanAddMore: setCanAddMore,
     resetMoreBankBtn: resetMoreBankBtn,
+    handleMoreBankErr: handleMoreBankErr,
     renderSavePanel: renderSavePanel,
     renderAvatarGrid: renderAvatarGrid,
     renderNickPreview: renderNickPreview,

@@ -570,6 +570,7 @@
 
       case 'bank_updated':
         if (QZ.play) QZ.play.renderReview(m.bank || null);
+        if (m.fromPrevTopic) toast('Savollar OLDINGI MAVZUDAN qo‘shildi (bu mavzuda yangisi qolmagan edi).', 'ok');
         break;
 
       case 'room_created':
@@ -748,11 +749,18 @@
       no_source: 'Bu testga qo‘shimcha savol qo‘shib bo‘lmaydi (manba saqlanmagan).',
       more_failed: 'AI savol tuzib bermadi. Bir daqiqadan keyin qayta urinib ko‘ring.'
     };
-    if (
-      (m.code === 'no_new_questions' || m.code === 'no_source' || m.code === 'more_failed') &&
-      QZ.play &&
-      QZ.play.resetMoreBankBtn
-    ) {
+    // Individual/guruhli bank "Yana savol qo'shish" shu mavzuda hech narsa
+    // topa olmasa — darhol xato ko'rsatishdan oldin OLDINGI mavzudan
+    // qo'shib ko'rishga bir marta harakat qilinadi (xuddi oddiy testdagi
+    // kabi). Muvaffaqiyatsiz bo'lsagina asl xato quyida ko'rsatiladi.
+    if ((m.code === 'no_new_questions' || m.code === 'more_failed') && QZ.play && QZ.play.handleMoreBankErr) {
+      QZ.play.handleMoreBankErr(m.code).then((handled) => {
+        if (handled) return;
+        toast(AI_ERR[m.code] + (m.detail ? ' [' + m.detail + ']' : ''), 'bad');
+      });
+      return;
+    }
+    if (m.code === 'no_source' && QZ.play && QZ.play.resetMoreBankBtn) {
       QZ.play.resetMoreBankBtn();
     }
     const msg = AI_ERR[m.code]
@@ -767,10 +775,10 @@
         b.textContent = id === 'startIndividualBtn' ? 'Individual boshlash' : t('startGame');
       }
     });
-    // no_new_questions/no_source — "Yana savol qo'shish" tugmasi hostlobby
-    // ekranida (dash emas) bosiladi, shuning uchun ko'rinmay qoladigan
-    // #dashErr o'rniga toast bilan ko'rsatiladi.
-    if (m.code === 'no_new_questions' || m.code === 'no_source' || m.code === 'more_failed') toast(msg, 'bad');
+    // no_source — "Yana savol qo'shish" tugmasi hostlobby ekranida (dash
+    // emas) bosiladi, shuning uchun ko'rinmay qoladigan #dashErr o'rniga
+    // toast bilan ko'rsatiladi.
+    if (m.code === 'no_source') toast(msg, 'bad');
     else if (m.code === 'empty_quiz' || m.code === 'create_failed' || AI_ERR[m.code]) $('#dashErr').textContent = msg;
     else if (m.code === 'no_players') $('#waitNote').textContent = msg;
     else if (state.role === 'player' && state.screen === 'home') $('#joinErr').textContent = msg;
