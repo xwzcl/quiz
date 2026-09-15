@@ -550,6 +550,13 @@ async function api(req, res, url) {
         .join('\n');
       opts.variantNote = 'Quyidagilar ro\'yxatda allaqachon bor — TAKRORLAMA, boshqa savol tuz:\n' + asked;
       if (slotTemplate) opts.types = ['buttons'];
+      // "Yana savol qo'shish": manba (masalan "amaliy mashg'ulot" kabi
+      // nazariyasi kam mavzu) allaqachon deyarli tugatilgan bo'lishi mumkin —
+      // qat'iy rejimda (faqat manba matnidan) yangi, TAKRORLANMAGAN savol
+      // topa olmay "empty_result" qaytarardi. Shu so'rovda mavzu doirasida
+      // (darslik darajasida) kengaytirishga ruxsat beramiz — birinchi navbatda
+      // AYNI shu mavzuda ko'proq harakat qilsin, mavzudan chetga chiqmasin.
+      opts.allowBeyond = true;
     }
 
     // Yillik reja/To'garak darsining "asosiy_tushunchalar" (majburiy tayanch

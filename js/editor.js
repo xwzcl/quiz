@@ -994,7 +994,84 @@
     const bobNo = ci + 1;
     const bandNo = bobNo + '.' + (ti + 1);
     const fullLabel = bobNo + '-bob (' + ch.title + '), ' + bandNo + '-band: ' + topic.title + (topic.page ? ' — ' + topic.page + '-bet' : '');
-    return fetchTopicText({ file: book.file, title: topic.title, fullLabel: fullLabel, from: from, to: to, grade: grade, subject: subject, statusSel: '#bookStatus' });
+    const ok = await fetchTopicText({ file: book.file, title: topic.title, fullLabel: fullLabel, from: from, to: to, grade: grade, subject: subject, statusSel: '#bookStatus' });
+    // "Yana savol qo'shish" shu mavzuda savol topa olmasa, oldingi mavzuga
+    // (kitob mundarijasida) qaytish uchun joriy o'rin saqlanadi.
+    if (ok && bookTopicData) bookTopicData._nav = { kind: 'book', subject: subject, grade: grade, bi: bi, ci: ci, ti: ti };
+    return ok;
+  }
+
+  /* "Yana savol qo'shish" mavjud mavzuda savol topa olmasa — kitob
+     mundarijasi/yillik reja/to'garakdagi OLDINGI mavzuga qaytib, o'sha
+     matndan qo'shimcha savol so'raladi (bo'sh qolgandan ko'ra ma'qul,
+     ayniqsa "amaliy mashg'ulot" kabi nazariyasi kam mavzularda). */
+  function prevBookTopicKey(nav) {
+    const book = bookToc[nav.subject][nav.grade][nav.bi];
+    if (nav.ti > 0) return { bi: nav.bi, ci: nav.ci, ti: nav.ti - 1 };
+    for (let pci = nav.ci - 1; pci >= 0; pci--) {
+      const subs = bookSubtopics(book.chapters[pci]);
+      if (subs.length) return { bi: nav.bi, ci: pci, ti: subs.length - 1 };
+    }
+    return null;
+  }
+  function resolvePrevBookEntry(nav) {
+    const prevKey = prevBookTopicKey(nav);
+    if (!prevKey) return null;
+    const book = bookToc[nav.subject][nav.grade][prevKey.bi];
+    const ch = book.chapters[prevKey.ci];
+    const subs = bookSubtopics(ch);
+    const topic = subs[prevKey.ti];
+    const nextTopic = subs[prevKey.ti + 1];
+    const from = topic.page;
+    const to = nextTopic ? nextTopic.page : ch.page && book.chapters[prevKey.ci + 1] ? book.chapters[prevKey.ci + 1].page : null;
+    return { file: book.file, title: topic.title, from: from, to: to };
+  }
+  // Yillik reja va to'garak bir xil "list/ranges" tuzilmasida keshlanadi
+  // (resolveYillikRanges/resolveTogarakRanges) — shuning uchun oldingi
+  // darsni topish mantiqi ikkalasi uchun umumiy.
+  function prevEntryForPlanLike(nav, cache) {
+    if (!cache || cache.key !== nav.subject + '|' + nav.scopeKey) return null;
+    let idx = cache.list.findIndex((it) => it.si === nav.si && it.li === nav.li);
+    if (idx < 0) return null;
+    idx--;
+    while (idx >= 0) {
+      const item = cache.list[idx];
+      if (item.lesson.assessment) {
+        idx--;
+        continue;
+      }
+      const range = cache.ranges[idx];
+      if (range) {
+        const file = nav.kind === 'togarak' ? cache.files[idx] : nav.file;
+        if (file) return { file: file, title: item.lesson.topic, from: range.from, to: range.to };
+      } else {
+        return { mode: 'topic', title: item.lesson.topic, topic: item.lesson.topic + (nav.subject ? ' (' + nav.subject + ')' : '') };
+      }
+      idx--;
+    }
+    return null;
+  }
+  // Joriy tanlangan mavzudan OLDINGI mavzuning manbasini (matn yoki mavzu
+  // nomi) qaytaradi — topilmasa `null`. `bookTopicData` o'zi o'zgartirilmaydi
+  // (host hali ham joriy mavzuda "Yana savol qo'shish"ni bosishi mumkin).
+  async function getPreviousTopicSource() {
+    const nav = bookTopicData && bookTopicData._nav;
+    if (!nav) return null;
+    let entry = null;
+    if (nav.kind === 'book') entry = resolvePrevBookEntry(nav);
+    else if (nav.kind === 'yillik') entry = prevEntryForPlanLike(nav, yillikRangeCache);
+    else if (nav.kind === 'togarak') entry = prevEntryForPlanLike(nav, togarakRangeCache);
+    if (!entry) return null;
+    if (entry.mode === 'topic') return { mode: 'topic', topic: entry.topic, title: entry.title };
+    try {
+      const qs = 'file=' + encodeURIComponent(entry.file) + '&from=' + entry.from + (entry.to ? '&to=' + entry.to : '');
+      const r = await fetch('/api/books/topic-text?' + qs);
+      const d = await r.json();
+      if (!d.ok || !d.text) return null;
+      return { mode: 'text', text: d.text, title: entry.title };
+    } catch (e) {
+      return null;
+    }
   }
 
   /* --- Yillik reja (navoiy-ai) --- */
@@ -1243,12 +1320,15 @@
         : await resolveYillikRanges(subject, grade, entry, file);
     const idx = cached.list.findIndex((it) => it.si === si && it.li === li);
     const range = cached.ranges[idx];
+    const nav = { kind: 'yillik', subject: subject, grade: grade, scopeKey: grade, si: si, li: li, file: file };
     if (range) {
       const mark = range.matched ? '🔎 ' : range.approx ? '≈' : '';
       const fullLabel =
         section.section + ', ' + lesson.n + '-dars: ' + lesson.topic +
         ' — ' + mark + range.from + '–' + (range.to - 1) + '-bet';
-      return fetchTopicText({ file: file, title: lesson.topic, fullLabel: fullLabel, from: range.from, to: range.to, grade: grade, subject: subject, statusSel: '#yillikStatus', requiredConcepts: lesson.asosiy_tushunchalar });
+      const ok = await fetchTopicText({ file: file, title: lesson.topic, fullLabel: fullLabel, from: range.from, to: range.to, grade: grade, subject: subject, statusSel: '#yillikStatus', requiredConcepts: lesson.asosiy_tushunchalar });
+      if (ok && bookTopicData) bookTopicData._nav = nav;
+      return ok;
     }
     // Bet aniqlanmagan — kitob matni o'rniga AI mavzu nomidan (umumiy
     // bilimi asosida) test tuzadi, xato betga bog'lab qo'yishdan ko'ra.
@@ -1263,7 +1343,8 @@
       page: null,
       to: null,
       requiredConcepts: lesson.asosiy_tushunchalar || null,
-      displayTitle: (grade ? grade + '-sinf: ' : '') + lesson.topic
+      displayTitle: (grade ? grade + '-sinf: ' : '') + lesson.topic,
+      _nav: nav
     };
     const status = $('#yillikStatus');
     if (status) status.textContent = '“' + bookTopicData.fullLabel + '” — kitobda bet topilmadi, AI mavzu nomi bo‘yicha tuzadi.';
@@ -1447,29 +1528,32 @@
     const range = cached.ranges[idx];
     const file = cached.files[idx];
     const groupLabel = togarakGroupLabel(group);
+    const navGrade = (group.grades && group.grades[0]) || '';
+    const nav = { kind: 'togarak', subject: subject, grade: navGrade, scopeKey: groupKey, si: si, li: li };
     if (range) {
       const mark = range.matched ? '🔎 ' : range.approx ? '≈' : '';
       const fullLabel =
         groupLabel + ', ' + section.section + ', ' + lesson.n + '-dars: ' + lesson.topic +
         ' — ' + mark + range.from + '–' + (range.to - 1) + '-bet';
-      const grade = (group.grades && group.grades[0]) || '';
-      return fetchTopicText({ file: file, title: lesson.topic, fullLabel: fullLabel, from: range.from, to: range.to, grade: grade, subject: subject, statusSel: '#togarakStatus', requiredConcepts: lesson.asosiy_tushunchalar });
+      const ok = await fetchTopicText({ file: file, title: lesson.topic, fullLabel: fullLabel, from: range.from, to: range.to, grade: navGrade, subject: subject, statusSel: '#togarakStatus', requiredConcepts: lesson.asosiy_tushunchalar });
+      if (ok && bookTopicData) bookTopicData._nav = nav;
+      return ok;
     }
     // Kitob yo'q (masalan "AI & Automation") yoki bet topilmadi — AI mavzu
     // nomidan (umumiy bilimi asosida) test tuzadi.
-    const grade = (group.grades && group.grades[0]) || '';
     bookTopicData = {
       mode: 'topic',
       file: null,
       title: lesson.topic,
       fullLabel: groupLabel + ', ' + section.section + ', ' + lesson.n + '-dars: ' + lesson.topic,
       topic: lesson.topic + ' (' + groupLabel + ')',
-      grade: grade,
+      grade: navGrade,
       subject: subject,
       page: null,
       to: null,
       requiredConcepts: lesson.asosiy_tushunchalar || null,
-      displayTitle: groupLabel + ': ' + lesson.topic
+      displayTitle: groupLabel + ': ' + lesson.topic,
+      _nav: nav
     };
     const status = $('#togarakStatus');
     if (status) status.textContent = '“' + bookTopicData.fullLabel + '” — kitobda bet topilmadi, AI mavzu nomi bo‘yicha tuzadi.';
@@ -1666,10 +1750,44 @@
     btn.disabled = false;
   }
 
+  // Bitta "Yana savol qo'shish" so'rovi: berilgan manba (matn/mavzu) bilan
+  // AI'ga murojaat qilib, natijani ro'yxatga QO'SHADI. Nechta yangi savol
+  // qo'shilgani (dublikatlarsiz) sonini qaytaradi; xato bo'lsa Error tashlaydi.
+  async function requestMoreQuestions(sourcePayload, exclude) {
+    const payload = Object.assign({}, lastAiPayload, sourcePayload, {
+      token: state.session.token,
+      count: 3,
+      exclude: exclude
+    });
+    const r = await fetch('/api/ai/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await r.json();
+    if (!data.ok) {
+      const err = new Error(data.error || 'ai');
+      err.detail = data.detail || '';
+      throw err;
+    }
+    const incoming = (data.questions || []).map(QT.normalize);
+    incoming.forEach((q) => {
+      q.id = QT.uid();
+      qs().push(q);
+    });
+    return incoming.length;
+  }
+
   // "Yana savol qo'shish" — savollar yetmasa bosiladi: xuddi shu manbadan
   // (yoki mavzudan) kichik qo'shimcha so'rov yuboradi, natijani ro'yxatga
   // QO'SHADI (tozalamaydi). Takrorlanmasligi uchun ro'yxatdagi mavjud
   // savollar matni "exclude" sifatida yuboriladi.
+  // Avval AYNI shu mavzuda harakat qiladi (server mavzu doirasida
+  // kengaytirishga ruxsat beradi — qarang server.js `opts.allowBeyond`).
+  // Agar shu mavzuda birorta ham YANGI savol topilmasa (masalan "amaliy
+  // mashg'ulot" kabi nazariyasi kam mavzu allaqachon tugagan bo'lsa) —
+  // kitob mundarijasi/yillik reja/to'garakdagi OLDINGI mavzudan qo'shib
+  // beradi, buni holat matnida ochiq aytadi (o'qituvchi bilib tursin).
   async function generateMore() {
     if (!lastAiPayload || !QZ.requireHost()) return;
     const btn = $('#moreAiQBtn');
@@ -1678,43 +1796,56 @@
       .filter((q) => q.type !== 'match')
       .map((q) => q.text)
       .filter(Boolean);
-    const payload = Object.assign({}, lastAiPayload, {
-      token: state.session.token,
-      count: 3,
-      exclude: exclude
-    });
     btn.disabled = true;
     const orig = btn.textContent;
     btn.textContent = 'Qo‘shilmoqda...';
+
+    let added = 0;
+    let firstErr = null;
     try {
-      const r = await fetch('/api/ai/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await r.json();
-      if (!data.ok) {
-        const err = new Error(data.error || 'ai');
-        err.detail = data.detail || '';
-        throw err;
-      }
-      const incoming = (data.questions || []).map(QT.normalize);
-      incoming.forEach((q) => {
-        q.id = QT.uid();
-        qs().push(q);
-      });
-      if (status) {
-        status.className = 'ai-status is-ok';
-        status.textContent = incoming.length + ' ta yangi savol qo‘shildi.';
-      }
-      render();
-      if (QZ.refreshMe) QZ.refreshMe();
+      added = await requestMoreQuestions({}, exclude);
     } catch (e) {
-      if (status) {
-        status.className = 'ai-status is-bad';
-        status.textContent = t('aiError') + (e.detail ? ' [' + e.detail + ']' : '');
-      }
+      // Xato ham (masalan "empty_result" — manba butunlay tugagan) 0 ta
+      // qo'shilgan bilan bir xil hisoblanadi: quyida oldingi mavzu sinaladi.
+      firstErr = e;
     }
+
+    if (!added) {
+      let prev = null;
+      try {
+        prev = await getPreviousTopicSource();
+      } catch (e) {}
+      if (prev) {
+        btn.textContent = 'Oldingi mavzudan qo‘shilmoqda...';
+        try {
+          added = await requestMoreQuestions(
+            { mode: prev.mode, text: prev.text || '', topic: prev.topic || '', title: prev.title },
+            exclude
+          );
+          if (status) {
+            status.className = added ? 'ai-status is-ok' : 'ai-status is-bad';
+            status.textContent = added
+              ? added + ' ta savol OLDINGI MAVZUDAN qo‘shildi (bu mavzuda yangi savol qolmagan edi).'
+              : 'Bu mavzuda ham, oldingisida ham yangi savol topilmadi.';
+          }
+        } catch (e2) {
+          if (status) {
+            status.className = 'ai-status is-bad';
+            status.textContent = t('aiError') + (e2.detail ? ' [' + e2.detail + ']' : '');
+          }
+        }
+      } else if (status) {
+        status.className = 'ai-status is-bad';
+        status.textContent = firstErr
+          ? t('aiError') + (firstErr.detail ? ' [' + firstErr.detail + ']' : '')
+          : 'Bu mavzuda yangi savol topilmadi (oldingi mavzu ham topilmadi).';
+      }
+    } else if (status) {
+      status.className = 'ai-status is-ok';
+      status.textContent = added + ' ta yangi savol qo‘shildi.';
+    }
+    render();
+    if (QZ.refreshMe) QZ.refreshMe();
     btn.disabled = false;
     btn.textContent = orig;
   }
