@@ -749,15 +749,11 @@
       no_source: 'Bu testga qo‘shimcha savol qo‘shib bo‘lmaydi (manba saqlanmagan).',
       more_failed: 'AI savol tuzib bermadi. Bir daqiqadan keyin qayta urinib ko‘ring.'
     };
-    // Individual/guruhli bank "Yana savol qo'shish" shu mavzuda hech narsa
-    // topa olmasa — darhol xato ko'rsatishdan oldin OLDINGI mavzudan
-    // qo'shib ko'rishga bir marta harakat qilinadi (xuddi oddiy testdagi
-    // kabi). Muvaffaqiyatsiz bo'lsagina asl xato quyida ko'rsatiladi.
+    // Individual/guruhli bank "Yana savol qo'shish": shu mavzuda hech narsa
+    // topa olmasa — play.js o'zi holatni boshqaradi (birinchi marta bo'lsa
+    // "yana bossangiz oldingisidan" deydi, ikkinchi martada chinakam xato).
     if ((m.code === 'no_new_questions' || m.code === 'more_failed') && QZ.play && QZ.play.handleMoreBankErr) {
-      QZ.play.handleMoreBankErr(m.code).then((handled) => {
-        if (handled) return;
-        toast(AI_ERR[m.code] + (m.detail ? ' [' + m.detail + ']' : ''), 'bad');
-      });
+      QZ.play.handleMoreBankErr();
       return;
     }
     if (m.code === 'no_source' && QZ.play && QZ.play.resetMoreBankBtn) {

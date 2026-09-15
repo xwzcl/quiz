@@ -193,8 +193,14 @@
   // generatsiya qilingan xonada ko'rinadi — mavzu-bank (QB.TOPICS) yoki
   // saqlangan testda asl manba saqlanmagani uchun qo'shib bo'lmaydi.
   let canAddMoreBank = false;
+  // IKKI BOSQICHLI, o'qituvchi nazoratida (xuddi oddiy testdagi kabi): har
+  // bosishda AYNI shu mavzuda qidiradi; shu mavzuda BIRON MARTA hech narsa
+  // topilmasa — flag qo'yiladi, shundan KEYINGI bosishda OLDINGI mavzudan
+  // qo'shadi. Yangi test/xona ochilganda qayta boshlanadi (setCanAddMore).
+  let bankTopicExhausted = false;
   function setCanAddMore(v) {
     canAddMoreBank = !!v;
+    bankTopicExhausted = false;
   }
   function resetMoreBankBtn() {
     const btn = $('#moreBankQBtn');
@@ -203,30 +209,34 @@
     btn.textContent = "➕ Yana savol qo‘shish (AI'dan)";
   }
 
-  // Individual/guruhli test bankiga "Yana savol qo'shish" AYNI shu mavzuda
-  // hech narsa topa olmasa ('no_new_questions'/'more_failed') — bir marta
-  // OLDINGI mavzudan (kitob mundarijasi/yillik reja/to'garak, editor.js
-  // hisoblaydi) qo'shib ko'rishga harakat qiladi, xuddi oddiy testdagi
-  // "Yana savol qo'shish" kabi. `true` qaytarsa — xato ushlab qolindi (yangi
-  // so'rov yuborildi, natija keyinroq keladi), `false` bo'lsa — chinakam
-  // muvaffaqiyatsizlik, xato oddiy tartibda ko'rsatilsin.
-  let bankMoreFallbackTried = false;
-  async function handleMoreBankErr(code) {
-    if (!bankMoreFallbackTried && (code === 'no_new_questions' || code === 'more_failed')) {
-      bankMoreFallbackTried = true;
-      const prev = QZ.editor && QZ.editor.getPreviousTopicSource ? await QZ.editor.getPreviousTopicSource() : null;
-      if (prev) {
-        const btn = $('#moreBankQBtn');
-        if (btn) btn.textContent = 'Oldingi mavzudan qo‘shilmoqda...';
-        QZ.send({
-          t: 'host_more_bank_q_from',
-          source: { mode: prev.mode, text: prev.text || '', topic: prev.topic || '', title: prev.title }
-        });
-        return true;
-      }
-    }
+  // 'no_new_questions'/'more_failed' xatosi keldi: birinchi marta bo'lsa —
+  // shu mavzu tugaganini bildirib, keyingi bosishga tayyorlanadi; ikkinchi
+  // marta (allaqachon OLDINGI mavzudan so'ralgan bo'lsa) — u ham topmadi.
+  function handleMoreBankErr() {
     resetMoreBankBtn();
-    return false;
+    if (!bankTopicExhausted) {
+      bankTopicExhausted = true;
+      QZ.toast('Bu mavzuda hozircha yangi savol topilmadi. Yana bossangiz, OLDINGI mavzudan qo‘shib beradi.', 'bad');
+    } else {
+      QZ.toast('Oldingi mavzuda ham yangi savol topilmadi.', 'bad');
+    }
+  }
+
+  // Shu mavzu tugagach (bankTopicExhausted), keyingi bosishda chaqiriladi —
+  // editor.js'dan OLDINGI mavzu manbasini so'rab, shu bilan qayta so'rov
+  // yuboradi (server TOC'ni bilmaydi, shuning uchun manba brauzerdan keladi).
+  async function sendBankMoreFromPrevTopic(btn) {
+    const prev = QZ.editor && QZ.editor.getPreviousTopicSource ? await QZ.editor.getPreviousTopicSource() : null;
+    if (!prev) {
+      resetMoreBankBtn();
+      QZ.toast('Oldingi mavzu topilmadi — qo‘shib bo‘lmaydi.', 'bad');
+      return;
+    }
+    if (btn) btn.textContent = 'Oldingi mavzudan qo‘shilmoqda...';
+    QZ.send({
+      t: 'host_more_bank_q_from',
+      source: { mode: prev.mode, text: prev.text || '', topic: prev.topic || '', title: prev.title }
+    });
   }
 
   // Individual test yaratilganda: o'qituvchi o'quvchilarga berishdan oldin
@@ -1728,10 +1738,13 @@
     const moreBankQBtn = $('#moreBankQBtn');
     if (moreBankQBtn) {
       moreBankQBtn.addEventListener('click', () => {
-        bankMoreFallbackTried = false;
         moreBankQBtn.disabled = true;
-        moreBankQBtn.textContent = 'Qo‘shilmoqda...';
-        QZ.send({ t: 'host_more_bank_q' });
+        if (bankTopicExhausted) {
+          sendBankMoreFromPrevTopic(moreBankQBtn);
+        } else {
+          moreBankQBtn.textContent = 'Qo‘shilmoqda...';
+          QZ.send({ t: 'host_more_bank_q' });
+        }
       });
     }
 

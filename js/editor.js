@@ -742,6 +742,11 @@
   // saqlanadi — birinchi generatsiyada yaratilgan slug shu yerda turadi, shunda
   // qayta generatsiya qilinsa YANGI yozuv ochilmasdan, O'SHA yozuv yangilanadi.
   let fixedAutoSlug = null;
+  // "Yana savol qo'shish": AYNI shu mavzu tugaganini bildiradi (bir marta
+  // hech narsa topilmagandan keyin `true` bo'ladi). Shundan keyingi bosishda
+  // OLDINGI mavzudan qo'shiladi — hammasi o'qituvchi qo'lda bosishi bilan,
+  // birdaniga o'zi sakrab ketmaydi.
+  let moreTopicExhausted = false;
 
   // "Yillik reja" (navoiy-ai.uz) — fan -> sinf -> chorak/yarim yillik -> darslar.
   let yillikToc = null;
@@ -1719,6 +1724,7 @@
       // Manba shu shaklda saqlanadi — "Yana savol qo'shish" xuddi shu
       // payload'ni (faqat kichikroq son + exclude bilan) qayta yuboradi.
       lastAiPayload = payload;
+      moreTopicExhausted = false;
       if ($('#moreAiQBtn')) $('#moreAiQBtn').hidden = false;
       render();
       switchTab('manual');
@@ -1782,12 +1788,11 @@
   // (yoki mavzudan) kichik qo'shimcha so'rov yuboradi, natijani ro'yxatga
   // QO'SHADI (tozalamaydi). Takrorlanmasligi uchun ro'yxatdagi mavjud
   // savollar matni "exclude" sifatida yuboriladi.
-  // Avval AYNI shu mavzuda harakat qiladi (server mavzu doirasida
-  // kengaytirishga ruxsat beradi — qarang server.js `opts.allowBeyond`).
-  // Agar shu mavzuda birorta ham YANGI savol topilmasa (masalan "amaliy
-  // mashg'ulot" kabi nazariyasi kam mavzu allaqachon tugagan bo'lsa) —
-  // kitob mundarijasi/yillik reja/to'garakdagi OLDINGI mavzudan qo'shib
-  // beradi, buni holat matnida ochiq aytadi (o'qituvchi bilib tursin).
+  // IKKI BOSQICHLI, o'qituvchi nazoratida: har bosishda AYNI shu mavzuda
+  // qidiradi (chiqqanicha qo'shadi — kam bo'lsa ham qayta bossa yana
+  // urinib ko'radi). Faqat shu mavzuda BIRON MARTA hech narsa topilmasa
+  // (masalan "amaliy mashg'ulot" kabi nazariyasi kam mavzu tugagan bo'lsa)
+  // — shundan KEYINGI bosishda avtomatik OLDINGI mavzudan qo'shadi.
   async function generateMore() {
     if (!lastAiPayload || !QZ.requireHost()) return;
     const btn = $('#moreAiQBtn');
@@ -1798,54 +1803,71 @@
       .filter(Boolean);
     btn.disabled = true;
     const orig = btn.textContent;
-    btn.textContent = 'Qo‘shilmoqda...';
 
-    let added = 0;
-    let firstErr = null;
-    try {
-      added = await requestMoreQuestions({}, exclude);
-    } catch (e) {
-      // Xato ham (masalan "empty_result" — manba butunlay tugagan) 0 ta
-      // qo'shilgan bilan bir xil hisoblanadi: quyida oldingi mavzu sinaladi.
-      firstErr = e;
+    if (moreTopicExhausted) {
+      // Avvalgi bosishda shu mavzuda hech narsa topilmagan edi — endi
+      // OLDINGI mavzudan qo'shamiz.
+      const prev = await getPreviousTopicSource();
+      if (!prev) {
+        if (status) {
+          status.className = 'ai-status is-bad';
+          status.textContent = 'Oldingi mavzu topilmadi — qo‘shib bo‘lmaydi.';
+        }
+        btn.disabled = false;
+        btn.textContent = orig;
+        return;
+      }
+      btn.textContent = 'Oldingi mavzudan qo‘shilmoqda...';
+      try {
+        const added = await requestMoreQuestions(
+          { mode: prev.mode, text: prev.text || '', topic: prev.topic || '', title: prev.title },
+          exclude
+        );
+        if (status) {
+          status.className = added ? 'ai-status is-ok' : 'ai-status is-bad';
+          status.textContent = added
+            ? added + ' ta savol OLDINGI MAVZUDAN qo‘shildi.'
+            : 'Oldingi mavzuda ham yangi savol topilmadi.';
+        }
+        render();
+        if (QZ.refreshMe) QZ.refreshMe();
+      } catch (e) {
+        if (status) {
+          status.className = 'ai-status is-bad';
+          status.textContent = t('aiError') + (e.detail ? ' [' + e.detail + ']' : '');
+        }
+      }
+      btn.disabled = false;
+      btn.textContent = orig;
+      return;
     }
 
-    if (!added) {
-      let prev = null;
-      try {
-        prev = await getPreviousTopicSource();
-      } catch (e) {}
-      if (prev) {
-        btn.textContent = 'Oldingi mavzudan qo‘shilmoqda...';
-        try {
-          added = await requestMoreQuestions(
-            { mode: prev.mode, text: prev.text || '', topic: prev.topic || '', title: prev.title },
-            exclude
-          );
-          if (status) {
-            status.className = added ? 'ai-status is-ok' : 'ai-status is-bad';
-            status.textContent = added
-              ? added + ' ta savol OLDINGI MAVZUDAN qo‘shildi (bu mavzuda yangi savol qolmagan edi).'
-              : 'Bu mavzuda ham, oldingisida ham yangi savol topilmadi.';
-          }
-        } catch (e2) {
-          if (status) {
-            status.className = 'ai-status is-bad';
-            status.textContent = t('aiError') + (e2.detail ? ' [' + e2.detail + ']' : '');
-          }
+    // Odatdagi holat: AYNI shu mavzuda qidiradi.
+    btn.textContent = 'Qo‘shilmoqda...';
+    try {
+      const added = await requestMoreQuestions({}, exclude);
+      if (!added) {
+        moreTopicExhausted = true;
+        if (status) {
+          status.className = 'ai-status is-bad';
+          status.textContent = 'Bu mavzuda hozircha yangi savol topilmadi. Yana bossangiz, OLDINGI mavzudan qo‘shib beradi.';
         }
       } else if (status) {
-        status.className = 'ai-status is-bad';
-        status.textContent = firstErr
-          ? t('aiError') + (firstErr.detail ? ' [' + firstErr.detail + ']' : '')
-          : 'Bu mavzuda yangi savol topilmadi (oldingi mavzu ham topilmadi).';
+        status.className = 'ai-status is-ok';
+        status.textContent = added + ' ta yangi savol qo‘shildi.';
       }
-    } else if (status) {
-      status.className = 'ai-status is-ok';
-      status.textContent = added + ' ta yangi savol qo‘shildi.';
+      render();
+      if (QZ.refreshMe) QZ.refreshMe();
+    } catch (e) {
+      // Xato ham "hech narsa topilmadi" bilan bir xil — keyingi bosishda
+      // oldingi mavzudan urinib ko'radi.
+      moreTopicExhausted = true;
+      if (status) {
+        status.className = 'ai-status is-bad';
+        status.textContent =
+          t('aiError') + (e.detail ? ' [' + e.detail + ']' : '') + ' Yana bossangiz, OLDINGI mavzudan qo‘shib beradi.';
+      }
     }
-    render();
-    if (QZ.refreshMe) QZ.refreshMe();
     btn.disabled = false;
     btn.textContent = orig;
   }
@@ -2602,6 +2624,7 @@
     savedIndividual = null;
     editingSlug = null;
     fixedAutoSlug = null;
+    moreTopicExhausted = false;
     if ($('#updateQuizBtn')) $('#updateQuizBtn').hidden = true;
     if ($('#saveLinkStatus')) $('#saveLinkStatus').textContent = '';
     // Saqlangan testlar paneli "Test yaratish"da endi umuman ko'rinmaydi —
