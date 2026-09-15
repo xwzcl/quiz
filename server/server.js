@@ -1103,6 +1103,34 @@ function handle(ctx, sock, m) {
       return;
     }
 
+    // Yuqoridagi 'host_more_bank_q' shu mavzuda hech narsa topa olmay
+    // ('no_new_questions'/'more_failed') tugasa — klient OLDINGI mavzu
+    // matnini o'zi topib (kitob mundarijasi/yillik reja/to'garak — buni
+    // faqat brauzer biladi), shu manba bilan qayta so'raydi.
+    case 'host_more_bank_q_from': {
+      if (ctx.role !== 'host' || !ctx.room) return;
+      const room = ctx.room;
+      if (room.phase !== 'lobby' || room.mode !== 'individual' || !room.deck || !room.deck.bank) return err(sock, 'no_source');
+      const src = m.source || {};
+      const source =
+        src.mode === 'topic' && src.topic
+          ? { mode: 'topic', topic: String(src.topic).slice(0, 300) }
+          : src.text && String(src.text).trim().length >= 40
+            ? { mode: 'text', text: String(src.text).slice(0, 120000), title: String(src.title || '').slice(0, 200) }
+            : null;
+      if (!source) return err(sock, 'no_source');
+      ai.addMoreButtons(source, room.aiLang, room.deck.bank)
+        .then((bank) => {
+          room.deck.bank = bank;
+          R.rebuildIndividualDeck(room);
+          R.send(sock, { t: 'bank_updated', bank: room.deck.bank, fromPrevTopic: true });
+        })
+        .catch((e) => {
+          err(sock, e.message === 'no_new_questions' ? 'no_new_questions' : 'more_failed', e.detail);
+        });
+      return;
+    }
+
     case 'host_reset':
       if (ctx.role !== 'host' || !ctx.room) return;
       clearTimeout(ctx.room.timer);

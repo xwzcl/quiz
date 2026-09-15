@@ -2719,5 +2719,14 @@
     render();
   }
 
-  QZ.editor = { init: init, render: render, seed: seed, icon: icon, addType: addType, loadSaved: loadSaved, resetView: resetView };
+  QZ.editor = {
+    init: init,
+    render: render,
+    seed: seed,
+    icon: icon,
+    addType: addType,
+    loadSaved: loadSaved,
+    resetView: resetView,
+    getPreviousTopicSource: getPreviousTopicSource
+  };
 })();
