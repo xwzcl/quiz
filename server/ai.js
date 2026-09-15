@@ -262,6 +262,17 @@ function shuffleOptions(q) {
    Bunday savollar bilimni o'lchamaydi — qabul qilinmaydi. */
 const PRACTICE_Q_RE = /mashg.{0,2}ulot|topshiriq|amaliy\s+ko.{0,2}nikma|amaliy\s+ish|\bmashq\b/i;
 
+/* Manba juda tor/qisqa bo'lsa (masalan nazariyasi kam "amaliy mashg'ulot"
+   mavzusi) AI ba'zan mazmunsiz NAMUNA matn qaytaradi — "Atama 1", "Ta'rif 2",
+   "Termin 3" kabi bitta so'z + raqamdan iborat, hech qanday haqiqiy bilim
+   bermaydigan savol/variant. Bunday matndan yasalgan "moslashtirish" ham
+   "Atama 1 → Ta'rif 1" kabi ma'nosiz chiqib qolardi — shuning uchun bunday
+   matn (savol matni ham, to'g'ri javob varianti ham) butunlay rad etiladi. */
+const GENERIC_PLACEHOLDER_RE = /^[\p{L}ʼ'`ʻ]{2,20}\s*\d{1,3}\.?$/u;
+function looksGenericPlaceholder(s) {
+  return GENERIC_PLACEHOLDER_RE.test(String(s || '').trim());
+}
+
 function normQ(s) {
   return String(s || '')
     .toLowerCase()
@@ -301,6 +312,7 @@ function toQuestions(data, opts) {
   list.slice(0, 30).forEach((row) => {
     let r = row;
     if (PRACTICE_Q_RE.test(String(r.text || ''))) return;
+    if (looksGenericPlaceholder(r.text)) return;
     // Bitta so'rov ichida model ba'zan xuddi shu savolni (yoki bir xil
     // mazmundagi savolni) bir necha marta qaytaradi — shuni oldindan
     // filtrlaymiz, aks holda "generateFilled" ham yetarli son bor deb
@@ -367,6 +379,11 @@ function toQuestions(data, opts) {
     } else if (type === 'info') {
       q.note = String(r.note || r.text || '').slice(0, 800);
     }
+    // To'g'ri javob(lar)ning o'zi ham mazmunsiz namuna bo'lishi mumkin
+    // (masalan savol matni normal, lekin to'g'ri variant "Ta'rif 2" kabi) —
+    // shundan yasaladigan "moslashtirish" ham ma'nosiz chiqmasligi uchun.
+    if (type === 'buttons' && looksGenericPlaceholder(q.options[q.correct])) return;
+    if (type === 'checkboxes' && (q.correctSet || []).some((i) => looksGenericPlaceholder(q.options[i]))) return;
     if (QT.isComplete(QT.normalize(q))) out.push(QT.normalize(q));
   });
 
@@ -379,7 +396,7 @@ function toQuestions(data, opts) {
     final.pairs = f.pairs
       .slice(0, 4)
       .map((p) => ({ left: String(p.left || '').slice(0, 120), right: String(p.right || '').slice(0, 120) }))
-      .filter((p) => p.left && p.right);
+      .filter((p) => p.left && p.right && !looksGenericPlaceholder(p.left) && !looksGenericPlaceholder(p.right));
     final.time = 40;
     final = QT.normalize(final);
     if (!QT.isComplete(final)) final = null;
