@@ -239,6 +239,7 @@
       errConn: 'Serverga ulanish yo‘qoldi. Qayta ulanmoqda…',
       errCode6: '6 xonali kod kiriting.',
       roomClosed: 'Host xonani yopdi.',
+      kickedFromRoom: 'Host sizni xonadan chiqarib yubordi.',
       offline: 'Server bilan aloqa yo‘q'
     },
 
@@ -468,6 +469,7 @@
       errConn: 'Связь с сервером потеряна. Переподключение…',
       errCode6: 'Введите 6-значный код.',
       roomClosed: 'Ведущий закрыл комнату.',
+      kickedFromRoom: 'Ведущий удалил вас из комнаты.',
       offline: 'Нет связи с сервером'
     },
 
@@ -697,6 +699,7 @@
       errConn: 'Connection lost. Reconnecting…',
       errCode6: 'Enter a 6-digit code.',
       roomClosed: 'The host closed the room.',
+      kickedFromRoom: 'The host removed you from the room.',
       offline: 'No connection to the server'
     }
   };

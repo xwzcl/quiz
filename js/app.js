@@ -690,6 +690,16 @@
         }
         break;
 
+      case 'kicked':
+        // Host o'quvchini xonadan chiqarib yubordi — bosh sahifaga qaytadi,
+        // saqlangan pid o'chiriladi (endi `rejoin` bilan qaytib kirmaydi).
+        if (state.role === 'player') {
+          $('#joinErr').textContent = t('kickedFromRoom');
+          goHome();
+          toast(t('kickedFromRoom'), 'bad');
+        }
+        break;
+
       case 'err':
         onError(m);
         break;

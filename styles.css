@@ -1352,6 +1352,30 @@ input[type='range']::-moz-range-thumb {
 .player-chip.has-team {
   border: 2px solid var(--tc, var(--line));
 }
+/* Hostning lobbi ro'yxatida: har chipda bitta o'quvchini chiqarib
+   yuborish tugmasi (o'quvchining o'z ekranida bu chiqmaydi). */
+.player-chip-host {
+  padding-right: 5px;
+}
+.player-kick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.player-kick:hover {
+  background: var(--bad);
+  color: #fff;
+}
 .lobby-team-group {
   border: 2px solid var(--tc, var(--line));
   border-radius: var(--r-lg, 14px);
@@ -2713,6 +2737,19 @@ button.ans:hover:not(:disabled) {
 .pod.is-you .pod-nick {
   color: var(--brand);
 }
+/* Guruhli jang yakunida yutgan (1-o'rin) guruh boshiga toj kiyadi. */
+.pod {
+  position: relative;
+}
+.pod-crown {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 28px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  animation: crown-bob 2.2s ease-in-out infinite;
+}
 /* Guruhli jang yakunida o'yinchi avatari o'rniga guruh rangidagi doira. */
 .pod-team-av {
   display: inline-block;
@@ -3610,6 +3647,7 @@ button.ans:hover:not(:disabled) {
 }
 @media (prefers-reduced-motion: reduce) {
   .team-crown,
+  .pod-crown,
   .team-col-lg .team-col-bar::after,
   .team-mem-row.is-good,
   .team-mem-row.is-bad {
