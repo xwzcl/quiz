@@ -10,6 +10,7 @@ const QT = require('../js/qtypes');
 const QB = require('../js/qbank');
 const ai = require('./ai');
 const quizzes = require('./quizzes');
+const books = require('./books');
 const avatarFiles = require('./avatars');
 
 const MAX_PLAYERS = 100;
@@ -251,7 +252,22 @@ async function createRoomFromSaved(session, quizRaw) {
     if (bank) {
       const deck = QB.createDeckFromBank(bank, quizRaw.slotTemplate || row.slot_template);
       if (!deck) return null;
-      return registerIndividualRoom(session, deck, quizRaw.title || row.title, row.title, row.slug, quizRaw.slotTimes);
+      // Saqlangan testda ham "Yana savol qo'shish (AI'dan)" ishlashi uchun
+      // manba (kitob bo'limi yoki mavzu) saqlangan meta'dan qayta tiklanadi
+      // — aks holda bu tugma faqat YANGI generatsiya qilingan xonada
+      // ko'rinardi, saqlangan testni qayta ochganda hech qachon emas.
+      let aiSource = null;
+      if (row.book_file && row.page_from != null) {
+        try {
+          const out = await books.getTopicText(row.book_file, row.page_from, row.page_to);
+          if (out && out.text) aiSource = { mode: 'text', text: out.text, title: row.topic || row.title };
+        } catch (e) {
+          console.error('[createRoomFromSaved] manba matnini tiklab bo\'lmadi:', e.message);
+        }
+      } else if (row.topic) {
+        aiSource = { mode: 'topic', topic: row.topic };
+      }
+      return registerIndividualRoom(session, deck, quizRaw.title || row.title, row.title, row.slug, quizRaw.slotTimes, aiSource, 'uz');
     }
     if (row.topic_id) {
       return createIndividualRoom(session, {

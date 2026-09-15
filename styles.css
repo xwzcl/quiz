@@ -2710,10 +2710,12 @@ button.ans:hover:not(:disabled) {
   border: 1px solid var(--line);
   border-bottom: none;
   font-family: var(--display);
-  font-size: 30px;
+  font-size: 21px;
   font-weight: 600;
   color: var(--muted);
   margin-top: 6px;
+  padding: 0 6px;
+  white-space: nowrap;
 }
 .pod-1 .pod-block {
   height: 130px;
@@ -3093,7 +3095,7 @@ button.ans:hover:not(:disabled) {
     gap: 6px;
   }
   .pod-block {
-    font-size: 22px;
+    font-size: 15px;
   }
   .game-top {
     flex-wrap: wrap;
