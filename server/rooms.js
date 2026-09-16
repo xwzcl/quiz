@@ -67,6 +67,11 @@ function teamBoard(room) {
       pid: p.pid,
       nick: p.nick,
       avatar: p.avatar,
+      // `score` — o'yinchining JAMI (to'plangan) balli — yakuniy natijada
+      // guruh ustuni yonida "kim qancha ball yeganini" ko'rsatish uchun.
+      // `gain` esa faqat SHU savolda qo'shgani — jonli savol ekranida
+      // ishlatiladi (qarang js/play.js renderTeamCols).
+      score: p.score,
       gain: p.last ? p.last.gain : 0,
       answered: p.last ? p.last.answered : false,
       correct: p.last ? p.last.correct : false

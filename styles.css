@@ -2767,6 +2767,63 @@ button.ans:hover:not(:disabled) {
 .pod[style*="--tc"] .pod-nick {
   color: var(--tc, inherit);
 }
+/* Guruhli jang yakunida podium ostida: har guruh a'zosining ismi va shu
+   o'yinda yeggan (jami) balli — kim ko'proq/kamroq qo'shganini ko'rsatadi. */
+.final-team-rosters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 2px 0 30px;
+}
+.final-team-card {
+  border: 2px solid var(--tc, var(--line));
+  border-radius: var(--r-lg, 14px);
+  padding: 12px 14px 14px;
+  flex: 1 1 220px;
+  min-width: 200px;
+  max-width: 300px;
+  background: color-mix(in srgb, var(--tc, #888) 6%, var(--surface));
+}
+.final-team-card h4 {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--tc, inherit);
+}
+.final-team-mem-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.final-team-mem-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+.final-team-mem-row.is-you {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 30%, transparent);
+}
+.final-team-mem-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.final-team-mem-score {
+  font-weight: 800;
+  color: var(--tc, inherit);
+}
 .final-actions {
   display: flex;
   gap: 10px;
