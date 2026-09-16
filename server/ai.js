@@ -17,10 +17,14 @@ const LANGS = {
 
 const TYPE_HELP = `
 Savol turlari (har biri uchun maydonlar):
-- "buttons"     : 4 ta variant, bitta to'g'ri. -> options: string[4], correct: 0..3
+- "buttons"     : 4 ta variant, bitta to'g'ri. -> options: string[4], correct: 0..3,
+                  correctText: to'g'ri variantning ANIQ matni (options ichidan so'zma-so'z ko'chirilgan,
+                  "correct" indeksi bilan ZID bo'lmasin — ikkalasi bir xil variantga ishora qilsin).
 - "checkboxes"  : 4 ta variant, MAJBURIY: kamida 2 tasi (2 yoki 3 tasi) to'g'ri bo'lishi shart —
                   bitta to'g'ri javobli savolni "checkboxes" qilib yubormang, uni "buttons" qiling.
-                  -> options: string[4], correctSet: number[] (uzunligi >= 2)
+                  -> options: string[4], correctSet: number[] (uzunligi >= 2),
+                  correctSetText: to'g'ri variantlarning ANIQ matnlari (options ichidan so'zma-so'z,
+                  "correctSet" bilan bir xil variantlarga ishora qilsin).
 - "reorder"     : 4 element, TO'G'RI TARTIBDA. -> items: string[4]
 - "range"       : son taxmin qilish. -> min, max, answer, tolerance (answer manbadagi aniq son bo'lsin)
 - "type"        : javobni yozish. Javob AYNAN BITTA SO'Z bo'lishi shart: bo'shliqsiz, tire (-) belgisisiz,
@@ -45,7 +49,9 @@ const SCHEMA = {
           text: { type: 'string' },
           options: { type: 'array', items: { type: 'string' } },
           correct: { type: 'integer' },
+          correctText: { type: 'string' },
           correctSet: { type: 'array', items: { type: 'integer' } },
+          correctSetText: { type: 'array', items: { type: 'string' } },
           items: { type: 'array', items: { type: 'string' } },
           min: { type: 'number' },
           max: { type: 'number' },
@@ -150,6 +156,11 @@ ${opts.variantNote ? opts.variantNote + '\n' : ''}Qo'shimcha talablar:
 - Har bir savolni yozgandan keyin to'g'ri javobni O'ZING IKKI MARTA TEKSHIR — xato yoki noaniq
   savol/javob qo'ymaslikka alohida e'tibor ber. Bu maktab o'quvchilari uchun, xato ma'lumot
   berish mumkin emas.
+- "buttons"/"checkboxes" uchun "correct"/"correctSet" (INDEKS) va "correctText"/"correctSetText"
+  (MATN) albatta BIR XIL variant(lar)ga ishora qilishi shart — indeksni yozib bo'lgach, o'sha
+  indeksdagi "options" elementi haqiqatan ham to'g'ri javob ekanini yana bir bor o'qib tekshir
+  (masalan "kompyuterning asosiy ICHKI qurilmasi" kabi savolda tashqi qurilmani, yoki "TASHQI
+  qurilma" so'ralganda ichki qurilmani to'g'ri deb belgilash — KECHIRILMAYDIGAN XATO).
 - "explain" maydoniga to'g'ri javob nega to'g'riligini bir jumlada yoz.
 - Oxirida MAJBURIY: "final" obyekti — aynan 4 ta juftlik (pairs) bo'lgan moslashtirish savoli.
   Juftliklar ham ${opts.mode === 'topic' ? 'mavzuga' : 'manba matniga'} asoslangan bo'lsin (masalan: atama -> ta'rif, sana -> voqea).
@@ -345,12 +356,30 @@ function toQuestions(data, opts) {
     if (type === 'buttons') {
       q.options = (r.options || []).map(String).slice(0, 4);
       while (q.options.length < 4) q.options.push('—');
-      q.correct = Math.max(0, Math.min(3, parseInt(r.correct, 10) || 0));
+      let correctIdx = Math.max(0, Math.min(3, parseInt(r.correct, 10) || 0));
+      // Model ba'zan to'g'ri javobni "bilib turib" ham indeksini
+      // chalkashtirib yuborishi mumkin (masalan printerni "asosiy ichki
+      // qurilma" deb belgilash) — shuning uchun alohida so'ralgan
+      // "correctText" (variantning aniq matni) bilan ham TEKSHIRAMIZ: mos
+      // variant topilsa, indeks EMAS, MATNGA ishoniladi (matn ko'proq
+      // "modelning haqiqiy niyati"ni aks ettiradi).
+      if (r.correctText) {
+        const wanted = normQ(r.correctText);
+        const foundIdx = q.options.findIndex((o) => normQ(o) === wanted);
+        if (foundIdx >= 0) correctIdx = foundIdx;
+      }
+      q.correct = correctIdx;
       shuffleOptions(q);
     } else if (type === 'checkboxes') {
       q.options = (r.options || []).map(String).slice(0, 4);
       while (q.options.length < 4) q.options.push('—');
-      const set = (r.correctSet || []).map((n) => parseInt(n, 10)).filter((n) => n >= 0 && n < q.options.length);
+      let set = (r.correctSet || []).map((n) => parseInt(n, 10)).filter((n) => n >= 0 && n < q.options.length);
+      if (Array.isArray(r.correctSetText) && r.correctSetText.length) {
+        const wantedIdxs = r.correctSetText
+          .map((s) => q.options.findIndex((o) => normQ(o) === normQ(s)))
+          .filter((i) => i >= 0);
+        if (wantedIdxs.length >= 2) set = wantedIdxs;
+      }
       // Bu yerga faqat kamida 2 ta to'g'ri javobi bor savol keladi (yuqorida
       // filtrlangan), lekin himoya sifatida yana tekshiramiz.
       q.correctSet = Array.from(new Set(set)).slice(0, q.options.length - 1);
