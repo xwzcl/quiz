@@ -1592,6 +1592,42 @@
       })
       .join('');
 
+    // Guruhli jangda podium yonida har guruhning a'zolari — ismi va shu
+    // o'yinda YEGGAN (jami to'plagan) balli — alohida ko'rsatiladi, guruh
+    // ichida kim ko'proq/kamroq qo'shganini o'qituvchi va o'quvchilar bilsin.
+    const rosterWrap = $('#finalTeamRosters');
+    if (rosterWrap) {
+      if (teams) {
+        rosterWrap.hidden = false;
+        rosterWrap.innerHTML = teams
+          .map((tm) => {
+            const members = (tm.members || [])
+              .slice()
+              .sort((a, b) => (b.score || 0) - (a.score || 0))
+              .map(
+                (mm) =>
+                  '<li class="final-team-mem-row' +
+                  (state.you && state.role === 'player' && mm.pid === state.you.pid ? ' is-you' : '') +
+                  '">' +
+                  window.avatarBadge(mm.avatar, 24) +
+                  '<span class="final-team-mem-name">' + esc(mm.nick) + '</span>' +
+                  '<b class="final-team-mem-score">' + (mm.score || 0) + '</b></li>'
+              )
+              .join('');
+            return (
+              '<div class="final-team-card" style="--tc:' + esc(tm.color) + '">' +
+              '<h4>' + esc(tm.name) + '</h4>' +
+              '<ul class="final-team-mem-list">' + members + '</ul>' +
+              '</div>'
+            );
+          })
+          .join('');
+      } else {
+        rosterWrap.hidden = true;
+        rosterWrap.innerHTML = '';
+      }
+    }
+
     if (teams) {
       $('#rankList').innerHTML = '';
       $('#rankWrap').hidden = true;
