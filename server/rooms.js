@@ -340,9 +340,14 @@ function restartRoom(oldRoom, newRoom) {
     p.last = null;
     p.questions = null;
     p.variant = null;
-    // Yangi testda guruh soni boshqacha bo'lishi mumkin — xavfsizroq yo'l:
-    // hamma qaytadan guruhini tanlaydi (profil ekrani buni talab qiladi).
-    p.team = null;
+    // Yangi test ham guruhli bo'lsa va o'yinchining eski guruh raqami
+    // yangi guruhlar sonига to'g'ri kelsa — SAQLAB QOLINADI (qaytadan
+    // "1-guruh"/"2-guruh" tanlashning hojati yo'q, xuddi o'sha joyida
+    // qoladi). Faqat mos kelmasa (yangi test guruhsiz, yoki guruh raqami
+    // endi mavjud emas) — tozalanadi, shundagina qaytadan tanlaydi.
+    if (!oldRoom.teamCount || !p.team || p.team > oldRoom.teamCount) {
+      p.team = null;
+    }
   });
   rooms.delete(newRoom.code);
   return oldRoom;
