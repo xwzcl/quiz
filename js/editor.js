@@ -1064,9 +1064,16 @@
     const nav = bookTopicData && bookTopicData._nav;
     if (!nav) return null;
     let entry = null;
-    if (nav.kind === 'book') entry = resolvePrevBookEntry(nav);
-    else if (nav.kind === 'yillik') entry = prevEntryForPlanLike(nav, yillikRangeCache);
-    else if (nav.kind === 'togarak') entry = prevEntryForPlanLike(nav, togarakRangeCache);
+    try {
+      if (nav.kind === 'book') entry = resolvePrevBookEntry(nav);
+      else if (nav.kind === 'yillik') entry = prevEntryForPlanLike(nav, yillikRangeCache);
+      else if (nav.kind === 'togarak') entry = prevEntryForPlanLike(nav, togarakRangeCache);
+    } catch (e) {
+      // Mundarija/kesh kutilmagan holatda bo'lsa (masalan boshqa mavzuga
+      // o'tib ketilgan) — xato tashlamasdan, shunchaki "topilmadi" deb
+      // qaytaramiz, tugma abadiy "band" bo'lib qolmasin.
+      entry = null;
+    }
     if (!entry) return null;
     if (entry.mode === 'topic') return { mode: 'topic', topic: entry.topic, title: entry.title };
     try {
@@ -1808,7 +1815,10 @@
     if (moreTopicExhausted) {
       // Avvalgi bosishda shu mavzuda hech narsa topilmagan edi — endi
       // OLDINGI mavzudan qo'shamiz.
-      const prev = await getPreviousTopicSource();
+      let prev = null;
+      try {
+        prev = await getPreviousTopicSource();
+      } catch (e) {}
       if (!prev) {
         if (status) {
           status.className = 'ai-status is-bad';
