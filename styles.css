@@ -1625,6 +1625,18 @@ input[type='range']::-moz-range-thumb {
 .row-del:hover {
   color: var(--danger, #e5484d);
 }
+.row-edit {
+  border: none;
+  background: transparent;
+  color: var(--faint);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.row-edit:hover {
+  color: var(--brand);
+}
 .badge-assess {
   display: inline-block;
   font-size: 11px;
