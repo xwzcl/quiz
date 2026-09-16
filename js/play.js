@@ -355,6 +355,27 @@
     set('#saveTopic', meta.topic);
     set('#saveTitle', meta.title || (state.lastLobby && state.lastLobby.title) || '');
     wrap.hidden = false;
+    // Test qaysi bo'limdan (Mavzu/Matn/PDF/Kitobdan/Yillik reja/To'garak)
+    // tuzilgani — o'qituvchi keyin "bu qayerdan olindi?" deb adashmasin.
+    // "Mavzu"da AI o'z bilimidan yozadi (kitob matni ishlatilmaydi), qolgan
+    // manbalarda haqiqiy kitob matnidan foydalaniladi.
+    const SOURCE_LABELS = {
+      topic: "Mavzu (AI o'z bilimidan tuzgan, kitob matni ishlatilmagan)",
+      text: "Matn (qo'lda kiritilgan matndan)",
+      pdf: 'PDF hujjatdan',
+      book: 'Kitobdan',
+      yillik: 'Yillik reja (kitobdan)',
+      togarak: "To'garak (kitobdan)"
+    };
+    const srcInfo = $('#saveSourceInfo');
+    if (srcInfo) {
+      let label = SOURCE_LABELS[meta.source] || '';
+      if (label && ['book', 'yillik', 'togarak'].indexOf(meta.source) >= 0 && meta.bookTitle) {
+        label +=
+          ': ' + meta.bookTitle + (meta.pageFrom ? ' (' + meta.pageFrom + (meta.pageTo ? '–' + (meta.pageTo - 1) : '') + '-bet)' : '');
+      }
+      srcInfo.textContent = label ? 'Manba: ' + label : '';
+    }
 
     const slug = m.savedSlug || meta.slug || null;
     if (slug) showSavedLink(slug, 'Bu test allaqachon saqlangan.');
