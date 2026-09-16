@@ -276,8 +276,13 @@
       } catch (e) {}
     }
     if (!prev) {
-      resetMoreBankBtn();
-      QZ.toast('Oldingi mavzu topilmadi — qo‘shib bo‘lmaydi.', 'bad');
+      // Oldingi mavzu umuman topilmadi (masalan test "Mavzu" — erkin
+      // matn — asosida tuzilgan, kitob/bet bilan bog'liq emas, shuning
+      // uchun "oldingi dars" tushunchasi yo'q). Bo'sh qo'ymasdan, AYNI
+      // shu mavzuda яна bir bor (endi takroriy savol ham qabul qilinadi
+      // — qarang handleMoreBankErr/addMoreButtons) urinib ko'ramiz.
+      if (btn) btn.textContent = 'Qo‘shilmoqda...';
+      QZ.send({ t: 'host_more_bank_q' });
       return;
     }
     if (btn) btn.textContent = 'Oldingi mavzudan qo‘shilmoqda...';
