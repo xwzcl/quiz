@@ -2320,9 +2320,32 @@
          tugmalari: saqlangan bo'lsa (⚡) to'g'ridan-to'g'ri o'sha testdan
          xona ochiladi, aks holda mavzu matni yuklanib generatsiya/individual
          boshlanadi. */
-      function startFromSavedSlug(slug) {
+      async function startFromSavedSlug(slug) {
         if (!QZ.requireHost()) return;
         state.role = 'host';
+        // Manba (Mavzu/Kitobdan/Yillik reja/To'garak) va sinf/fan/bet
+        // ma'lumotini oldindan yuklab olamiz — shu asosda lobbida "Manba:
+        // ..." ko'rsatiladi (⚡ orqali qayta ochilganda ham, faqat yangi
+        // generatsiyada emas).
+        try {
+          const r = await fetch('/api/quizzes/' + encodeURIComponent(slug));
+          const d = await r.json();
+          if (d.ok && d.quiz) {
+            const q = d.quiz;
+            state.indivMeta = {
+              slug: q.slug,
+              title: q.title || '',
+              grade: q.grade || '',
+              subject: q.subject || '',
+              topic: q.topic || '',
+              bookTitle: q.book_title || '',
+              bookFile: q.book_file || '',
+              pageFrom: q.page_from || null,
+              pageTo: q.page_to || null,
+              source: q.source || null
+            };
+          }
+        } catch (e) {}
         const teamSel = $('#teamCountSel');
         const teamCount = teamSel ? parseInt(teamSel.value, 10) || 0 : 0;
         QZ.send({ t: 'host_create', token: state.session.token, quiz: { savedSlug: slug, teamCount: teamCount || undefined } });
