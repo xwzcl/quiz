@@ -1,1275 +1,1486 @@
 {
-  "informatika": {
-    "5-7": {
-      "name": "Raqamli Kashfiyotchilar",
-      "grades": [
-        5,
-        6,
-        7
-      ],
-      "hours": 34,
-      "sections": [
-        {
-          "section": "1-yarim yillik",
-          "lessons": [
-            {
-              "n": 1,
-              "topic": "Matnli hujjat bilan ishlashni boshlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                6
-              ],
-              "book_title": "5-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 2,
-              "topic": "Matnni belgilash va tahrirlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                11
-              ],
-              "book_title": "5-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 3,
-              "topic": "Matnni ko‘chirish. Amaliy mashg‘ulot",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                12
-              ],
-              "book_title": "5-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 4,
-              "topic": "Save tugmasi va hujjatni qulay nom bilan saqlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                16
-              ],
-              "book_title": "5-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 5,
-              "topic": "Tasvirlar bilan ishlashni boshlash. Line uskunasidan foydalanish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                24,
-                26
-              ],
-              "book_title": "5-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 6,
-              "topic": "Chiziqning qalinligi va rangini oʻzgartirish. Shakllar chizish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                31,
-                34
-              ],
-              "book_title": "5-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 7,
-              "topic": "Eraser uskunasi. Tasvirni saqlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                38,
-                39
-              ],
-              "book_title": "5-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 8,
-              "topic": "Axborotni qiymatini hisoblash. Piktogramma yaratish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                47,
-                50
-              ],
-              "book_title": "5-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 9,
-              "topic": "Diagramma turini tanlash. Diagrammaga x-oʻqi, y-oʻqi hamda diagramma nomini joylash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                59,
-                62
-              ],
-              "book_title": "5-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 10,
-              "topic": "Dasturlashni boshlash. Robotni labirint boʻylab harakatlantirish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                73,
-                75
-              ],
-              "book_title": "5-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 11,
-              "topic": "Qidiruv tizimlarida ishlashni boshlash. Qidiruv tizimlari.",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                90,
-                95
-              ],
-              "book_title": "5-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 12,
-              "topic": "Elektron pochtada ishlash. Elektron pochta. Yangi elektron xat yozish.",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                106,
-                109
-              ],
-              "book_title": "5-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 13,
-              "topic": "Matn qo‘shish, o‘zgartrish va ko‘chirish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                7
-              ],
-              "book_title": "6-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 14,
-              "topic": "Hujjatga tasvir va hoshiya qo‘shish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "6-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 15,
-              "topic": "Loyiha ishi. Amaliy mashg‘ulot",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "6-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 16,
-              "topic": "Ishning boshlang‘ich nusxalari.",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "6-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 17,
-              "topic": "Sodda formulalarni kiritishda katak manzilidan foydalanish. Formulalarni nusxalash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                58
-              ],
-              "book_title": "6-sinf Informatika (Cambridge)"
-            }
-          ]
-        },
-        {
-          "section": "2-yarim yillik",
-          "lessons": [
-            {
-              "n": 18,
-              "topic": "Ma’lumotlar bazasidan harakatlanish va teng sharti bilan query yaratish. Query-ma’lumotlar bazasidan aniq ma’lumotni qidirish uskunasi",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                93
-              ],
-              "book_title": "6-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 19,
-              "topic": "Takrorlash algoritmidan foydalanib blok-sxemalar yaratish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "6-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 20,
-              "topic": "Scratch dasturida shakllar bilan ishlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                135
-              ],
-              "book_title": "6-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 21,
-              "topic": "Takrorlash blokidan foydalanib dastur natijasini taxmin qilish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                143
-              ],
-              "book_title": "6-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 22,
-              "topic": "Web manzillar haqida tushuncha. Qidirish tizimini ishlash tamoyili va axborotning ishonchliligi. Axborotni filtrlash. Web-sahifa, web-sayt, URL manzilidagi matnlarni saqlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                164,
-                166,
-                171
-              ],
-              "book_title": "6-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 23,
-              "topic": "Ilova qilingan hujjatlarni ochish, elektron xatga hujjat ilova qilish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "6-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 24,
-              "topic": "Matn stillarini sozlash va ulardan foydalanish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                7
-              ],
-              "book_title": "7-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 25,
-              "topic": "Jadval o‘rnatish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "7-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 26,
-              "topic": "Hujjatga Header va Footer maydonlarini qo‘shish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                19
-              ],
-              "book_title": "7-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 27,
-              "topic": "Amaliy mashg‘ulot: Internetdan foydalanish jarayonida xavfsizlikni ta’minlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "7-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 28,
-              "topic": "Slaydga o‘tish effektlarini qo‘shish. Slaydlarga vaqt va audio qo‘shish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                40,
-                42
-              ],
-              "book_title": "7-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 29,
-              "topic": "Animatsiya va vaqtni moslash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                48
-              ],
-              "book_title": "7-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 30,
-              "topic": "Formulani kiritish. Elektron jadvalni sinovdan o‘tkazish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                71
-              ],
-              "book_title": "7-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 31,
-              "topic": "Ma’lumotlarni toʻplash shaklini tuzish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "7-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 32,
-              "topic": "Elektron jadvalni baholash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                84
-              ],
-              "book_title": "7-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 33,
-              "topic": "Ma’lumotlar bazasi uchun maqsadni aniqlash. Ma’lumotlar bazasi uchun maydon tanlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                99,
-                103
-              ],
-              "book_title": "7-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 34,
-              "topic": "Ochiladigan ro‘yxatni yaratish. Maʼlumot kiritish formasini yaratish (Form).",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                107,
-                110
-              ],
-              "book_title": "7-sinf Informatika (Cambridge)"
-            }
-          ]
-        }
-      ]
-    },
-    "8-9": {
-      "name": "Kreativ IT",
-      "grades": [
-        8,
-        9
-      ],
-      "hours": 34,
-      "sections": [
-        {
-          "section": "1-yarim yillik",
-          "lessons": [
-            {
-              "n": 1,
-              "topic": "Kirish. Dasturlashning asosiy tushunchalari",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "8-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 2,
-              "topic": "O‘zgaruvchilar va ularni boshqarish.",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                14
-              ],
-              "book_title": "8-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 3,
-              "topic": "Amaliy mashg‘ulot. Spraytni bosilganda ochko oshib boruvchi o‘yin yaratish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "8-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 4,
-              "topic": "Ma’lumotlar validatsiyasi. Yosh va bo‘yni so‘rab oluvchi dastur",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "8-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 5,
-              "topic": "Sprayt kostyumlari va vaqt bilan ishlash.",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                31
-              ],
-              "book_title": "8-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 6,
-              "topic": "HTML tushunchasi va veb-sahifani sozlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                55
-              ],
-              "book_title": "8-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 7,
-              "topic": "Veb-sahifada matn joylashtirish va ularni boshqarish. Link joylashtirish.",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "8-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 8,
-              "topic": "Veb-sahifa dizaynini tanlash ularni boshqarish. Ranglar",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "8-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 9,
-              "topic": "Veb-saytni internetda joylashtirish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "8-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 10,
-              "topic": "Tarmoq komponentlari. Kabel, jek, Hub, Swich, Router, modem",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                92
-              ],
-              "book_title": "8-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 11,
-              "topic": "Tarmoqni loyihalash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                98
-              ],
-              "book_title": "8-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 12,
-              "topic": "Tarmoq xavfsizligi",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                104
-              ],
-              "book_title": "8-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 13,
-              "topic": "Amaliy mashgʻulot: maktab kompyuter tarmog‘ini loyihalash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "8-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 14,
-              "topic": "Animatsiya yaratish. Pencil2D dasturidan foydalanish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                111
-              ],
-              "book_title": "8-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 15,
-              "topic": "Adobe Spark dasturida yangi video yaratish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                124
-              ],
-              "book_title": "8-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 16,
-              "topic": "Auditoriya talablarini inobatga olish.",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                136
-              ],
-              "book_title": "8-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 17,
-              "topic": "Mahsulotni reklama qilish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                138
-              ],
-              "book_title": "8-sinf Informatika (Cambridge)"
-            }
-          ]
-        },
-        {
-          "section": "2-yarim yillik",
-          "lessons": [
-            {
-              "n": 18,
-              "topic": "Kompyuter qurilmalari va dasturiy taʼminot. Kompyuter tizimining asosiy komponentlari",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                2,
-                6
-              ],
-              "book_title": "9-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 19,
-              "topic": "Yangi texnologiyalarning taʼsiri",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                10
-              ],
-              "book_title": "9-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 20,
-              "topic": "Chiqarish qurilmalari va ulardan foydalanish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                28
-              ],
-              "book_title": "9-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 21,
-              "topic": "Kompyuter tarmoqlari qurilmalari",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                42
-              ],
-              "book_title": "9-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 22,
-              "topic": "Axborot texnologiyasining bandlikka taʼsiri",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                55
-              ],
-              "book_title": "9-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 23,
-              "topic": "Oʻlchov dasturlari. Boshqaruv dasturlaridagi mikroprotsessorlar",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                74
-              ],
-              "book_title": "9-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 24,
-              "topic": "Ishlab chiqish, sinash va joriy qilish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "9-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 25,
-              "topic": "Axborot himoyasi protokoli. Antiviruslar va fayervol",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "9-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 26,
-              "topic": "Internetdan samarali foydalanish. Internetdan topilgan axborotning ishonchliligini baholash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                133
-              ],
-              "book_title": "9-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 27,
-              "topic": "Tasvirlarni joylashtirish va tahrirlash uchun dastur uskunalaridan foydalanish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                147
-              ],
-              "book_title": "9-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 28,
-              "topic": "Sahifa maketi. Maqsad va auditoriyaga mos hujjat yaratish uchun dasturiy uskunalardan foydalanish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "9-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 29,
-              "topic": "Korporativ brend va unga xos stil. Korporativ brendga xos stilga muvofiq hujjat tayyorlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                176
-              ],
-              "book_title": "9-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 30,
-              "topic": "Xatolarni tekshirish uchun dasturlardan foydalanish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                185
-              ],
-              "book_title": "9-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 31,
-              "topic": "Tayyorlangan diagrammani boshqarish va o‘zgartirish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": "9-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 32,
-              "topic": "Maʼlumot manbasi bilan hujjatni birlashtirib, pochta orqali yuborish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                215
-              ],
-              "book_title": "9-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 33,
-              "topic": "Maʼlumotlar modelini yaratish. Nisbiy va absolyut murojaat.",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                252
-              ],
-              "book_title": "9-sinf Informatika (Cambridge)"
-            },
-            {
-              "n": 34,
-              "topic": "Maʼlumotlarni taqdim etish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [
-                269
-              ],
-              "book_title": "9-sinf Informatika (Cambridge)"
-            }
-          ]
-        }
-      ]
-    },
-    "10-11": {
-      "name": "AI & Automation",
-      "grades": [
-        10,
+ "informatika": {
+  "5-7": {
+   "name": "Raqamli Kashfiyotchilar",
+   "grades": [
+    5,
+    6,
+    7
+   ],
+   "hours": 45,
+   "sections": [
+    {
+     "section": "1-yarim yillik",
+     "lessons": [
+      {
+       "n": 1,
+       "topic": "Matnli hujjat bilan ishlashni boshlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        6
+       ],
+       "book_title": "5-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 2,
+       "topic": "Matnni belgilash va tahrirlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
         11
-      ],
-      "hours": 68,
-      "sections": [
-        {
-          "section": "I CHORAK",
-          "lessons": [
-            {
-              "n": 1,
-              "topic": "Sun'iy intellekt nima? AI turlari (Narrow AI, General AI)",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 2,
-              "topic": "Amaliy: turli AI vositalarini (ChatGPT, Claude, Gemini) sinab, solishtirish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 3,
-              "topic": "Prompt Engineering: AI bilan samarali muloqot qilish san'ati",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 4,
-              "topic": "Amaliy: darslarga tushuntirib beradigan, savollarga javob qaytaradigan AI-repetitor bilan ishlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 5,
-              "topic": "AI rasm generatorlari (Midjourney, DALL-E, Stable Diffusion)",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 6,
-              "topic": "Amaliy: flayer, poster va reklama banneri yaratish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 7,
-              "topic": "AI video va musiqa vositalari — Google Flow, Suno",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 8,
-              "topic": "Amaliy: to'garak uchun qisqa reklama video va qo'shiq yaratish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 9,
-              "topic": "AI kod yozishda yordamchi sifatida (GitHub Copilot, Cursor)",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 10,
-              "topic": "Amaliy: AI yordamida qiziqarli viktorina (test) dasturi yozish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 11,
-              "topic": "AI etikasi: noto'g'ri foydalanish, plagiat, deepfake xavflari",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 12,
-              "topic": "Amaliy: haqiqiy va AI-yaratgan kontentni farqlash mashqi",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 13,
-              "topic": "AI qaysi kasblarni o'zgartirmoqda? Avtomatlashtirish tahlili",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 14,
-              "topic": "Guruh loyihasi: sinf/maktab uchun foydali bot g'oyasini tanlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 15,
-              "topic": "Amaliy: guruh loyihasi ustida ishlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 16,
-              "topic": "Guruh loyihasi taqdimoti",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 17,
-              "topic": "1-chorak yakuni: takrorlash va bilim tekshiruvi",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            }
-          ]
-        },
-        {
-          "section": "II CHORAK",
-          "lessons": [
-            {
-              "n": 18,
-              "topic": "Git va GitHub asoslari: versiyalarni boshqarish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 19,
-              "topic": "Amaliy: GitHub'da shaxsiy portfolio sahifasi yaratish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 20,
-              "topic": "Veb-dasturlash asoslari: HTML/CSS/JavaScript",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 21,
-              "topic": "Amaliy: no-code (Webflow/Bubble) orqali oddiy veb-sahifa yaratish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 22,
-              "topic": "API nima, qanday ishlaydi",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 23,
-              "topic": "Amaliy: PDF faylni avtomatik Word formatiga aylantiruvchi vosita yaratish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 24,
-              "topic": "Avtomatlashtirish vositalari: n8n, Make, Zapier",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 25,
-              "topic": "Amaliy: ijtimoiy tarmoqqa post avtomatik joylashtiruvchi bot yaratish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 26,
-              "topic": "AI agent va Telegram avto-javob bot yaratish asoslari",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 27,
-              "topic": "Amaliy: mijozdan buyurtma va to'lov qabul qilib, avtomatik tasdiq yuboruvchi Telegram-do'kon bot yaratish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 28,
-              "topic": "Mobil ilova yaratish asoslari (Flutter/React Native)",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 29,
-              "topic": "Amaliy: AI yordamida oddiy mobil interfeys prototipini loyihalash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 30,
-              "topic": "Bulutli texnologiyalar va loyihani internetga chiqarish (deploy)",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 31,
-              "topic": "Amaliy: shaxsiy loyihani Vercel/Netlify'ga joylashtirish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 32,
-              "topic": "Loyiha: kelajakda mijozlarga ko'rsatib, pul topish uchun portfolio-sayt yaratish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 33,
-              "topic": "Loyiha taqdimoti",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 34,
-              "topic": "2-chorak yakuni: takrorlash va bilim tekshiruvi",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            }
-          ]
-        },
-        {
-          "section": "III CHORAK",
-          "lessons": [
-            {
-              "n": 35,
-              "topic": "IT sohasida zamonaviy kasblar va frilanserlik tushunchasi",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 36,
-              "topic": "Amaliy: Upwork, Fiverr, Toptal platformalarida profil sahifalarini o'rganib chiqish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 37,
-              "topic": "Kuchli profil va portfolio yaratish sirlari",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 38,
-              "topic": "Amaliy: o'z portfolio-sahifasini (ishlar namunasi) tayyorlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 39,
-              "topic": "Birinchi loyihani topish strategiyalari va narx belgilash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 40,
-              "topic": "Amaliy: sinov loyiha e'loniga ariza (taklif xati) yozish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 41,
-              "topic": "Xorijiy mijoz bilan muloqot: ingliz tilida professional yozishma",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 42,
-              "topic": "Amaliy: AI yordamida mijozga professional xat yozish mashqi",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 43,
-              "topic": "Shartnoma va to'lov xavfsizligi (Escrow, Payoneer, Wise)",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 44,
-              "topic": "Amaliy: xalqaro to'lov tizimini (Payoneer/Wise) qadamma-qadam o'rganish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 45,
-              "topic": "Rezyume (CV) va LinkedIn profilini IT uchun tayyorlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 46,
-              "topic": "Amaliy: AI yordamida o'z CV va LinkedIn profilini yaratish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 47,
-              "topic": "Texnik suhbat (interview)ga tayyorgarlik asoslari",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 48,
-              "topic": "Amaliy: AI bilan sinov texnik suhbat (mock interview) o'tkazish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 49,
-              "topic": "AI/avtomatlashtirish xizmatlari, Micro-SaaS va konsalting orqali daromad (real misollar)",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 50,
-              "topic": "Loyiha: shaxsiy frilanс profilini yakunlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 51,
-              "topic": "3-chorak yakuni: takrorlash va bilim tekshiruvi",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            }
-          ]
-        },
-        {
-          "section": "IV CHORAK",
-          "lessons": [
-            {
-              "n": 52,
-              "topic": "Yakuniy loyiha: PUL ISHLASH mumkin bo'lgan real g'oya tanlash — masalan: restoran/do'kon uchun buyurtma-bot, repetitor uchun eslatma-bot, kichik biznes uchun bron-bot",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 53,
-              "topic": "Loyiha rejasini tuzish (mini product plan)",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 54,
-              "topic": "AI yordamida tez prototip yaratish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 55,
-              "topic": "Loyiha ustida ishlash: dizayn va foydalanuvchi tajribasi",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 56,
-              "topic": "Loyiha ustida ishlash: asosiy funksiyalarni dasturlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 57,
-              "topic": "Loyiha ustida ishlash: AI integratsiyasini qo'shish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 58,
-              "topic": "Loyiha ustida ishlash: ma'lumotlar bazasi va saqlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 59,
-              "topic": "Loyiha ustida ishlash: xavfsizlik asoslari",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 60,
-              "topic": "Loyiha ustida ishlash: sinovdan o'tkazish (testing)",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 61,
-              "topic": "Loyiha ustida ishlash: xatolarni tuzatish (debugging)",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 62,
-              "topic": "Loyiha ustida ishlash: yakuniy silliqlash (polish)",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 63,
-              "topic": "Loyihani joylashtirish (deploy) va ulashish",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 64,
-              "topic": "AI yordamida o'z loyihasi uchun reklama flayeri/video yaratish va taqdimot tayyorlash",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 65,
-              "topic": "Yakuniy taqdimotlarga tayyorgarlik (rehearsal)",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 66,
-              "topic": "Yakuniy taqdimotlar — Demo Day (1-qism)",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 67,
-              "topic": "Yakuniy taqdimotlar — Demo Day (2-qism)",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            },
-            {
-              "n": 68,
-              "topic": "Yil yakuni: kelgusi qadamlar, qaysi yo'nalishni chuqurroq o'rganish kerak",
-              "hours": 1,
-              "assessment": false,
-              "pages": [],
-              "book_title": null
-            }
-          ]
-        }
-      ]
+       ],
+       "book_title": "5-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 3,
+       "topic": "Matnni ko‘chirish. Amaliy mashg‘ulot",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        12
+       ],
+       "book_title": "5-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 4,
+       "topic": "Save tugmasi va hujjatni qulay nom bilan saqlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        16
+       ],
+       "book_title": "5-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 5,
+       "topic": "Tasvirlar bilan ishlashni boshlash. Line uskunasidan foydalanish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        24,
+        26
+       ],
+       "book_title": "5-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 6,
+       "topic": "Chiziqning qalinligi va rangini o‘zgartirish. Shakllar chizish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        31,
+        34
+       ],
+       "book_title": "5-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 7,
+       "topic": "Eraser uskunasi. Tasvirni saqlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        38,
+        39
+       ],
+       "book_title": "5-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 8,
+       "topic": "Axborotni qiymatini hisoblash. Piktogramma yaratish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        47,
+        50
+       ],
+       "book_title": "5-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 9,
+       "topic": "Diagramma turini tanlash. Diagrammaga x-o‘qi, y-o‘qi hamda diagramma nomini joylash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        59,
+        62
+       ],
+       "book_title": "5-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 10,
+       "topic": "Sodda formulalarni kiritishda katak manzilidan foydalanish. Formulalarni nusxalash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        58
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 11,
+       "topic": "Formulani kiritish. Elektron jadvalni sinovdan o‘tkazish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        71
+       ],
+       "book_title": "7-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 12,
+       "topic": "Ma’lumotlarni to‘plash shaklini tuzish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        78
+       ],
+       "book_title": "7-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 13,
+       "topic": "Elektron jadvalni baholash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        84
+       ],
+       "book_title": "7-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 14,
+       "topic": "Matn qo‘shish, o‘zgartrish va ko‘chirish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        7
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 15,
+       "topic": "Hujjatga tasvir va hoshiya qo‘shish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        16
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 16,
+       "topic": "Loyiha ishi. Amaliy mashg‘ulot",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 17,
+       "topic": "Ishning boshlang‘ich nusxalari (versiya nazorati)",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        41
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 18,
+       "topic": "Matn stillarini sozlash va ulardan foydalanish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        7
+       ],
+       "book_title": "7-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 19,
+       "topic": "Jadval o‘rnatish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        13
+       ],
+       "book_title": "7-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 20,
+       "topic": "Hujjatga Header va Footer maydonlarini qo‘shish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        19
+       ],
+       "book_title": "7-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 21,
+       "topic": "Taqdimotni yaratish rejasi",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        208
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 22,
+       "topic": "Maketni tanlash va slaydga matn qo‘shish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        209
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 23,
+       "topic": "Slaydga tasvir qo‘shish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        212
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      }
+     ]
+    },
+    {
+     "section": "2-yarim yillik",
+     "lessons": [
+      {
+       "n": 24,
+       "topic": "Slaydga ovoz qo‘shish. Yaxshi dizayn yaratish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        213,
+        214
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 25,
+       "topic": "Slaydga o‘tish effektlarini qo‘shish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        40
+       ],
+       "book_title": "7-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 26,
+       "topic": "Slaydlarga vaqt va audio qo‘shish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        42
+       ],
+       "book_title": "7-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 27,
+       "topic": "Animatsiya va vaqtni moslash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        48
+       ],
+       "book_title": "7-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 28,
+       "topic": "Harakat tugmalarini sinovdan o‘tkazish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        219
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 29,
+       "topic": "Dasturlashni boshlash. Robotni labirint bo‘ylab harakatlantirish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        73,
+        75
+       ],
+       "book_title": "5-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 30,
+       "topic": "Takrorlash algoritmidan foydalanib blok-sxemalar yaratish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        123,
+        125
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 31,
+       "topic": "Scratchda takrorlash amalidan foydalanish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        129
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 32,
+       "topic": "Pen (qalam) uskunasidan foydalanish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        132
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 33,
+       "topic": "Scratch dasturida shakllar bilan ishlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        135
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 34,
+       "topic": "Takrorlash bloki yordamida muntazam shakl chizish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        138
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 35,
+       "topic": "Takrorlash bloki yordamida yangi shakl chizish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        141
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 36,
+       "topic": "Takrorlash blokidan foydalanib dastur natijasini taxmin qilish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        143
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 37,
+       "topic": "Protseduralar va dekompozitsiyadan foydalanish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        146,
+        150
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 38,
+       "topic": "Ma’lumotlar bazasi nima? Jadval va maydon tushunchasi",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        85,
+        87
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 39,
+       "topic": "Ma’lumotlar bazasi uchun maqsadni aniqlash. Ma’lumotlar bazasi uchun maydon tanlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        99,
+        103
+       ],
+       "book_title": "7-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 40,
+       "topic": "Ochiladigan ro‘yxatni yaratish. Ma’lumot kiritish formasini yaratish (Form)",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        107,
+        110
+       ],
+       "book_title": "7-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 41,
+       "topic": "TENG sharti bilan query (so‘rov) yaratish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        93
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 42,
+       "topic": "Qidiruv tizimlarida ishlashni boshlash. Qidiruv tizimlari",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        90,
+        95
+       ],
+       "book_title": "5-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 43,
+       "topic": "Web manzillar haqida tushuncha. Qidiruv tizimini ishlash tamoyili va axborotning ishonchliligi. Axborotni filtrlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        164,
+        166,
+        171
+       ],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 44,
+       "topic": "Elektron pochtada ishlash. Elektron pochta. Yangi elektron xat yozish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        106,
+        109
+       ],
+       "book_title": "5-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 45,
+       "topic": "Ilova qilingan hujjatlarni ochish, elektron xatga hujjat ilova qilish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": "6-sinf Informatika (Cambridge)"
+      }
+     ]
     }
+   ]
+  },
+  "8-9": {
+   "name": "Kreativ IT",
+   "grades": [
+    8,
+    9
+   ],
+   "hours": 34,
+   "sections": [
+    {
+     "section": "1-yarim yillik",
+     "lessons": [
+      {
+       "n": 1,
+       "topic": "Kirish. Dasturlashning asosiy tushunchalari",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": "8-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 2,
+       "topic": "O‘zgaruvchilar va ularni boshqarish.",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        14
+       ],
+       "book_title": "8-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 3,
+       "topic": "Amaliy mashg‘ulot. Spraytni bosilganda ochko oshib boruvchi o‘yin yaratish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": "8-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 4,
+       "topic": "Ma’lumotlar validatsiyasi. Yosh va bo‘yni so‘rab oluvchi dastur",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": "8-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 5,
+       "topic": "Sprayt kostyumlari va vaqt bilan ishlash.",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        31
+       ],
+       "book_title": "8-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 6,
+       "topic": "HTML tushunchasi va veb-sahifani sozlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        55
+       ],
+       "book_title": "8-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 7,
+       "topic": "Veb-sahifada matn joylashtirish va ularni boshqarish. Link joylashtirish.",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": "8-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 8,
+       "topic": "Veb-sahifa dizaynini tanlash ularni boshqarish. Ranglar",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": "8-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 9,
+       "topic": "Veb-saytni internetda joylashtirish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": "8-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 10,
+       "topic": "Tarmoq komponentlari. Kabel, jek, Hub, Swich, Router, modem",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        92
+       ],
+       "book_title": "8-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 11,
+       "topic": "Tarmoqni loyihalash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        98
+       ],
+       "book_title": "8-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 12,
+       "topic": "Tarmoq xavfsizligi",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        104
+       ],
+       "book_title": "8-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 13,
+       "topic": "Amaliy mashgʻulot: maktab kompyuter tarmog‘ini loyihalash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": "8-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 14,
+       "topic": "Animatsiya yaratish. Pencil2D dasturidan foydalanish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        111
+       ],
+       "book_title": "8-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 15,
+       "topic": "Adobe Spark dasturida yangi video yaratish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        124
+       ],
+       "book_title": "8-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 16,
+       "topic": "Auditoriya talablarini inobatga olish.",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        136
+       ],
+       "book_title": "8-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 17,
+       "topic": "Mahsulotni reklama qilish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        138
+       ],
+       "book_title": "8-sinf Informatika (Cambridge)"
+      }
+     ]
+    },
+    {
+     "section": "2-yarim yillik",
+     "lessons": [
+      {
+       "n": 18,
+       "topic": "Kompyuter qurilmalari va dasturiy taʼminot. Kompyuter tizimining asosiy komponentlari",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        2,
+        6
+       ],
+       "book_title": "9-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 19,
+       "topic": "Yangi texnologiyalarning taʼsiri",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        10
+       ],
+       "book_title": "9-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 20,
+       "topic": "Chiqarish qurilmalari va ulardan foydalanish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        28
+       ],
+       "book_title": "9-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 21,
+       "topic": "Kompyuter tarmoqlari qurilmalari",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        42
+       ],
+       "book_title": "9-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 22,
+       "topic": "Axborot texnologiyasining bandlikka taʼsiri",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        55
+       ],
+       "book_title": "9-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 23,
+       "topic": "Oʻlchov dasturlari. Boshqaruv dasturlaridagi mikroprotsessorlar",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        74
+       ],
+       "book_title": "9-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 24,
+       "topic": "Ishlab chiqish, sinash va joriy qilish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": "9-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 25,
+       "topic": "Axborot himoyasi protokoli. Antiviruslar va fayervol",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": "9-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 26,
+       "topic": "Internetdan samarali foydalanish. Internetdan topilgan axborotning ishonchliligini baholash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        133
+       ],
+       "book_title": "9-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 27,
+       "topic": "Tasvirlarni joylashtirish va tahrirlash uchun dastur uskunalaridan foydalanish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        147
+       ],
+       "book_title": "9-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 28,
+       "topic": "Sahifa maketi. Maqsad va auditoriyaga mos hujjat yaratish uchun dasturiy uskunalardan foydalanish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": "9-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 29,
+       "topic": "Korporativ brend va unga xos stil. Korporativ brendga xos stilga muvofiq hujjat tayyorlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        176
+       ],
+       "book_title": "9-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 30,
+       "topic": "Xatolarni tekshirish uchun dasturlardan foydalanish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        185
+       ],
+       "book_title": "9-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 31,
+       "topic": "Tayyorlangan diagrammani boshqarish va o‘zgartirish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": "9-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 32,
+       "topic": "Maʼlumot manbasi bilan hujjatni birlashtirib, pochta orqali yuborish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        215
+       ],
+       "book_title": "9-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 33,
+       "topic": "Maʼlumotlar modelini yaratish. Nisbiy va absolyut murojaat.",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        252
+       ],
+       "book_title": "9-sinf Informatika (Cambridge)"
+      },
+      {
+       "n": 34,
+       "topic": "Maʼlumotlarni taqdim etish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [
+        269
+       ],
+       "book_title": "9-sinf Informatika (Cambridge)"
+      }
+     ]
+    }
+   ]
+  },
+  "10-11": {
+   "name": "AI & Automation",
+   "grades": [
+    10,
+    11
+   ],
+   "hours": 68,
+   "sections": [
+    {
+     "section": "I CHORAK",
+     "lessons": [
+      {
+       "n": 1,
+       "topic": "Sun'iy intellekt nima? AI turlari (Narrow AI, General AI)",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "Narrow AI",
+        "General AI"
+       ]
+      },
+      {
+       "n": 2,
+       "topic": "Amaliy: turli AI vositalarini (ChatGPT, Claude, Gemini) sinab, solishtirish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "ChatGPT",
+        "Claude",
+        "Gemini"
+       ]
+      },
+      {
+       "n": 3,
+       "topic": "Prompt Engineering: AI bilan samarali muloqot qilish san'ati",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "Prompt Engineering"
+       ]
+      },
+      {
+       "n": 4,
+       "topic": "Amaliy: darslarga tushuntirib beradigan, savollarga javob qaytaradigan AI-repetitor bilan ishlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 5,
+       "topic": "AI rasm generatorlari (Midjourney, DALL-E, Stable Diffusion)",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "Midjourney",
+        "DALL-E",
+        "Stable Diffusion"
+       ]
+      },
+      {
+       "n": 6,
+       "topic": "Amaliy: flayer, poster va reklama banneri yaratish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 7,
+       "topic": "AI video va musiqa vositalari — Google Flow, Suno",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "Google Flow",
+        "Suno"
+       ]
+      },
+      {
+       "n": 8,
+       "topic": "Amaliy: to'garak uchun qisqa reklama video va qo'shiq yaratish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 9,
+       "topic": "AI kod yozishda yordamchi sifatida (GitHub Copilot, Cursor)",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "GitHub Copilot",
+        "Cursor"
+       ]
+      },
+      {
+       "n": 10,
+       "topic": "Amaliy: AI yordamida qiziqarli viktorina (test) dasturi yozish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 11,
+       "topic": "AI etikasi: noto'g'ri foydalanish, plagiat, deepfake xavflari",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "Deepfake",
+        "Plagiat"
+       ]
+      },
+      {
+       "n": 12,
+       "topic": "Amaliy: haqiqiy va AI-yaratgan kontentni farqlash mashqi",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 13,
+       "topic": "AI qaysi kasblarni o'zgartirmoqda? Avtomatlashtirish tahlili",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 14,
+       "topic": "Guruh loyihasi: sinf/maktab uchun foydali bot g'oyasini tanlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 15,
+       "topic": "Amaliy: guruh loyihasi ustida ishlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 16,
+       "topic": "Guruh loyihasi taqdimoti",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 17,
+       "topic": "1-chorak yakuni: takrorlash va bilim tekshiruvi",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      }
+     ]
+    },
+    {
+     "section": "II CHORAK",
+     "lessons": [
+      {
+       "n": 18,
+       "topic": "Git va GitHub asoslari: versiyalarni boshqarish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "Git",
+        "GitHub"
+       ]
+      },
+      {
+       "n": 19,
+       "topic": "Amaliy: GitHub'da shaxsiy portfolio sahifasi yaratish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 20,
+       "topic": "Veb-dasturlash asoslari: HTML/CSS/JavaScript",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+       ]
+      },
+      {
+       "n": 21,
+       "topic": "Amaliy: no-code (Webflow/Bubble) orqali oddiy veb-sahifa yaratish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "Webflow",
+        "Bubble"
+       ]
+      },
+      {
+       "n": 22,
+       "topic": "API nima, qanday ishlaydi",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "API"
+       ]
+      },
+      {
+       "n": 23,
+       "topic": "Amaliy: PDF faylni avtomatik Word formatiga aylantiruvchi vosita yaratish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 24,
+       "topic": "Avtomatlashtirish vositalari: n8n, Make, Zapier",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "n8n",
+        "Make",
+        "Zapier"
+       ]
+      },
+      {
+       "n": 25,
+       "topic": "Amaliy: ijtimoiy tarmoqqa post avtomatik joylashtiruvchi bot yaratish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 26,
+       "topic": "AI agent va Telegram avto-javob bot yaratish asoslari",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "AI agent",
+        "Telegram bot"
+       ]
+      },
+      {
+       "n": 27,
+       "topic": "Amaliy: mijozdan buyurtma va to'lov qabul qilib, avtomatik tasdiq yuboruvchi Telegram-do'kon bot yaratish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 28,
+       "topic": "Mobil ilova yaratish asoslari (Flutter/React Native)",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "Flutter",
+        "React Native"
+       ]
+      },
+      {
+       "n": 29,
+       "topic": "Amaliy: AI yordamida oddiy mobil interfeys prototipini loyihalash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 30,
+       "topic": "Bulutli texnologiyalar va loyihani internetga chiqarish (deploy)",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "Deploy (joylashtirish)",
+        "Bulutli texnologiyalar"
+       ]
+      },
+      {
+       "n": 31,
+       "topic": "Amaliy: shaxsiy loyihani Vercel/Netlify'ga joylashtirish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "Vercel",
+        "Netlify"
+       ]
+      },
+      {
+       "n": 32,
+       "topic": "Loyiha: kelajakda mijozlarga ko'rsatib, pul topish uchun portfolio-sayt yaratish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 33,
+       "topic": "Loyiha taqdimoti",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 34,
+       "topic": "2-chorak yakuni: takrorlash va bilim tekshiruvi",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      }
+     ]
+    },
+    {
+     "section": "III CHORAK",
+     "lessons": [
+      {
+       "n": 35,
+       "topic": "IT sohasida zamonaviy kasblar va frilanserlik tushunchasi",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 36,
+       "topic": "Amaliy: Upwork, Fiverr, Toptal platformalarida profil sahifalarini o'rganib chiqish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "Upwork",
+        "Fiverr",
+        "Toptal"
+       ]
+      },
+      {
+       "n": 37,
+       "topic": "Kuchli profil va portfolio yaratish sirlari",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 38,
+       "topic": "Amaliy: o'z portfolio-sahifasini (ishlar namunasi) tayyorlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 39,
+       "topic": "Birinchi loyihani topish strategiyalari va narx belgilash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 40,
+       "topic": "Amaliy: sinov loyiha e'loniga ariza (taklif xati) yozish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 41,
+       "topic": "Xorijiy mijoz bilan muloqot: ingliz tilida professional yozishma",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 42,
+       "topic": "Amaliy: AI yordamida mijozga professional xat yozish mashqi",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 43,
+       "topic": "Shartnoma va to'lov xavfsizligi (Escrow, Payoneer, Wise)",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "Escrow",
+        "Payoneer",
+        "Wise"
+       ]
+      },
+      {
+       "n": 44,
+       "topic": "Amaliy: xalqaro to'lov tizimini (Payoneer/Wise) qadamma-qadam o'rganish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 45,
+       "topic": "Rezyume (CV) va LinkedIn profilini IT uchun tayyorlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "CV (Rezyume)",
+        "LinkedIn"
+       ]
+      },
+      {
+       "n": 46,
+       "topic": "Amaliy: AI yordamida o'z CV va LinkedIn profilini yaratish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 47,
+       "topic": "Texnik suhbat (interview)ga tayyorgarlik asoslari",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "Texnik intervyu (Technical interview)"
+       ]
+      },
+      {
+       "n": 48,
+       "topic": "Amaliy: AI bilan sinov texnik suhbat (mock interview) o'tkazish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 49,
+       "topic": "AI/avtomatlashtirish xizmatlari, Micro-SaaS va konsalting orqali daromad (real misollar)",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null,
+       "asosiy_tushunchalar": [
+        "Micro-SaaS"
+       ]
+      },
+      {
+       "n": 50,
+       "topic": "Loyiha: shaxsiy frilanс profilini yakunlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 51,
+       "topic": "3-chorak yakuni: takrorlash va bilim tekshiruvi",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      }
+     ]
+    },
+    {
+     "section": "IV CHORAK",
+     "lessons": [
+      {
+       "n": 52,
+       "topic": "Yakuniy loyiha: PUL ISHLASH mumkin bo'lgan real g'oya tanlash — masalan: restoran/do'kon uchun buyurtma-bot, repetitor uchun eslatma-bot, kichik biznes uchun bron-bot",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 53,
+       "topic": "Loyiha rejasini tuzish (mini product plan)",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 54,
+       "topic": "AI yordamida tez prototip yaratish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 55,
+       "topic": "Loyiha ustida ishlash: dizayn va foydalanuvchi tajribasi",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 56,
+       "topic": "Loyiha ustida ishlash: asosiy funksiyalarni dasturlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 57,
+       "topic": "Loyiha ustida ishlash: AI integratsiyasini qo'shish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 58,
+       "topic": "Loyiha ustida ishlash: ma'lumotlar bazasi va saqlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 59,
+       "topic": "Loyiha ustida ishlash: xavfsizlik asoslari",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 60,
+       "topic": "Loyiha ustida ishlash: sinovdan o'tkazish (testing)",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 61,
+       "topic": "Loyiha ustida ishlash: xatolarni tuzatish (debugging)",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 62,
+       "topic": "Loyiha ustida ishlash: yakuniy silliqlash (polish)",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 63,
+       "topic": "Loyihani joylashtirish (deploy) va ulashish",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 64,
+       "topic": "AI yordamida o'z loyihasi uchun reklama flayeri/video yaratish va taqdimot tayyorlash",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 65,
+       "topic": "Yakuniy taqdimotlarga tayyorgarlik (rehearsal)",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 66,
+       "topic": "Yakuniy taqdimotlar — Demo Day (1-qism)",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 67,
+       "topic": "Yakuniy taqdimotlar — Demo Day (2-qism)",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      },
+      {
+       "n": 68,
+       "topic": "Yil yakuni: kelgusi qadamlar, qaysi yo'nalishni chuqurroq o'rganish kerak",
+       "hours": 1,
+       "assessment": false,
+       "pages": [],
+       "book_title": null
+      }
+     ]
+    }
+   ]
   }
+ }
 }

@@ -1,2998 +1,4282 @@
 {
-  "informatika": {
-    "5": [
-      {
-        "section": "1-yarim yillik",
-        "lessons": [
-          {
-            "n": 1,
-            "topic": "Matnli hujjat bilan ishlashni boshlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              6
-            ]
-          },
-          {
-            "n": 2,
-            "topic": "Sichqonchadan va klaviaturadan foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              7
-            ]
-          },
-          {
-            "n": 3,
-            "topic": "Matnni belgilash va tahrirlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              11
-            ]
-          },
-          {
-            "n": 4,
-            "topic": "Matnni o‘chirish. Amaliy mashg‘ulot",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              11
-            ]
-          },
-          {
-            "n": 5,
-            "topic": "Matnni ko‘chirish. Amaliy mashg‘ulot",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              12
-            ]
-          },
-          {
-            "n": 6,
-            "topic": "Asosiy tugmalarni tanlash. Hujjatni chop etish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              14
-            ]
-          },
-          {
-            "n": 7,
-            "topic": "Save tugmasi va hujjatni qulay nom bilan saqlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              16
-            ]
-          },
-          {
-            "n": 8,
-            "topic": "Matnni tekshirish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              19
-            ]
-          },
-          {
-            "n": 9,
-            "topic": "BSB-1 [25 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 10,
-            "topic": "Tasvirlar bilan ishlashni boshlash. Line uskunasidan foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              24,
-              26
-            ]
-          },
-          {
-            "n": 11,
-            "topic": "Pencil va Brush uskunalaridan foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              29
-            ]
-          },
-          {
-            "n": 12,
-            "topic": "Chiziqning qalinligi va rangini oʻzgartirish. Shakllar chizish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              31,
-              34
-            ]
-          },
-          {
-            "n": 13,
-            "topic": "Tasvir qismlaridan nusxa olish, kesib tashlash yoki joylashtirishdan foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              35
-            ]
-          },
-          {
-            "n": 14,
-            "topic": "Eraser uskunasi. Tasvirni saqlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              38,
-              39
-            ]
-          },
-          {
-            "n": 15,
-            "topic": "BSB-2 [25 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 16,
-            "topic": "CHSB-1 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          }
-        ]
-      },
-      {
-        "section": "2-yarim yillik",
-        "lessons": [
-          {
-            "n": 17,
-            "topic": "Diagrammalar bilan ishlashni boshlash. Axborotni guruhlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              43,
-              44
-            ]
-          },
-          {
-            "n": 18,
-            "topic": "Axborotni qiymatini hisoblash. Piktogramma yaratish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              47,
-              50
-            ]
-          },
-          {
-            "n": 19,
-            "topic": "Jadvallar yaratishda Microsoft Excel dasturidan foydalanish. Grafika. Diagramma va unga maʼlumotlar kiritish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              52
-            ]
-          },
-          {
-            "n": 20,
-            "topic": "Diagramma turini tanlash. Diagrammaga x-oʻqi, y-oʻqi hamda diagramma nomini joylash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              59,
-              62
-            ]
-          },
-          {
-            "n": 21,
-            "topic": "Diagrammadan xulosa chiqarish. Ustunli diagramma ustunlari rangini oʻzgartirish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              65,
-              68
-            ]
-          },
-          {
-            "n": 22,
-            "topic": "Amaliy mashg'ulot",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              65,
-              68
-            ]
-          },
-          {
-            "n": 23,
-            "topic": "Dasturlashni boshlash. Robotni labirint boʻylab harakatlantirish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              73,
-              75
-            ]
-          },
-          {
-            "n": 24,
-            "topic": "Blok-sxema yaratish. Burchaklar bilan ishlash. Spraytlarni oldinga va turli yoʻnalishlarga harakatlantirish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              77,
-              78,
-              80
-            ]
-          },
-          {
-            "n": 25,
-            "topic": "BSB-3 [25 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 26,
-            "topic": "Takrorlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              62,
-              65,
-              68,
-              73,
-              75,
-              77,
-              78,
-              80
-            ]
-          },
-          {
-            "n": 27,
-            "topic": "Qidiruv tizimlarida ishlashni boshlash. Qidiruv tizimlari.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              90,
-              95
-            ]
-          },
-          {
-            "n": 28,
-            "topic": "Veb-brauzerlar.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 29,
-            "topic": "Elektron pochtada ishlash. Elektron pochta. Yangi elektron xat yozish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              106,
-              109
-            ]
-          },
-          {
-            "n": 30,
-            "topic": "Qabul qiluvchining manzilini kiritish. Xatni oʻqish va unga javob qaytarish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              112,
-              115
-            ]
-          },
-          {
-            "n": 31,
-            "topic": "Elektron pochtada xabarlarni uzatish va formatlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              120
-            ]
-          },
-          {
-            "n": 32,
-            "topic": "BSB-4 [25 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 33,
-            "topic": "CHSB-2 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 34,
-            "topic": "Takrorlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              80,
-              90,
-              95,
-              106,
-              109,
-              112,
-              115,
-              120
-            ]
-          }
-        ]
-      }
-    ],
-    "6": [
-      {
-        "section": "1-yarim yillik",
-        "lessons": [
-          {
-            "n": 1,
-            "topic": "Matn qo‘shish, o‘zgartrish va ko‘chirish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              7
-            ]
-          },
-          {
-            "n": 2,
-            "topic": "Shrift turi, o‘lchami va rangini o‘zgartrish. Matnni tekislash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              10
-            ]
-          },
-          {
-            "n": 3,
-            "topic": "Hujjatga tasvir va hoshiya qo‘shish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 4,
-            "topic": "Hujjatlarni auditoriya uchun moslash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              18
-            ]
-          },
-          {
-            "n": 5,
-            "topic": "Loyiha ishi. Amaliy mashg‘ulot",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 6,
-            "topic": "Tasvirni import qilish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              31
-            ]
-          },
-          {
-            "n": 7,
-            "topic": "Tasvirlarni aylantirish, teskari o‘girish. Tasvirni o‘lchamlarini o‘zgartish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              32
-            ]
-          },
-          {
-            "n": 8,
-            "topic": "Ishning boshlang‘ich nusxalari.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 9,
-            "topic": "BSB-1 [25 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 10,
-            "topic": "Elektron jadval tushunchasi. Ma’lumotlarni elektron jadvalga kiritish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              50,
-              52
-            ]
-          },
-          {
-            "n": 11,
-            "topic": "Sodda formulalarni kiritishda katak manzilidan foydalanish. Formulalarni nusxalash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              58
-            ]
-          },
-          {
-            "n": 12,
-            "topic": "Grafik yaratish. Amaliy mashg'ulot",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              66
-            ]
-          },
-          {
-            "n": 13,
-            "topic": "Ma’lumotlar turlari va bazasi, maydonlarni aniqlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              87
-            ]
-          },
-          {
-            "n": 14,
-            "topic": "Ma’lumotlar bazasidan harakatlanish va teng sharti bilan query yaratish. Query-ma’lumotlar bazasidan aniq ma’lumotni qidirish uskunasi",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              93
-            ]
-          },
-          {
-            "n": 15,
-            "topic": "BSB-2 [25 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 16,
-            "topic": "CHSB-1 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          }
-        ]
-      },
-      {
-        "section": "2-yarim yillik",
-        "lessons": [
-          {
-            "n": 17,
-            "topic": "Takrorlash algoritmi",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 18,
-            "topic": "Takrorlash algoritmidan foydalanib blok-sxemalar yaratish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 19,
-            "topic": "Scratch dasturida takrorlash amaliyotidan foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 20,
-            "topic": "Scratch dasturida PEN uskunasidan foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              132
-            ]
-          },
-          {
-            "n": 21,
-            "topic": "Scratch dasturida shakllar bilan ishlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              135
-            ]
-          },
-          {
-            "n": 22,
-            "topic": "Scratch dasturida takrorlash bloki yordamida yangi shakl chizish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              141
-            ]
-          },
-          {
-            "n": 23,
-            "topic": "Takrorlash blokidan foydalanib dastur natijasini taxmin qilish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              143
-            ]
-          },
-          {
-            "n": 24,
-            "topic": "Scratch dasturida protseduralar bilan ishlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              146
-            ]
-          },
-          {
-            "n": 25,
-            "topic": "Dekompozitsiyadan foydalanish. Kichik masala yechimi orqali katta masalaga o'tish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              150
-            ]
-          },
-          {
-            "n": 26,
-            "topic": "BSB-3 [25 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 27,
-            "topic": "Web manzillar haqida tushuncha. Qidirish tizimini ishlash tamoyili va axborotning ishonchliligi. Axborotni filtrlash. Web-sahifa, web-sayt, URL manzilidagi matnlarni saqlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              164,
-              166,
-              171
-            ]
-          },
-          {
-            "n": 28,
-            "topic": "Elektron xatni yozish, tahrirlash, o‘qish, javob berish va matn bilan ishlash uskunalari. Foydalanuvchi manzillarini qo‘shish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              184
-            ]
-          },
-          {
-            "n": 29,
-            "topic": "Ilova qilingan hujjatlarni ochish, elektron xatga hujjat ilova qilish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 30,
-            "topic": "Elektron pochta papkalarini boshqarish. Loyiha ishi",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              197
-            ]
-          },
-          {
-            "n": 31,
-            "topic": "Taqdimotni yaratish rejasi. Maketni tanlash va slaydga matn, tasvir, ovoz qo‘shish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              208,
-              209
-            ]
-          },
-          {
-            "n": 32,
-            "topic": "BSB-4 [25 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 33,
-            "topic": "CHSB-2 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 34,
-            "topic": "Takrorlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              150,
-              164,
-              166,
-              171,
-              184,
-              197,
-              208,
-              209
-            ]
-          }
-        ]
-      }
-    ],
-    "7": [
-      {
-        "section": "1-yarim yillik",
-        "lessons": [
-          {
-            "n": 1,
-            "topic": "Matn stillarini sozlash va ulardan foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              7
-            ]
-          },
-          {
-            "n": 2,
-            "topic": "Wrap text sozlamalaridan foydalanish. Tasvirni qirqish va o‘lchamini o‘zgartirish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              9,
-              12
-            ]
-          },
-          {
-            "n": 3,
-            "topic": "Jadval o‘rnatish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 4,
-            "topic": "Belgili ro‘yxat yaratish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              16
-            ]
-          },
-          {
-            "n": 5,
-            "topic": "Hujjatga Header va Footer maydonlarini qo‘shish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              19
-            ]
-          },
-          {
-            "n": 6,
-            "topic": "Matnni ustunlarga bo‘lish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              22
-            ]
-          },
-          {
-            "n": 7,
-            "topic": "Sahifani formatlash buyruqlaridan foydalanish. Print preview buyrug‘idan foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              24,
-              28
-            ]
-          },
-          {
-            "n": 8,
-            "topic": "Amaliy mashg‘ulot: Internetdan foydalanish jarayonida xavfsizlikni ta’minlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 9,
-            "topic": "BSB-1 [25 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 10,
-            "topic": "Loyiha xususiyatini ishlab chiqish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              37
-            ]
-          },
-          {
-            "n": 11,
-            "topic": "Slaydga o‘tish effektlarini qo‘shish. Slaydlarga vaqt va audio qo‘shish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              40,
-              42
-            ]
-          },
-          {
-            "n": 12,
-            "topic": "Animatsiya effektini qo‘shish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              45
-            ]
-          },
-          {
-            "n": 13,
-            "topic": "Animatsiya va vaqtni moslash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              48
-            ]
-          },
-          {
-            "n": 14,
-            "topic": "Auditoriya va maqsadni bilish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              50
-            ]
-          },
-          {
-            "n": 15,
-            "topic": "BSB-2 [25 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 16,
-            "topic": "CHSB-1 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          }
-        ]
-      },
-      {
-        "section": "2-yarim yillik",
-        "lessons": [
-          {
-            "n": 17,
-            "topic": "Elektron jadvalni loyihalash. Dizayn shakllantirish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              64
-            ]
-          },
-          {
-            "n": 18,
-            "topic": "Formulani kiritish. Elektron jadvalni sinovdan o‘tkazish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              71
-            ]
-          },
-          {
-            "n": 19,
-            "topic": "Modellashtirish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              74
-            ]
-          },
-          {
-            "n": 20,
-            "topic": "Ma’lumotlarni toʻplash shaklini tuzish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 21,
-            "topic": "Elektron jadvalni formatlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              80
-            ]
-          },
-          {
-            "n": 22,
-            "topic": "Elektron jadvalni baholash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              84
-            ]
-          },
-          {
-            "n": 23,
-            "topic": "Elektron jadval natijalarini diagramma sifatida taqdim etish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              86
-            ]
-          },
-          {
-            "n": 24,
-            "topic": "Shartli formatlash va maqsadni qidirish vositalaridan foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              92
-            ]
-          },
-          {
-            "n": 25,
-            "topic": "BSB-3 [25 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 26,
-            "topic": "Takrorlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              64,
-              71,
-              74,
-              80,
-              84,
-              86,
-              92
-            ]
-          },
-          {
-            "n": 27,
-            "topic": "Ma’lumotlar bazasi uchun maqsadni aniqlash. Ma’lumotlar bazasi uchun maydon tanlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              99,
-              103
-            ]
-          },
-          {
-            "n": 28,
-            "topic": "Ma’lumot turlari. Ma’lumotlar bazasi jadvalini yaratish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              105,
-              106
-            ]
-          },
-          {
-            "n": 29,
-            "topic": "Ochiladigan ro‘yxatni yaratish. Maʼlumot kiritish formasini yaratish (Form).",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              107,
-              110
-            ]
-          },
-          {
-            "n": 30,
-            "topic": "Ma’lumotlar bazasini sinovdan o‘tkazish. Ma’lumotlar xavfsizligi.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              114
-            ]
-          },
-          {
-            "n": 31,
-            "topic": "Maʼlumotlarni matn bilan ishlash dasturiga yuborish. Maʼlumotlarni jadval bilan ishlash dasturiga yuborish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              116,
-              121
-            ]
-          },
-          {
-            "n": 32,
-            "topic": "BSB-4 [25 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 33,
-            "topic": "CHSB-2 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 34,
-            "topic": "Takrorlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              103,
-              105,
-              106,
-              107,
-              110,
-              114,
-              116,
-              121
-            ]
-          }
-        ]
-      }
-    ],
-    "8": [
-      {
-        "section": "1-yarim yillik",
-        "lessons": [
-          {
-            "n": 1,
-            "topic": "Kirish. Dasturlashning asosiy tushunchalari",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 2,
-            "topic": "Amaliy mashg‘ulot",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 3,
-            "topic": "O‘zgaruvchilar va ularni boshqarish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              14
-            ]
-          },
-          {
-            "n": 4,
-            "topic": "Amaliy mashg‘ulot. Spraytni bosilganda ochko oshib boruvchi o‘yin yaratish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 5,
-            "topic": "Shartli dasturlash. To‘qnashuvlar asosidagi ssenariy.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              23
-            ]
-          },
-          {
-            "n": 6,
-            "topic": "Ma’lumotlar validatsiyasi. Yosh va bo‘yni so‘rab oluvchi dastur",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 7,
-            "topic": "Sprayt kostyumlari va vaqt bilan ishlash.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              31
-            ]
-          },
-          {
-            "n": 8,
-            "topic": "Dasturni sinovdan o‘tkazish va debaglash.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 9,
-            "topic": "Loyiha ishi [25 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 10,
-            "topic": "HTML tushunchasi va veb-sahifani sozlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              55
-            ]
-          },
-          {
-            "n": 11,
-            "topic": "Veb-sahifada matn joylashtirish va ularni boshqarish. Link joylashtirish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 12,
-            "topic": "Veb-sahifada tasvirlar joylashtirish va ularni boshqarish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 13,
-            "topic": "Veb-sahifa dizaynini tanlash ularni boshqarish. Ranglar",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 14,
-            "topic": "Veb-saytni internetda joylashtirish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 15,
-            "topic": "BSB-2 [25 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 16,
-            "topic": "CHSB-1 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          }
-        ]
-      },
-      {
-        "section": "2-yarim yillik",
-        "lessons": [
-          {
-            "n": 17,
-            "topic": "Kompyuter tarmoqlari. Asosiy tushunchalar",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 18,
-            "topic": "Tarmoq komponentlari. Kabel, jek, Hub, Swich, Router, modem",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              92
-            ]
-          },
-          {
-            "n": 19,
-            "topic": "Tarmoqni loyihalash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              98
-            ]
-          },
-          {
-            "n": 20,
-            "topic": "Tarmoq boshqaruvi. Boshqarish vazifalarini aniqlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              103
-            ]
-          },
-          {
-            "n": 21,
-            "topic": "Tarmoq xavfsizligi",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              104
-            ]
-          },
-          {
-            "n": 22,
-            "topic": "Amaliy mashgʻulot: maktab kompyuter tarmog‘ini loyihalash",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 23,
-            "topic": "Video va animatsiyalardan foydalanish. Asosiy tushunchalar",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 24,
-            "topic": "Animatsiya yaratish. Pencil2D dasturidan foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              111
-            ]
-          },
-          {
-            "n": 25,
-            "topic": "BSB-3 [25 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 26,
-            "topic": "Takrorlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              92,
-              98,
-              103,
-              104,
-              111
-            ]
-          },
-          {
-            "n": 27,
-            "topic": "Adobe Spark dasturida yangi video yaratish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              124
-            ]
-          },
-          {
-            "n": 28,
-            "topic": "Animatsiya yoki videoga saundtrek yoki ovozli sharh (Narration) qo‘shish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              134
-            ]
-          },
-          {
-            "n": 29,
-            "topic": "Auditoriya talablarini inobatga olish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              136
-            ]
-          },
-          {
-            "n": 30,
-            "topic": "Mahsulotni reklama qilish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              138
-            ]
-          },
-          {
-            "n": 31,
-            "topic": "Audacity dasturida ishlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 32,
-            "topic": "BSB-4 [25 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 33,
-            "topic": "CHSB-2 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 34,
-            "topic": "Takrorlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              98,
-              103,
-              104,
-              111,
-              124,
-              134,
-              136,
-              138
-            ]
-          }
-        ]
-      }
-    ],
-    "9": [
-      {
-        "section": "I CHORAK",
-        "lessons": [
-          {
-            "n": 1,
-            "topic": "Kompyuter qurilmalari va dasturiy taʼminot. Kompyuter tizimining asosiy komponentlari",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              2,
-              6
-            ]
-          },
-          {
-            "n": 2,
-            "topic": "Operatsion tizimlar",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              8
-            ]
-          },
-          {
-            "n": 3,
-            "topic": "Kompyuter turlari",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              9
-            ]
-          },
-          {
-            "n": 4,
-            "topic": "Yangi texnologiyalarning taʼsiri",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              10
-            ]
-          },
-          {
-            "n": 5,
-            "topic": "Kiritish qurilmalari va ularning qoʻllanishi",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              17
-            ]
-          },
-          {
-            "n": 6,
-            "topic": "Maʼlumotni bevosita kiritishda foydalaniladigan qurilmalar.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              24
-            ]
-          },
-          {
-            "n": 7,
-            "topic": "Chiqarish qurilmalari va ulardan foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              28
-            ]
-          },
-          {
-            "n": 8,
-            "topic": "Xotira qurilmalari va ma’lumot almashish vositalari",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              33
-            ]
-          },
-          {
-            "n": 9,
-            "topic": "Turli xotira qurilmalarining afzallik va kamchiliklari",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              39
-            ]
-          },
-          {
-            "n": 10,
-            "topic": "Xotira hajmiga bog‘liq masalalarni yechish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 11,
-            "topic": "Kompyuter tarmoqlari qurilmalari",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              42
-            ]
-          },
-          {
-            "n": 12,
-            "topic": "Brauzerdan foydalanish. Kompyuter tarmoqlari dasturiy jihati.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 13,
-            "topic": "BSB-1 [50 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 14,
-            "topic": "Tarmoq muammolari va kommunikatsiya",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              50
-            ]
-          },
-          {
-            "n": 15,
-            "topic": "Axborot texnologiyasining bandlikka taʼsiri",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              55
-            ]
-          },
-          {
-            "n": 16,
-            "topic": "Axborot texnologiyasi (AT) ning tashkilotlar ish uslubiga taʼsiri. Mikroprotsessorli uy qurilmalari",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 17,
-            "topic": "Axborot texnologiyasi (AT) jihozlaridan uzoq muddat foydalanishning sog‘liqqa ta’siri",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 18,
-            "topic": "CHSB-1 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          }
-        ]
-      },
-      {
-        "section": "II CHORAK",
-        "lessons": [
-          {
-            "n": 19,
-            "topic": "Kommunikatsiya dasturlari qamrovi. Maʼlumotlarni boshqarish dasturlari",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              65,
-              69
-            ]
-          },
-          {
-            "n": 20,
-            "topic": "Oʻlchov dasturlari. Boshqaruv dasturlaridagi mikroprotsessorlar",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              74
-            ]
-          },
-          {
-            "n": 21,
-            "topic": "Modellashtirish dasturlari. Boshqaruv, taʼlim, sog‘liqni saqlash, savdo va autentifikatsiyada kompyuter tizimlari",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              77,
-              78
-            ]
-          },
-          {
-            "n": 22,
-            "topic": "Tahlil va loyihalash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              92
-            ]
-          },
-          {
-            "n": 23,
-            "topic": "Ishlab chiqish, sinash va joriy qilish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 24,
-            "topic": "Hujjatlashtirish, baholash va texnik xizmat ko‘rsatish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              100
-            ]
-          },
-          {
-            "n": 25,
-            "topic": "Xavfsizlik muammolari. Elektron xavfsizlik. Maʼlumotlar xavfsizligi",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              106,
-              108
-            ]
-          },
-          {
-            "n": 26,
-            "topic": "Axborot himoyasi protokoli. Antiviruslar va fayervol",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 27,
-            "topic": "Auditoriyani huquqiy, maʼnaviy, axloqiy va madaniy jihatdan baho berish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              124
-            ]
-          },
-          {
-            "n": 28,
-            "topic": "BSB-2 [50 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 29,
-            "topic": "Mualliflik huquqi va uning turlari. Mualliflik huquqi himoyasi",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 30,
-            "topic": "AKT foydalanuvchisi bilan elektron xat orqali muloqot qilish. Spam tushunchasi",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              131
-            ]
-          },
-          {
-            "n": 31,
-            "topic": "Internetdan samarali foydalanish. Internetdan topilgan axborotning ishonchliligini baholash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              133
-            ]
-          },
-          {
-            "n": 32,
-            "topic": "CHSB-2 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          }
-        ]
-      },
-      {
-        "section": "III CHORAK",
-        "lessons": [
-          {
-            "n": 33,
-            "topic": "Fayl kengaytmasi va ularni samarali boshqarish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              140
-            ]
-          },
-          {
-            "n": 34,
-            "topic": "Saqlash yoki uzatish uchun fayl hajmini kamaytirish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              143
-            ]
-          },
-          {
-            "n": 35,
-            "topic": "Tasvirlarni joylashtirish va tahrirlash uchun dastur uskunalaridan foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              147
-            ]
-          },
-          {
-            "n": 36,
-            "topic": "Tasvirni aniq joylashtirish. Tasvirning tomonlar nisbatini oʻzgartirish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 37,
-            "topic": "Tasvirni qirqish va aylantirish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 38,
-            "topic": "Tasvir rangi, yorqinligi, kontrasti va aniqligi boshqarish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 39,
-            "topic": "Sahifa maketi. Maqsad va auditoriyaga mos hujjat yaratish uchun dasturiy uskunalardan foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 40,
-            "topic": "Hujjatga obyektlarni joylashtirish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 41,
-            "topic": "Header va Footer maydonlarini yaratish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              172
-            ]
-          },
-          {
-            "n": 42,
-            "topic": "Korporativ brend va unga xos stil. Korporativ brendga xos stilga muvofiq hujjat tayyorlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              176
-            ]
-          },
-          {
-            "n": 43,
-            "topic": "Sahifa/slayd izchilligini taʼminlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              178
-            ]
-          },
-          {
-            "n": 44,
-            "topic": "Yangi stil yaratish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 45,
-            "topic": "Xatolarni tekshirish uchun dasturlardan foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              185
-            ]
-          },
-          {
-            "n": 46,
-            "topic": "Xatolarni tekshirish usullari",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              186
-            ]
-          },
-          {
-            "n": 47,
-            "topic": "Verifikatsiya va validatsiya tuhsunchalari",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 48,
-            "topic": "BSB-3 [50 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 49,
-            "topic": "Grafik yoki diagramma yaratish. Diagramma turlari",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              195
-            ]
-          },
-          {
-            "n": 50,
-            "topic": "Tayyorlangan diagrammani boshqarish va o‘zgartirish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 51,
-            "topic": "CHSB-3 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 52,
-            "topic": "Takrorlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              143,
-              147,
-              172,
-              176,
-              178,
-              185,
-              186,
-              195
-            ]
-          }
-        ]
-      },
-      {
-        "section": "IV CHORAK",
-        "lessons": [
-          {
-            "n": 53,
-            "topic": "Matn va sahifa maketini formatlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              205
-            ]
-          },
-          {
-            "n": 54,
-            "topic": "Dastur uskunalari yordamida jadvallarni tahrirlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              209
-            ]
-          },
-          {
-            "n": 55,
-            "topic": "Maʼlumot manbasi bilan hujjatni birlashtirib, pochta orqali yuborish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              215
-            ]
-          },
-          {
-            "n": 56,
-            "topic": "Ma’lumotlar bazasi tuzilmasini yaratish. Maʼlumotlarni boshqarish va taqdim etish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              218,
-              219
-            ]
-          },
-          {
-            "n": 57,
-            "topic": "Ob’yektlarni to‘g‘ri joylash. Taqdimot slaydlarini yaratish uchun mos dastur imkoniyatlaridan foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              240,
-              241
-            ]
-          },
-          {
-            "n": 58,
-            "topic": "Taqdimotga elektron jadvaldan diagrammalarni import qilish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 59,
-            "topic": "Maʼlumotlar modelini yaratish. Nisbiy va absolyut murojaat.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              252
-            ]
-          },
-          {
-            "n": 60,
-            "topic": "Formula va funksiyalar hamda ulardan foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 61,
-            "topic": "Maʼlumotlar modelini sinovdan oʻtkazish. Maʼlumotlarni boshqarish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              261
-            ]
-          },
-          {
-            "n": 62,
-            "topic": "Maʼlumotlarni taqdim etish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              269
-            ]
-          },
-          {
-            "n": 63,
-            "topic": "Veb dasturlashning uch qatlami. Veb sahifa yaratish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              279,
-              280
-            ]
-          },
-          {
-            "n": 64,
-            "topic": "Linklar, bookmarklar va ankor. Absolyut va nisbiy fayl manzillari",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 65,
-            "topic": "BSB-4 [50 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 66,
-            "topic": "Stil jadvallaridan foydalanish. Veb saytni sinash va publikatsiya qilish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              288
-            ]
-          },
-          {
-            "n": 67,
-            "topic": "CHSB-4 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 68,
-            "topic": "Takrorlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              240,
-              241,
-              252,
-              261,
-              269,
-              279,
-              280,
-              288
-            ]
-          }
-        ]
-      }
-    ],
-    "10": [
-      {
-        "section": "I CHORAK",
-        "lessons": [
-          {
-            "n": 1,
-            "topic": "Maʼlumot, axborot va bilimlar bazasi. Maʼlumot manbasi. Bevosita va bilvosita manbalardan maʼlumot toʻplashning afzallik hamda kamchiliklari. Axborotning sifati",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              2,
-              3,
-              6
-            ]
-          },
-          {
-            "n": 2,
-            "topic": "Kod berish, kodlash va shifrlash. Ma’lumotlarni kodlashning afzallik va kamchiliklari. Simmetrik va asimmetrik shifrlash usullari.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              8
-            ]
-          },
-          {
-            "n": 3,
-            "topic": "Ma’lumotlarning toʻgʻriligini tekshirish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              16
-            ]
-          },
-          {
-            "n": 4,
-            "topic": "Vizual tekshirish va ma`lumotlanri ikki marta kiritish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 5,
-            "topic": "Apparat ta`minot. Ichki va tashqi qurilmalar",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 6,
-            "topic": "Xotira qurilmalari. Tizimli dasturiy ta`minot. Drayverlar.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              23
-            ]
-          },
-          {
-            "n": 7,
-            "topic": "Amaliy dasturiy ta`minot. Fotosuratni tahrirlash dasturiy taʼminoti",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              49,
-              51
-            ]
-          },
-          {
-            "n": 8,
-            "topic": "Video tahrirlash dasturiy taʼminoti. Veb sahifa ishlab chiqish dasturiy taʼminoti",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 9,
-            "topic": "Foydalanuvchi interfeysi dizaynidagi boshqaruv elementlari. Utilit dasturlar. Buyurtma yoki tayyor dasturiy ta`minot.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              51
-            ]
-          },
-          {
-            "n": 10,
-            "topic": "Loyiha (amaliy) ishi",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 11,
-            "topic": "Sensorlar. Harakat va bosim sensorlari, Namlik, harorat va yorug`lik sensorlari",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              55
-            ]
-          },
-          {
-            "n": 12,
-            "topic": "Elektron xavfsizlik tushunchasi.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              62
-            ]
-          },
-          {
-            "n": 13,
-            "topic": "Phishing, Pharming, Vishing, Troyan, Worm, Spyware, Rootkit, Adware, Ransomware tushunchalari va xavfsizlikni ta`minlash.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 14,
-            "topic": "Salomatlik va xavfsizlik.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              67
-            ]
-          },
-          {
-            "n": 15,
-            "topic": "BSB-1 [50 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 16,
-            "topic": "Raqamli tengsizlik tushunchasi va sabablari, Sanoati rivojlangan va rivojlanmagan hududlar, Ijtimoiy-iqtisodiy guruhlar.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              71
-            ]
-          },
-          {
-            "n": 17,
-            "topic": "Samarasi yuqori va past boʻlgan texnologiyalar. Turli davlatlardagi holatlarni o‘rganish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 18,
-            "topic": "CHSB-1 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          }
-        ]
-      },
-      {
-        "section": "II CHORAK",
-        "lessons": [
-          {
-            "n": 19,
-            "topic": "Tarmoq kompyuterlari. Lokal hududiy (Local area networks) va global hududiy tarmoq (Wide area networks).",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              79
-            ]
-          },
-          {
-            "n": 20,
-            "topic": "Kliyent-server va peer-to-peer tarmoqlari.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 21,
-            "topic": "Virtual shaxsiy tarmoq (VPN)",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 22,
-            "topic": "Intranet va ekstranet. Internet va uning xususiyatlari",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              84
-            ]
-          },
-          {
-            "n": 23,
-            "topic": "Internetda muloqot qilish. Mobil tarmoqlar",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              88,
-              89
-            ]
-          },
-          {
-            "n": 24,
-            "topic": "Video va veb konferensiya. Videokonferensiyaning jamiyatga taʼsiri",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              90
-            ]
-          },
-          {
-            "n": 25,
-            "topic": "Ekspert tizim haqida",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              96
-            ]
-          },
-          {
-            "n": 26,
-            "topic": "Bilimlar bazasi va yakunlovchi mexanizm",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 27,
-            "topic": "Foydalanuvchi interfeysi",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 28,
-            "topic": "Ekspert tizimlardan foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 29,
-            "topic": "BSB-2 [50 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 30,
-            "topic": "Maʼlumotlarni qayta ishlash tizimlari",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 31,
-            "topic": "Real vaqt rejimida qayta ishlash tizimi",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 32,
-            "topic": "CHSB-2 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          }
-        ]
-      },
-      {
-        "section": "III CHORAK",
-        "lessons": [
-          {
-            "n": 33,
-            "topic": "Elektron jadval yaratish. Qatorlar va ustunlarni boshqarish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              104
-            ]
-          },
-          {
-            "n": 34,
-            "topic": "Elektron jadval xavfsizligi",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 35,
-            "topic": "Panel va oynalarni interfeysga mahkamlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 36,
-            "topic": "Elektron jadvalni formatlash. Shartli formatlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 37,
-            "topic": "Formula va funksiyalarni yaratish. Katakka absolyut va nisbiy murojaat",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 38,
-            "topic": "Nomlangan katak va diapazon",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 39,
-            "topic": "Yaxlitlash funksiyalari",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 40,
-            "topic": "Sana va vaqtga oid funksiyalar. Shartli funksiyalar. Qidirish funksiyalari",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 41,
-            "topic": "INDEX va MATCH funksiyalari",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 42,
-            "topic": "Shartli statistik funksiyalar",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 43,
-            "topic": "Validatsiya qoidalari",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 44,
-            "topic": "Elektron jadvalga qoʻllanadigan validatsiya",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 45,
-            "topic": "Maʼlumotlar kiritilishini tekshirish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 46,
-            "topic": "Maʼlumotlarni filtrlash va saralash",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 47,
-            "topic": "Jamlovchi jadvallar va diagrammalar",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 48,
-            "topic": "BSB-3 [50 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 49,
-            "topic": "Maʼlumotlarni import va eksport qilish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 50,
-            "topic": "Grafik va diagrammalar. Modellashtirish. Simulyatorlar",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              133,
-              137,
-              139
-            ]
-          },
-          {
-            "n": 51,
-            "topic": "CHSB-3 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 52,
-            "topic": "Takrorlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              104,
-              133,
-              137,
-              139
-            ]
-          }
-        ]
-      },
-      {
-        "section": "IV CHORAK",
-        "lessons": [
-          {
-            "n": 53,
-            "topic": "Ma’lumotlar bazasini yaratish. Maʼlumot turlari va katak hajmlari. Uch tomonlama bogʻlanish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              144
-            ]
-          },
-          {
-            "n": 54,
-            "topic": "Birga-bir va birga-ko‘p bogʻlanish. Koʻpga-koʻp bogʻlanish. Bogʻlanishlar yaratish va foydalanish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 55,
-            "topic": "Oddiy yozuvli va relyatsion maʼlumotlar bazasi oʻrtasidagi farq",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 56,
-            "topic": "Maʼlumotlarni import qilish. Relyatsion maʼlumotlar bazasini yaratish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 57,
-            "topic": "Kalitlar. Murakkab kalit. Tashqi kalit.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 58,
-            "topic": "Bogʻlanishlar yaxlitligi. Ma’lumotlar validatsiyasi va verifikatsiyasi",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 59,
-            "topic": "Qidirish amallari. Murakkab querylar. Ichki va jamlanma querylar.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 60,
-            "topic": "Statik va dinamik parametrlar. Ma’lumotlar bazasi doirasida hisoblashlarni amalga oshirish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 61,
-            "topic": "Ma’lumotlarni saralash. Ma’lumot kiritish formalari.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 62,
-            "topic": "BSB-4 [50 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 63,
-            "topic": "Hisobotlar. Ma’lumotlarni eksport qilish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 64,
-            "topic": "Formni normallashtirish. Maʼlumotlar bazasini 3NFga normallashtirish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 65,
-            "topic": "Ma’lumotlar lugʻati. Maʼlumot turlari. Fayl va ma’lumotlarni boshqarish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              174,
-              177
-            ]
-          },
-          {
-            "n": 66,
-            "topic": "Bevosita fayldan foydalanish. Boshqaruv axborot tizimlari.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 67,
-            "topic": "CHSB-4 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 68,
-            "topic": "Takrorlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              144,
-              174,
-              177
-            ]
-          }
-        ]
-      }
-    ],
-    "11": [
-      {
-        "section": "I CHORAK",
-        "lessons": [
-          {
-            "n": 1,
-            "topic": "Videoni tahrirlash dasturi. Mutanosiblikni belgilash.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              184
-            ]
-          },
-          {
-            "n": 2,
-            "topic": "Videoklipni montaj qilish va kliplarni birlashtirish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 3,
-            "topic": "Matnli slayd va titr yaratish. Izoh va subtitr qoʻshish. Animatsiya va effektlar qoʻshish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 4,
-            "topic": "Videoklipdan tasvir hosil qilish. Videoklipga ovozli ma’lumot qoʻshish va oʻchirish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 5,
-            "topic": "Videoklip tezligini oʻzgartirish. Videoklipni turli fayl formatlarida eksport qilish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 6,
-            "topic": "Audioni tahrirlash dasturlari",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 7,
-            "topic": "Audiokliplarni kesish va kliplarni birlashtirish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 8,
-            "topic": "Audioklipning ovoz sozlamalarini tahrirlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 9,
-            "topic": "Audioklipning tezligini va ovoz balandligini sozlash. Reverberatsiya effektini qoʻshish yoki uni sozlash.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 10,
-            "topic": "Audiokliplarni turli fayl formatlarida eksport qilish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 11,
-            "topic": "BSB-1. Loyiha ishi [50 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 12,
-            "topic": "Texnologiya va bizning turmush tarzimiz. Uch oʻlchamli printer. Toʻrtinchi va beshinchi avlod uyali aloqasi.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              198,
-              199
-            ]
-          },
-          {
-            "n": 13,
-            "topic": "Sunʼiy intellekt. Boyitilgan reallik. Biometrik axborot. Bulutli texnologiyalar.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              200,
-              201,
-              202
-            ]
-          },
-          {
-            "n": 14,
-            "topic": "Avtomatlashtirilgan tarjima. Golografik tasvirlash. Robototexnika.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              203,
-              204,
-              205
-            ]
-          },
-          {
-            "n": 15,
-            "topic": "QR kodlar. Taqiladigan hisoblash qurilmalari.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              206
-            ]
-          },
-          {
-            "n": 16,
-            "topic": "Ultra yuqori aniqlik darajasidagi televideniye. Koʻrish qobiliyatini yaxshilash. Virtual reallik.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              207,
-              208
-            ]
-          },
-          {
-            "n": 17,
-            "topic": "CHSB-1 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 18,
-            "topic": "Takrorlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              201,
-              202,
-              203,
-              204,
-              205,
-              206,
-              207,
-              208
-            ]
-          }
-        ]
-      },
-      {
-        "section": "II CHORAK",
-        "lessons": [
-          {
-            "n": 19,
-            "topic": "Elektron tijorat va internet banking nima?",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              211
-            ]
-          },
-          {
-            "n": 20,
-            "topic": "Elektron pul oʻtkazmalari. Zaxiralarni avtomatik boshqarish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              212
-            ]
-          },
-          {
-            "n": 21,
-            "topic": "Ma’lumotlarni intellektual tahlillash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              213
-            ]
-          },
-          {
-            "n": 22,
-            "topic": "Ijtimoiy tarmoq va videokonferensiyalar",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              214
-            ]
-          },
-          {
-            "n": 23,
-            "topic": "Masofadan ishlash. Sport va tibbiyotda texnologiyalar",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              218
-            ]
-          },
-          {
-            "n": 24,
-            "topic": "Ishlab chiqarish va ta`limda texnologiyalar",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              219
-            ]
-          },
-          {
-            "n": 25,
-            "topic": "Kompyuter tarmoqlari komponentlari",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 26,
-            "topic": "Simsiz ulanish nuqtasi",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 27,
-            "topic": "Shlyuz, Bridj va Fayervol. Bit oqimini uzatish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 28,
-            "topic": "BSB-2 [50 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 29,
-            "topic": "Kanalli va paketli kommutatsiyalash. Xabarli kommutatsiyalash",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 30,
-            "topic": "Optik usulda ma’lumot almashish. Simsiz aloqa/uzatish usullari",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 31,
-            "topic": "Takrorlash darsi",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              211,
-              212,
-              213,
-              214,
-              218,
-              219
-            ]
-          },
-          {
-            "n": 32,
-            "topic": "CHSB-2 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          }
-        ]
-      },
-      {
-        "section": "III CHORAK",
-        "lessons": [
-          {
-            "n": 33,
-            "topic": "Ma’lumotlarni uzatishda polosa kengligi va bit tezligining ahamiyati. BitTorrent protokoli",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 34,
-            "topic": "Tarmoq xavfsizligi muammolari. Xavfsizlik usullari",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              232
-            ]
-          },
-          {
-            "n": 35,
-            "topic": "Ma’lumotlarni himoya qilish haqidagi qonun tamoyillari",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 36,
-            "topic": "Sun’iy yoʻldosh aloqa tizimlari",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              239
-            ]
-          },
-          {
-            "n": 37,
-            "topic": "Loyiha boshqaruvining bosqichlari. Konsepsiya va boshlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              244
-            ]
-          },
-          {
-            "n": 38,
-            "topic": "Loyiha boshqaruvi uchun foydalaniladigan dasturiy ta’minot turlari",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              245
-            ]
-          },
-          {
-            "n": 39,
-            "topic": "Kritik bosqichlarni tahlil qilish. Gantt diagrammalari",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              249,
-              261
-            ]
-          },
-          {
-            "n": 40,
-            "topic": "Amaliy mashg‘ulot",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              249,
-              261
-            ]
-          },
-          {
-            "n": 41,
-            "topic": "Avariya/falokatdan keyingi tiklanishni boshqarish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              252
-            ]
-          },
-          {
-            "n": 42,
-            "topic": "Prototiplash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              254
-            ]
-          },
-          {
-            "n": 43,
-            "topic": "Kompyuter yordamida dizayn yaratish va ishlab chiqarish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              257
-            ]
-          },
-          {
-            "n": 44,
-            "topic": "Tahlil. Hujjatlar tahlili usuli",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              261
-            ]
-          },
-          {
-            "n": 45,
-            "topic": "Dizayn. Ma’lumotlar oqimi diagrammasi. Tizim blok-sxemasi. Ekran formasi",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              264
-            ]
-          },
-          {
-            "n": 46,
-            "topic": "BSB-3 [50 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 47,
-            "topic": "Yangi tizim uchun texnik va dasturiy ta’minot",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 48,
-            "topic": "Ishlab chiqish va sinovdan oʻtkazish. Qora quti va oq quti strategiyasi sinovlari",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              271
-            ]
-          },
-          {
-            "n": 49,
-            "topic": "Alfa sinov va beta sinov",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 50,
-            "topic": "Installyatsiya va hujjatlashtirish. Tahlil va texnik xizmat koʻrsatish",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              277
-            ]
-          },
-          {
-            "n": 51,
-            "topic": "CHSB-3 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 52,
-            "topic": "Takrorlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              249,
-              252,
-              254,
-              257,
-              261,
-              264,
-              271,
-              277
-            ]
-          }
-        ]
-      },
-      {
-        "section": "IV CHORAK",
-        "lessons": [
-          {
-            "n": 53,
-            "topic": "Vektorli va rastrli tasvirlar",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              282
-            ]
-          },
-          {
-            "n": 54,
-            "topic": "Guruhlash va biriktirish. Elementni burchak boʻylab aylantirish va joylashtirish. Transformatsiya uskunalari. Tanlash uskunalari",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 55,
-            "topic": "Tasvirni saqlash va hajmini kichraytirish. Matn uchun maydon yaratish. Rastrli tasvirlar. Qizil koʻzni olib tashlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 56,
-            "topic": "Animatsiya asoslari. Niqoblovchi qatlam",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              291
-            ]
-          },
-          {
-            "n": 57,
-            "topic": "Elektron xatlarni birlashtirish. Master hujjatni manba faylga biriktirish.",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              297
-            ]
-          },
-          {
-            "n": 58,
-            "topic": "Prompt matni yaratish. Kerakli yozuvlarni avtomatik belgilash. O‘zgaruvchi maydonlar",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 59,
-            "topic": "Amaliy mashg‘ulot",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              297
-            ]
-          },
-          {
-            "n": 60,
-            "topic": "Ma’lumotlarni chiqarish. HTML elementlari. Oʻzgaruvchilar bilan ishlash. Maʼlumot turlari",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 61,
-            "topic": "Operatorlar. Stringlarni boshqarish",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 62,
-            "topic": "Array. Shartli buyruqlar",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 63,
-            "topic": "Looplar",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 64,
-            "topic": "Funksiyalar",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 65,
-            "topic": "BSB-4 [50 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 66,
-            "topic": "HTML shakllari va boshqaruv hodisalari. Pop-up oynalar",
-            "hours": 1,
-            "assessment": false,
-            "pages": []
-          },
-          {
-            "n": 67,
-            "topic": "CHSB-4 [40 ball]",
-            "hours": 1,
-            "assessment": true,
-            "pages": []
-          },
-          {
-            "n": 68,
-            "topic": "Takrorlash",
-            "hours": 1,
-            "assessment": false,
-            "pages": [
-              282,
-              291,
-              297
-            ]
-          }
-        ]
-      }
+ "informatika": {
+  "5": [
+   {
+    "section": "1-yarim yillik",
+    "lessons": [
+     {
+      "n": 1,
+      "topic": "Matnli hujjat bilan ishlashni boshlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       6
+      ]
+     },
+     {
+      "n": 2,
+      "topic": "Sichqonchadan va klaviaturadan foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       7
+      ]
+     },
+     {
+      "n": 3,
+      "topic": "Matnni belgilash va tahrirlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       11
+      ],
+      "asosiy_tushunchalar": [
+       "Matnni belgilash (select)",
+       "Backspace bilan o'chirish"
+      ]
+     },
+     {
+      "n": 4,
+      "topic": "Matnni o‘chirish. Amaliy mashg‘ulot",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       11
+      ],
+      "asosiy_tushunchalar": [
+       "Matnni belgilash (select)",
+       "Backspace bilan o'chirish"
+      ]
+     },
+     {
+      "n": 5,
+      "topic": "Matnni ko‘chirish. Amaliy mashg‘ulot",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       12
+      ],
+      "asosiy_tushunchalar": [
+       "Cut (kesish)",
+       "Clipboard",
+       "Paste (joylashtirish)"
+      ]
+     },
+     {
+      "n": 6,
+      "topic": "Asosiy tugmalarni tanlash. Hujjatni chop etish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       14
+      ],
+      "asosiy_tushunchalar": [
+       "Tasma (Ribbon)",
+       "Print (chop etish)",
+       "Spelling & Grammar"
+      ]
+     },
+     {
+      "n": 7,
+      "topic": "Save tugmasi va hujjatni qulay nom bilan saqlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       16
+      ],
+      "asosiy_tushunchalar": [
+       "Save tugmasi",
+       "Save As oynasi"
+      ]
+     },
+     {
+      "n": 8,
+      "topic": "Matnni tekshirish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       19
+      ],
+      "asosiy_tushunchalar": [
+       "Imlo xatolarini tekshirish",
+       "Tinish belgilari",
+       "Bosh harflar qoidasi"
+      ]
+     },
+     {
+      "n": 9,
+      "topic": "BSB-1 [25 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 10,
+      "topic": "Tasvirlar bilan ishlashni boshlash. Line uskunasidan foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       24,
+       26
+      ],
+      "asosiy_tushunchalar": [
+       "Line (chiziq) uskunasi"
+      ]
+     },
+     {
+      "n": 11,
+      "topic": "Pencil va Brush uskunalaridan foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       29
+      ],
+      "asosiy_tushunchalar": [
+       "Pencil uskunasi",
+       "Brush uskunasi"
+      ]
+     },
+     {
+      "n": 12,
+      "topic": "Chiziqning qalinligi va rangini oʻzgartirish. Shakllar chizish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       31,
+       34
+      ],
+      "asosiy_tushunchalar": [
+       "Chiziq qalinligi (Size)",
+       "Shakllar chizish",
+       "Mo'yqalam teksturalari (Crayon/Airbrush/Watercolor)"
+      ]
+     },
+     {
+      "n": 13,
+      "topic": "Tasvir qismlaridan nusxa olish, kesib tashlash yoki joylashtirishdan foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       35
+      ],
+      "asosiy_tushunchalar": [
+       "Select uskunasi",
+       "Copy (nusxa olish)",
+       "Fill (bo'yash) uskunasi"
+      ]
+     },
+     {
+      "n": 14,
+      "topic": "Eraser uskunasi. Tasvirni saqlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       38,
+       39
+      ],
+      "asosiy_tushunchalar": [
+       "Eraser uskunasi",
+       "Save As"
+      ]
+     },
+     {
+      "n": 15,
+      "topic": "BSB-2 [25 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 16,
+      "topic": "CHSB-1 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     }
     ]
-  }
+   },
+   {
+    "section": "2-yarim yillik",
+    "lessons": [
+     {
+      "n": 17,
+      "topic": "Diagrammalar bilan ishlashni boshlash. Axborotni guruhlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       43,
+       44
+      ],
+      "asosiy_tushunchalar": [
+       "Ustunli diagramma",
+       "Doiraviy diagramma",
+       "Ma'lumotlarni guruhlash"
+      ]
+     },
+     {
+      "n": 18,
+      "topic": "Axborotni qiymatini hisoblash. Piktogramma yaratish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       47,
+       50
+      ],
+      "asosiy_tushunchalar": [
+       "Sanoq jadvali",
+       "Piktogramma",
+       "Piktogramma kaliti (legend)"
+      ]
+     },
+     {
+      "n": 19,
+      "topic": "Jadvallar yaratishda Microsoft Excel dasturidan foydalanish. Grafika. Diagramma va unga maʼlumotlar kiritish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       52
+      ],
+      "asosiy_tushunchalar": [
+       "Microsoft Excel",
+       "Katak (cell)"
+      ]
+     },
+     {
+      "n": 20,
+      "topic": "Diagramma turini tanlash. Diagrammaga x-oʻqi, y-oʻqi hamda diagramma nomini joylash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       59,
+       62
+      ],
+      "asosiy_tushunchalar": [
+       "X-o'q va Y-o'q",
+       "Ustunli diagramma",
+       "Doiraviy diagramma",
+       "Legenda"
+      ]
+     },
+     {
+      "n": 21,
+      "topic": "Diagrammadan xulosa chiqarish. Ustunli diagramma ustunlari rangini oʻzgartirish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       65,
+       68
+      ],
+      "asosiy_tushunchalar": [
+       "Diagrammadan xulosa chiqarish",
+       "Ustun rangini o'zgartirish"
+      ]
+     },
+     {
+      "n": 22,
+      "topic": "Amaliy mashg'ulot",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       65,
+       68
+      ],
+      "asosiy_tushunchalar": [
+       "Diagrammadan xulosa chiqarish",
+       "Ustun rangini o'zgartirish"
+      ]
+     },
+     {
+      "n": 23,
+      "topic": "Dasturlashni boshlash. Robotni labirint boʻylab harakatlantirish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       73,
+       75
+      ],
+      "asosiy_tushunchalar": [
+       "Algoritm",
+       "Sprayt (Scratch obyekti)",
+       "Burchaklar (90°, 180°, 360°)"
+      ]
+     },
+     {
+      "n": 24,
+      "topic": "Blok-sxema yaratish. Burchaklar bilan ishlash. Spraytlarni oldinga va turli yoʻnalishlarga harakatlantirish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       77,
+       78,
+       80
+      ],
+      "asosiy_tushunchalar": [
+       "Blok-sxema",
+       "Boshlash va Tugatish kataklari",
+       "Jarayon katagi"
+      ]
+     },
+     {
+      "n": 25,
+      "topic": "BSB-3 [25 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 26,
+      "topic": "Takrorlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       62,
+       65,
+       68,
+       73,
+       75,
+       77,
+       78,
+       80
+      ]
+     },
+     {
+      "n": 27,
+      "topic": "Qidiruv tizimlarida ishlashni boshlash. Qidiruv tizimlari.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       90,
+       95
+      ],
+      "asosiy_tushunchalar": [
+       "Qidiruv tizimi",
+       "Veb-brauzer",
+       "Kalit so'zlar orqali qidirish"
+      ]
+     },
+     {
+      "n": 28,
+      "topic": "Veb-brauzerlar.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       90
+      ],
+      "asosiy_tushunchalar": [
+       "Veb-brauzer",
+       "Qidiruv tizimi"
+      ]
+     },
+     {
+      "n": 29,
+      "topic": "Elektron pochtada ishlash. Elektron pochta. Yangi elektron xat yozish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       106,
+       109
+      ],
+      "asosiy_tushunchalar": [
+       "Compose (yangi xat yozish)",
+       "Xatni formatlash",
+       "Email papkalari"
+      ]
+     },
+     {
+      "n": 30,
+      "topic": "Qabul qiluvchining manzilini kiritish. Xatni oʻqish va unga javob qaytarish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       112,
+       115
+      ],
+      "asosiy_tushunchalar": [
+       "Qabul qiluvchi manzili (To)",
+       "Javob qaytarish (Reply)"
+      ]
+     },
+     {
+      "n": 31,
+      "topic": "Elektron pochtada xabarlarni uzatish va formatlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       120
+      ],
+      "asosiy_tushunchalar": [
+       "Forward (uzatish)",
+       "Trash papkasi"
+      ]
+     },
+     {
+      "n": 32,
+      "topic": "BSB-4 [25 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 33,
+      "topic": "CHSB-2 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 34,
+      "topic": "Takrorlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       80,
+       90,
+       95,
+       106,
+       109,
+       112,
+       115,
+       120
+      ]
+     }
+    ]
+   }
+  ],
+  "6": [
+   {
+    "section": "1-yarim yillik",
+    "lessons": [
+     {
+      "n": 1,
+      "topic": "Matn qo‘shish, o‘zgartrish va ko‘chirish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       7
+      ],
+      "asosiy_tushunchalar": [
+       "Auditoriya (Audience)",
+       "Kursor",
+       "Backspace bilan tahrirlash"
+      ]
+     },
+     {
+      "n": 2,
+      "topic": "Shrift turi, o‘lchami va rangini o‘zgartrish. Matnni tekislash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       10
+      ],
+      "asosiy_tushunchalar": [
+       "Shrift turi",
+       "Shrift o'lchami",
+       "Matnni tekislash"
+      ]
+     },
+     {
+      "n": 3,
+      "topic": "Hujjatga tasvir va hoshiya qo‘shish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       16
+      ],
+      "asosiy_tushunchalar": [
+       "Tasvir qo'shish (Insert > Pictures)",
+       "Hoshiya (border)"
+      ]
+     },
+     {
+      "n": 4,
+      "topic": "Hujjatlarni auditoriya uchun moslash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       18
+      ],
+      "asosiy_tushunchalar": [
+       "Auditoriyaga moslashtirish"
+      ]
+     },
+     {
+      "n": 5,
+      "topic": "Loyiha ishi. Amaliy mashg‘ulot",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       18
+      ],
+      "asosiy_tushunchalar": [
+       "Auditoriyaga moslashtirish"
+      ]
+     },
+     {
+      "n": 6,
+      "topic": "Tasvirni import qilish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       31
+      ],
+      "asosiy_tushunchalar": [
+       "Import qilish"
+      ]
+     },
+     {
+      "n": 7,
+      "topic": "Tasvirlarni aylantirish, teskari o‘girish. Tasvirni o‘lchamlarini o‘zgartish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       32
+      ],
+      "asosiy_tushunchalar": [
+       "Aylantirish (Rotate)",
+       "Teskari o'girish (Flip)",
+       "O'lchamini o'zgartirish"
+      ]
+     },
+     {
+      "n": 8,
+      "topic": "Ishning boshlang‘ich nusxalari.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       32
+      ],
+      "asosiy_tushunchalar": [
+       "Aylantirish (Rotate)",
+       "Teskari o'girish (Flip)"
+      ]
+     },
+     {
+      "n": 9,
+      "topic": "BSB-1 [25 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 10,
+      "topic": "Elektron jadval tushunchasi. Ma’lumotlarni elektron jadvalga kiritish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       50,
+       52
+      ],
+      "asosiy_tushunchalar": [
+       "Katak (cell)",
+       "Ustun va qator",
+       "Katak manzili"
+      ]
+     },
+     {
+      "n": 11,
+      "topic": "Sodda formulalarni kiritishda katak manzilidan foydalanish. Formulalarni nusxalash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       58
+      ],
+      "asosiy_tushunchalar": [
+       "Formula (katak manzili bilan)",
+       "Formulani nusxalash"
+      ]
+     },
+     {
+      "n": 12,
+      "topic": "Grafik yaratish. Amaliy mashg'ulot",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       66
+      ],
+      "asosiy_tushunchalar": [
+       "Grafik/diagramma yaratish (Insert)"
+      ]
+     },
+     {
+      "n": 13,
+      "topic": "Ma’lumotlar turlari va bazasi, maydonlarni aniqlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       87
+      ],
+      "asosiy_tushunchalar": [
+       "Maydon (field)",
+       "Ma'lumotlar bazasi"
+      ]
+     },
+     {
+      "n": 14,
+      "topic": "Ma’lumotlar bazasidan harakatlanish va teng sharti bilan query yaratish. Query-ma’lumotlar bazasidan aniq ma’lumotni qidirish uskunasi",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       93
+      ],
+      "asosiy_tushunchalar": [
+       "Query (so'rov)",
+       "Shart (masalan Teng sharti)"
+      ]
+     },
+     {
+      "n": 15,
+      "topic": "BSB-2 [25 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 16,
+      "topic": "CHSB-1 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     }
+    ]
+   },
+   {
+    "section": "2-yarim yillik",
+    "lessons": [
+     {
+      "n": 17,
+      "topic": "Takrorlash algoritmi",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       125
+      ],
+      "asosiy_tushunchalar": [
+       "Repeat (takrorlash)",
+       "Blok-sxema"
+      ]
+     },
+     {
+      "n": 18,
+      "topic": "Takrorlash algoritmidan foydalanib blok-sxemalar yaratish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       125
+      ],
+      "asosiy_tushunchalar": [
+       "Repeat (takrorlash)",
+       "Blok-sxema"
+      ]
+     },
+     {
+      "n": 19,
+      "topic": "Scratch dasturida takrorlash amaliyotidan foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       122
+      ],
+      "asosiy_tushunchalar": [
+       "Takrorlash (Repeat)",
+       "Pero (Pen) uskunasi"
+      ]
+     },
+     {
+      "n": 20,
+      "topic": "Scratch dasturida PEN uskunasidan foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       132
+      ],
+      "asosiy_tushunchalar": [
+       "Pen (Pero) uskunasi",
+       "Extensions"
+      ]
+     },
+     {
+      "n": 21,
+      "topic": "Scratch dasturida shakllar bilan ishlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       135
+      ],
+      "asosiy_tushunchalar": [
+       "Burchak (daraja)"
+      ]
+     },
+     {
+      "n": 22,
+      "topic": "Scratch dasturida takrorlash bloki yordamida yangi shakl chizish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       141
+      ],
+      "asosiy_tushunchalar": [
+       "Repeat bloki",
+       "Muntazam shakl"
+      ]
+     },
+     {
+      "n": 23,
+      "topic": "Takrorlash blokidan foydalanib dastur natijasini taxmin qilish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       143
+      ],
+      "asosiy_tushunchalar": [
+       "Dastur natijasini taxmin qilish"
+      ]
+     },
+     {
+      "n": 24,
+      "topic": "Scratch dasturida protseduralar bilan ishlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       146
+      ],
+      "asosiy_tushunchalar": [
+       "Protsedura (Make a block)",
+       "Abstraksiya"
+      ]
+     },
+     {
+      "n": 25,
+      "topic": "Dekompozitsiyadan foydalanish. Kichik masala yechimi orqali katta masalaga o'tish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       150
+      ],
+      "asosiy_tushunchalar": [
+       "Dekompozitsiya",
+       "Pen up"
+      ]
+     },
+     {
+      "n": 26,
+      "topic": "BSB-3 [25 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 27,
+      "topic": "Web manzillar haqida tushuncha. Qidirish tizimini ishlash tamoyili va axborotning ishonchliligi. Axborotni filtrlash. Web-sahifa, web-sayt, URL manzilidagi matnlarni saqlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       164,
+       166,
+       171
+      ],
+      "asosiy_tushunchalar": [
+       "Web-sahifa va Web-sayt",
+       "URL manzil",
+       "Axborot ishonchliligi",
+       "Axborotni filtrlash"
+      ]
+     },
+     {
+      "n": 28,
+      "topic": "Elektron xatni yozish, tahrirlash, o‘qish, javob berish va matn bilan ishlash uskunalari. Foydalanuvchi manzillarini qo‘shish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       184
+      ],
+      "asosiy_tushunchalar": [
+       "Matnni formatlash",
+       "Imlo tekshiruvi"
+      ]
+     },
+     {
+      "n": 29,
+      "topic": "Ilova qilingan hujjatlarni ochish, elektron xatga hujjat ilova qilish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       172
+      ],
+      "asosiy_tushunchalar": [
+       "Drag and drop",
+       "Mualliflik huquqi (copyright)"
+      ]
+     },
+     {
+      "n": 30,
+      "topic": "Elektron pochta papkalarini boshqarish. Loyiha ishi",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       197
+      ],
+      "asosiy_tushunchalar": [
+       "Email papkasi yaratish (Create new label)"
+      ]
+     },
+     {
+      "n": 31,
+      "topic": "Taqdimotni yaratish rejasi. Maketni tanlash va slaydga matn, tasvir, ovoz qo‘shish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       208,
+       209
+      ],
+      "asosiy_tushunchalar": [
+       "Storyboard",
+       "Maket (Layout)"
+      ]
+     },
+     {
+      "n": 32,
+      "topic": "BSB-4 [25 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 33,
+      "topic": "CHSB-2 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 34,
+      "topic": "Takrorlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       150,
+       164,
+       166,
+       171,
+       184,
+       197,
+       208,
+       209
+      ]
+     }
+    ]
+   }
+  ],
+  "7": [
+   {
+    "section": "1-yarim yillik",
+    "lessons": [
+     {
+      "n": 1,
+      "topic": "Matn stillarini sozlash va ulardan foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       7
+      ],
+      "asosiy_tushunchalar": [
+       "Matn uslubi (Style)"
+      ]
+     },
+     {
+      "n": 2,
+      "topic": "Wrap text sozlamalaridan foydalanish. Tasvirni qirqish va o‘lchamini o‘zgartirish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       9,
+       12
+      ],
+      "asosiy_tushunchalar": [
+       "Wrap Text: Square",
+       "Wrap Text: Tight",
+       "Wrap Text: Through",
+       "Crop (qirqish)"
+      ]
+     },
+     {
+      "n": 3,
+      "topic": "Jadval o‘rnatish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       8
+      ],
+      "asosiy_tushunchalar": [
+       "Yangi matn uslubi yaratish (Create a Style)"
+      ]
+     },
+     {
+      "n": 4,
+      "topic": "Belgili ro‘yxat yaratish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       16
+      ],
+      "asosiy_tushunchalar": [
+       "Belgili ro'yxat (bullet list)"
+      ]
+     },
+     {
+      "n": 5,
+      "topic": "Hujjatga Header va Footer maydonlarini qo‘shish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       19
+      ],
+      "asosiy_tushunchalar": [
+       "Header",
+       "Footer"
+      ]
+     },
+     {
+      "n": 6,
+      "topic": "Matnni ustunlarga bo‘lish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       22
+      ],
+      "asosiy_tushunchalar": [
+       "Ustunlarga bo'lish (Columns)"
+      ]
+     },
+     {
+      "n": 7,
+      "topic": "Sahifani formatlash buyruqlaridan foydalanish. Print preview buyrug‘idan foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       24,
+       28
+      ],
+      "asosiy_tushunchalar": [
+       "Orientation: Kitob sahifasi",
+       "Orientation: Albom sahifasi",
+       "Print Preview"
+      ]
+     },
+     {
+      "n": 8,
+      "topic": "Amaliy mashg‘ulot: Internetdan foydalanish jarayonida xavfsizlikni ta’minlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       29
+      ],
+      "asosiy_tushunchalar": [
+       "Internet xavfsizligi"
+      ]
+     },
+     {
+      "n": 9,
+      "topic": "BSB-1 [25 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 10,
+      "topic": "Loyiha xususiyatini ishlab chiqish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       37
+      ],
+      "asosiy_tushunchalar": [
+       "Loyiha xususiyati (spetsifikatsiya)"
+      ]
+     },
+     {
+      "n": 11,
+      "topic": "Slaydga o‘tish effektlarini qo‘shish. Slaydlarga vaqt va audio qo‘shish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       40,
+       42
+      ],
+      "asosiy_tushunchalar": [
+       "Slayd o'tish effekti (Transition)",
+       "Vaqt sozlamalari"
+      ]
+     },
+     {
+      "n": 12,
+      "topic": "Animatsiya effektini qo‘shish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       45
+      ],
+      "asosiy_tushunchalar": [
+       "Animatsiya effekti"
+      ]
+     },
+     {
+      "n": 13,
+      "topic": "Animatsiya va vaqtni moslash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       48
+      ],
+      "asosiy_tushunchalar": [
+       "On Click",
+       "With Previous",
+       "After Previous"
+      ]
+     },
+     {
+      "n": 14,
+      "topic": "Auditoriya va maqsadni bilish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       50
+      ],
+      "asosiy_tushunchalar": [
+       "Animatsiyani moslashtirish (Move Earlier/Later)"
+      ]
+     },
+     {
+      "n": 15,
+      "topic": "BSB-2 [25 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 16,
+      "topic": "CHSB-1 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     }
+    ]
+   },
+   {
+    "section": "2-yarim yillik",
+    "lessons": [
+     {
+      "n": 17,
+      "topic": "Elektron jadvalni loyihalash. Dizayn shakllantirish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       64
+      ],
+      "asosiy_tushunchalar": [
+       "Elektron jadvalni loyihalash",
+       "SUM va AVERAGE funksiyalari"
+      ]
+     },
+     {
+      "n": 18,
+      "topic": "Formulani kiritish. Elektron jadvalni sinovdan o‘tkazish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       71
+      ],
+      "asosiy_tushunchalar": [
+       "Elektron jadvalni sinovdan o'tkazish"
+      ]
+     },
+     {
+      "n": 19,
+      "topic": "Modellashtirish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       74
+      ],
+      "asosiy_tushunchalar": [
+       "Modellashtirish (what-if)"
+      ]
+     },
+     {
+      "n": 20,
+      "topic": "Ma’lumotlarni toʻplash shaklini tuzish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       63
+      ],
+      "asosiy_tushunchalar": [
+       "Shartli formatlash",
+       "Maqsadni qidirish (Goal Seek)"
+      ]
+     },
+     {
+      "n": 21,
+      "topic": "Elektron jadvalni formatlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       80
+      ],
+      "asosiy_tushunchalar": [
+       "Merge & Center",
+       "Forma (Form)"
+      ]
+     },
+     {
+      "n": 22,
+      "topic": "Elektron jadvalni baholash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       84
+      ],
+      "asosiy_tushunchalar": [
+       "Loyihani baholash"
+      ]
+     },
+     {
+      "n": 23,
+      "topic": "Elektron jadval natijalarini diagramma sifatida taqdim etish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       86
+      ],
+      "asosiy_tushunchalar": [
+       "Ma'lumotlardan diagramma yaratish"
+      ]
+     },
+     {
+      "n": 24,
+      "topic": "Shartli formatlash va maqsadni qidirish vositalaridan foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       92
+      ],
+      "asosiy_tushunchalar": [
+       "Shartli formatlash (Conditional Formatting)",
+       "Greater than / Less than / Equal to qoidalari"
+      ]
+     },
+     {
+      "n": 25,
+      "topic": "BSB-3 [25 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 26,
+      "topic": "Takrorlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       64,
+       71,
+       74,
+       80,
+       84,
+       86,
+       92
+      ]
+     },
+     {
+      "n": 27,
+      "topic": "Ma’lumotlar bazasi uchun maqsadni aniqlash. Ma’lumotlar bazasi uchun maydon tanlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       99,
+       103
+      ],
+      "asosiy_tushunchalar": [
+       "Oddiy matnli ma'lumotlar bazasi (flat file)",
+       "Tarqoq ma'lumotlar bazasi (distributed)"
+      ]
+     },
+     {
+      "n": 28,
+      "topic": "Ma’lumot turlari. Ma’lumotlar bazasi jadvalini yaratish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       105,
+       106
+      ],
+      "asosiy_tushunchalar": [
+       "Matn turi",
+       "Raqam turi",
+       "Sana turi",
+       "Mantiqiy turi",
+       "Valyuta turi"
+      ]
+     },
+     {
+      "n": 29,
+      "topic": "Ochiladigan ro‘yxatni yaratish. Maʼlumot kiritish formasini yaratish (Form).",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       107,
+       110
+      ],
+      "asosiy_tushunchalar": [
+       "Ochiladigan ro'yxat (dropdown)",
+       "Ma'lumot kiritish formasi (Form)"
+      ]
+     },
+     {
+      "n": 30,
+      "topic": "Ma’lumotlar bazasini sinovdan o‘tkazish. Ma’lumotlar xavfsizligi.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       114
+      ],
+      "asosiy_tushunchalar": [
+       "Raqamli iz (digital footprint)"
+      ]
+     },
+     {
+      "n": 31,
+      "topic": "Maʼlumotlarni matn bilan ishlash dasturiga yuborish. Maʼlumotlarni jadval bilan ishlash dasturiga yuborish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       116,
+       121
+      ],
+      "asosiy_tushunchalar": [
+       "Eksport",
+       "Import"
+      ]
+     },
+     {
+      "n": 32,
+      "topic": "BSB-4 [25 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 33,
+      "topic": "CHSB-2 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 34,
+      "topic": "Takrorlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       103,
+       105,
+       106,
+       107,
+       110,
+       114,
+       116,
+       121
+      ]
+     }
+    ]
+   }
+  ],
+  "8": [
+   {
+    "section": "1-yarim yillik",
+    "lessons": [
+     {
+      "n": 1,
+      "topic": "Kirish. Dasturlashning asosiy tushunchalari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       6,
+       7,
+       8,
+       9
+      ],
+      "asosiy_tushunchalar": [
+       "Dasturni ishlab chiqish sikli",
+       "Interfaol dastur va interfeys",
+       "Analog va raqamli ma'lumot",
+       "Ma'lumot to'plash (Data capture)"
+      ]
+     },
+     {
+      "n": 2,
+      "topic": "Amaliy mashg‘ulot",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       11
+      ],
+      "asosiy_tushunchalar": [
+       "Klaviatura hodisalari (Events)"
+      ]
+     },
+     {
+      "n": 3,
+      "topic": "O‘zgaruvchilar va ularni boshqarish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       14
+      ],
+      "asosiy_tushunchalar": [
+       "O'zgaruvchi (Variable)"
+      ]
+     },
+     {
+      "n": 4,
+      "topic": "Amaliy mashg‘ulot. Spraytni bosilganda ochko oshib boruvchi o‘yin yaratish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       14
+      ],
+      "asosiy_tushunchalar": [
+       "O'zgaruvchi (Variable)",
+       "Ochko hisoblagich (Score)"
+      ]
+     },
+     {
+      "n": 5,
+      "topic": "Shartli dasturlash. To‘qnashuvlar asosidagi ssenariy.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       23
+      ],
+      "asosiy_tushunchalar": [
+       "To'qnashuvni aniqlash (Touching)"
+      ]
+     },
+     {
+      "n": 6,
+      "topic": "Ma’lumotlar validatsiyasi. Yosh va bo‘yni so‘rab oluvchi dastur",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       28
+      ],
+      "asosiy_tushunchalar": [
+       "Ma'lumotlar validatsiyasi"
+      ]
+     },
+     {
+      "n": 7,
+      "topic": "Sprayt kostyumlari va vaqt bilan ishlash.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       31
+      ],
+      "asosiy_tushunchalar": [
+       "Taymer (Timer)",
+       "Wait funksiyasi"
+      ]
+     },
+     {
+      "n": 8,
+      "topic": "Dasturni sinovdan o‘tkazish va debaglash.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       40
+      ],
+      "asosiy_tushunchalar": [
+       "Normal ma'lumotlar",
+       "Keskin ma'lumotlar",
+       "Xato ma'lumotlar"
+      ]
+     },
+     {
+      "n": 9,
+      "topic": "Loyiha ishi [25 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 10,
+      "topic": "HTML tushunchasi va veb-sahifani sozlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       55
+      ],
+      "asosiy_tushunchalar": [
+       "HTML (Hypertext Markup Language)"
+      ]
+     },
+     {
+      "n": 11,
+      "topic": "Veb-sahifada matn joylashtirish va ularni boshqarish. Link joylashtirish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       62
+      ],
+      "asosiy_tushunchalar": [
+       "Giperhavola (Link)",
+       "Ankor matn",
+       "Navigatsiya"
+      ]
+     },
+     {
+      "n": 12,
+      "topic": "Veb-sahifada tasvirlar joylashtirish va ularni boshqarish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       55
+      ],
+      "asosiy_tushunchalar": [
+       "Tasvir joylashtirish (img tegi)"
+      ]
+     },
+     {
+      "n": 13,
+      "topic": "Veb-sahifa dizaynini tanlash ularni boshqarish. Ranglar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       65
+      ],
+      "asosiy_tushunchalar": [
+       "Veb-sahifa dizayni (ranglar)"
+      ]
+     },
+     {
+      "n": 14,
+      "topic": "Veb-saytni internetda joylashtirish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       65
+      ],
+      "asosiy_tushunchalar": [
+       "Veb-saytni joylashtirish (hosting)"
+      ]
+     },
+     {
+      "n": 15,
+      "topic": "BSB-2 [25 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 16,
+      "topic": "CHSB-1 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     }
+    ]
+   },
+   {
+    "section": "2-yarim yillik",
+    "lessons": [
+     {
+      "n": 17,
+      "topic": "Kompyuter tarmoqlari. Asosiy tushunchalar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       88
+      ],
+      "asosiy_tushunchalar": [
+       "Tarmoq (Network)",
+       "Topologiya"
+      ]
+     },
+     {
+      "n": 18,
+      "topic": "Tarmoq komponentlari. Kabel, jek, Hub, Swich, Router, modem",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       92
+      ],
+      "asosiy_tushunchalar": [
+       "Hub",
+       "Switch",
+       "Router",
+       "Modem",
+       "Kabel (mis/optik tolali)"
+      ]
+     },
+     {
+      "n": 19,
+      "topic": "Tarmoqni loyihalash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       98
+      ],
+      "asosiy_tushunchalar": [
+       "Tarmoqni loyihalash (server, simli/simsiz)"
+      ]
+     },
+     {
+      "n": 20,
+      "topic": "Tarmoq boshqaruvi. Boshqarish vazifalarini aniqlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       103
+      ],
+      "asosiy_tushunchalar": [
+       "Yaxshilash (Patch)",
+       "Yangilash (Update)",
+       "Kirish huquqlari"
+      ]
+     },
+     {
+      "n": 21,
+      "topic": "Tarmoq xavfsizligi",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       104
+      ],
+      "asosiy_tushunchalar": [
+       "Fayervol (Firewall)",
+       "Zararli dasturga qarshi dastur (Antivirus)",
+       "Shifrlash (Encryption)",
+       "Zararli dastur (Malware)"
+      ]
+     },
+     {
+      "n": 22,
+      "topic": "Amaliy mashgʻulot: maktab kompyuter tarmog‘ini loyihalash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       92
+      ],
+      "asosiy_tushunchalar": [
+       "PAN, LAN, WAN",
+       "Nod (Node)"
+      ]
+     },
+     {
+      "n": 23,
+      "topic": "Video va animatsiyalardan foydalanish. Asosiy tushunchalar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       91
+      ],
+      "asosiy_tushunchalar": [
+       "Internet va WWW farqi"
+      ]
+     },
+     {
+      "n": 24,
+      "topic": "Animatsiya yaratish. Pencil2D dasturidan foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       111
+      ],
+      "asosiy_tushunchalar": [
+       "Pencil2D dasturi"
+      ]
+     },
+     {
+      "n": 25,
+      "topic": "BSB-3 [25 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 26,
+      "topic": "Takrorlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       92,
+       98,
+       103,
+       104,
+       111
+      ]
+     },
+     {
+      "n": 27,
+      "topic": "Adobe Spark dasturida yangi video yaratish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       124
+      ],
+      "asosiy_tushunchalar": [
+       "Kadr",
+       "O'tish effektlari (Transitions)"
+      ]
+     },
+     {
+      "n": 28,
+      "topic": "Animatsiya yoki videoga saundtrek yoki ovozli sharh (Narration) qo‘shish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       134
+      ],
+      "asosiy_tushunchalar": [
+       "Saundtrek/Narration qo'shish"
+      ]
+     },
+     {
+      "n": 29,
+      "topic": "Auditoriya talablarini inobatga olish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       136
+      ],
+      "asosiy_tushunchalar": [
+       "Auditoriya: Yosh bolalar",
+       "Auditoriya: Kattalar",
+       "Auditoriya: Yoshi katta bolalar"
+      ]
+     },
+     {
+      "n": 30,
+      "topic": "Mahsulotni reklama qilish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       138
+      ],
+      "asosiy_tushunchalar": [
+       "Storyboard rejalashtirish"
+      ]
+     },
+     {
+      "n": 31,
+      "topic": "Audacity dasturida ishlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       111
+      ],
+      "asosiy_tushunchalar": [
+       "Audacity dasturi"
+      ]
+     },
+     {
+      "n": 32,
+      "topic": "BSB-4 [25 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 33,
+      "topic": "CHSB-2 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 34,
+      "topic": "Takrorlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       98,
+       103,
+       104,
+       111,
+       124,
+       134,
+       136,
+       138
+      ]
+     }
+    ]
+   }
+  ],
+  "9": [
+   {
+    "section": "I CHORAK",
+    "lessons": [
+     {
+      "n": 1,
+      "topic": "Kompyuter qurilmalari va dasturiy taʼminot. Kompyuter tizimining asosiy komponentlari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       2,
+       6
+      ],
+      "asosiy_tushunchalar": [
+       "Qurilmalar (Hardware)",
+       "Dasturiy ta'minot (Software)",
+       "Asosiy plata"
+      ]
+     },
+     {
+      "n": 2,
+      "topic": "Operatsion tizimlar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       8
+      ],
+      "asosiy_tushunchalar": [
+       "GUI (Grafik interfeys)",
+       "CLI (Buyruqlar qatori interfeysi)"
+      ]
+     },
+     {
+      "n": 3,
+      "topic": "Kompyuter turlari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       9
+      ],
+      "asosiy_tushunchalar": [
+       "Desktop kompyuter",
+       "Laptop",
+       "Planshet"
+      ]
+     },
+     {
+      "n": 4,
+      "topic": "Yangi texnologiyalarning taʼsiri",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       10
+      ],
+      "asosiy_tushunchalar": [
+       "Sun'iy intellekt (AI)",
+       "Haydovchisiz avtomobil"
+      ]
+     },
+     {
+      "n": 5,
+      "topic": "Kiritish qurilmalari va ularning qoʻllanishi",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       17
+      ],
+      "asosiy_tushunchalar": [
+       "Kiritish qurilmalari turlari"
+      ]
+     },
+     {
+      "n": 6,
+      "topic": "Maʼlumotni bevosita kiritishda foydalaniladigan qurilmalar.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       24
+      ],
+      "asosiy_tushunchalar": [
+       "Mikrofon",
+       "MIDI klaviatura"
+      ]
+     },
+     {
+      "n": 7,
+      "topic": "Chiqarish qurilmalari va ulardan foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       28
+      ],
+      "asosiy_tushunchalar": [
+       "CRT monitor",
+       "TFT/LCD monitor",
+       "Sensorli ekran"
+      ]
+     },
+     {
+      "n": 8,
+      "topic": "Xotira qurilmalari va ma’lumot almashish vositalari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       33
+      ],
+      "asosiy_tushunchalar": [
+       "Xotira qurilmalari turlari"
+      ]
+     },
+     {
+      "n": 9,
+      "topic": "Turli xotira qurilmalarining afzallik va kamchiliklari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       39
+      ],
+      "asosiy_tushunchalar": [
+       "Qattiq disk (HDD)",
+       "USB flesh xotira",
+       "Optik disklar (CD/DVD/Blu-ray)"
+      ]
+     },
+     {
+      "n": 10,
+      "topic": "Xotira hajmiga bog‘liq masalalarni yechish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       39
+      ],
+      "asosiy_tushunchalar": [
+       "Xotira hajmini hisoblash"
+      ]
+     },
+     {
+      "n": 11,
+      "topic": "Kompyuter tarmoqlari qurilmalari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       42
+      ],
+      "asosiy_tushunchalar": [
+       "LAN",
+       "WAN",
+       "WLAN"
+      ]
+     },
+     {
+      "n": 12,
+      "topic": "Brauzerdan foydalanish. Kompyuter tarmoqlari dasturiy jihati.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       47
+      ],
+      "asosiy_tushunchalar": [
+       "Veb-brauzer sozlamalari"
+      ]
+     },
+     {
+      "n": 13,
+      "topic": "BSB-1 [50 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 14,
+      "topic": "Tarmoq muammolari va kommunikatsiya",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       50
+      ],
+      "asosiy_tushunchalar": [
+       "Wi-Fi Hotspot",
+       "Modem rejimi",
+       "Tarmoq xavfsizligi"
+      ]
+     },
+     {
+      "n": 15,
+      "topic": "Axborot texnologiyasining bandlikka taʼsiri",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       55
+      ]
+     },
+     {
+      "n": 16,
+      "topic": "Axborot texnologiyasi (AT) ning tashkilotlar ish uslubiga taʼsiri. Mikroprotsessorli uy qurilmalari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       55
+      ],
+      "asosiy_tushunchalar": [
+       "Mikroprotsessorli uy qurilmalari"
+      ]
+     },
+     {
+      "n": 17,
+      "topic": "Axborot texnologiyasi (AT) jihozlaridan uzoq muddat foydalanishning sog‘liqqa ta’siri",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       61
+      ],
+      "asosiy_tushunchalar": [
+       "AT jihozlari va sog'liq muammolari"
+      ]
+     },
+     {
+      "n": 18,
+      "topic": "CHSB-1 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     }
+    ]
+   },
+   {
+    "section": "II CHORAK",
+    "lessons": [
+     {
+      "n": 19,
+      "topic": "Kommunikatsiya dasturlari qamrovi. Maʼlumotlarni boshqarish dasturlari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       65,
+       69
+      ],
+      "asosiy_tushunchalar": [
+       "Kommunikatsiya dasturlari"
+      ]
+     },
+     {
+      "n": 20,
+      "topic": "Oʻlchov dasturlari. Boshqaruv dasturlaridagi mikroprotsessorlar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       74
+      ],
+      "asosiy_tushunchalar": [
+       "Boshqaruv dasturlari (Control)",
+       "Toshbaqa grafika"
+      ]
+     },
+     {
+      "n": 21,
+      "topic": "Modellashtirish dasturlari. Boshqaruv, taʼlim, sog‘liqni saqlash, savdo va autentifikatsiyada kompyuter tizimlari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       77,
+       78
+      ],
+      "asosiy_tushunchalar": [
+       "Modellashtirish dasturlari",
+       "Autentifikatsiya"
+      ]
+     },
+     {
+      "n": 22,
+      "topic": "Tahlil va loyihalash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       92
+      ],
+      "asosiy_tushunchalar": [
+       "Tizim tahlilchisi",
+       "Tizimning xizmat qilish davri"
+      ]
+     },
+     {
+      "n": 23,
+      "topic": "Ishlab chiqish, sinash va joriy qilish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       91
+      ],
+      "asosiy_tushunchalar": [
+       "Tizimni joriy qilish usullari"
+      ]
+     },
+     {
+      "n": 24,
+      "topic": "Hujjatlashtirish, baholash va texnik xizmat ko‘rsatish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       100
+      ],
+      "asosiy_tushunchalar": [
+       "Texnik hujjat",
+       "Foydalanuvchi qo'llanmasi"
+      ]
+     },
+     {
+      "n": 25,
+      "topic": "Xavfsizlik muammolari. Elektron xavfsizlik. Maʼlumotlar xavfsizligi",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       106,
+       108
+      ],
+      "asosiy_tushunchalar": [
+       "Xavfsizlik texnikasi muammolari"
+      ]
+     },
+     {
+      "n": 26,
+      "topic": "Axborot himoyasi protokoli. Antiviruslar va fayervol",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       108
+      ],
+      "asosiy_tushunchalar": [
+       "Antivirus",
+       "Fayervol",
+       "Elektron xavfsizlik xatarlari"
+      ]
+     },
+     {
+      "n": 27,
+      "topic": "Auditoriyani huquqiy, maʼnaviy, axloqiy va madaniy jihatdan baho berish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       124
+      ],
+      "asosiy_tushunchalar": [
+       "Huquqiy jihat",
+       "Ma'naviy jihat",
+       "Axloqiy jihat",
+       "Madaniy jihat"
+      ]
+     },
+     {
+      "n": 28,
+      "topic": "BSB-2 [50 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 29,
+      "topic": "Mualliflik huquqi va uning turlari. Mualliflik huquqi himoyasi",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       131
+      ],
+      "asosiy_tushunchalar": [
+       "Mualliflik huquqi (Copyright)"
+      ]
+     },
+     {
+      "n": 30,
+      "topic": "AKT foydalanuvchisi bilan elektron xat orqali muloqot qilish. Spam tushunchasi",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       131
+      ],
+      "asosiy_tushunchalar": [
+       "Spam"
+      ]
+     },
+     {
+      "n": 31,
+      "topic": "Internetdan samarali foydalanish. Internetdan topilgan axborotning ishonchliligini baholash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       133
+      ],
+      "asosiy_tushunchalar": [
+       "TLS/SSL shifrlash",
+       "SMTP, FTP, DNS protokollari"
+      ]
+     },
+     {
+      "n": 32,
+      "topic": "CHSB-2 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     }
+    ]
+   },
+   {
+    "section": "III CHORAK",
+    "lessons": [
+     {
+      "n": 33,
+      "topic": "Fayl kengaytmasi va ularni samarali boshqarish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       140
+      ],
+      "asosiy_tushunchalar": [
+       "Fayl kengaytmasi"
+      ]
+     },
+     {
+      "n": 34,
+      "topic": "Saqlash yoki uzatish uchun fayl hajmini kamaytirish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       143
+      ],
+      "asosiy_tushunchalar": [
+       "Skrinshot",
+       "Fayl hajmini siqish"
+      ]
+     },
+     {
+      "n": 35,
+      "topic": "Tasvirlarni joylashtirish va tahrirlash uchun dastur uskunalaridan foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       147
+      ],
+      "asosiy_tushunchalar": [
+       "Tasvirlarni qatlamlashtirish",
+       "Akslantirish (Flip)"
+      ]
+     },
+     {
+      "n": 36,
+      "topic": "Tasvirni aniq joylashtirish. Tasvirning tomonlar nisbatini oʻzgartirish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       147
+      ],
+      "asosiy_tushunchalar": [
+       "Tomonlar nisbati (Aspect ratio)"
+      ]
+     },
+     {
+      "n": 37,
+      "topic": "Tasvirni qirqish va aylantirish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       146
+      ],
+      "asosiy_tushunchalar": [
+       "Crop (qirqish)",
+       "Aylantirish (Rotate)"
+      ]
+     },
+     {
+      "n": 38,
+      "topic": "Tasvir rangi, yorqinligi, kontrasti va aniqligi boshqarish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       146
+      ],
+      "asosiy_tushunchalar": [
+       "Rang chuqurligi",
+       "Yorqinlik (Brightness)",
+       "Kontrast"
+      ]
+     },
+     {
+      "n": 39,
+      "topic": "Sahifa maketi. Maqsad va auditoriyaga mos hujjat yaratish uchun dasturiy uskunalardan foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       143
+      ]
+     },
+     {
+      "n": 40,
+      "topic": "Hujjatga obyektlarni joylashtirish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       143
+      ]
+     },
+     {
+      "n": 41,
+      "topic": "Header va Footer maydonlarini yaratish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       172
+      ]
+     },
+     {
+      "n": 42,
+      "topic": "Korporativ brend va unga xos stil. Korporativ brendga xos stilga muvofiq hujjat tayyorlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       176
+      ],
+      "asosiy_tushunchalar": [
+       "Korporativ brend",
+       "Uslub (Style) izchilligi"
+      ]
+     },
+     {
+      "n": 43,
+      "topic": "Sahifa/slayd izchilligini taʼminlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       178
+      ],
+      "asosiy_tushunchalar": [
+       "Master slayd",
+       "CSS shablon"
+      ]
+     },
+     {
+      "n": 44,
+      "topic": "Yangi stil yaratish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       152
+      ]
+     },
+     {
+      "n": 45,
+      "topic": "Xatolarni tekshirish uchun dasturlardan foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       185
+      ],
+      "asosiy_tushunchalar": [
+       "Tekshirish (Validation)",
+       "Tasdiqlash (Verification)"
+      ]
+     },
+     {
+      "n": 46,
+      "topic": "Xatolarni tekshirish usullari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       186
+      ],
+      "asosiy_tushunchalar": [
+       "Imloni tekshiruvchi dastur"
+      ]
+     },
+     {
+      "n": 47,
+      "topic": "Verifikatsiya va validatsiya tuhsunchalari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       186
+      ],
+      "asosiy_tushunchalar": [
+       "Verifikatsiya",
+       "Validatsiya"
+      ]
+     },
+     {
+      "n": 48,
+      "topic": "BSB-3 [50 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 49,
+      "topic": "Grafik yoki diagramma yaratish. Diagramma turlari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       195
+      ],
+      "asosiy_tushunchalar": [
+       "Diagramma turlari",
+       "Trend (moyillik)"
+      ]
+     },
+     {
+      "n": 50,
+      "topic": "Tayyorlangan diagrammani boshqarish va o‘zgartirish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       165
+      ],
+      "asosiy_tushunchalar": [
+       "Watermark",
+       "WordArt",
+       "Raqamli imzo"
+      ]
+     },
+     {
+      "n": 51,
+      "topic": "CHSB-3 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 52,
+      "topic": "Takrorlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       143,
+       147,
+       172,
+       176,
+       178,
+       185,
+       186,
+       195
+      ]
+     }
+    ]
+   },
+   {
+    "section": "IV CHORAK",
+    "lessons": [
+     {
+      "n": 53,
+      "topic": "Matn va sahifa maketini formatlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       205
+      ],
+      "asosiy_tushunchalar": [
+       "Sahifa oriyentatsiyasi (Portret/Albom)"
+      ]
+     },
+     {
+      "n": 54,
+      "topic": "Dastur uskunalari yordamida jadvallarni tahrirlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       209
+      ],
+      "asosiy_tushunchalar": [
+       "Belgili ro'yxat (Bullets)",
+       "Raqamlangan ro'yxat"
+      ]
+     },
+     {
+      "n": 55,
+      "topic": "Maʼlumot manbasi bilan hujjatni birlashtirib, pochta orqali yuborish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       215
+      ],
+      "asosiy_tushunchalar": [
+       "Xatni birlashtirish (Mail Merge)"
+      ]
+     },
+     {
+      "n": 56,
+      "topic": "Ma’lumotlar bazasi tuzilmasini yaratish. Maʼlumotlarni boshqarish va taqdim etish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       218,
+       219
+      ],
+      "asosiy_tushunchalar": [
+       "Jadval va Yozuv (Record)"
+      ]
+     },
+     {
+      "n": 57,
+      "topic": "Ob’yektlarni to‘g‘ri joylash. Taqdimot slaydlarini yaratish uchun mos dastur imkoniyatlaridan foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       240,
+       241
+      ],
+      "asosiy_tushunchalar": [
+       "Master-slayd (obyekt joylash)"
+      ]
+     },
+     {
+      "n": 58,
+      "topic": "Taqdimotga elektron jadvaldan diagrammalarni import qilish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       239
+      ],
+      "asosiy_tushunchalar": [
+       "PDF/XPS formatga eksport qilish"
+      ]
+     },
+     {
+      "n": 59,
+      "topic": "Maʼlumotlar modelini yaratish. Nisbiy va absolyut murojaat.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       252
+      ],
+      "asosiy_tushunchalar": [
+       "Nisbiy murojaat (Relative reference)",
+       "Absolyut murojaat (Absolute reference)"
+      ]
+     },
+     {
+      "n": 60,
+      "topic": "Formula va funksiyalar hamda ulardan foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       253
+      ],
+      "asosiy_tushunchalar": [
+       "Formula",
+       "SUM funksiyasi"
+      ]
+     },
+     {
+      "n": 61,
+      "topic": "Maʼlumotlar modelini sinovdan oʻtkazish. Maʼlumotlarni boshqarish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       261
+      ],
+      "asosiy_tushunchalar": [
+       "Oddiy ma'lumotlar",
+       "Ekstremal ma'lumotlar",
+       "Xato ma'lumotlar (sinov)"
+      ]
+     },
+     {
+      "n": 62,
+      "topic": "Maʼlumotlarni taqdim etish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       269
+      ],
+      "asosiy_tushunchalar": [
+       "Filtr",
+       "Saralash ichida saralash"
+      ]
+     },
+     {
+      "n": 63,
+      "topic": "Veb dasturlashning uch qatlami. Veb sahifa yaratish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       279,
+       280
+      ],
+      "asosiy_tushunchalar": [
+       "HTML bilan yaratish",
+       "CMS (Content Management System)"
+      ]
+     },
+     {
+      "n": 64,
+      "topic": "Linklar, bookmarklar va ankor. Absolyut va nisbiy fayl manzillari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       257
+      ],
+      "asosiy_tushunchalar": [
+       "Bookmark",
+       "Ankor",
+       "Absolyut va nisbiy fayl manzillari"
+      ]
+     },
+     {
+      "n": 65,
+      "topic": "BSB-4 [50 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 66,
+      "topic": "Stil jadvallaridan foydalanish. Veb saytni sinash va publikatsiya qilish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       288
+      ],
+      "asosiy_tushunchalar": [
+       "CSS (Cascading Style Sheets)"
+      ]
+     },
+     {
+      "n": 67,
+      "topic": "CHSB-4 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 68,
+      "topic": "Takrorlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       240,
+       241,
+       252,
+       261,
+       269,
+       279,
+       280,
+       288
+      ]
+     }
+    ]
+   }
+  ],
+  "10": [
+   {
+    "section": "I CHORAK",
+    "lessons": [
+     {
+      "n": 1,
+      "topic": "Maʼlumot, axborot va bilimlar bazasi. Maʼlumot manbasi. Bevosita va bilvosita manbalardan maʼlumot toʻplashning afzallik hamda kamchiliklari. Axborotning sifati",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       2,
+       3,
+       6
+      ],
+      "asosiy_tushunchalar": [
+       "Ma'lumot (Data)",
+       "Axborot (Information)",
+       "Bilimlar bazasi (Knowledge)"
+      ]
+     },
+     {
+      "n": 2,
+      "topic": "Kod berish, kodlash va shifrlash. Ma’lumotlarni kodlashning afzallik va kamchiliklari. Simmetrik va asimmetrik shifrlash usullari.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       8
+      ],
+      "asosiy_tushunchalar": [
+       "Kodlash (Encoding)",
+       "Shifrlash (Encryption)",
+       "SSL/TLS/HTTPS"
+      ]
+     },
+     {
+      "n": 3,
+      "topic": "Ma’lumotlarning toʻgʻriligini tekshirish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       16
+      ],
+      "asosiy_tushunchalar": [
+       "Tekshiruv (Verification)",
+       "Mavjudlik tekshiruvi",
+       "Prufriding (Proofreading)"
+      ]
+     },
+     {
+      "n": 4,
+      "topic": "Vizual tekshirish va ma`lumotlanri ikki marta kiritish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       20
+      ],
+      "asosiy_tushunchalar": [
+       "Vizual tekshirish",
+       "Ma'lumotlarni ikki marta kiritish"
+      ]
+     },
+     {
+      "n": 5,
+      "topic": "Apparat ta`minot. Ichki va tashqi qurilmalar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       23
+      ],
+      "asosiy_tushunchalar": [
+       "Ichki va tashqi qurilmalar"
+      ]
+     },
+     {
+      "n": 6,
+      "topic": "Xotira qurilmalari. Tizimli dasturiy ta`minot. Drayverlar.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       23
+      ],
+      "asosiy_tushunchalar": [
+       "Drayver (Driver)"
+      ]
+     },
+     {
+      "n": 7,
+      "topic": "Amaliy dasturiy ta`minot. Fotosuratni tahrirlash dasturiy taʼminoti",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       49,
+       51
+      ],
+      "asosiy_tushunchalar": [
+       "Ma'lumotlarni siqish (Compression)",
+       "Disk defragmentatsiyasi"
+      ]
+     },
+     {
+      "n": 8,
+      "topic": "Video tahrirlash dasturiy taʼminoti. Veb sahifa ishlab chiqish dasturiy taʼminoti",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       52
+      ],
+      "asosiy_tushunchalar": [
+       "Kompilyator (Compiler)",
+       "Interpretator (Interpreter)"
+      ]
+     },
+     {
+      "n": 9,
+      "topic": "Foydalanuvchi interfeysi dizaynidagi boshqaruv elementlari. Utilit dasturlar. Buyurtma yoki tayyor dasturiy ta`minot.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       51
+      ],
+      "asosiy_tushunchalar": [
+       "Buyurtma dasturiy ta'minot (Bespoke)",
+       "Tayyor dasturiy ta'minot (Off-the-shelf)"
+      ]
+     },
+     {
+      "n": 10,
+      "topic": "Loyiha (amaliy) ishi",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       52
+      ]
+     },
+     {
+      "n": 11,
+      "topic": "Sensorlar. Harakat va bosim sensorlari, Namlik, harorat va yorug`lik sensorlari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       55
+      ],
+      "asosiy_tushunchalar": [
+       "Harakat sensori",
+       "Bosim sensori",
+       "Namlik sensori",
+       "Harorat sensori",
+       "Yorug'lik sensori"
+      ]
+     },
+     {
+      "n": 12,
+      "topic": "Elektron xavfsizlik tushunchasi.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       62
+      ],
+      "asosiy_tushunchalar": [
+       "Shaxsiy ma'lumotlar xavfsizligi"
+      ]
+     },
+     {
+      "n": 13,
+      "topic": "Phishing, Pharming, Vishing, Troyan, Worm, Spyware, Rootkit, Adware, Ransomware tushunchalari va xavfsizlikni ta`minlash.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       63
+      ],
+      "asosiy_tushunchalar": [
+       "Phishing",
+       "Pharming",
+       "Troyan (Trojan)",
+       "Ransomware",
+       "Spyware"
+      ]
+     },
+     {
+      "n": 14,
+      "topic": "Salomatlik va xavfsizlik.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       67
+      ]
+     },
+     {
+      "n": 15,
+      "topic": "BSB-1 [50 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 16,
+      "topic": "Raqamli tengsizlik tushunchasi va sabablari, Sanoati rivojlangan va rivojlanmagan hududlar, Ijtimoiy-iqtisodiy guruhlar.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       71
+      ],
+      "asosiy_tushunchalar": [
+       "Raqamli tengsizlik (Digital divide)"
+      ]
+     },
+     {
+      "n": 17,
+      "topic": "Samarasi yuqori va past boʻlgan texnologiyalar. Turli davlatlardagi holatlarni o‘rganish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       76
+      ],
+      "asosiy_tushunchalar": [
+       "Texnologiyalardan foydalanish tengsizligi"
+      ]
+     },
+     {
+      "n": 18,
+      "topic": "CHSB-1 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     }
+    ]
+   },
+   {
+    "section": "II CHORAK",
+    "lessons": [
+     {
+      "n": 19,
+      "topic": "Tarmoq kompyuterlari. Lokal hududiy (Local area networks) va global hududiy tarmoq (Wide area networks).",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       79
+      ],
+      "asosiy_tushunchalar": [
+       "LAN (Local Area Network)",
+       "WAN (Wide Area Network)"
+      ]
+     },
+     {
+      "n": 20,
+      "topic": "Kliyent-server va peer-to-peer tarmoqlari.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       81
+      ],
+      "asosiy_tushunchalar": [
+       "Kliyent-server arxitekturasi",
+       "Peer-to-peer (P2P) arxitekturasi"
+      ]
+     },
+     {
+      "n": 21,
+      "topic": "Virtual shaxsiy tarmoq (VPN)",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       83
+      ],
+      "asosiy_tushunchalar": [
+       "VPN (Virtual Private Network)",
+       "Tunnellash protokoli"
+      ]
+     },
+     {
+      "n": 22,
+      "topic": "Intranet va ekstranet. Internet va uning xususiyatlari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       84
+      ],
+      "asosiy_tushunchalar": [
+       "Intranet",
+       "Ekstranet",
+       "Internet"
+      ]
+     },
+     {
+      "n": 23,
+      "topic": "Internetda muloqot qilish. Mobil tarmoqlar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       88,
+       89
+      ],
+      "asosiy_tushunchalar": [
+       "Tezkor xabarlar (IM)",
+       "VOIP"
+      ]
+     },
+     {
+      "n": 24,
+      "topic": "Video va veb konferensiya. Videokonferensiyaning jamiyatga taʼsiri",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       90
+      ],
+      "asosiy_tushunchalar": [
+       "Video konferensiya",
+       "Veb konferensiya"
+      ]
+     },
+     {
+      "n": 25,
+      "topic": "Ekspert tizim haqida",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       96
+      ],
+      "asosiy_tushunchalar": [
+       "Ekspert tizim",
+       "Bilimlar bazasi (Knowledge base)"
+      ]
+     },
+     {
+      "n": 26,
+      "topic": "Bilimlar bazasi va yakunlovchi mexanizm",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       96
+      ],
+      "asosiy_tushunchalar": [
+       "Yakunlovchi mexanizm (Inference engine)"
+      ]
+     },
+     {
+      "n": 27,
+      "topic": "Foydalanuvchi interfeysi",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       96
+      ],
+      "asosiy_tushunchalar": [
+       "Foydalanuvchi interfeysi (ekspert tizimda)"
+      ]
+     },
+     {
+      "n": 28,
+      "topic": "Ekspert tizimlardan foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       95
+      ],
+      "asosiy_tushunchalar": [
+       "To'g'ri zanjir (Forward chaining)",
+       "Teskari zanjir (Backward chaining)"
+      ]
+     },
+     {
+      "n": 29,
+      "topic": "BSB-2 [50 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 30,
+      "topic": "Maʼlumotlarni qayta ishlash tizimlari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       102
+      ],
+      "asosiy_tushunchalar": [
+       "Paketli qayta ishlash (Batch)",
+       "Onlayn qayta ishlash",
+       "Real vaqt rejimida qayta ishlash"
+      ]
+     },
+     {
+      "n": 31,
+      "topic": "Real vaqt rejimida qayta ishlash tizimi",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       99
+      ],
+      "asosiy_tushunchalar": [
+       "Asosiy fayl (Master file)",
+       "Tranzaksiya fayli (Transaction file)"
+      ]
+     },
+     {
+      "n": 32,
+      "topic": "CHSB-2 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     }
+    ]
+   },
+   {
+    "section": "III CHORAK",
+    "lessons": [
+     {
+      "n": 33,
+      "topic": "Elektron jadval yaratish. Qatorlar va ustunlarni boshqarish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       104
+      ],
+      "asosiy_tushunchalar": [
+       "Katak (Cell)",
+       "Formula",
+       "Funksiya (Function)",
+       "Diapazon (Range)"
+      ]
+     },
+     {
+      "n": 34,
+      "topic": "Elektron jadval xavfsizligi",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       103
+      ],
+      "asosiy_tushunchalar": [
+       "Elektron jadval xavfsizligi choralari"
+      ]
+     },
+     {
+      "n": 35,
+      "topic": "Panel va oynalarni interfeysga mahkamlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       104
+      ],
+      "asosiy_tushunchalar": [
+       "Panel/oynani mahkamlash (Freeze panes)"
+      ]
+     },
+     {
+      "n": 36,
+      "topic": "Elektron jadvalni formatlash. Shartli formatlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       103
+      ],
+      "asosiy_tushunchalar": [
+       "Shartli formatlash (Conditional formatting)"
+      ]
+     },
+     {
+      "n": 37,
+      "topic": "Formula va funksiyalarni yaratish. Katakka absolyut va nisbiy murojaat",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       104
+      ],
+      "asosiy_tushunchalar": [
+       "Absolyut murojaat",
+       "Nisbiy murojaat"
+      ]
+     },
+     {
+      "n": 38,
+      "topic": "Nomlangan katak va diapazon",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       104
+      ],
+      "asosiy_tushunchalar": [
+       "Nomlangan katak/diapazon"
+      ]
+     },
+     {
+      "n": 39,
+      "topic": "Yaxlitlash funksiyalari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       104
+      ],
+      "asosiy_tushunchalar": [
+       "Yaxlitlash funksiyalari (ROUND)"
+      ]
+     },
+     {
+      "n": 40,
+      "topic": "Sana va vaqtga oid funksiyalar. Shartli funksiyalar. Qidirish funksiyalari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       103
+      ],
+      "asosiy_tushunchalar": [
+       "Sana/vaqt funksiyalari",
+       "Shartli funksiyalar (IF)",
+       "Qidirish funksiyalari (LOOKUP)"
+      ]
+     },
+     {
+      "n": 41,
+      "topic": "INDEX va MATCH funksiyalari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       104
+      ],
+      "asosiy_tushunchalar": [
+       "INDEX funksiyasi",
+       "MATCH funksiyasi"
+      ]
+     },
+     {
+      "n": 42,
+      "topic": "Shartli statistik funksiyalar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       103
+      ],
+      "asosiy_tushunchalar": [
+       "Shartli statistik funksiyalar (COUNTIF/SUMIF)"
+      ]
+     },
+     {
+      "n": 43,
+      "topic": "Validatsiya qoidalari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       103
+      ],
+      "asosiy_tushunchalar": [
+       "Validatsiya qoidalari"
+      ]
+     },
+     {
+      "n": 44,
+      "topic": "Elektron jadvalga qoʻllanadigan validatsiya",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       103
+      ]
+     },
+     {
+      "n": 45,
+      "topic": "Maʼlumotlar kiritilishini tekshirish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       103
+      ],
+      "asosiy_tushunchalar": [
+       "Ma'lumotlar kiritilishini tekshirish (Verification)"
+      ]
+     },
+     {
+      "n": 46,
+      "topic": "Maʼlumotlarni filtrlash va saralash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       103
+      ],
+      "asosiy_tushunchalar": [
+       "Filtrlash",
+       "Saralash"
+      ]
+     },
+     {
+      "n": 47,
+      "topic": "Jamlovchi jadvallar va diagrammalar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       103
+      ],
+      "asosiy_tushunchalar": [
+       "Jamlovchi jadval (Pivot table)"
+      ]
+     },
+     {
+      "n": 48,
+      "topic": "BSB-3 [50 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 49,
+      "topic": "Maʼlumotlarni import va eksport qilish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       103
+      ],
+      "asosiy_tushunchalar": [
+       "Import (CSV/TXT)",
+       "Eksport"
+      ]
+     },
+     {
+      "n": 50,
+      "topic": "Grafik va diagrammalar. Modellashtirish. Simulyatorlar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       133,
+       137,
+       139
+      ],
+      "asosiy_tushunchalar": [
+       "Qiyosiy diagramma",
+       "Chiziqli grafik",
+       "Modellashtirish",
+       "Simulyatorlar"
+      ]
+     },
+     {
+      "n": 51,
+      "topic": "CHSB-3 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 52,
+      "topic": "Takrorlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       104,
+       133,
+       137,
+       139
+      ]
+     }
+    ]
+   },
+   {
+    "section": "IV CHORAK",
+    "lessons": [
+     {
+      "n": 53,
+      "topic": "Ma’lumotlar bazasini yaratish. Maʼlumot turlari va katak hajmlari. Uch tomonlama bogʻlanish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       144
+      ],
+      "asosiy_tushunchalar": [
+       "Jadval (Table)",
+       "Yozuv (Record)",
+       "Atribut (Field)",
+       "Birlamchi kalit (Primary key)",
+       "Tashqi kalit (Foreign key)"
+      ]
+     },
+     {
+      "n": 54,
+      "topic": "Birga-bir va birga-ko‘p bogʻlanish. Koʻpga-koʻp bogʻlanish. Bogʻlanishlar yaratish va foydalanish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       143
+      ],
+      "asosiy_tushunchalar": [
+       "Birga-bir bog'lanish (1:1)",
+       "Birga-ko'p bog'lanish (1:M)",
+       "Ko'pga-ko'p bog'lanish (M:M)"
+      ]
+     },
+     {
+      "n": 55,
+      "topic": "Oddiy yozuvli va relyatsion maʼlumotlar bazasi oʻrtasidagi farq",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       143
+      ],
+      "asosiy_tushunchalar": [
+       "Oddiy fayl (Flat file) ma'lumotlar bazasi",
+       "Relyatsion ma'lumotlar bazasi"
+      ]
+     },
+     {
+      "n": 56,
+      "topic": "Maʼlumotlarni import qilish. Relyatsion maʼlumotlar bazasini yaratish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       143
+      ],
+      "asosiy_tushunchalar": [
+       "Relyatsion ma'lumotlar bazasi yaratish"
+      ]
+     },
+     {
+      "n": 57,
+      "topic": "Kalitlar. Murakkab kalit. Tashqi kalit.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       143
+      ],
+      "asosiy_tushunchalar": [
+       "Birlamchi kalit",
+       "Murakkab (Tarkibiy) kalit",
+       "Tashqi kalit"
+      ]
+     },
+     {
+      "n": 58,
+      "topic": "Bogʻlanishlar yaxlitligi. Ma’lumotlar validatsiyasi va verifikatsiyasi",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       143
+      ],
+      "asosiy_tushunchalar": [
+       "Bog'lanishlar yaxlitligi (Referential integrity)",
+       "Validatsiya",
+       "Verifikatsiya"
+      ]
+     },
+     {
+      "n": 59,
+      "topic": "Qidirish amallari. Murakkab querylar. Ichki va jamlanma querylar.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       143
+      ],
+      "asosiy_tushunchalar": [
+       "Query (so'rov)",
+       "Ichki (nested) query",
+       "Jamlanma (summary) query"
+      ]
+     },
+     {
+      "n": 60,
+      "topic": "Statik va dinamik parametrlar. Ma’lumotlar bazasi doirasida hisoblashlarni amalga oshirish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       143
+      ],
+      "asosiy_tushunchalar": [
+       "Statik parametr",
+       "Dinamik parametr"
+      ]
+     },
+     {
+      "n": 61,
+      "topic": "Ma’lumotlarni saralash. Ma’lumot kiritish formalari.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       144
+      ],
+      "asosiy_tushunchalar": [
+       "Ma'lumotlarni saralash",
+       "Ma'lumot kiritish formasi (Form)"
+      ]
+     },
+     {
+      "n": 62,
+      "topic": "BSB-4 [50 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 63,
+      "topic": "Hisobotlar. Ma’lumotlarni eksport qilish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       143
+      ],
+      "asosiy_tushunchalar": [
+       "Hisobot (Report)",
+       "Ma'lumotlarni eksport qilish"
+      ]
+     },
+     {
+      "n": 64,
+      "topic": "Formni normallashtirish. Maʼlumotlar bazasini 3NFga normallashtirish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       143
+      ],
+      "asosiy_tushunchalar": [
+       "Normallashtirish",
+       "3NF (Uchinchi normal shakl)"
+      ]
+     },
+     {
+      "n": 65,
+      "topic": "Ma’lumotlar lugʻati. Maʼlumot turlari. Fayl va ma’lumotlarni boshqarish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       174,
+       177
+      ],
+      "asosiy_tushunchalar": [
+       "Ma'lumotlar lug'ati (Data dictionary)",
+       "Metama'lumotlar (Metadata)"
+      ]
+     },
+     {
+      "n": 66,
+      "topic": "Bevosita fayldan foydalanish. Boshqaruv axborot tizimlari.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       156
+      ],
+      "asosiy_tushunchalar": [
+       "Tasdiqdan o'tkazish qoidasi (Validation rule)",
+       "Boshqaruv axborot tizimlari (MIS)"
+      ]
+     },
+     {
+      "n": 67,
+      "topic": "CHSB-4 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 68,
+      "topic": "Takrorlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       144,
+       174,
+       177
+      ]
+     }
+    ]
+   }
+  ],
+  "11": [
+   {
+    "section": "I CHORAK",
+    "lessons": [
+     {
+      "n": 1,
+      "topic": "Videoni tahrirlash dasturi. Mutanosiblikni belgilash.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       184
+      ],
+      "asosiy_tushunchalar": [
+       "Mutanosiblik (Aspect ratio)"
+      ]
+     },
+     {
+      "n": 2,
+      "topic": "Videoklipni montaj qilish va kliplarni birlashtirish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       187
+      ],
+      "asosiy_tushunchalar": [
+       "Videoni montaj qilish"
+      ]
+     },
+     {
+      "n": 3,
+      "topic": "Matnli slayd va titr yaratish. Izoh va subtitr qoʻshish. Animatsiya va effektlar qoʻshish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       188,
+       189
+      ],
+      "asosiy_tushunchalar": [
+       "Matnli slayd/Titr",
+       "Subtitr"
+      ]
+     },
+     {
+      "n": 4,
+      "topic": "Videoklipdan tasvir hosil qilish. Videoklipga ovozli ma’lumot qoʻshish va oʻchirish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       189,
+       190
+      ],
+      "asosiy_tushunchalar": [
+       "Videodan statik tasvir olish",
+       "Filtr effektlari"
+      ]
+     },
+     {
+      "n": 5,
+      "topic": "Videoklip tezligini oʻzgartirish. Videoklipni turli fayl formatlarida eksport qilish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       190,
+       191
+      ],
+      "asosiy_tushunchalar": [
+       "Video tezligini o'zgartirish",
+       "Video formatga eksport qilish"
+      ]
+     },
+     {
+      "n": 6,
+      "topic": "Audioni tahrirlash dasturlari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       191,
+       192
+      ],
+      "asosiy_tushunchalar": [
+       "Video fayl formatlari"
+      ]
+     },
+     {
+      "n": 7,
+      "topic": "Audiokliplarni kesish va kliplarni birlashtirish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       192
+      ],
+      "asosiy_tushunchalar": [
+       "Audio kesish",
+       "Audio birlashtirish"
+      ]
+     },
+     {
+      "n": 8,
+      "topic": "Audioklipning ovoz sozlamalarini tahrirlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       193
+      ],
+      "asosiy_tushunchalar": [
+       "Avjlantirish (Fade in)",
+       "Kuchsizlantirish (Fade out)"
+      ]
+     },
+     {
+      "n": 9,
+      "topic": "Audioklipning tezligini va ovoz balandligini sozlash. Reverberatsiya effektini qoʻshish yoki uni sozlash.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       194
+      ],
+      "asosiy_tushunchalar": [
+       "Reverberatsiya effekti"
+      ]
+     },
+     {
+      "n": 10,
+      "topic": "Audiokliplarni turli fayl formatlarida eksport qilish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       195
+      ],
+      "asosiy_tushunchalar": [
+       "MP3 formati",
+       "Namuna chastotasi (Sample rate)"
+      ]
+     },
+     {
+      "n": 11,
+      "topic": "BSB-1. Loyiha ishi [50 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 12,
+      "topic": "Texnologiya va bizning turmush tarzimiz. Uch oʻlchamli printer. Toʻrtinchi va beshinchi avlod uyali aloqasi.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       198,
+       199
+      ],
+      "asosiy_tushunchalar": [
+       "3D printer",
+       "4G/5G aloqa"
+      ]
+     },
+     {
+      "n": 13,
+      "topic": "Sunʼiy intellekt. Boyitilgan reallik. Biometrik axborot. Bulutli texnologiyalar.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       200,
+       201,
+       202
+      ],
+      "asosiy_tushunchalar": [
+       "Sun'iy intellekt (AI)",
+       "Boyitilgan reallik (AR)",
+       "Biometrik axborot",
+       "Bulutli texnologiyalar (Cloud)"
+      ]
+     },
+     {
+      "n": 14,
+      "topic": "Avtomatlashtirilgan tarjima. Golografik tasvirlash. Robototexnika.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       203,
+       204,
+       205
+      ],
+      "asosiy_tushunchalar": [
+       "Avtomatlashtirilgan tarjima",
+       "Golografik tasvirlash",
+       "Robototexnika"
+      ]
+     },
+     {
+      "n": 15,
+      "topic": "QR kodlar. Taqiladigan hisoblash qurilmalari.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       206
+      ],
+      "asosiy_tushunchalar": [
+       "QR kod",
+       "Taqiladigan qurilmalar (Wearables)"
+      ]
+     },
+     {
+      "n": 16,
+      "topic": "Ultra yuqori aniqlik darajasidagi televideniye. Koʻrish qobiliyatini yaxshilash. Virtual reallik.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       207,
+       208
+      ],
+      "asosiy_tushunchalar": [
+       "Ultra HD televideniye",
+       "Virtual reallik (VR)"
+      ]
+     },
+     {
+      "n": 17,
+      "topic": "CHSB-1 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 18,
+      "topic": "Takrorlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       201,
+       202,
+       203,
+       204,
+       205,
+       206,
+       207,
+       208
+      ]
+     }
+    ]
+   },
+   {
+    "section": "II CHORAK",
+    "lessons": [
+     {
+      "n": 19,
+      "topic": "Elektron tijorat va internet banking nima?",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       211
+      ],
+      "asosiy_tushunchalar": [
+       "E-biznes (E-commerce)",
+       "Internet banking"
+      ]
+     },
+     {
+      "n": 20,
+      "topic": "Elektron pul oʻtkazmalari. Zaxiralarni avtomatik boshqarish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       212
+      ],
+      "asosiy_tushunchalar": [
+       "Elektron pul o'tkazmalari",
+       "Zaxiralarni avtomatik boshqarish"
+      ]
+     },
+     {
+      "n": 21,
+      "topic": "Ma’lumotlarni intellektual tahlillash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       213
+      ],
+      "asosiy_tushunchalar": [
+       "Anomaliyani aniqlash",
+       "Bog'liqlik qoidalari",
+       "Klasterni aniqlash",
+       "Tasniflash (Classification)",
+       "Regressiya"
+      ]
+     },
+     {
+      "n": 22,
+      "topic": "Ijtimoiy tarmoq va videokonferensiyalar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       214
+      ],
+      "asosiy_tushunchalar": [
+       "Ijtimoiy tarmoq rivojlanishi"
+      ]
+     },
+     {
+      "n": 23,
+      "topic": "Masofadan ishlash. Sport va tibbiyotda texnologiyalar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       218
+      ],
+      "asosiy_tushunchalar": [
+       "Masofadan ishlash (Remote working)"
+      ]
+     },
+     {
+      "n": 24,
+      "topic": "Ishlab chiqarish va ta`limda texnologiyalar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       219
+      ],
+      "asosiy_tushunchalar": [
+       "Nanotexnologiya"
+      ]
+     },
+     {
+      "n": 25,
+      "topic": "Kompyuter tarmoqlari komponentlari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       219
+      ]
+     },
+     {
+      "n": 26,
+      "topic": "Simsiz ulanish nuqtasi",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       219
+      ]
+     },
+     {
+      "n": 27,
+      "topic": "Shlyuz, Bridj va Fayervol. Bit oqimini uzatish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       212
+      ],
+      "asosiy_tushunchalar": [
+       "Shlyuz (Gateway)",
+       "Bridj (Bridge)",
+       "Fayervol (Firewall)"
+      ]
+     },
+     {
+      "n": 28,
+      "topic": "BSB-2 [50 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 29,
+      "topic": "Kanalli va paketli kommutatsiyalash. Xabarli kommutatsiyalash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       213
+      ],
+      "asosiy_tushunchalar": [
+       "Kanalli kommutatsiya (Circuit switching)",
+       "Paketli kommutatsiya (Packet switching)",
+       "Xabarli kommutatsiya (Message switching)"
+      ]
+     },
+     {
+      "n": 30,
+      "topic": "Optik usulda ma’lumot almashish. Simsiz aloqa/uzatish usullari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       214
+      ],
+      "asosiy_tushunchalar": [
+       "Optik tolali aloqa",
+       "Simsiz aloqa usullari"
+      ]
+     },
+     {
+      "n": 31,
+      "topic": "Takrorlash darsi",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       211,
+       212,
+       213,
+       214,
+       218,
+       219
+      ]
+     },
+     {
+      "n": 32,
+      "topic": "CHSB-2 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     }
+    ]
+   },
+   {
+    "section": "III CHORAK",
+    "lessons": [
+     {
+      "n": 33,
+      "topic": "Ma’lumotlarni uzatishda polosa kengligi va bit tezligining ahamiyati. BitTorrent protokoli",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       232
+      ],
+      "asosiy_tushunchalar": [
+       "Polosa kengligi (Bandwidth)",
+       "Bit tezligi (Bit rate)",
+       "BitTorrent protokoli"
+      ]
+     },
+     {
+      "n": 34,
+      "topic": "Tarmoq xavfsizligi muammolari. Xavfsizlik usullari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       232
+      ],
+      "asosiy_tushunchalar": [
+       "Tarmoq xavfsizligi usullari"
+      ]
+     },
+     {
+      "n": 35,
+      "topic": "Ma’lumotlarni himoya qilish haqidagi qonun tamoyillari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       237
+      ],
+      "asosiy_tushunchalar": [
+       "Server xavfsizligi choralari (UPS, qulflar)"
+      ]
+     },
+     {
+      "n": 36,
+      "topic": "Sun’iy yoʻldosh aloqa tizimlari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       239
+      ],
+      "asosiy_tushunchalar": [
+       "LEO orbita",
+       "MEO orbita",
+       "GEO orbita"
+      ]
+     },
+     {
+      "n": 37,
+      "topic": "Loyiha boshqaruvining bosqichlari. Konsepsiya va boshlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       244
+      ],
+      "asosiy_tushunchalar": [
+       "Konsepsiya va Boshlash bosqichi",
+       "Texnik-iqtisodiy asoslash"
+      ]
+     },
+     {
+      "n": 38,
+      "topic": "Loyiha boshqaruvi uchun foydalaniladigan dasturiy ta’minot turlari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       245
+      ],
+      "asosiy_tushunchalar": [
+       "Desktop dasturiy ta'minot",
+       "Vebga asoslangan dasturiy ta'minot"
+      ]
+     },
+     {
+      "n": 39,
+      "topic": "Kritik bosqichlarni tahlil qilish. Gantt diagrammalari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       249,
+       261
+      ],
+      "asosiy_tushunchalar": [
+       "Kritik yo'l tahlili (KYT)",
+       "Gantt diagrammasi"
+      ]
+     },
+     {
+      "n": 40,
+      "topic": "Amaliy mashg‘ulot",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       249,
+       261
+      ],
+      "asosiy_tushunchalar": [
+       "KYT jadvalini tuzish (amaliy)",
+       "Gantt diagrammasini chizish (amaliy)"
+      ]
+     },
+     {
+      "n": 41,
+      "topic": "Avariya/falokatdan keyingi tiklanishni boshqarish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       252
+      ],
+      "asosiy_tushunchalar": [
+       "Falokatdan keyingi tiklanish rejasi (FTR)",
+       "Xatarlarni baholash"
+      ]
+     },
+     {
+      "n": 42,
+      "topic": "Prototiplash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       254
+      ],
+      "asosiy_tushunchalar": [
+       "Prototiplash",
+       "Tezkor prototiplash"
+      ]
+     },
+     {
+      "n": 43,
+      "topic": "Kompyuter yordamida dizayn yaratish va ishlab chiqarish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       257
+      ],
+      "asosiy_tushunchalar": [
+       "CAD (Computer Aided Design)",
+       "CAM (Computer Aided Manufacturing)"
+      ]
+     },
+     {
+      "n": 44,
+      "topic": "Tahlil. Hujjatlar tahlili usuli",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       261
+      ],
+      "asosiy_tushunchalar": [
+       "Talablar xususiyati (Requirements)",
+       "Tizim xususiyati (System spec)",
+       "Dizayn xususiyati (Design spec)"
+      ]
+     },
+     {
+      "n": 45,
+      "topic": "Dizayn. Ma’lumotlar oqimi diagrammasi. Tizim blok-sxemasi. Ekran formasi",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       264
+      ],
+      "asosiy_tushunchalar": [
+       "Ma'lumotlar oqimi diagrammasi",
+       "Tizim blok-sxemasi",
+       "Ekran formasi (Screen mockup)"
+      ]
+     },
+     {
+      "n": 46,
+      "topic": "BSB-3 [50 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 47,
+      "topic": "Yangi tizim uchun texnik va dasturiy ta’minot",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       261
+      ]
+     },
+     {
+      "n": 48,
+      "topic": "Ishlab chiqish va sinovdan oʻtkazish. Qora quti va oq quti strategiyasi sinovlari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       271
+      ],
+      "asosiy_tushunchalar": [
+       "Qora quti testlash (Black box)",
+       "Oq quti testlash (White box)",
+       "Chegaraviy (boundary) test ma'lumotlari"
+      ]
+     },
+     {
+      "n": 49,
+      "topic": "Alfa sinov va beta sinov",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       253
+      ],
+      "asosiy_tushunchalar": [
+       "Alfa sinov",
+       "Beta sinov"
+      ]
+     },
+     {
+      "n": 50,
+      "topic": "Installyatsiya va hujjatlashtirish. Tahlil va texnik xizmat koʻrsatish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       277
+      ],
+      "asosiy_tushunchalar": [
+       "Tizimni baholash (Evaluation)"
+      ]
+     },
+     {
+      "n": 51,
+      "topic": "CHSB-3 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 52,
+      "topic": "Takrorlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       249,
+       252,
+       254,
+       257,
+       261,
+       264,
+       271,
+       277
+      ]
+     }
+    ]
+   },
+   {
+    "section": "IV CHORAK",
+    "lessons": [
+     {
+      "n": 53,
+      "topic": "Vektorli va rastrli tasvirlar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       282
+      ],
+      "asosiy_tushunchalar": [
+       "Vektorli tasvir (Vector)",
+       "Rastrli tasvir (Raster)",
+       "Piksel"
+      ]
+     },
+     {
+      "n": 54,
+      "topic": "Guruhlash va biriktirish. Elementni burchak boʻylab aylantirish va joylashtirish. Transformatsiya uskunalari. Tanlash uskunalari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       283
+      ],
+      "asosiy_tushunchalar": [
+       "Guruhlash (Grouping)",
+       "Transformatsiya uskunalari"
+      ]
+     },
+     {
+      "n": 55,
+      "topic": "Tasvirni saqlash va hajmini kichraytirish. Matn uchun maydon yaratish. Rastrli tasvirlar. Qizil koʻzni olib tashlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       282
+      ],
+      "asosiy_tushunchalar": [
+       "Qizil ko'zni olib tashlash",
+       "Fayl hajmini kichraytirish"
+      ]
+     },
+     {
+      "n": 56,
+      "topic": "Animatsiya asoslari. Niqoblovchi qatlam",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       291
+      ],
+      "asosiy_tushunchalar": [
+       "Tvining (Tweening)",
+       "Morfing",
+       "Niqoblovchi qatlam (Mask layer)"
+      ]
+     },
+     {
+      "n": 57,
+      "topic": "Elektron xatlarni birlashtirish. Master hujjatni manba faylga biriktirish.",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       297
+      ],
+      "asosiy_tushunchalar": [
+       "Master hujjat",
+       "Manba fayl (Data source)"
+      ]
+     },
+     {
+      "n": 58,
+      "topic": "Prompt matni yaratish. Kerakli yozuvlarni avtomatik belgilash. O‘zgaruvchi maydonlar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       289
+      ],
+      "asosiy_tushunchalar": [
+       "Prompt matni (Mail merge)",
+       "O'zgaruvchi maydonlar (Merge fields)"
+      ]
+     },
+     {
+      "n": 59,
+      "topic": "Amaliy mashg‘ulot",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       297
+      ],
+      "asosiy_tushunchalar": [
+       "Xatlarni birlashtirishni yakunlash (Finish & Merge)",
+       "Yozuvlarni filtrlash"
+      ]
+     },
+     {
+      "n": 60,
+      "topic": "Ma’lumotlarni chiqarish. HTML elementlari. Oʻzgaruvchilar bilan ishlash. Maʼlumot turlari",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       283
+      ],
+      "asosiy_tushunchalar": [
+       "HTML elementlari",
+       "O'zgaruvchilar (dasturlashda)",
+       "Ma'lumot turlari"
+      ]
+     },
+     {
+      "n": 61,
+      "topic": "Operatorlar. Stringlarni boshqarish",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       292
+      ],
+      "asosiy_tushunchalar": [
+       "Operatorlar (dasturlashda)",
+       "Stringlarni boshqarish"
+      ]
+     },
+     {
+      "n": 62,
+      "topic": "Array. Shartli buyruqlar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       293
+      ],
+      "asosiy_tushunchalar": [
+       "Array (massiv)",
+       "Shartli buyruqlar (if)"
+      ]
+     },
+     {
+      "n": 63,
+      "topic": "Looplar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       297
+      ],
+      "asosiy_tushunchalar": [
+       "Looplar (takrorlash sikllari)"
+      ]
+     },
+     {
+      "n": 64,
+      "topic": "Funksiyalar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       281
+      ],
+      "asosiy_tushunchalar": [
+       "Funksiyalar (dasturlashda)"
+      ]
+     },
+     {
+      "n": 65,
+      "topic": "BSB-4 [50 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 66,
+      "topic": "HTML shakllari va boshqaruv hodisalari. Pop-up oynalar",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       284
+      ],
+      "asosiy_tushunchalar": [
+       "HTML formalari",
+       "Pop-up oynalar"
+      ]
+     },
+     {
+      "n": 67,
+      "topic": "CHSB-4 [40 ball]",
+      "hours": 1,
+      "assessment": true,
+      "pages": []
+     },
+     {
+      "n": 68,
+      "topic": "Takrorlash",
+      "hours": 1,
+      "assessment": false,
+      "pages": [
+       282,
+       291,
+       297
+      ]
+     }
+    ]
+   }
+  ]
+ }
 }
