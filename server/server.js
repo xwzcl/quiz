@@ -562,7 +562,11 @@ async function api(req, res, url) {
         .slice(0, 40)
         .map((s) => '- ' + String(s || '').slice(0, 160))
         .join('\n');
-      opts.variantNote = 'Quyidagilar ro\'yxatda allaqachon bor — TAKRORLAMA, boshqa savol tuz:\n' + asked;
+      opts.variantNote =
+        'Quyidagilar ro\'yxatda allaqachon bor — imkon qadar boshqa (yangi) savol tuz:\n' + asked +
+        '\nAgar mavzu doirasida chindan ham boshqa savol topa olmasang, yuqoridagilardan biriga ' +
+        "o'xshash/deyarli bir xil savol qaytarish ham mumkin — bo'sh javob qaytarma, hech bo'lmasa " +
+        "so'ralgan sondan bittasini bergin.";
       if (slotTemplate) opts.types = ['buttons'];
       // "Yana savol qo'shish": manba (masalan "amaliy mashg'ulot" kabi
       // nazariyasi kam mavzu) allaqachon deyarli tugatilgan bo'lishi mumkin —

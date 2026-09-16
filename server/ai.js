@@ -899,12 +899,17 @@ async function addMoreButtons(source, lang, bank) {
     count: 3,
     temperature: 0.85,
     allowBeyond: true,
-    variantNote: 'Quyidagilar allaqachon bor — TAKRORLAMA:\n' + asked
+    variantNote:
+      'Quyidagilar allaqachon bor — imkon qadar boshqa (yangi) savol tuz:\n' + asked +
+      '\nAgar mavzu doirasida chindan ham boshqa savol topa olmasang, yuqoridagilardan biriga ' +
+      "o'xshash/deyarli bir xil savol qaytarish ham mumkin — bo'sh javob qaytarma."
   };
   let added = 0;
+  let returned = [];
   try {
     const value = await generateBankCall(opts);
-    (value.questions || []).forEach((q) => {
+    returned = value.questions || [];
+    returned.forEach((q) => {
       const key = dedupeKey(q);
       if (seen.has(key)) return;
       seen.add(key);
@@ -917,6 +922,18 @@ async function addMoreButtons(source, lang, bank) {
     const err = new Error('ai_failed');
     err.detail = e.message;
     throw err;
+  }
+  // Hammasi allaqachon bankda bor ekan (dublikat) — o'qituvchi "yangisi
+  // topilmasa ham eskisi bo'laveradi" deb so'raganidek, testni butunlay
+  // to'xtatib qo'yishdan ko'ra, AI qaytargan savollarni (takror bo'lsa ham)
+  // baribir qo'shamiz.
+  if (!added && returned.length) {
+    returned.forEach((q) => {
+      if (q.type === 'buttons') {
+        bank.buttons.push(q);
+        added++;
+      }
+    });
   }
   deriveTypeFromButtons(bank);
   deriveMatchFromButtons(bank);
