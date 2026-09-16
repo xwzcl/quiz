@@ -2781,12 +2781,28 @@ button.ans:hover:not(:disabled) {
 }
 /* Guruhli jang yakunida podium ostida: har guruh a'zosining ismi va shu
    o'yinda yeggan (jami) balli — kim ko'proq/kamroq qo'shganini ko'rsatadi. */
-.final-team-rosters {
+/* Podium o'rtada, guruh a'zolari kartalari ikki yonida chiqishi uchun:
+   .podium va .final-team-rosters bitta flex qatorda birga turadi;
+   .final-team-rosters o'zi "contents" bo'lib, kartalari to'g'ridan-to'g'ri
+   shu qatorning a'zosiga aylanadi (JS har kartaga order:-N/+N berib,
+   navbat bilan chapga/o'ngga taqsimlaydi, podium order:0 — o'rtada). */
+.final-mid {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: center;
-  gap: 16px;
-  margin: 2px 0 30px;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+.final-mid .podium {
+  order: 0;
+  margin-bottom: 0;
+}
+.final-team-rosters {
+  display: contents;
+}
+.final-team-rosters[hidden] {
+  display: none;
 }
 .final-team-card {
   border: 2px solid var(--tc, var(--line));

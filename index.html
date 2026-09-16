@@ -662,10 +662,14 @@
             <span class="pill" id="finalTitlePill"></span>
           </p>
           <h2 class="final-msg" id="finalMsg"></h2>
-          <div class="podium" id="podium"></div>
-          <!-- Guruhli bilim jangida: har guruh yonida a'zolarning ismi va
-               yeggan (jami) ball taxlili — faqat teams bo'lganda ko'rinadi. -->
-          <div class="final-team-rosters" id="finalTeamRosters" hidden></div>
+          <!-- Guruhli bilim jangida: podium O'RTADA, har guruhning a'zolari
+               (ismi + jami balli) esa ikki YONIDA chiqadi (qarang
+               .final-mid/.final-team-rosters — js/play.js har kartaga
+               "order" berib, chapga/o'ngga taqsimlaydi). -->
+          <div class="final-mid">
+            <div class="podium" id="podium"></div>
+            <div class="final-team-rosters" id="finalTeamRosters" hidden></div>
+          </div>
           <div id="rankWrap" hidden>
             <h3 class="mini-title" data-i18n="fullRanking">To‘liq reyting</h3>
             <ol class="rank-list" id="rankList"></ol>
