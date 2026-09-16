@@ -577,6 +577,7 @@
         state.code = m.code;
         state.role = 'host';
         if (QZ.play && QZ.play.setSavedSlug) QZ.play.setSavedSlug(m.savedSlug || null);
+        if (QZ.play && QZ.play.setBookMeta) QZ.play.setBookMeta(m);
         if (QZ.play && QZ.play.setCanAddMore) QZ.play.setCanAddMore(m.canAddMore);
         if (QZ.play) QZ.play.renderReview(m.bank || null);
         if (QZ.play) QZ.play.renderSavePanel(m.bank ? m : null);

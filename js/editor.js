@@ -2295,7 +2295,15 @@
         const quiz = indiv
           ? {
               title: title,
-              bookTopic: { mode: indiv.mode, text: indiv.text, topic: indiv.topic, title: indiv.title, file: indiv.bookTitle },
+              bookTopic: {
+                mode: indiv.mode,
+                text: indiv.text,
+                topic: indiv.topic,
+                title: indiv.title,
+                file: indiv.bookTitle,
+                from: indiv.pageFrom,
+                to: indiv.pageTo
+              },
               slotTemplate: slotTemplate,
               slotTimes: slotTimes,
               lang: $('#aiLang') ? $('#aiLang').value : 'uz',

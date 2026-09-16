@@ -203,6 +203,33 @@
     const btn = $('#syncBankBtn');
     if (btn) btn.hidden = !currentSavedSlug;
   }
+  // "Oldingi mavzudan qo'shish" uchun zaxira manba: editor.js'dagi aniq TOC
+  // (kitob mundarijasi/yillik reja/to'garak) navigatsiyasi ishlamasa ham
+  // (masalan test ⚡ orqali qayta ochilgan, brauzerda TOC holati yo'q)
+  // ishlashi uchun — server room_created orqali yuboradi.
+  let currentBookMeta = null;
+  function setBookMeta(m) {
+    currentBookMeta =
+      m && m.bookFile && m.pageFrom != null ? { file: m.bookFile, from: m.pageFrom, to: m.pageTo } : null;
+  }
+  // Aniq TOC topilmasa: shu kitobning JORIY bo'limdan OLDINGI bir necha
+  // beti (taxminiy "oldingi mavzu" — aniq dars chegarasini bilmasak ham).
+  async function getPageWindowFallback() {
+    if (!currentBookMeta) return null;
+    const to = currentBookMeta.from;
+    const from = Math.max(1, to - 10);
+    if (from >= to) return null;
+    try {
+      const r = await fetch(
+        '/api/books/topic-text?file=' + encodeURIComponent(currentBookMeta.file) + '&from=' + from + '&to=' + to
+      );
+      const d = await r.json();
+      if (!d.ok || !d.text) return null;
+      return { mode: 'text', text: d.text, title: d.title || '' };
+    } catch (e) {
+      return null;
+    }
+  }
   // IKKI BOSQICHLI, o'qituvchi nazoratida (xuddi oddiy testdagi kabi): har
   // bosishda AYNI shu mavzuda qidiradi; shu mavzuda BIRON MARTA hech narsa
   // topilmasa — flag qo'yiladi, shundan KEYINGI bosishda OLDINGI mavzudan
@@ -240,6 +267,14 @@
     try {
       prev = QZ.editor && QZ.editor.getPreviousTopicSource ? await QZ.editor.getPreviousTopicSource() : null;
     } catch (e) {}
+    // Aniq TOC (dars chegarasi) topilmasa — shu kitobning oldingi bir necha
+    // betidan (taxminiy) urinib ko'ramiz, chunki brauzer TOC holatini
+    // bilmasligi mumkin (masalan test ⚡ orqali qayta ochilgan bo'lsa).
+    if (!prev) {
+      try {
+        prev = await getPageWindowFallback();
+      } catch (e) {}
+    }
     if (!prev) {
       resetMoreBankBtn();
       QZ.toast('Oldingi mavzu topilmadi — qo‘shib bo‘lmaydi.', 'bad');
@@ -2032,6 +2067,7 @@
     renderReview: renderReview,
     setCanAddMore: setCanAddMore,
     setSavedSlug: setSavedSlug,
+    setBookMeta: setBookMeta,
     resetMoreBankBtn: resetMoreBankBtn,
     handleMoreBankErr: handleMoreBankErr,
     renderSavePanel: renderSavePanel,
