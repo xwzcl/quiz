@@ -102,5 +102,22 @@ function remove(slug) {
   }
 }
 
-module.exports = { insert, getBySlug, list, update, remove };
+// Tashqi API bir xil kitob bet/mavzudan qayta so'rov yuborsa — yangi
+// nusxa saqlamasdan avvalgisini topib qaytarish uchun (qarang quizzes.js
+// findExisting).
+function find(predicate) {
+  let names;
+  try {
+    names = fs.readdirSync(DIR).filter((n) => n.endsWith('.json'));
+  } catch (e) {
+    return null;
+  }
+  for (const n of names) {
+    const r = getBySlug(n.replace(/\.json$/, ''));
+    if (r && predicate(r)) return r;
+  }
+  return null;
+}
+
+module.exports = { insert, getBySlug, list, update, remove, find };
 
