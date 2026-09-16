@@ -7,16 +7,21 @@
 
 const config = require('./config');
 
-const TOC_URL = 'https://navoiy-ai.uz/api/books/toc';
-const YILLIK_URL = 'https://navoiy-ai.uz/api/yillik-reja';
-const TOGARAK_URL = 'https://navoiy-ai.uz/api/togarak';
+// Ilgari TOC/yillik reja/to'garak navoiy-ai.uz API'sidan (tashqi sayt,
+// biz boshqarmaymiz) olinardi. Kitob sahifalari matni (getBookPages) allaqachon
+// to'g'ridan-to'g'ri shu GitHub repodagi JSON'lardan o'qilardi — endi TOC/
+// yillik reja/to'garak ham xuddi shu manbadan, bevosita GitHub'dan o'qiladi,
+// navoiy-ai.uz saytiga umuman bog'liqlik qolmaydi.
 const RAW_BASE = 'https://raw.githubusercontent.com/xwzcl/Navoiy-ai/main/books/';
+const TOC_URL = RAW_BASE + 'toc.json';
+const YILLIK_URL = RAW_BASE + 'yillik_reja.json';
+const TOGARAK_URL = RAW_BASE + 'togarak.json';
 
 const TOC_TTL = 60 * 60e3; // 1 soat
 const BOOK_TTL = 24 * 60 * 60e3; // 1 kun (kitob matni deyarli o'zgarmaydi)
 const MAX_TOPIC_TEXT = 12000; // AI promptga uzatiladigan matn chegarasi
 
-let tocCache = null; // { at, data }
+let tocRawCache = null; // { at, data } — repo'dagi xom (fayl nomi -> kitob) shakl
 let yillikCache = null; // { at, data }
 let togarakCache = null; // { at, data }
 const bookCache = new Map(); // file -> { at, data }
@@ -28,21 +33,87 @@ function fetchJson(url, headers) {
   });
 }
 
-// navoiy-ai.uz — biz boshqarmaydigan tashqi sayt, vaqti-vaqti bilan
+// navoiy-ai repo shaxsiy (private) bo'lishi mumkin — token bo'lmasa GitHub
+// 404 qaytaradi (getBookPages'da ham xuddi shu holat).
+function githubHeaders() {
+  return config.github.token ? { Authorization: 'Bearer ' + config.github.token } : {};
+}
+
+// Repo'dagi toc.json FAYL NOMI bo'yicha kalitlangan ({"9-sinf...json": {grade,
+// subject, title, chapters}}) — mijoz (js/editor.js) esa fan->sinf->kitoblar
+// ro'yxati shaklini kutadi (ilgari navoiy-ai.uz API shu shaklda qaytargan).
+// Shu yerda xuddi shu qayta guruhlashni qilamiz, "file" maydonini ham
+// qo'shib (repo'dagi xom obyektda fayl nomi kalit sifatida turadi, ichida
+// alohida maydon sifatida yo'q).
+function groupToc(raw) {
+  const bySubject = {};
+  Object.keys(raw || {}).forEach((file) => {
+    const book = raw[file];
+    if (!book || !book.subject || book.grade == null) return;
+    const subj = book.subject;
+    const grade = String(book.grade);
+    if (!bySubject[subj]) bySubject[subj] = {};
+    if (!bySubject[subj][grade]) bySubject[subj][grade] = [];
+    bySubject[subj][grade].push(Object.assign({}, book, { file: file }));
+  });
+  // Ba'zi kitoblar ikkita sinfni birga qamrab oladi (masalan "10-11-sinf
+  // Informatika") — lekin faylning "grade" maydoni faqat bittasi (10) deb
+  // yozilgan, shuning uchun 11-sinf tanlaganda bu kitob topilmay qolardi.
+  // Fayl nomi/sarlavhasida "10-11" bo'lsa — shu kitobni ikkala sinf
+  // ro'yxatiga ham (nusxa sifatida) qo'shamiz.
+  Object.keys(bySubject).forEach((subj) => {
+    const grades = bySubject[subj];
+    Object.keys(grades).forEach((g) => {
+      grades[g].forEach((book) => {
+        const m = /(\d+)-(\d+)/.exec(book.file || book.title || '');
+        if (!m) return;
+        [m[1], m[2]].forEach((og) => {
+          if (og === g) return;
+          if (!grades[og]) grades[og] = [];
+          if (!grades[og].some((b) => b.file === book.file)) grades[og].push(book);
+        });
+      });
+    });
+  });
+  return bySubject;
+}
+
+// GitHub — biz boshqarmaydigan tashqi xizmat, vaqti-vaqti bilan
 // o'zi ham uzilib qolishi mumkin. Kesh muddati o'tgan bo'lsa ham, yangi
 // so'rov xato bersa ESKI (stale) ma'lumot bilan davom etamiz — mundarija
 // deyarli o'zgarmaydi, shuning uchun bir soat eskirgan ro'yxat ko'rsatish
 // "Yuklab bo'lmadi" xatosi bilan foydalanuvchini to'sib qo'yishdan yaxshiroq.
-async function getToc() {
-  if (tocCache && Date.now() - tocCache.at < TOC_TTL) return tocCache.data;
+async function getRawToc() {
+  if (tocRawCache && Date.now() - tocRawCache.at < TOC_TTL) return tocRawCache.data;
   try {
-    const data = await fetchJson(TOC_URL);
-    tocCache = { at: Date.now(), data: data };
+    const data = await fetchJson(TOC_URL, githubHeaders());
+    tocRawCache = { at: Date.now(), data: data };
     return data;
   } catch (e) {
-    if (tocCache) return tocCache.data;
+    if (tocRawCache) return tocRawCache.data;
     throw e;
   }
+}
+
+async function getToc() {
+  return groupToc(await getRawToc());
+}
+
+// Repo'dagi yillik_reja.json faqat fan->sinf->bo'lim/dars ro'yxatini beradi,
+// HAR BIR SINF qaysi kitobga tegishli ekanini (`book_title`) bermaydi —
+// mijoz (findBookFileByTitle) esa shu maydonga tayanadi. Shuning uchun
+// kitob nomini TOC'dan (yuqoridagi groupToc) shu fan+sinf uchun mos kitob
+// sarlavhasidan olib to'ldiramiz.
+function attachBookTitles(raw, toc) {
+  const out = {};
+  Object.keys(raw || {}).forEach((subj) => {
+    out[subj] = {};
+    Object.keys(raw[subj]).forEach((grade) => {
+      const books = (toc[subj] && toc[subj][grade]) || [];
+      out[subj][grade] = { book_title: books[0] ? books[0].title : '', sections: raw[subj][grade] };
+    });
+  });
+  return out;
 }
 
 // "📅 Yillik reja" paneli uchun: fan -> sinf -> chorak/yarim yillik bo'lim ->
@@ -51,7 +122,8 @@ async function getToc() {
 async function getYillikReja() {
   if (yillikCache && Date.now() - yillikCache.at < TOC_TTL) return yillikCache.data;
   try {
-    const data = await fetchJson(YILLIK_URL);
+    const [raw, toc] = await Promise.all([fetchJson(YILLIK_URL, githubHeaders()), getToc()]);
+    const data = attachBookTitles(raw, toc);
     yillikCache = { at: Date.now(), data: data };
     return data;
   } catch (e) {
@@ -69,7 +141,7 @@ async function getYillikReja() {
 async function getTogarak() {
   if (togarakCache && Date.now() - togarakCache.at < TOC_TTL) return togarakCache.data;
   try {
-    const data = await fetchJson(TOGARAK_URL);
+    const data = await fetchJson(TOGARAK_URL, githubHeaders());
     togarakCache = { at: Date.now(), data: data };
     return data;
   } catch (e) {
@@ -83,9 +155,7 @@ async function getBookPages(file) {
   if (!safe || !safe.endsWith('.json')) throw new Error('bad_file');
   const cached = bookCache.get(safe);
   if (cached && Date.now() - cached.at < BOOK_TTL) return cached.data;
-  // navoiy-ai repo shaxsiy (private) — token bo'lmasa GitHub 404 qaytaradi
-  const headers = config.github.token ? { Authorization: 'Bearer ' + config.github.token } : {};
-  const data = await fetchJson(RAW_BASE + safe, headers);
+  const data = await fetchJson(RAW_BASE + safe, githubHeaders());
   bookCache.set(safe, { at: Date.now(), data: data });
   return data;
 }
