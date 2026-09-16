@@ -636,13 +636,41 @@ async function api(req, res, url) {
     }
 
     const testMode = body.testMode === 'individual' ? 'individual' : 'fixed';
-    const srcMode = body.mode === 'text' ? 'text' : 'topic';
+    // 'book': navoiy-ai o'zi bilgan aniq kitob fayli + bet oralig'idan
+    // HAQIQIY kitob matnini serverning o'zi (books.getTopicText) olib
+    // keladi — chaqiruvchi matnni o'zi yubormaydi, faqat qaysi bet ekanini
+    // ko'rsatadi. Natijada AI kitob matnidan tuzadi ('topic'dagi kabi o'z
+    // bilimidan emas), va saqlanganda "Manba: Kitobdan" bo'lib chiqadi.
+    const srcMode = body.mode === 'book' ? 'book' : body.mode === 'text' ? 'text' : 'topic';
     const topic = String(body.topic || '').slice(0, 300);
     const title = String(body.title || '').slice(0, 200);
-    const text = String(body.text || '').slice(0, 120000);
+    let text = String(body.text || '').slice(0, 120000);
+    const bookFile = String(body.bookFile || '').slice(0, 120);
+    const pageFrom = parseInt(body.pageFrom, 10);
+    const pageTo = parseInt(body.pageTo, 10);
+    let bookTitle = '';
     if (srcMode === 'topic' && !topic) return json(res, 400, { ok: false, error: 'no_topic' });
     if (srcMode === 'text' && text.replace(/\s+/g, ' ').trim().length < 120)
       return json(res, 400, { ok: false, error: 'text_too_short' });
+    if (srcMode === 'book' && (!bookFile || !Number.isFinite(pageFrom)))
+      return json(res, 400, { ok: false, error: 'bad_book_range' });
+    if (srcMode === 'book') {
+      try {
+        const bookText = await books.getTopicText(bookFile, pageFrom, Number.isFinite(pageTo) ? pageTo : undefined);
+        text = bookText.text;
+        bookTitle = bookText.title || '';
+      } catch (e) {
+        console.error('[external.create-quiz] book fetch', e.message);
+        return json(res, 502, { ok: false, error: 'book_unavailable', detail: String(e.message).slice(0, 200) });
+      }
+      if (text.replace(/\s+/g, ' ').trim().length < 120) return json(res, 400, { ok: false, error: 'text_too_short' });
+    }
+
+    // AI generatsiya funksiyalari faqat 'topic'/boshqa (matnga asoslangan)
+    // farqini biladi — 'book' uchun matn allaqachon yuqorida olib kelingan,
+    // shuning uchun AI'ga 'text' sifatida uzatiladi. `source: 'book'`
+    // faqat saqlash/"Manba" ko'rsatish uchun saqlanib qoladi.
+    const aiMode = srcMode === 'book' ? 'text' : srcMode;
 
     try {
       if (testMode === 'individual') {
@@ -651,14 +679,18 @@ async function api(req, res, url) {
         // bank ishlatiladi, har safar qayta generatsiya QILINMAYDI
         // (masalan video tagiga qo'yilib, ko'p marta ochiladigan havola
         // uchun kerak).
-        const source = srcMode === 'text' ? { mode: 'text', text: text } : { mode: 'topic', topic: topic };
+        const source = aiMode === 'text' ? { mode: 'text', text: text } : { mode: 'topic', topic: topic };
         const bank = await ai.generateIndividualBank(source, ['uz', 'ru', 'en'].indexOf(body.lang) >= 0 ? body.lang : 'uz');
         const row = await quizzes.saveQuiz({
           mode: 'individual',
-          title: title || topic || 'Individual test',
+          title: title || topic || bookTitle || 'Individual test',
           grade: parseInt(body.grade, 10),
           subject: body.subject,
-          topic: topic || title,
+          topic: topic || title || bookTitle,
+          bookTitle: bookTitle,
+          bookFile: srcMode === 'book' ? bookFile : '',
+          pageFrom: srcMode === 'book' ? pageFrom : null,
+          pageTo: srcMode === 'book' && Number.isFinite(pageTo) ? pageTo : null,
           source: srcMode,
           teacherEmail: 'api@quizai.uz',
           bank: bank,
@@ -673,7 +705,7 @@ async function api(req, res, url) {
       }
 
       const opts = {
-        mode: srcMode,
+        mode: aiMode,
         topic: topic,
         title: title,
         text: text,
@@ -687,10 +719,14 @@ async function api(req, res, url) {
       if (!out.questions.length) return json(res, 502, { ok: false, error: 'empty_result' });
       const row = await quizzes.saveQuiz({
         mode: 'fixed',
-        title: title || out.title || topic,
+        title: title || out.title || topic || bookTitle,
         grade: parseInt(body.grade, 10),
         subject: body.subject,
-        topic: topic || title || out.title,
+        topic: topic || title || out.title || bookTitle,
+        bookTitle: bookTitle,
+        bookFile: srcMode === 'book' ? bookFile : '',
+        pageFrom: srcMode === 'book' ? pageFrom : null,
+        pageTo: srcMode === 'book' && Number.isFinite(pageTo) ? pageTo : null,
         source: srcMode,
         teacherEmail: 'api@quizai.uz',
         questions: out.questions
