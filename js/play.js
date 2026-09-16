@@ -236,7 +236,10 @@
   // editor.js'dan OLDINGI mavzu manbasini so'rab, shu bilan qayta so'rov
   // yuboradi (server TOC'ni bilmaydi, shuning uchun manba brauzerdan keladi).
   async function sendBankMoreFromPrevTopic(btn) {
-    const prev = QZ.editor && QZ.editor.getPreviousTopicSource ? await QZ.editor.getPreviousTopicSource() : null;
+    let prev = null;
+    try {
+      prev = QZ.editor && QZ.editor.getPreviousTopicSource ? await QZ.editor.getPreviousTopicSource() : null;
+    } catch (e) {}
     if (!prev) {
       resetMoreBankBtn();
       QZ.toast('Oldingi mavzu topilmadi — qo‘shib bo‘lmaydi.', 'bad');
