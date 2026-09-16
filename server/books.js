@@ -7,10 +7,15 @@
 
 const config = require('./config');
 
-const TOC_URL = 'https://navoiy-ai.uz/api/books/toc';
-const YILLIK_URL = 'https://navoiy-ai.uz/api/yillik-reja';
-const TOGARAK_URL = 'https://navoiy-ai.uz/api/togarak';
+// Ilgari TOC/yillik reja/to'garak navoiy-ai.uz API'sidan (tashqi sayt,
+// biz boshqarmaymiz) olinardi. Kitob sahifalari matni (getBookPages) allaqachon
+// to'g'ridan-to'g'ri shu GitHub repodagi JSON'lardan o'qilardi — endi TOC/
+// yillik reja/to'garak ham xuddi shu manbadan, bevosita GitHub'dan o'qiladi,
+// navoiy-ai.uz saytiga umuman bog'liqlik qolmaydi.
 const RAW_BASE = 'https://raw.githubusercontent.com/xwzcl/Navoiy-ai/main/books/';
+const TOC_URL = RAW_BASE + 'toc.json';
+const YILLIK_URL = RAW_BASE + 'yillik_reja.json';
+const TOGARAK_URL = RAW_BASE + 'togarak.json';
 
 const TOC_TTL = 60 * 60e3; // 1 soat
 const BOOK_TTL = 24 * 60 * 60e3; // 1 kun (kitob matni deyarli o'zgarmaydi)
@@ -28,7 +33,13 @@ function fetchJson(url, headers) {
   });
 }
 
-// navoiy-ai.uz — biz boshqarmaydigan tashqi sayt, vaqti-vaqti bilan
+// navoiy-ai repo shaxsiy (private) bo'lishi mumkin — token bo'lmasa GitHub
+// 404 qaytaradi (getBookPages'da ham xuddi shu holat).
+function githubHeaders() {
+  return config.github.token ? { Authorization: 'Bearer ' + config.github.token } : {};
+}
+
+// GitHub — biz boshqarmaydigan tashqi xizmat, vaqti-vaqti bilan
 // o'zi ham uzilib qolishi mumkin. Kesh muddati o'tgan bo'lsa ham, yangi
 // so'rov xato bersa ESKI (stale) ma'lumot bilan davom etamiz — mundarija
 // deyarli o'zgarmaydi, shuning uchun bir soat eskirgan ro'yxat ko'rsatish
@@ -36,7 +47,7 @@ function fetchJson(url, headers) {
 async function getToc() {
   if (tocCache && Date.now() - tocCache.at < TOC_TTL) return tocCache.data;
   try {
-    const data = await fetchJson(TOC_URL);
+    const data = await fetchJson(TOC_URL, githubHeaders());
     tocCache = { at: Date.now(), data: data };
     return data;
   } catch (e) {
@@ -51,7 +62,7 @@ async function getToc() {
 async function getYillikReja() {
   if (yillikCache && Date.now() - yillikCache.at < TOC_TTL) return yillikCache.data;
   try {
-    const data = await fetchJson(YILLIK_URL);
+    const data = await fetchJson(YILLIK_URL, githubHeaders());
     yillikCache = { at: Date.now(), data: data };
     return data;
   } catch (e) {
@@ -69,7 +80,7 @@ async function getYillikReja() {
 async function getTogarak() {
   if (togarakCache && Date.now() - togarakCache.at < TOC_TTL) return togarakCache.data;
   try {
-    const data = await fetchJson(TOGARAK_URL);
+    const data = await fetchJson(TOGARAK_URL, githubHeaders());
     togarakCache = { at: Date.now(), data: data };
     return data;
   } catch (e) {
@@ -83,9 +94,7 @@ async function getBookPages(file) {
   if (!safe || !safe.endsWith('.json')) throw new Error('bad_file');
   const cached = bookCache.get(safe);
   if (cached && Date.now() - cached.at < BOOK_TTL) return cached.data;
-  // navoiy-ai repo shaxsiy (private) — token bo'lmasa GitHub 404 qaytaradi
-  const headers = config.github.token ? { Authorization: 'Bearer ' + config.github.token } : {};
-  const data = await fetchJson(RAW_BASE + safe, headers);
+  const data = await fetchJson(RAW_BASE + safe, githubHeaders());
   bookCache.set(safe, { at: Date.now(), data: data });
   return data;
 }
