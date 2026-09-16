@@ -256,7 +256,21 @@ async function api(req, res, url) {
     if (body.code) {
       const room = R.getRoom(body.code);
       if (!room || room.hostSub !== session.sub) return json(res, 403, { ok: false, error: 'not_your_room' });
-      if (room.savedSlug) return json(res, 200, { ok: true, slug: room.savedSlug, already: true });
+      if (room.savedSlug) {
+        // Test allaqachon saqlangan — lekin host shu xonada savol
+        // o'chirgan/AI'dan qo'shgan bo'lishi mumkin (bular faqat XOTIRADA,
+        // bazaga darhol yozilmaydi). Shu bosishda joriy bank BAZADAGI
+        // yozuvga qayta yoziladi (havola/slug o'zgarmaydi).
+        if (room.deck && room.deck.bank) {
+          try {
+            await quizzes.updateQuiz(room.savedSlug, { bank: room.deck.bank, slotTemplate: room.slotTemplate });
+          } catch (e) {
+            console.error('[quizzes.save] bankni yangilab bo\'lmadi:', e.message);
+            return json(res, 502, { ok: false, error: 'save_failed' });
+          }
+        }
+        return json(res, 200, { ok: true, slug: room.savedSlug, already: true, updated: true });
+      }
       if (room.deck && room.deck.bank) {
         bank = room.deck.bank;
         slotTemplate = room.slotTemplate;

@@ -193,6 +193,16 @@
   // generatsiya qilingan xonada ko'rinadi — mavzu-bank (QB.TOPICS) yoki
   // saqlangan testda asl manba saqlanmagani uchun qo'shib bo'lmaydi.
   let canAddMoreBank = false;
+  // Joriy xona QAYSI saqlangan testdan ochilgan (bo'lsa) — savol
+  // o'chirish/AI'dan qo'shishdan keyin "💾 O'zgarishlarni saqlash" tugmasi
+  // faqat shu holatda ko'rinadi (yangi, hali saqlanmagan testda kerak emas,
+  // undan "Testni saqlab qo'yish" paneli — pastdagi — ishlatiladi).
+  let currentSavedSlug = null;
+  function setSavedSlug(slug) {
+    currentSavedSlug = slug || null;
+    const btn = $('#syncBankBtn');
+    if (btn) btn.hidden = !currentSavedSlug;
+  }
   // IKKI BOSQICHLI, o'qituvchi nazoratida (xuddi oddiy testdagi kabi): har
   // bosishda AYNI shu mavzuda qidiradi; shu mavzuda BIRON MARTA hech narsa
   // topilmasa — flag qo'yiladi, shundan KEYINGI bosishda OLDINGI mavzudan
@@ -245,9 +255,13 @@
     const wrap = $('#reviewWrap');
     if (!wrap) return;
     resetMoreBankBtn();
+    const syncBtn = $('#syncBankBtn');
+    if (syncBtn) syncBtn.hidden = !currentSavedSlug;
+    if ($('#syncBankStatus')) $('#syncBankStatus').textContent = '';
     if (!bank) {
       wrap.hidden = true;
       if ($('#moreBankQBtn')) $('#moreBankQBtn').hidden = true;
+      if (syncBtn) syncBtn.hidden = true;
       return;
     }
     const parts = [];
@@ -271,6 +285,7 @@
     if (!parts.length) {
       wrap.hidden = true;
       if ($('#moreBankQBtn')) $('#moreBankQBtn').hidden = true;
+      if (syncBtn) syncBtn.hidden = true;
       return;
     }
     $('#reviewList').innerHTML = parts.join('');
@@ -326,6 +341,10 @@
     const copy = $('#copyIndivLinkBtn');
     if (copy) copy.hidden = false;
     if (state.indivMeta) state.indivMeta.slug = slug;
+    // Endi shu xona SAQLANGAN testga bog'landi — keyingi savol
+    // o'chirish/AI'dan qo'shishdan so'ng "💾 O'zgarishlarni saqlash"
+    // tugmasi ko'rinishi kerak.
+    setSavedSlug(slug);
   }
 
   // `auto` = true bo'lsa — Kitobdan/Yillik reja/To'garak'dan yaratilgan
@@ -1796,6 +1815,34 @@
       });
     }
 
+    // Test allaqachon saqlangan bo'lsa: savol o'chirilgan/AI'dan qo'shilgan
+    // bo'lishi mumkin (faqat xonada, xotirada) — shu tugma bilan joriy
+    // bank BAZADAGI yozuvga qayta yoziladi (havola o'zgarmaydi).
+    const syncBankBtn = $('#syncBankBtn');
+    if (syncBankBtn) {
+      syncBankBtn.addEventListener('click', async () => {
+        if (!state.session || !state.code) return;
+        const st = $('#syncBankStatus');
+        syncBankBtn.disabled = true;
+        if (st) st.textContent = 'Saqlanmoqda...';
+        try {
+          const r = await fetch('/api/quizzes/save', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: state.session.token, code: state.code, mode: 'individual' })
+          });
+          const d = await r.json();
+          if (!d.ok) throw new Error(d.error || 'fail');
+          if (st) st.textContent = '✓ Saqlandi.';
+          QZ.toast('O‘zgarishlar saqlandi.', 'ok');
+        } catch (e) {
+          if (st) st.textContent = '';
+          QZ.toast('Saqlab bo‘lmadi. Qayta urinib ko‘ring.', 'bad');
+        }
+        syncBankBtn.disabled = false;
+      });
+    }
+
     /* profil */
     $('#avatarGrid').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-av]');
@@ -1981,6 +2028,7 @@
     renderLobby: renderLobby,
     renderReview: renderReview,
     setCanAddMore: setCanAddMore,
+    setSavedSlug: setSavedSlug,
     resetMoreBankBtn: resetMoreBankBtn,
     handleMoreBankErr: handleMoreBankErr,
     renderSavePanel: renderSavePanel,
