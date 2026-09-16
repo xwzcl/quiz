@@ -672,6 +672,27 @@ async function api(req, res, url) {
     // faqat saqlash/"Manba" ko'rsatish uchun saqlanib qoladi.
     const aiMode = srcMode === 'book' ? 'text' : srcMode;
 
+    // Navoiy AYNI shu kitob bet oralig'i (yoki mavzu) uchun ilgari ham
+    // so'rov yuborgan bo'lishi mumkin (masalan video qayta ishlanganda) —
+    // bunda YANGI nusxa yaratmasdan, avval saqlangan test havolasini
+    // qaytaramiz (AI ham qayta chaqirilmaydi).
+    try {
+      const existing = await quizzes.findExisting({
+        mode: testMode,
+        teacherEmail: 'api@quizai.uz',
+        bookFile: srcMode === 'book' ? bookFile : '',
+        pageFrom: srcMode === 'book' ? pageFrom : null,
+        pageTo: srcMode === 'book' && Number.isFinite(pageTo) ? pageTo : null,
+        subject: body.subject,
+        topic: topic || title
+      });
+      if (existing) {
+        return json(res, 200, { ok: true, slug: existing.slug, link: config.siteUrl + '/t/' + existing.slug, title: existing.title, reused: true });
+      }
+    } catch (e) {
+      console.error('[external.create-quiz] findExisting', e.message);
+    }
+
     try {
       if (testMode === 'individual') {
         // Individual (har o'quvchiga o'z tartibida) test: bir marta AI

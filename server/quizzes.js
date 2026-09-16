@@ -211,6 +211,41 @@ async function saveQuiz(data) {
   }
 }
 
+// Tashqi API (/api/external/create-quiz) bir xil kitob bet oralig'i
+// (yoki bir xil mavzu) uchun QAYTA so'rov yuborsa — har safar YANGI
+// nusxa saqlamasdan (bir xil dars ko'p marta so'ralishi mumkin, masalan
+// Navoiy videoni qayta ishlaganda), avvalgi saqlangan testni topib
+// qaytaramiz. Faqat shu API orqali (`teacherEmail`) saqlanganlar orasidan
+// qidiradi — o'qituvchi qo'lda saqlagan boshqa testga tasodifan
+// bog'lanib qolmasin.
+async function findExisting(f) {
+  const mode = f.mode === 'individual' ? 'individual' : 'fixed';
+  if (!config.supabase.enabled) {
+    return local.find((r) => {
+      if (r.mode !== mode || r.teacher_email !== f.teacherEmail) return false;
+      if (f.bookFile) return r.book_file === f.bookFile && r.page_from === f.pageFrom && (r.page_to || null) === (f.pageTo || null);
+      return (r.subject || '') === (f.subject || '') && (r.topic || '') === (f.topic || '');
+    });
+  }
+  const params = ['select=*', 'limit=1', 'mode=eq.' + mode, 'teacher_email=eq.' + encodeURIComponent(f.teacherEmail)];
+  if (f.bookFile) {
+    params.push('book_file=eq.' + encodeURIComponent(f.bookFile));
+    params.push('page_from=eq.' + f.pageFrom);
+    params.push(f.pageTo != null ? 'page_to=eq.' + f.pageTo : 'page_to=is.null');
+  } else {
+    params.push('subject=eq.' + encodeURIComponent(f.subject || ''));
+    params.push('topic=eq.' + encodeURIComponent(f.topic || ''));
+  }
+  try {
+    const r = await fetch(restUrl(TABLE) + '?' + params.join('&'), { headers: headers() });
+    if (!r.ok) return null;
+    const rows = await r.json();
+    return rows[0] || null;
+  } catch (e) {
+    return null;
+  }
+}
+
 async function getBySlug(slug) {
   const safe = safeSlug(slug);
   if (!safe) throw new Error('bad_slug');
@@ -363,5 +398,5 @@ async function updateQuiz(slug, data) {
   return out[0] || null;
 }
 
-module.exports = { saveQuiz, getBySlug, listQuizzes, removeQuiz, removeQuizzes, updateQuiz, sanitizeBank, bankOf };
+module.exports = { saveQuiz, findExisting, getBySlug, listQuizzes, removeQuiz, removeQuizzes, updateQuiz, sanitizeBank, bankOf };
 
