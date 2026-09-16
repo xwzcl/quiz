@@ -2648,14 +2648,14 @@
     render();
   }
 
-  /* `opts.edit` = true bo'lsa test TAHRIRLASH uchun ochiladi: savollar
+  /* Oddiy (fixed) test har doim TAHRIRLASH rejimida ochiladi: savollar
      ro'yxati odatdagidek tahrirlanadi va pastda "O'zgarishlarni saqlash"
-     tugmasi chiqadi (havola o'zgarmaydi). Aks holda test faqat o'ynash
-     uchun ochiladi. */
-  function loadSaved(data, opts) {
-    const editMode = !!(opts && opts.edit);
+     tugmasi chiqadi (havola o'zgarmaydi) — qayerdan ochilishidan qat'i
+     nazar (admin panel, "Saqlangan testlar" ro'yxati, /t/<slug> havolasi).
+     Individual test hech qachon shu yerda tahrirlanmaydi (faqat AI banki). */
+  function loadSaved(data) {
     // Har yuklashda toza holat: tahrirlash tugmasi faqat pastdagi "fixed"
-    // shoxida, edit rejimida yoqiladi (individual testda umuman chiqmaydi).
+    // shoxida yoqiladi (individual testda umuman chiqmaydi).
     editingSlug = null;
     if ($('#updateQuizBtn')) $('#updateQuizBtn').hidden = true;
     if ($('#quizTitle')) $('#quizTitle').value = data.title || '';
@@ -2718,13 +2718,17 @@
 
     // Oddiy (fixed) test — savollar ro'yxati o'zi "tayyor holat": ko'rib
     // chiqish + "O'yinni boshlash" tugmasi. "Havola bilan saqlash" kerak
-    // emas (allaqachon saqlangan).
+    // emas (allaqachon saqlangan) — buning o'rniga "O'zgarishlarni saqlash"
+    // ISHLAYDI (qayerdan ochilgan bo'lishidan qat'i nazar: admin panel,
+    // "Saqlangan testlar" ro'yxati yoki to'g'ridan-to'g'ri /t/<slug>
+    // havolasi) — aks holda o'qituvchi savol o'chirib/qo'shib, saqlay
+    // olmay qolardi (egalik server tomonida allaqachon tekshiriladi).
     if ($('#saveLinkBtn')) $('#saveLinkBtn').hidden = true;
     if ($('#individualBlock')) $('#individualBlock').hidden = true;
     if ($('#individualTypesWrap')) $('#individualTypesWrap').hidden = true;
     state.quiz.title = data.title || '';
     state.quiz.questions = (Array.isArray(data.questions) ? data.questions : []).map(QT.normalize);
-    editingSlug = editMode && data.slug ? data.slug : null;
+    editingSlug = data.slug || null;
     if ($('#updateQuizBtn')) $('#updateQuizBtn').hidden = !editingSlug;
     if (editingSlug && $('#saveLinkStatus')) {
       const parts = [];
