@@ -910,6 +910,7 @@
       '<div class="topic-row-actions">' +
       '<button type="button" class="btn btn-sm ' + (testSlug ? 'btn-flash' : 'btn-test') + '" data-act="test"' +
       (testSlug ? ' data-slug="' + esc(testSlug) + '"' : '') + '>' + (testSlug ? '⚡ ' : '') + 'Test</button>' +
+      (testSlug ? '<button type="button" class="row-edit" data-edit-slug="' + esc(testSlug) + '" title="Savollarni ko‘rib chiqish/tahrirlash">✏️</button>' : '') +
       (testSlug && deletableSlugs.has(testSlug) ? '<button type="button" class="row-del" data-del-slug="' + esc(testSlug) + '" title="Saqlangan testni o‘chirish">✕</button>' : '') +
       '<button type="button" class="btn btn-sm ' + (indivSlug ? 'btn-flash' : 'btn-indiv') + '" data-act="indiv"' +
       (indivSlug ? ' data-slug="' + esc(indivSlug) + '"' : '') + '>' + (indivSlug ? '⚡ ' : '') + 'Individual</button>' +
@@ -2394,12 +2395,37 @@
         }
       }
 
+      // Mavzular ro'yxatidagi "✏️" — testni O'YNAMASDAN, savollarni ko'rib
+      // chiqish/tahrirlash (o'chirish/qo'shish + "O'zgarishlarni saqlash")
+      // ekraniga ochadi. Bir xil manzil "Saqlangan testlar" ro'yxati va
+      // /t/<slug> havolasi bilan ishlatiladigan loadSaved()ning o'zi.
+      async function handleRowEdit(editBtn) {
+        const slug = editBtn.dataset.editSlug;
+        if (!slug) return;
+        editBtn.disabled = true;
+        try {
+          const r = await fetch('/api/quizzes/' + encodeURIComponent(slug));
+          const d = await r.json();
+          if (!d.ok || !d.quiz) throw new Error(d.error || 'not_found');
+          resetView();
+          loadSaved(d.quiz);
+          QZ.show('dash');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (e) {
+          QZ.toast('Testni ochib bo‘lmadi. Qayta urinib ko‘ring.', 'bad');
+        } finally {
+          editBtn.disabled = false;
+        }
+      }
+
       function wireTopicList(sel) {
         const el = $(sel);
         if (!el) return;
         el.addEventListener('click', (e) => {
           const delBtn = e.target.closest('.row-del');
           if (delBtn) return handleRowDelete(delBtn);
+          const editBtn = e.target.closest('.row-edit');
+          if (editBtn) return handleRowEdit(editBtn);
           const btn = e.target.closest('button[data-act]');
           const row = e.target.closest('.topic-row');
           if (btn && row) handleTopicRowClick(row, btn);

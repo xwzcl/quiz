@@ -469,6 +469,11 @@
             <summary>Savollarni ko‘rib chiqish (o‘quvchilarga berishdan oldin tekshiring)</summary>
             <div id="reviewList" class="review-list"></div>
             <button type="button" class="btn btn-sm" id="moreBankQBtn" hidden>➕ Yana savol qo‘shish (AI'dan)</button>
+            <!-- Test allaqachon saqlangan bo'lsa (havolasi bor) — savol
+                 o'chirish/AI'dan qo'shishdan keyin BAZADAGI nusxani yangilash
+                 uchun. Yangi (hali saqlanmagan) testda kerak emas. -->
+            <button type="button" class="btn btn-sm btn-primary" id="syncBankBtn" hidden>💾 O‘zgarishlarni saqlash</button>
+            <span class="hint" id="syncBankStatus"></span>
           </details>
 
           <!-- Individual test: ko'rib chiqqandan keyin saqlash + ulashish havolasi.

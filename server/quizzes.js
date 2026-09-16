@@ -338,6 +338,17 @@ async function updateQuiz(slug, data) {
     patch.questions = questions;
   }
 
+  // Individual (AI banki) test — xonada savol o'chirilgan/AI'dan qo'shilgan
+  // bo'lishi mumkin (faqat xotirada) — shu o'zgarishlarni BAZADAGI yozuvga
+  // qayta yozish uchun (havola/slug o'zgarmaydi).
+  if (data && data.bank) {
+    if (row.mode !== 'individual') throw new Error('fixed_no_bank');
+    const bank = sanitizeBank(data.bank);
+    if (!bank) throw new Error('no_questions');
+    patch.questions = { bank: bank };
+    if (data.slotTemplate) patch.slot_template = QB.normalizeTemplateForBank(bank, data.slotTemplate);
+  }
+
   if (!Object.keys(patch).length) throw new Error('nothing_to_update');
 
   if (!config.supabase.enabled) return local.update(safe, patch);
