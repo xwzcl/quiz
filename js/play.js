@@ -1657,7 +1657,7 @@
       if (teams) {
         rosterWrap.hidden = false;
         rosterWrap.innerHTML = teams
-          .map((tm) => {
+          .map((tm, i) => {
             const members = (tm.members || [])
               .slice()
               .sort((a, b) => (b.score || 0) - (a.score || 0))
@@ -1671,8 +1671,15 @@
                   '<b class="final-team-mem-score">' + (mm.score || 0) + '</b></li>'
               )
               .join('');
+            // Podium O'RTADA (order:0) turishi uchun kartalar navbat bilan
+            // chapga (manfiy order) va o'ngga (musbat order) taqsimlanadi:
+            // 1-guruh chapga, 2-guruh o'ngga, 3-guruh yana chapga... 2 ta
+            // guruhda aynan "ikki tomonga" chiqadi.
+            const side = i % 2 === 0 ? -1 : 1;
+            const depth = Math.floor(i / 2) + 1;
+            const order = side * depth;
             return (
-              '<div class="final-team-card" style="--tc:' + esc(tm.color) + '">' +
+              '<div class="final-team-card" style="--tc:' + esc(tm.color) + ';order:' + order + '">' +
               '<h4>' + esc(tm.name) + '</h4>' +
               '<ul class="final-team-mem-list">' + members + '</ul>' +
               '</div>'
