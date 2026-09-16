@@ -919,7 +919,13 @@ async function handleHostCreate(ctx, sock, session, quiz, existingRoom) {
     code: room.code,
     bank: room.mode === 'individual' ? room.deck.bank : null,
     canAddMore: room.mode === 'individual' && !!room.aiSource,
-    savedSlug: room.savedSlug || null
+    savedSlug: room.savedSlug || null,
+    // "Oldingi mavzudan qo'shish" uchun zaxira manba (klient TOC holatini
+    // bilmasa ham, masalan test ⚡ orqali qayta ochilgan bo'lsa) — qarang
+    // js/play.js getPageWindowFallback.
+    bookFile: room.bookFile || null,
+    pageFrom: room.pageFrom != null ? room.pageFrom : null,
+    pageTo: room.pageTo != null ? room.pageTo : null
   });
   R.pushLobby(room);
 }

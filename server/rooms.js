@@ -238,7 +238,12 @@ async function createIndividualRoomFromBook(session, quizRaw) {
   const deck = QB.createDeckFromBank(bank, quizRaw.slotTemplate);
   if (!deck) return null;
   const source = isTopic ? { mode: 'topic', topic: bt.topic } : { mode: 'text', text: bt.text, title: bt.title };
-  return registerIndividualRoom(session, deck, quizRaw.title || bt.title, bt.title, null, quizRaw.slotTimes, source, quizRaw.lang);
+  const room = registerIndividualRoom(session, deck, quizRaw.title || bt.title, bt.title, null, quizRaw.slotTimes, source, quizRaw.lang);
+  // "Oldingi mavzudan qo'shish" zaxira yo'li uchun (qarang createRoomFromSaved).
+  room.bookFile = bt.file || null;
+  room.pageFrom = bt.from != null ? bt.from : null;
+  room.pageTo = bt.to != null ? bt.to : null;
+  return room;
 }
 
 // Saqlangan testdan xona: individual bo'lsa saqlangan bank ishlatiladi,
@@ -272,7 +277,15 @@ async function createRoomFromSaved(session, quizRaw) {
       } else if (row.topic) {
         aiSource = { mode: 'topic', topic: row.topic };
       }
-      return registerIndividualRoom(session, deck, quizRaw.title || row.title, row.title, row.slug, quizRaw.slotTimes, aiSource, 'uz');
+      const room = registerIndividualRoom(session, deck, quizRaw.title || row.title, row.title, row.slug, quizRaw.slotTimes, aiSource, 'uz');
+      // "Oldingi mavzudan qo'shish" (aniq TOC topilmasa) uchun zaxira: shu
+      // kitobning JORIY bo'limdan OLDINGI bir necha beti — klient TOC
+      // holatini bilmasa ham (masalan test ⚡ orqali qayta ochilgan bo'lsa)
+      // ishlaydi, qarang server.js handleHostCreate va js/play.js.
+      room.bookFile = row.book_file || null;
+      room.pageFrom = row.page_from != null ? row.page_from : null;
+      room.pageTo = row.page_to != null ? row.page_to : null;
+      return room;
     }
     if (row.topic_id) {
       return createIndividualRoom(session, {
@@ -306,6 +319,9 @@ function restartRoom(oldRoom, newRoom) {
   oldRoom.savedSlug = newRoom.savedSlug;
   oldRoom.aiSource = newRoom.aiSource;
   oldRoom.aiLang = newRoom.aiLang;
+  oldRoom.bookFile = newRoom.bookFile || null;
+  oldRoom.pageFrom = newRoom.pageFrom != null ? newRoom.pageFrom : null;
+  oldRoom.pageTo = newRoom.pageTo != null ? newRoom.pageTo : null;
   // Guruhli jang sozlamasi ham yangi test bilan almashadi (agar yangisida
   // bo'lmasa — o'chadi, o'quvchilar guruhni qaytadan tanlashi kerak bo'ladi).
   oldRoom.teamCount = newRoom.teamCount || 0;
