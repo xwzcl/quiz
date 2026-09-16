@@ -369,8 +369,14 @@
     };
     const srcInfo = $('#saveSourceInfo');
     if (srcInfo) {
-      let label = SOURCE_LABELS[meta.source] || '';
-      if (label && ['book', 'yillik', 'togarak'].indexOf(meta.source) >= 0 && meta.bookTitle) {
+      // Eski saqlangan testlarda (bu ustun qo'shilishidan oldin yozilgan)
+      // `source` bo'sh bo'lishi mumkin — shu holda mavjud maydonlardan
+      // (kitob nomi bor-yo'qligidan) taxminiy manba chiqaramiz, "Manba"
+      // umuman ko'rinmay qolmasin.
+      let src = meta.source;
+      if (!src) src = meta.bookTitle ? 'book' : meta.topic ? 'topic' : '';
+      let label = SOURCE_LABELS[src] || '';
+      if (label && ['book', 'yillik', 'togarak'].indexOf(src) >= 0 && meta.bookTitle) {
         label +=
           ': ' + meta.bookTitle + (meta.pageFrom ? ' (' + meta.pageFrom + (meta.pageTo ? '–' + (meta.pageTo - 1) : '') + '-bet)' : '');
       }

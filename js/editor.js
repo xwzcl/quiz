@@ -1819,26 +1819,21 @@
       try {
         prev = await getPreviousTopicSource();
       } catch (e) {}
-      if (!prev) {
-        if (status) {
-          status.className = 'ai-status is-bad';
-          status.textContent = 'Oldingi mavzu topilmadi — qo‘shib bo‘lmaydi.';
-        }
-        btn.disabled = false;
-        btn.textContent = orig;
-        return;
-      }
-      btn.textContent = 'Oldingi mavzudan qo‘shilmoqda...';
+      // Oldingi mavzu umuman topilmasa (masalan test "Mavzu" — erkin matn —
+      // asosida tuzilgan, kitob/bet bilan bog'liq emas, haqiqiy "oldingi
+      // mavzu" tushunchasi yo'q) — muvaffaqiyatsiz bo'lib qolmasin, joriy
+      // mavzuda qayta urinamiz (eski/takroriy savol ham qabul qilinadi).
+      btn.textContent = prev ? 'Oldingi mavzudan qo‘shilmoqda...' : 'Qo‘shilmoqda...';
       try {
         const added = await requestMoreQuestions(
-          { mode: prev.mode, text: prev.text || '', topic: prev.topic || '', title: prev.title },
+          prev ? { mode: prev.mode, text: prev.text || '', topic: prev.topic || '', title: prev.title } : {},
           exclude
         );
         if (status) {
           status.className = added ? 'ai-status is-ok' : 'ai-status is-bad';
           status.textContent = added
-            ? added + ' ta savol OLDINGI MAVZUDAN qo‘shildi.'
-            : 'Oldingi mavzuda ham yangi savol topilmadi.';
+            ? added + ' ta savol ' + (prev ? 'OLDINGI MAVZUDAN qo‘shildi.' : 'qo‘shildi.')
+            : 'Yangi savol topilmadi.';
         }
         render();
         if (QZ.refreshMe) QZ.refreshMe();
