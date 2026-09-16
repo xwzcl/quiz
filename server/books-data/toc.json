@@ -1,0 +1,3389 @@
+{
+  "10-11-sinf-informatika-cambridge.json": {
+    "grade": 10,
+    "subject": "informatika",
+    "title": "10-11-sinf Informatika (Cambridge)",
+    "chapters": [
+      {
+        "title": "Bilimlar bazas",
+        "page": 1,
+        "subtopics": [
+          {
+            "title": "Maʼlumot, axborot va bilimlar bazasi",
+            "page": 2
+          },
+          {
+            "title": "Maʼlumot manbasi",
+            "page": 3
+          },
+          {
+            "title": "Axborotning sifati",
+            "page": 6
+          },
+          {
+            "title": "Dasturiy kod yozish, kodlash va maʼlumotni shifrlash",
+            "page": 8
+          },
+          {
+            "title": "Ma’lumotlarning to‘g‘riligini tekshirish",
+            "page": 16
+          },
+          {
+            "title": "Xulosa",
+            "page": 21
+          }
+        ]
+      },
+      {
+        "title": "Texnik va dasturiy taʼminot",
+        "page": 23,
+        "subtopics": [
+          {
+            "title": "Texnik ta’minot",
+            "page": 24
+          },
+          {
+            "title": "Tizim, dastur va foydalanuvchi interfeysi",
+            "page": 35
+          },
+          {
+            "title": "Utilita dasturiy taʼminoti",
+            "page": 49
+          },
+          {
+            "title": "Buyurtma yoki tayyor dasturiy taʼminot",
+            "page": 51
+          },
+          {
+            "title": "Kompilyatorlar va interpretatorlar",
+            "page": 52
+          },
+          {
+            "title": "Xulosa",
+            "page": 52
+          }
+        ]
+      },
+      {
+        "title": "Kuzatuv va boshqaruv",
+        "page": 54,
+        "subtopics": [
+          {
+            "title": "Sensorlar",
+            "page": 55
+          },
+          {
+            "title": "Xulosa",
+            "page": 59
+          }
+        ]
+      },
+      {
+        "title": "Elektron xavfsizlik, salomatlik va xavfsizlik",
+        "page": 61,
+        "subtopics": [
+          {
+            "title": "Kirish",
+            "page": 62
+          },
+          {
+            "title": "Elektron xavfsizlik",
+            "page": 62
+          },
+          {
+            "title": "Salomatlik va xavfsizlik",
+            "page": 67
+          },
+          {
+            "title": "Xulosa",
+            "page": 69
+          }
+        ]
+      },
+      {
+        "title": "Raqamli tengsizlik",
+        "page": 71,
+        "subtopics": [
+          {
+            "title": "Raqamli tengsizlik nima?",
+            "page": 72
+          },
+          {
+            "title": "Raqamli tengsizlikning sababi nimada?",
+            "page": 72
+          },
+          {
+            "title": "Kelajak",
+            "page": 76
+          },
+          {
+            "title": "Xulosa",
+            "page": 77
+          }
+        ]
+      },
+      {
+        "title": "Tarmoqlardan foydalanish",
+        "page": 78,
+        "subtopics": [
+          {
+            "title": "Tarmoq kompyuterlari",
+            "page": 79
+          },
+          {
+            "title": "Internet",
+            "page": 84
+          },
+          {
+            "title": "Butunjahon oʻrgimchak toʻri",
+            "page": 87
+          },
+          {
+            "title": "Internetda muloqot qilish",
+            "page": 88
+          },
+          {
+            "title": "Mobil tarmoqlar",
+            "page": 89
+          },
+          {
+            "title": "Video va veb konferensiya",
+            "page": 90
+          },
+          {
+            "title": "Xulosa",
+            "page": 94
+          }
+        ]
+      },
+      {
+        "title": "Ekspert tizimlar",
+        "page": 95,
+        "subtopics": [
+          {
+            "title": "Ekspert tizim nima degani?",
+            "page": 96
+          },
+          {
+            "title": "Ekspert tizimlar qanday ishlatiladi?",
+            "page": 98
+          },
+          {
+            "title": "Maʼlumotlarga ishlov berish tizimlari",
+            "page": 98
+          },
+          {
+            "title": "Xulosa",
+            "page": 102
+          }
+        ]
+      },
+      {
+        "title": "Elektron jadvallar",
+        "page": 103,
+        "subtopics": [
+          {
+            "title": "Elektron jadval yaratish",
+            "page": 104
+          },
+          {
+            "title": "Grafik va diagrammalar",
+            "page": 133
+          },
+          {
+            "title": "Modellashtirish",
+            "page": 137
+          },
+          {
+            "title": "Simulyatorlar",
+            "page": 139
+          },
+          {
+            "title": "Xulosa",
+            "page": 140
+          }
+        ]
+      },
+      {
+        "title": "Maʼlumotlar bazasi va fayl konsepsiyalari",
+        "page": 143,
+        "subtopics": [
+          {
+            "title": "Ma’lumotlar bazasini yaratish",
+            "page": 144
+          },
+          {
+            "title": "Uchinchi normal shaklga normallashtirish",
+            "page": 169
+          },
+          {
+            "title": "Ma’lumotlar lugʻati",
+            "page": 174
+          },
+          {
+            "title": "Fayl va ma’lumotlarni boshqarish",
+            "page": 177
+          },
+          {
+            "title": "Xulosa",
+            "page": 181
+          }
+        ]
+      },
+      {
+        "title": "Tovush va videoni tahrirlash",
+        "page": 184,
+        "subtopics": [
+          {
+            "title": "Videoni tahrirlash dasturiy ta’minoti",
+            "page": 185
+          },
+          {
+            "title": "Tovushni tahrirlash dasturiy ta’minoti",
+            "page": 191
+          },
+          {
+            "title": "Xulosa",
+            "page": 195
+          }
+        ]
+      },
+      {
+        "title": "Yangi texnologiyalar",
+        "page": 197,
+        "subtopics": [
+          {
+            "title": "Texnologiya va bizning turmush tarzimiz",
+            "page": 198
+          },
+          {
+            "title": "Uch oʻlchamli printer",
+            "page": 198
+          },
+          {
+            "title": "Toʻrtinchi va beshinchi avlod uyali aloqasi",
+            "page": 199
+          },
+          {
+            "title": "Sunʼiy intellekt",
+            "page": 200
+          },
+          {
+            "title": "Boyitilgan reallik",
+            "page": 201
+          },
+          {
+            "title": "Biometrik axborot",
+            "page": 202
+          },
+          {
+            "title": "Avtomatlashtirilgan tarjima",
+            "page": 203
+          },
+          {
+            "title": "Bulutli hisoblashlar",
+            "page": 203
+          },
+          {
+            "title": "Golografik tasvirlash",
+            "page": 204
+          },
+          {
+            "title": "Golografik va toʻrtinchi avlod optik maʼlumotlarni saqlash",
+            "page": 204
+          },
+          {
+            "title": "Kvant kriptografiyasi",
+            "page": 205
+          },
+          {
+            "title": "Robototexnika",
+            "page": 205
+          },
+          {
+            "title": "QR kodlar",
+            "page": 206
+          },
+          {
+            "title": "Taqiladigan hisoblash qurilmalari",
+            "page": 206
+          },
+          {
+            "title": "Ultra yuqori aniqlik darajasidagi televideniye",
+            "page": 207
+          },
+          {
+            "title": "Koʻrish qobiliyatini yaxshilash",
+            "page": 207
+          },
+          {
+            "title": "Virtual reallik",
+            "page": 208
+          },
+          {
+            "title": "Xulosa",
+            "page": 209
+          }
+        ]
+      },
+      {
+        "title": "Axborot texnologiyalarining o‘rni va jamiyatdagi ta’siri",
+        "page": 210,
+        "subtopics": [
+          {
+            "title": "E-biznes nima?",
+            "page": 211
+          },
+          {
+            "title": "Internet banking",
+            "page": 211
+          },
+          {
+            "title": "Online shopping",
+            "page": 211
+          },
+          {
+            "title": "Elektron pul oʻtkazmalari",
+            "page": 212
+          },
+          {
+            "title": "Zaxiralarni avtomatik boshqarish",
+            "page": 212
+          },
+          {
+            "title": "Raqamli valyuta",
+            "page": 213
+          },
+          {
+            "title": "Ma’lumotlarni intellektual tahlillash",
+            "page": 213
+          },
+          {
+            "title": "Ijtimoiy tarmoq",
+            "page": 214
+          },
+          {
+            "title": "Video konferensiya",
+            "page": 215
+          },
+          {
+            "title": "Veb-konferensiya",
+            "page": 216
+          },
+          {
+            "title": "Sportda texnologiyalar",
+            "page": 218
+          },
+          {
+            "title": "Tibbiyotda texnologiyalar",
+            "page": 218
+          },
+          {
+            "title": "Masofadan ishlash",
+            "page": 218
+          },
+          {
+            "title": "Jamiyatda texnologiyalar",
+            "page": 218
+          },
+          {
+            "title": "Ishlab chiqarishda texnologiyalar",
+            "page": 219
+          },
+          {
+            "title": "Ilgʻor texnologiyalarga asoslangan taʼlim",
+            "page": 219
+          },
+          {
+            "title": "Xulosa",
+            "page": 220
+          }
+        ]
+      },
+      {
+        "title": "Tarmoqlar",
+        "page": 221,
+        "subtopics": [
+          {
+            "title": "Tarmoqning komponentlari",
+            "page": 222
+          },
+          {
+            "title": "Tarmoq xavfsizligi",
+            "page": 232
+          },
+          {
+            "title": "Sun’iy yoʻldosh orqali aloqa tizimlari",
+            "page": 239
+          },
+          {
+            "title": "Xulosa",
+            "page": 241
+          }
+        ]
+      },
+      {
+        "title": "Loyiha boshqaruvi",
+        "page": 243,
+        "subtopics": [
+          {
+            "title": "Loyiha boshqaruvining bosqichlari",
+            "page": 244
+          },
+          {
+            "title": "Loyiha boshqaruvi dasturiy ta’minoti turlari",
+            "page": 245
+          },
+          {
+            "title": "Loyiha boshqaruvi dasturiy ta’minoti",
+            "page": 246
+          },
+          {
+            "title": "Kritik yoʻllarni tahlil qilish",
+            "page": 248
+          },
+          {
+            "title": "Gantt diagrammalari",
+            "page": 249
+          },
+          {
+            "title": "Avariya/falokatdan keyingi tiklanishni boshqarish",
+            "page": 252
+          },
+          {
+            "title": "Prototiplash",
+            "page": 254
+          },
+          {
+            "title": "Kompyuter yordamida dizayn yaratish va ishlab chiqarish",
+            "page": 257
+          },
+          {
+            "title": "Xulosa",
+            "page": 258
+          }
+        ]
+      },
+      {
+        "title": "Tizimdan foydalanish sikli",
+        "page": 260,
+        "subtopics": [
+          {
+            "title": "Tahlil",
+            "page": 261
+          },
+          {
+            "title": "Dizayn",
+            "page": 264
+          },
+          {
+            "title": "Ishlab chiqish va sinov",
+            "page": 271
+          },
+          {
+            "title": "Oʻrnatish",
+            "page": 274
+          },
+          {
+            "title": "Hujjat",
+            "page": 276
+          },
+          {
+            "title": "Baholash va texnik xizmat koʻrsatish",
+            "page": 277
+          },
+          {
+            "title": "Xulosa",
+            "page": 279
+          }
+        ]
+      },
+      {
+        "title": "Grafik yaratish",
+        "page": 281,
+        "subtopics": [
+          {
+            "title": "boʻlim: Vektorli va rastrli tasvirlar",
+            "page": 282
+          },
+          {
+            "title": "boʻlim. Vektorli tasvirlar",
+            "page": 284
+          },
+          {
+            "title": "Rastr tasvirlar",
+            "page": 287
+          },
+          {
+            "title": "Xulosa",
+            "page": 290
+          }
+        ]
+      },
+      {
+        "title": "Animatsiya",
+        "page": 291,
+        "subtopics": [
+          {
+            "title": "Xulosa",
+            "page": 296
+          }
+        ]
+      },
+      {
+        "title": "Xatlarni birlashtirish",
+        "page": 297,
+        "subtopics": [
+          {
+            "title": "Xulosa",
+            "page": 306
+          }
+        ]
+      },
+      {
+        "title": "Veb uchun dasturlash",
+        "page": 307,
+        "subtopics": [
+          {
+            "title": "JavaScript",
+            "page": 308
+          },
+          {
+            "title": "Xulosa",
+            "page": 319
+          },
+          {
+            "title": "Qalqib chiquvchi oynalar",
+            "page": 319
+          },
+          {
+            "title": "1-bob. Ma’lumot, axborot, bilimlar bazasi va matn bilan ishlash",
+            "page": 326
+          },
+          {
+            "title": "2-bob. Texnik va dasturiy taʼminot",
+            "page": 327
+          },
+          {
+            "title": "3-bob. Kuzatuv va boshqaruv",
+            "page": 329
+          },
+          {
+            "title": "4-bob. Elektron xavfsizlik, salomatlik va xavfsizlik",
+            "page": 329
+          },
+          {
+            "title": "5-bob. Raqamli tengsizlik",
+            "page": 331
+          },
+          {
+            "title": "6-bob. Tarmoqlardan foydalanish",
+            "page": 331
+          },
+          {
+            "title": "7-bob. Ekspert tizimlari",
+            "page": 332
+          },
+          {
+            "title": "8-bob. Elektron jadvallar",
+            "page": 333
+          },
+          {
+            "title": "9-bob. Maʼlumotlar bazasi va fayl konsepsiyalari",
+            "page": 335
+          },
+          {
+            "title": "10-bob. Tovush va videoni tahrirlash",
+            "page": 336
+          },
+          {
+            "title": "11-bob. Yangi texnologiyalar",
+            "page": 336
+          },
+          {
+            "title": "12-bob. Axborot texnologiyalarining o‘rni va jamiyatdagi ta’siri",
+            "page": 338
+          },
+          {
+            "title": "13-bob. Tarmoqlar",
+            "page": 339
+          },
+          {
+            "title": "14-bob. Loyiha boshqaruvi",
+            "page": 341
+          },
+          {
+            "title": "15-bob. Tizimdan foydalanish sikli",
+            "page": 342
+          },
+          {
+            "title": "16-bob. Grafika yaratish",
+            "page": 343
+          },
+          {
+            "title": "17-bob. Animatsiya",
+            "page": 344
+          },
+          {
+            "title": "18-bob. Xatlarni birlashtirish",
+            "page": 344
+          },
+          {
+            "title": "19-bob. Veb uchun dasturlash",
+            "page": 345
+          }
+        ]
+      }
+    ]
+  },
+  "10-sinf-fizika-2022-ozb.json": {
+    "grade": 10,
+    "subject": "fizika",
+    "title": "10-sinf Fizika 2022 (o‘zb)",
+    "chapters": [
+      {
+        "title": "DINAMIKA. ST ATIKA ELEMENTLARI",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Kuchlarni qo‘shish",
+            "page": 8
+          },
+          {
+            "title": "Mark azga intilma kuch.",
+            "page": 11
+          },
+          {
+            "title": "Gr avitatsiya maydonidagi harakat.",
+            "page": 14
+          },
+          {
+            "title": "Masalalar yechish",
+            "page": 17
+          },
+          {
+            "title": "Jism og‘ir ligining harakat turiga bog‘liqligi.",
+            "page": 19
+          },
+          {
+            "title": "Jismning bir nechta k uch ta’siridagi harakati",
+            "page": 23
+          },
+          {
+            "title": "Masalalar y echish.",
+            "page": 26
+          },
+          {
+            "title": "Jismning qi ya tekislikdagi harakati",
+            "page": 28
+          },
+          {
+            "title": "Jismni qiya tekislik bo‘ylab ko‘chirishda bajarilgan ish. Qiya tekislikning foydali ish koeffitsiyenti (FIKi)",
+            "page": 31
+          },
+          {
+            "title": "Masalalar y echish",
+            "page": 33
+          },
+          {
+            "title": "Labor atoriya ishi. Qiya tekislikning FIKini aniqlash",
+            "page": 35
+          },
+          {
+            "title": "Massa mar kazi. Muvozanat turlari. Kuch momenti.",
+            "page": 36
+          },
+          {
+            "title": "Momentlar qoidasig a asoslanib ishlaydigan oddiy mexanizmlar",
+            "page": 40
+          },
+          {
+            "title": "Masalalar y echish.",
+            "page": 43
+          }
+        ]
+      },
+      {
+        "title": "MEXANIK TEBRANISHLAR VA TO‘LQINLAR 15-ma vzu. Mexanik tebranishlar.",
+        "page": 48,
+        "subtopics": [
+          {
+            "title": "Prujinali v a matematik mayatniklar",
+            "page": 52
+          },
+          {
+            "title": "Labor atoriya ishi. Matematik mayatnik yordamida erkin tushish tezlanishini aniqlash",
+            "page": 54
+          },
+          {
+            "title": "Me xanik to‘lqinlar",
+            "page": 55
+          },
+          {
+            "title": "T ovush to‘lqinlari",
+            "page": 57
+          },
+          {
+            "title": "Masalalar y echish",
+            "page": 61
+          }
+        ]
+      },
+      {
+        "title": "GIDRODINAMIKA VA AERODINAMIKA",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Suyuqlik va gazlar harakati",
+            "page": 66
+          },
+          {
+            "title": "Harak atlanayotgan gaz va suyuqlik bosimining tezlikka bog‘liqligidan texnikada foydalanish",
+            "page": 70
+          },
+          {
+            "title": "Masalalar y echish",
+            "page": 72
+          }
+        ]
+      },
+      {
+        "title": "ELEKTROS T ATIK MAYDON",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Elektr maydon kuchlanganligining superpozitsiya prinsipi",
+            "page": 76
+          },
+          {
+            "title": "Zary adlangan sharning elektr maydoni",
+            "page": 80
+          },
+          {
+            "title": "Masalalar y echish",
+            "page": 84
+          },
+          {
+            "title": "Elektr ostatik maydonda nuqtaviy zaryadni ko‘chirishda bajarilgan ish",
+            "page": 85
+          },
+          {
+            "title": "Elektr ma ydonda joylashgan nuqtaviy zaryadning potensial energiyasi",
+            "page": 87
+          },
+          {
+            "title": "Elektr ma ydon energiyasi",
+            "page": 91
+          },
+          {
+            "title": "Amali y mashg‘ulot. Energiyaning bir turdan boshqasiga aylanishi",
+            "page": 94
+          },
+          {
+            "title": "Masalalar y echish",
+            "page": 95
+          }
+        ]
+      },
+      {
+        "title": "O‘ZGARMAS TOK QONUNLARI",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Tok kuchi va tok zichligi.",
+            "page": 98
+          },
+          {
+            "title": "T o‘liq zanjir uchun Om qonuni.",
+            "page": 103
+          },
+          {
+            "title": "Masalalar yechish",
+            "page": 107
+          },
+          {
+            "title": "Labor atoriya ishi. Tok manbaining EYKi va ichki qarshiligini aniqlash",
+            "page": 109
+          },
+          {
+            "title": "Metall o ‘tkazgichlar qarshiligining temperaturaga bog‘liqligi",
+            "page": 110
+          },
+          {
+            "title": "Masalalar y echish",
+            "page": 115
+          }
+        ]
+      },
+      {
+        "title": "TURLI MUHITLARDA ELEK TR TOKI",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Suyuqliklarda elektr toki",
+            "page": 122
+          },
+          {
+            "title": "F aradeyning birinchi va ikkinchi qonuni.",
+            "page": 125
+          },
+          {
+            "title": "Masalalar y echish",
+            "page": 129
+          },
+          {
+            "title": "Elektr olizdan turmushda va texnikada foydalanish",
+            "page": 130
+          },
+          {
+            "title": "Gazlar da elektr toki. Vakuumda elektr toki.",
+            "page": 132
+          },
+          {
+            "title": "Yarimo ‘tkazgichlar va ularning mеtallardan farqi.",
+            "page": 137
+          },
+          {
+            "title": "Y arimo‘tkazgichlarning elеktr o‘tkazuvchanligi",
+            "page": 139
+          },
+          {
+            "title": "Y arimo‘tkazgichli asboblar va ularning texnikada qo‘llanishi",
+            "page": 142
+          },
+          {
+            "title": "Labor atoriya ishi. Yarimo‘tkazgichli diodning volt-amper tavsifini o‘rganish",
+            "page": 147
+          }
+        ]
+      },
+      {
+        "title": "MAGNIT MAYDON 47-ma vzu. Magnit maydon induksiyasi. Tokli o‘tkazgichlarning magnit maydoni",
+        "page": 150,
+        "subtopics": [
+          {
+            "title": "Magnit ma ydonning tokli o‘tkazgichga ta’siri.",
+            "page": 154
+          },
+          {
+            "title": "T okli o‘tkazgichlarning o‘zaro ta’siri",
+            "page": 159
+          },
+          {
+            "title": "T okli o‘tkazgichni magnit maydonda ko‘chirishda bajarilgan ish.",
+            "page": 161
+          },
+          {
+            "title": "Magnit ma ydonda zaryadli zarraning harakati",
+            "page": 164
+          },
+          {
+            "title": "O‘zg armas tok elektr dvigateli",
+            "page": 167
+          },
+          {
+            "title": "Masalalar y echish",
+            "page": 169
+          },
+          {
+            "title": "Elektr omagnit induksiya",
+            "page": 171
+          },
+          {
+            "title": "Amali y mashg‘ulot. Elektromagnit induksiya hodisasini o‘rganish",
+            "page": 174
+          },
+          {
+            "title": "O‘zinduk siya. Induktivlik",
+            "page": 176
+          },
+          {
+            "title": "Masalalar y echish",
+            "page": 179
+          },
+          {
+            "title": "T okning magnit maydon energiyasi. Moddalarning magnit xossalari",
+            "page": 180
+          },
+          {
+            "title": "Masalalar y echish",
+            "page": 184
+          }
+        ]
+      }
+    ]
+  },
+  "11-sinf-astronomiya-2018-ozb.json": {
+    "grade": 11,
+    "subject": "astronomiya",
+    "title": "11-sinf Astronomiya 2018 (o‘zb)",
+    "chapters": [
+      {
+        "title": "Astronomiya nimani o‘rganadi?  Uning rivojlanish tarixi va boshqa fanlar bilan aloqasi",
+        "page": 3,
+        "subtopics": []
+      },
+      {
+        "title": "AMALIY  ASTRONOMIYA  ASOSLARI",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Yoritgichlarning sutkalik ko‘rinma harakatlari. Yulduz turkumlari",
+            "page": 6
+          },
+          {
+            "title": "Osmon koordinatalari",
+            "page": 11
+          },
+          {
+            "title": "Olam qutbining balandligi va joyning geografik kenglamasi orasidagi bog‘lanish",
+            "page": 15
+          },
+          {
+            "title": "Vaqtni o‘lchashning asoslari",
+            "page": 21
+          },
+          {
+            "title": "Oyning harakati, fazalari va davrlari",
+            "page": 25
+          }
+        ]
+      },
+      {
+        "title": "QUYOSH  SISTEMASINING  TUZILISHI V A  OSMON  JISMLARINING  HARAKATI",
+        "page": 31,
+        "subtopics": [
+          {
+            "title": "Quyosh sistemasining tuzilishi",
+            "page": 31
+          },
+          {
+            "title": "Sutkalik va sutkalik-gorizontal parallaks. Quyosh sistemasi jismlarigacha bo‘lgan masofalarni aniqlash",
+            "page": 38
+          },
+          {
+            "title": "Astronomiyada uzunlik o‘lchov birliklari",
+            "page": 41
+          },
+          {
+            "title": "Ikki jism masalasi. Kosmik tezliklar",
+            "page": 45
+          }
+        ]
+      },
+      {
+        "title": "ASTROFIZIKA  V A  UNING  TADQIQOT  METODLARI",
+        "page": 47,
+        "subtopics": [
+          {
+            "title": "Osmonni elektromagnit to‘lqinli nurlarda o‘rganish – keng to‘lqinli astronomiyaning asosi",
+            "page": 47
+          },
+          {
+            "title": "Nurlanish qonunlari va osmon jismlarining fizik tabiatlarini spektral metodlar yordamida o‘rganish",
+            "page": 56
+          }
+        ]
+      },
+      {
+        "title": "QUYOSH  SISTEMASI  JISMLARINING  FIZIK  TABIATI",
+        "page": 59,
+        "subtopics": [
+          {
+            "title": "Quyosh eng yaqin yulduz. Quyosh haqida umumiy ma’lumot",
+            "page": 59
+          },
+          {
+            "title": "Quyosh xromosferasi va toji",
+            "page": 64
+          },
+          {
+            "title": "Yer rusumidagi planetalar. Merkuriy va Venera",
+            "page": 71
+          },
+          {
+            "title": "Gigant planetalar, ularning yo‘ldoshlari va halqalari",
+            "page": 81
+          },
+          {
+            "title": "Asteroidlar va mitti planetalar",
+            "page": 89
+          },
+          {
+            "title": "Kometalar («dumli yulduzlar»)",
+            "page": 92
+          },
+          {
+            "title": "Quyosh sistemasining kelib chiqishi haqida hozirgi zamon qarashlari",
+            "page": 99
+          }
+        ]
+      },
+      {
+        "title": "YULDUZLAR",
+        "page": 102,
+        "subtopics": [
+          {
+            "title": "Yillik parallaks, yulduzlarning masofalarini aniqlash",
+            "page": 102
+          },
+          {
+            "title": "Yulduzning absolyut kattaligi va uning  yorqinligi bilan bog‘liqligi *",
+            "page": 106
+          },
+          {
+            "title": "Fizik qo‘shaloq yulduzlar va ularning turlari",
+            "page": 111
+          },
+          {
+            "title": "Fizik o‘zgaruvchi yulduzlar: sefeidlar, yangi va o‘ta yangilar",
+            "page": 115
+          },
+          {
+            "title": "Yulduzlar evolyutsiyasi. Neytron yulduzlar va «qora o‘ralar»*",
+            "page": 118
+          }
+        ]
+      },
+      {
+        "title": "KOINOTNING  TUZILISHI  V A  EVOLUTSIYASI",
+        "page": 121,
+        "subtopics": [
+          {
+            "title": "Galaktikamizning tuzilishi, tarkibi va aylanishi",
+            "page": 121
+          },
+          {
+            "title": "Diffuz va chang tumanliklar",
+            "page": 124
+          },
+          {
+            "title": "Tashqi galaktikalar. Galaktikalarning sinflari va spektrlari",
+            "page": 126
+          },
+          {
+            "title": "Koinotning kengayishi. Habbl qonuni*",
+            "page": 130
+          },
+          {
+            "title": "Galaktikalalarning Koinotda taqsimlanishi",
+            "page": 132
+          },
+          {
+            "title": "Kosmonavtika predmeti va uning boshqa fanlar bilan aloqasi",
+            "page": 134
+          },
+          {
+            "title": "Raketa harakati qonunlari. Raketaning tortish kuchi",
+            "page": 138
+          },
+          {
+            "title": "Raketaning strukturasi va konstruktiv xarakteristikasi",
+            "page": 141
+          },
+          {
+            "title": "Tortishishning markaziy maydonida harakatkanayotgan jismning orbitalari",
+            "page": 144
+          },
+          {
+            "title": "Ta’sir sferasi va KA trayektoriyalarini taxminiy hisoblash",
+            "page": 148
+          },
+          {
+            "title": "Yer sun’iy yo‘ldoshlarining orbita elementlari",
+            "page": 151
+          },
+          {
+            "title": "Orbital manyovrlar. SY orbita tekisligini burish",
+            "page": 154
+          },
+          {
+            "title": "KAlarni Oyga uchirish",
+            "page": 158
+          },
+          {
+            "title": "Planetalarga uchish trayektoriyalari. Yerning ta’sir sferasi ichidagi harakat",
+            "page": 160
+          },
+          {
+            "title": "Gomon orbitalari bo‘ylab uchishlar",
+            "page": 163
+          },
+          {
+            "title": "KAning mo‘ljallangan planeta ta’sir sferasidagi harakati",
+            "page": 167
+          }
+        ]
+      }
+    ]
+  },
+  "11-sinf-fizika-2018-ozb.json": {
+    "grade": 11,
+    "subject": "fizika",
+    "title": "11-sinf Fizika 2018 (o‘zb)",
+    "chapters": [
+      {
+        "title": "Magnit Maydon",
+        "page": 4,
+        "subtopics": [
+          {
+            "title": "Magnit maydon. Magnit maydonni tavsiflovchi kattaliklar",
+            "page": 4
+          },
+          {
+            "title": "Bir jinsli magnit maydonning tokli ramkani aylantiruvchi momenti",
+            "page": 7
+          },
+          {
+            "title": "Tokli to‘g‘ri o‘tkazgichning, halqa va g‘altakning magnit maydoni",
+            "page": 10
+          },
+          {
+            "title": "Tokli o‘tkazgichni magnit maydonda ko‘chirishda bajarilgan ish",
+            "page": 13
+          },
+          {
+            "title": "Tokli o‘tkazgichlarning o‘zaro ta’sir kuchi",
+            "page": 15
+          },
+          {
+            "title": "Bir jinsli magnit maydonida zaryadli zarraning harakati. lorens kuchi",
+            "page": 17
+          }
+        ]
+      },
+      {
+        "title": "ElEktroMagnit induksiya",
+        "page": 26,
+        "subtopics": [
+          {
+            "title": "elektromagnit induksiya hodisasi. induksiya elektr yurituvchi kuch. faradey qonuni",
+            "page": 26
+          },
+          {
+            "title": "O‘zinduksiya hodisasi. O‘zinduksiya eYuk. induktivlik",
+            "page": 29
+          },
+          {
+            "title": "Moddalarning magnit xossalari",
+            "page": 32
+          },
+          {
+            "title": "Magnit maydon energiyasi",
+            "page": 35
+          }
+        ]
+      },
+      {
+        "title": "ElEktroMagnit tEbranishlar",
+        "page": 41,
+        "subtopics": [
+          {
+            "title": "erkin elektromagnit tebranishlar (tebranish konturi). Tebranish konturida energiyaning o‘zgarishi",
+            "page": 42
+          },
+          {
+            "title": "Tebranishlarni grafik ravishda tasvirlash. so‘nuvchi elektromagnit tebranishlar",
+            "page": 45
+          },
+          {
+            "title": "Tranzistorli elektromagnit tebranishlar generatori",
+            "page": 48
+          },
+          {
+            "title": "O‘zgaruvchan tok zanjiridagi aktiv qarshilik",
+            "page": 51
+          },
+          {
+            "title": "O‘zgaruvchan tok zanjiridagi kondensator",
+            "page": 55
+          },
+          {
+            "title": "O‘zgaruvchan tok zanjiridagi induktiv g‘altak",
+            "page": 57
+          },
+          {
+            "title": "aktiv qarshilik, induktiv g‘altak va kondensator ketma-ket ulangan o‘zgaruvchan tok zanjiri uchun Om qonuni",
+            "page": 59
+          },
+          {
+            "title": "O‘zgaruvchan tok zanjirida rezonans hodisasi",
+            "page": 62
+          },
+          {
+            "title": "laboratoriya ishi: o‘zgaruvchan tok zanjirida rezonans hodisasini o‘rganish",
+            "page": 65
+          },
+          {
+            "title": "O‘zgaruvchan tokning ishi va quvvati. Quvvat koeffitsiyenti",
+            "page": 66
+          }
+        ]
+      },
+      {
+        "title": "ElEktroMagnit to‘lqinlar va to‘lqin optikasi",
+        "page": 76,
+        "subtopics": [
+          {
+            "title": "elektromagnit tebranishlarning tarqalishi. elektromagnit to‘lqin tezligi.",
+            "page": 76
+          },
+          {
+            "title": "elektromagnit to‘lqinlarning umumiy xossalari (ikki muhit chegarasida qaytishi va sinishi). To‘lqinni xarakterlovchi asosiy tushuncha va kattaliklar",
+            "page": 79
+          },
+          {
+            "title": "Radioaloqaning fizik asoslari. eng sodda radioning tuzilishi va ishlashi. radiolokatsiya",
+            "page": 83
+          },
+          {
+            "title": "Telekvideniyening fizik asoslari. Toshkent – televideniye vatani",
+            "page": 87
+          },
+          {
+            "title": "Yorug‘lik interferensiyasi va difraksiyasi",
+            "page": 91
+          }
+        ]
+      }
+    ]
+  },
+  "5-sinf-informatika-cambridge.json": {
+    "grade": 5,
+    "subject": "informatika",
+    "title": "5-sinf Informatika (Cambridge)",
+    "chapters": [
+      {
+        "title": "Matnli hujjat bilan ishlashni boshlash",
+        "page": 6,
+        "subtopics": [
+          {
+            "title": "Sichqonchadan foydalanish",
+            "page": 7
+          },
+          {
+            "title": "Klaviaturadan foydalanish",
+            "page": 8
+          },
+          {
+            "title": "Soʻz yozish",
+            "page": 9
+          },
+          {
+            "title": "Bosh harflarda yozish",
+            "page": 9
+          },
+          {
+            "title": "Soʻz va gaplar orasida boʻsh joy qoldirish",
+            "page": 9
+          },
+          {
+            "title": "Tinish belgilarini yozish",
+            "page": 9
+          },
+          {
+            "title": "Matnni belgilash va tahrirlash",
+            "page": 11
+          },
+          {
+            "title": "Matnni oʻchirish",
+            "page": 11
+          },
+          {
+            "title": "Matnni koʻchirish",
+            "page": 12
+          },
+          {
+            "title": "Asosiy tugmalarni tanlash",
+            "page": 14
+          },
+          {
+            "title": "Print tugmasi",
+            "page": 15
+          },
+          {
+            "title": "Save tugmasi",
+            "page": 16
+          },
+          {
+            "title": "Hujjatlarni qulay nom bilan saqlash",
+            "page": 18
+          },
+          {
+            "title": "Matnni tekshirish",
+            "page": 19
+          }
+        ]
+      },
+      {
+        "title": "Tasvirlar bilan ishlashni boshlash",
+        "page": 24,
+        "subtopics": [
+          {
+            "title": "Line uskunasidan foydalanish",
+            "page": 26
+          },
+          {
+            "title": "Pencil uskunasidan foydalanish",
+            "page": 29
+          },
+          {
+            "title": "Brush uskunasidan foydalanish",
+            "page": 30
+          },
+          {
+            "title": "Chiziqning qalinligi va rangini oʻzgartirish",
+            "page": 31
+          },
+          {
+            "title": "Shakllar chizish",
+            "page": 34
+          },
+          {
+            "title": "Tasvir qismlaridan nusxa olish, kesib olib tashlash yoki joylashtirishdan foydalanish",
+            "page": 35
+          },
+          {
+            "title": "Eraser uskunasi",
+            "page": 38
+          },
+          {
+            "title": "Tasvirni saqlash",
+            "page": 39
+          }
+        ]
+      },
+      {
+        "title": "Diagrammalar bilan ishlashni boshlash",
+        "page": 43,
+        "subtopics": [
+          {
+            "title": "Axborotni guruhlash",
+            "page": 44
+          },
+          {
+            "title": "Axborotni qiymatini hisoblash",
+            "page": 47
+          },
+          {
+            "title": "Piktogramma yaratish",
+            "page": 50
+          },
+          {
+            "title": "Jadvallar yaratishda Microsoft Excel dasturidan foydalanish",
+            "page": 52
+          },
+          {
+            "title": "Diagramma oʻzi nima?",
+            "page": 56
+          },
+          {
+            "title": "Diagrammaga maʼlumot kiritish",
+            "page": 57
+          },
+          {
+            "title": "Diagramma turini tanlash",
+            "page": 59
+          },
+          {
+            "title": "Maʼlumotlar jadvali asosida diagramma yaratish",
+            "page": 60
+          },
+          {
+            "title": "Diagrammaga x-oʻqi, y-oʻqi hamda diagramma nomini joylash",
+            "page": 62
+          },
+          {
+            "title": "Diagrammadan xulosa chiqarish",
+            "page": 65
+          },
+          {
+            "title": "Ustunli diagramma ustunlari rangini oʻzgartirish",
+            "page": 68
+          },
+          {
+            "title": "Oʻq chiziq qiymatlarini oʻzgartirish",
+            "page": 69
+          }
+        ]
+      },
+      {
+        "title": "Dasturlashni boshlash",
+        "page": 73,
+        "subtopics": [
+          {
+            "title": "Robot bo‘ling",
+            "page": 74
+          },
+          {
+            "title": "Robotni labirint boʻylab harakatlantirish",
+            "page": 75
+          },
+          {
+            "title": "Blok-sxema yaratish",
+            "page": 77
+          },
+          {
+            "title": "Burchaklar bilan ishlash",
+            "page": 78
+          },
+          {
+            "title": "Spraytni oldinga harakatlantirish",
+            "page": 80
+          },
+          {
+            "title": "Spraytni turli yoʻnalishlarda harakatlantirish",
+            "page": 82
+          },
+          {
+            "title": "Debagging jarayoni",
+            "page": 84
+          }
+        ]
+      },
+      {
+        "title": "Qidiruv tizimlarida ishlashni boshlash",
+        "page": 90,
+        "subtopics": [
+          {
+            "title": "Veb-brauzerlar",
+            "page": 93
+          },
+          {
+            "title": "Qidiruv tizimlari",
+            "page": 95
+          },
+          {
+            "title": "Kalit soʻz bilan qidirish",
+            "page": 96
+          },
+          {
+            "title": "Manba ishonchlimi?",
+            "page": 99
+          },
+          {
+            "title": "Manbaga havola",
+            "page": 103
+          }
+        ]
+      },
+      {
+        "title": "Elektron pochtada ishlashni boshlash",
+        "page": 106,
+        "subtopics": [
+          {
+            "title": "Yangi elektron xat yozish",
+            "page": 109
+          },
+          {
+            "title": "Qabul qiluvchining manzilini kiritish va xat yuborish",
+            "page": 112
+          },
+          {
+            "title": "Manzillar kitobiga kirish",
+            "page": 114
+          },
+          {
+            "title": "Elektron xatni oʻqish va unga javob qaytarish",
+            "page": 115
+          },
+          {
+            "title": "Elektron xatlar papkalaridan foydalanish",
+            "page": 118
+          },
+          {
+            "title": "Email xabarlarni uzatish",
+            "page": 120
+          },
+          {
+            "title": "Bir nechta qabul qiluvchini qoʻshish",
+            "page": 124
+          },
+          {
+            "title": "Email xabarini formatlash",
+            "page": 125
+          }
+        ]
+      }
+    ]
+  },
+  "6-sinf-fizika-2017-uzb.json": {
+    "grade": 6,
+    "subject": "fizika",
+    "title": "6-sinf Fizika 2017 (uzb)",
+    "chapters": [
+      {
+        "title": "Fizika nimani o‘rganadi? Fizik hodisalar",
+        "page": 3,
+        "subtopics": []
+      },
+      {
+        "title": "Fizika taraqqiyoti tarixidan ma’lumotlar",
+        "page": 6,
+        "subtopics": []
+      },
+      {
+        "title": "Jamiyat rivojlanishida fizikaning ahamiyati. O‘zbekistonda fizika taraqqiyoti",
+        "page": 8,
+        "subtopics": []
+      },
+      {
+        "title": "Fizikada ishlatil adigan ayrim atamalar",
+        "page": 9,
+        "subtopics": []
+      },
+      {
+        "title": "Kuzatishlar va tajribalar",
+        "page": 10,
+        "subtopics": []
+      },
+      {
+        "title": "Fizik kattaliklar va ularni o‘lchash",
+        "page": 12,
+        "subtopics": []
+      },
+      {
+        "title": "O‘lchashlar va o‘lchash aniqligi",
+        "page": 14,
+        "subtopics": []
+      },
+      {
+        "title": "MODDA TUZILISHI HAQIDA DASTLABKI MA’LUMOTLAR",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Modda tuzilishi haqida Demokrit, Ar-Roziy, Beruniy va Ibn Sino ta’limotlari",
+            "page": 18
+          },
+          {
+            "title": "Molekulalar va ularning o‘lchamlari",
+            "page": 20
+          },
+          {
+            "title": "Molekulalarning o‘zaro ta’siri va harakati. Broun harakati",
+            "page": 22
+          },
+          {
+            "title": "Turli muhitlarda diffuziya hodisasi",
+            "page": 24
+          },
+          {
+            "title": "Qattiq jism, suyuqlik va gazlarning molekulyar tuzilishi",
+            "page": 26
+          },
+          {
+            "title": "Suyuqliklarda diffuziya hodisasini o‘rganish (uyda bajariladi)",
+            "page": 28
+          },
+          {
+            "title": "Massa va uning birliklari",
+            "page": 29
+          },
+          {
+            "title": "Laboratoriya ishi. Shayinli tarozi yordamida jism massasini o‘lchash",
+            "page": 31
+          },
+          {
+            "title": "Zichlik va uning birliklari. Beruniy va Hozinning zichlikni aniqlash usullari",
+            "page": 33
+          },
+          {
+            "title": "Laboratoriya ishi. Qattiq jismning zichligini aniqlash",
+            "page": 37
+          }
+        ]
+      },
+      {
+        "title": "MEXANIK HODISALAR HAQIDA DASTLABKI MA’LUMOTLAR",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Jismlarning mexanik harakati. Trayektoriya",
+            "page": 45
+          },
+          {
+            "title": "Jismlarning bosib o‘tgan yo‘li va unga ketgan vaqt. Bosib o‘tilgan yo‘l (masofa) va vaqt birliklari",
+            "page": 47
+          },
+          {
+            "title": "Tekis va notekis harakat haqida tushuncha. Tezlik va uning birliklari",
+            "page": 49
+          },
+          {
+            "title": "Jismlarning o‘zaro ta’siri haqida ma’lumotlar. Kuch",
+            "page": 52
+          },
+          {
+            "title": "Laboratoriya ishi. Dinamometr yordamida kuchlarni o‘lchash",
+            "page": 55
+          },
+          {
+            "title": "Bosim va uning birliklari",
+            "page": 57
+          },
+          {
+            "title": "Paskal qonuni va  uning qo‘llanilishi",
+            "page": 60
+          },
+          {
+            "title": "Tinch holatdagi gaz va suyuqlikda bosim",
+            "page": 62
+          },
+          {
+            "title": "Atmosfera bosimi. Torrichelli tajribasi",
+            "page": 64
+          },
+          {
+            "title": "Arximed qonuni va uning qo‘llanilishi",
+            "page": 67
+          },
+          {
+            "title": "Ish va energiya haqida tushuncha",
+            "page": 70
+          },
+          {
+            "title": "Energiya turlari. Quvvat",
+            "page": 73
+          }
+        ]
+      },
+      {
+        "title": "JISMLARNING MUVOZANATI. ODDIY MEXANIZMLAR",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Jismlarning massa markazi va uni aniqlash. Muvozanat turlari",
+            "page": 84
+          },
+          {
+            "title": "Kuch momenti. Richag va uning muvozanat sharti",
+            "page": 87
+          },
+          {
+            "title": "Laboratoriya ishi. Richagning muvozanatda bo‘lish shartini o‘rganish",
+            "page": 89
+          },
+          {
+            "title": "Oddiy mexanizmlar: blok, qiya tekislik, vint, pona va chig‘iriqning qo‘llanilishi",
+            "page": 90
+          },
+          {
+            "title": "Mexanizmlardan foydalanishda ishlarning tengligi",
+            "page": 93
+          },
+          {
+            "title": "Mexanikaning oltin qoidasi. Mexanizmning foydali ish koeffitsiyenti",
+            "page": 95
+          }
+        ]
+      },
+      {
+        "title": "ISSIQLIK HODISALARI HAQIDA DASTLABKI MA’LUMOTLAR",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Issiqlikni hosil qiluvchi manbalar. Issiqlik qabul qilish",
+            "page": 102
+          },
+          {
+            "title": "Jismlarning issiqlikdan kengayishi",
+            "page": 104
+          },
+          {
+            "title": "Qattiq jism, suyuqlik va gazlarda issiqlik uzatilishi. Issiqlik o‘tkazuvchanlik. Konveksiya",
+            "page": 106
+          },
+          {
+            "title": "Nurlanish. Turmushda va texnikada issiqlik uzatilishidan foydalanish",
+            "page": 108
+          },
+          {
+            "title": "Issiqlik hodisalari haqida Forobiy, Beruniy va Ibn Sino fikrlari",
+            "page": 110
+          },
+          {
+            "title": "Temperatura. Termometrlar. Jismning temperaturasini o‘lchash",
+            "page": 112
+          },
+          {
+            "title": "Laboratoriya ishi. Termometr yordamida havo va suyuqlik temperaturasini o‘lchash",
+            "page": 114
+          }
+        ]
+      },
+      {
+        "title": "ELEKTR HODISALARI HAQIDA DASTLABKI MA’LUMOTLAR",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Jismlarning elektrlanishi",
+            "page": 118
+          },
+          {
+            "title": "Elektr toki haqida tushuncha. Tok manbalari",
+            "page": 121
+          },
+          {
+            "title": "Turmushda elektr tokining ahamiyati. Oddiy elektr zanjiri",
+            "page": 124
+          },
+          {
+            "title": "Xonadondagi elektr asboblari. Elektr energiyasini tejash",
+            "page": 127
+          }
+        ]
+      },
+      {
+        "title": "YORUG‘LIK HODISALARI HAQIDA DASTLABKI MA’LUMOTLAR",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Yorug‘likning tabiiy va sun’iy manbalari",
+            "page": 132
+          },
+          {
+            "title": "Yorug‘likning to‘g‘ri chiziq bo‘ylab tarqalishi. Soya va yarim soya",
+            "page": 134
+          },
+          {
+            "title": "Quyosh va Oy tutilishi",
+            "page": 135
+          },
+          {
+            "title": "Yorug‘likning tezligi. Yorug‘likning qaytishi va sinishi",
+            "page": 138
+          },
+          {
+            "title": "Yorug‘lik hodisalari haqida Beruniy va Ibn Sinoning fikrlari",
+            "page": 140
+          },
+          {
+            "title": "Yassi ko‘zgu",
+            "page": 142
+          },
+          {
+            "title": "Linzalar haqida tushuncha",
+            "page": 146
+          },
+          {
+            "title": "Shisha prizmada yorug‘likning tarkibiy qismlarga ajralishi. Kamalak",
+            "page": 147
+          },
+          {
+            "title": "Laboratoriya ishi. Yassi ko‘zgu yordamida yorug‘likning qaytishini o‘rganish",
+            "page": 149
+          },
+          {
+            "title": "Laboratoriya ishi. Shisha prizma yordamida yorug‘likning spektrga ajralishini o‘rganish",
+            "page": 150
+          }
+        ]
+      },
+      {
+        "title": "TOVUSH HODISALARI HAQIDA DASTLABKI MA’LUMOTLAR",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Tovush manbalari va uni qabul qilgichlar",
+            "page": 156
+          },
+          {
+            "title": "Tovushning turli muhitlarda tarqalishi",
+            "page": 159
+          },
+          {
+            "title": "Tovush kattaliklari",
+            "page": 161
+          },
+          {
+            "title": "Tovushning qaytishi. Aks sado",
+            "page": 163
+          },
+          {
+            "title": "Musiqiy tovushlar va shovqinlar. Tovush va salomatlik. Me’morchilikda tovush .1 6",
+            "page": 5
+          }
+        ]
+      }
+    ]
+  },
+  "6-sinf-informatika-cambridge.json": {
+    "grade": 6,
+    "subject": "informatika",
+    "title": "6-sinf Informatika (Cambridge)",
+    "chapters": [
+      {
+        "title": "Hujjatga qayta ishlov berish",
+        "page": 6,
+        "subtopics": [
+          {
+            "title": "Matn qoʻshish, oʻzgartirish va koʻchirish",
+            "page": 7
+          },
+          {
+            "title": "Shrift turi, oʻlchami va rangini oʻzgartirish",
+            "page": 10
+          },
+          {
+            "title": "Matnning tekislanishini oʻzgartirish",
+            "page": 15
+          },
+          {
+            "title": "Hujjatga tasvirlar va hoshiyalar qoʻshish",
+            "page": 16
+          },
+          {
+            "title": "Hujjatni auditoriya uchun moslash",
+            "page": 18
+          },
+          {
+            "title": "Juda band!",
+            "page": 20
+          },
+          {
+            "title": "Tasvirlarni tahrirlash",
+            "page": 21
+          }
+        ]
+      },
+      {
+        "title": "Tasvirga qayta ishlov berish",
+        "page": 28,
+        "subtopics": [
+          {
+            "title": "Tasvirni import qilish",
+            "page": 31
+          },
+          {
+            "title": "Tasvirlarni aylantirish va teskari oʻgirish",
+            "page": 32
+          },
+          {
+            "title": "Tasvir oʻlchamini oʻzgartirish",
+            "page": 39
+          },
+          {
+            "title": "Versiya nazorati",
+            "page": 41
+          },
+          {
+            "title": "Quyoshda oʻyin-kulgi uchun vaqt!",
+            "page": 42
+          },
+          {
+            "title": "Tasvirga matn qoʻshish",
+            "page": 44
+          },
+          {
+            "title": "Tasvirni qirqish",
+            "page": 44
+          }
+        ]
+      },
+      {
+        "title": "Elektron jadvalga qayta ishlov berish",
+        "page": 48,
+        "subtopics": [
+          {
+            "title": "Elektron jadval nima?",
+            "page": 50
+          },
+          {
+            "title": "Ma’lumotlarni elektron jadvalga kiritish",
+            "page": 52
+          },
+          {
+            "title": "Raqamlardan iborat sodda formulalardan foydalanish",
+            "page": 55
+          },
+          {
+            "title": "Sodda formulalarda katak manzilidan foydalanish",
+            "page": 58
+          },
+          {
+            "title": "SUM funksiyasidan foydalanish",
+            "page": 59
+          },
+          {
+            "title": "Formuladan nusxa (yoki nuxsalash) olish",
+            "page": 62
+          },
+          {
+            "title": "Grafik yaratish",
+            "page": 66
+          },
+          {
+            "title": "Shokolad doʻkoni",
+            "page": 72
+          },
+          {
+            "title": "AVERAGE",
+            "page": 76
+          },
+          {
+            "title": "MAX",
+            "page": 77
+          },
+          {
+            "title": "MIN",
+            "page": 77
+          }
+        ]
+      },
+      {
+        "title": "Ma’lumotlar bazasiga qayta ishlov berish",
+        "page": 84,
+        "subtopics": [
+          {
+            "title": "Maʼlumotlar bazasi nima?",
+            "page": 85
+          },
+          {
+            "title": "Maydonlarni aniqlash",
+            "page": 87
+          },
+          {
+            "title": "Maʼlumot turlari",
+            "page": 89
+          },
+          {
+            "title": "Maʼlumotlar bazasida harakatlanish",
+            "page": 90
+          },
+          {
+            "title": "Yangi yozuv kiriting",
+            "page": 92
+          },
+          {
+            "title": "TENG sharti bilan soʻrov yaratish",
+            "page": 93
+          },
+          {
+            "title": "Qidiruvlarda < va > belgilaridan foydalanish",
+            "page": 101
+          },
+          {
+            "title": "AND soʻrovlar",
+            "page": 104
+          },
+          {
+            "title": "OR soʻrovlar",
+            "page": 105
+          },
+          {
+            "title": "INCLUDES soʻrovlar",
+            "page": 107
+          },
+          {
+            "title": "Tartiblash",
+            "page": 110
+          },
+          {
+            "title": "Sevimli kitoblar",
+            "page": 115
+          }
+        ]
+      },
+      {
+        "title": "Dasturlashni o‘rganish",
+        "page": 122,
+        "subtopics": [
+          {
+            "title": "Takrorlash nima?",
+            "page": 123
+          },
+          {
+            "title": "Takrorlashdan foydalanib algoritmni yaratish",
+            "page": 125
+          },
+          {
+            "title": "Scratchda takrorlash amalidan foydalanish",
+            "page": 129
+          },
+          {
+            "title": "Pen uskunasidan foydalanish",
+            "page": 132
+          },
+          {
+            "title": "Shakllar bilan ishlash",
+            "page": 135
+          },
+          {
+            "title": "Takrorlash bloki yordamida muntazam shakl chizish",
+            "page": 138
+          },
+          {
+            "title": "Takrorlash bloki yordamida yangi shakl chizish",
+            "page": 141
+          },
+          {
+            "title": "Takrorlash buyrug‘idan foydalanib dastur natijasini taxmin qilish",
+            "page": 143
+          },
+          {
+            "title": "Protseduralar",
+            "page": 146
+          },
+          {
+            "title": "Dekompozitsiyadan foydalanish",
+            "page": 150
+          }
+        ]
+      },
+      {
+        "title": "Internetda ishlashni o‘rganish",
+        "page": 159,
+        "subtopics": [
+          {
+            "title": "Veb-manzillari haqida tushuncha",
+            "page": 161
+          },
+          {
+            "title": "Qidiruv tizimining ishlash tamoyilini tushunish",
+            "page": 161
+          },
+          {
+            "title": "Axborotning ishonchliligi",
+            "page": 164
+          },
+          {
+            "title": "Axborotni filtrlash",
+            "page": 166
+          },
+          {
+            "title": "Veb-sahifani saqlash",
+            "page": 167
+          },
+          {
+            "title": "Veb-saytdagi matnni saqlash",
+            "page": 169
+          },
+          {
+            "title": "URL manzilni saqlash",
+            "page": 171
+          },
+          {
+            "title": "Veb-saytdan tasvirni saqlab olish",
+            "page": 172
+          },
+          {
+            "title": "Bukmark papkalari",
+            "page": 174
+          }
+        ]
+      },
+      {
+        "title": "Email (Elektron pochta) dan foydalanishni o‘rganish",
+        "page": 178,
+        "subtopics": [
+          {
+            "title": "Elektron xabarlarni yozish, tahrirlash, oʻqish va javob berish",
+            "page": 181
+          },
+          {
+            "title": "Matn bilan ishlash uskunalari",
+            "page": 184
+          },
+          {
+            "title": "Manzillar kitobiga manzillarni qoʻshish",
+            "page": 186
+          },
+          {
+            "title": "Manzillar kitobidagi guruhlar",
+            "page": 188
+          },
+          {
+            "title": "Cc, Bcc va emaillarni boshqalarga yo‘naltirish",
+            "page": 191
+          },
+          {
+            "title": "Biriktirilgan faylni ochish",
+            "page": 193
+          },
+          {
+            "title": "Emailga fayl biriktirish",
+            "page": 195
+          },
+          {
+            "title": "Email papkalarini boshqarish",
+            "page": 197
+          },
+          {
+            "title": "Ichki papkalarni yaratish",
+            "page": 200
+          }
+        ]
+      },
+      {
+        "title": "Multimedia hujjatiga qayta ishlov berish",
+        "page": 206,
+        "subtopics": [
+          {
+            "title": "Taqdimotni yaratish rejasi",
+            "page": 208
+          },
+          {
+            "title": "Maketni tanlash va slaydga matn qoʻshish",
+            "page": 209
+          },
+          {
+            "title": "Tasvir qoʻshish",
+            "page": 212
+          },
+          {
+            "title": "Ovoz qoʻshish",
+            "page": 213
+          },
+          {
+            "title": "Yaxshi dizayn yaratish",
+            "page": 214
+          },
+          {
+            "title": "Ketma-ket oʻtishni qoʻshish",
+            "page": 216
+          },
+          {
+            "title": "Harakat tugmalarini sinovdan oʻtkazish",
+            "page": 219
+          },
+          {
+            "title": "Tasodifiy oʻtishni qoʻshish",
+            "page": 219
+          }
+        ]
+      }
+    ]
+  },
+  "7-sinf-fizika-2022-ozb.json": {
+    "grade": 7,
+    "subject": "fizika",
+    "title": "7-sinf Fizika 2022 (o‘zb)",
+    "chapters": [
+      {
+        "title": "MEXANIK HARAKAT HAQIDA MA’LUMOTLAR",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Fizika fani taraqqiyoti tarixida O‘rta Osiyo olimlarining tutgan o‘rni",
+            "page": 7
+          },
+          {
+            "title": "Fizika sohasida O‘zbekistonda ilmiy maktab yaratgan fizik olimlar",
+            "page": 10
+          },
+          {
+            "title": "Fizik kattaliklar. Xalqaro birliklar sistemasi (SI)",
+            "page": 13
+          },
+          {
+            "title": "Fizikada tadqiqot metodlari",
+            "page": 17
+          },
+          {
+            "title": "Skalyar va vektor kattaliklar",
+            "page": 20
+          },
+          {
+            "title": "Masalalar yechish",
+            "page": 22
+          },
+          {
+            "title": "Mexanik harakat",
+            "page": 24
+          },
+          {
+            "title": "Kinematikaning asosiy tushunchalari",
+            "page": 28
+          },
+          {
+            "title": "To‘g‘ri chiziqli tekis harakatda tezlik va yo‘l",
+            "page": 31
+          },
+          {
+            "title": "Masalalar yechish",
+            "page": 36
+          },
+          {
+            "title": "Notekis harakat",
+            "page": 39
+          },
+          {
+            "title": "Laboratoriya ishi. Notekis harakatning o‘rtacha tezligini aniqlash",
+            "page": 42
+          },
+          {
+            "title": "Masalalar yechish",
+            "page": 43
+          },
+          {
+            "title": "Aylana bo‘ylab harakat",
+            "page": 45
+          },
+          {
+            "title": "Masalalar yechish",
+            "page": 48
+          }
+        ]
+      },
+      {
+        "title": "T ABIATDA KUCH. ENERGIYA",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Massa va uning birliklari",
+            "page": 53
+          },
+          {
+            "title": "Zichlik va uning birliklari",
+            "page": 55
+          },
+          {
+            "title": "Laboratoriya ishi. Turli shakldagi jismlarning zichligini aniqlash",
+            "page": 59
+          },
+          {
+            "title": "Jismlarning o‘zaro ta’siri. Kuch",
+            "page": 62
+          },
+          {
+            "title": "Bosim va uning birliklari",
+            "page": 66
+          },
+          {
+            "title": "Masalalar yechish",
+            "page": 69
+          },
+          {
+            "title": "Suyuqlik va gazlarda bosimning uzatilishi",
+            "page": 71
+          },
+          {
+            "title": "Tinch holatdagi suyuqlik bosimi",
+            "page": 74
+          },
+          {
+            "title": "Masalalar yechish",
+            "page": 76
+          },
+          {
+            "title": "Atmosfera bosimi",
+            "page": 78
+          },
+          {
+            "title": "Mexanik ish",
+            "page": 83
+          },
+          {
+            "title": "Mexanik energiyaning turlari",
+            "page": 85
+          },
+          {
+            "title": "Masalalar yechish",
+            "page": 88
+          },
+          {
+            "title": "Mexanik quvvat va uning birligi",
+            "page": 90
+          },
+          {
+            "title": "Masalalar yechish",
+            "page": 93
+          }
+        ]
+      },
+      {
+        "title": "ISSIQLIK HODISALARI",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Ichki energiya",
+            "page": 97
+          },
+          {
+            "title": "Issiqlik miqdori",
+            "page": 100
+          },
+          {
+            "title": "Masalalar yechish",
+            "page": 104
+          },
+          {
+            "title": "Amaliy mashg‘ulot. Turli temperaturali suvlar aralashtirilganda issiqlik almashinuvini kuzatish",
+            "page": 106
+          },
+          {
+            "title": "Yoqilg‘ining solishtirma yonish issiqligi",
+            "page": 107
+          },
+          {
+            "title": "Bug‘lanish va kondensatsiya. Qaynash",
+            "page": 110
+          },
+          {
+            "title": "Qattiq jismning erishi va qotishi",
+            "page": 115
+          },
+          {
+            "title": "Masalalar yechish",
+            "page": 118
+          }
+        ]
+      },
+      {
+        "title": "ELEKTR",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Jismlarning elektrlanishi",
+            "page": 123
+          },
+          {
+            "title": "Elektr zaryad",
+            "page": 126
+          },
+          {
+            "title": "Elektroskop va elektrometr",
+            "page": 130
+          },
+          {
+            "title": "Elektr o‘tkazgichlar va dielektriklar",
+            "page": 132
+          },
+          {
+            "title": "Zaryadlangan jismlarning o‘zaro ta’sirlashuvi",
+            "page": 134
+          },
+          {
+            "title": "O‘tkazgichlarda elektr zaryadlarning taqsimlanishi",
+            "page": 137
+          },
+          {
+            "title": "Tabiatdagi elektr hodisalar",
+            "page": 139
+          },
+          {
+            "title": "Elektr toki",
+            "page": 142
+          },
+          {
+            "title": "Tok manbalari",
+            "page": 145
+          },
+          {
+            "title": "Elektr kuchlanish va uni o‘lchash",
+            "page": 149
+          },
+          {
+            "title": "Tok kuchi",
+            "page": 153
+          },
+          {
+            "title": "Masalalar yechish",
+            "page": 156
+          },
+          {
+            "title": "Laboratoriya ishi. Elektr zanjirida tok kuchi va kuchlanishni o‘lchash.",
+            "page": 158
+          },
+          {
+            "title": "Elektr qarshilik",
+            "page": 159
+          },
+          {
+            "title": "Rezistorlar. Reostatlar",
+            "page": 163
+          },
+          {
+            "title": "Zanjirning bir qismi uchun Om qonuni",
+            "page": 166
+          },
+          {
+            "title": "Masalalar yechish",
+            "page": 169
+          },
+          {
+            "title": "Amaliy mashg‘ulot. Reostat yordamida tok kuchini rostlash",
+            "page": 171
+          },
+          {
+            "title": "Laboratoriya ishi. Om qonunini o‘rganish",
+            "page": 172
+          }
+        ]
+      },
+      {
+        "title": "OPTIKA",
+        "page": null,
+        "subtopics": [
+          {
+            "title": "Yorug‘liknıng toʻg‘ri chiziq boʻylab tarqalishi",
+            "page": 176
+          },
+          {
+            "title": "Quyosh va Oy tutilishi",
+            "page": 178
+          },
+          {
+            "title": "Yorug‘likning qaytishi va sinishi",
+            "page": 181
+          },
+          {
+            "title": "Linza",
+            "page": 184
+          },
+          {
+            "title": "Amaliy mashg‘ulot. Yorug‘likning yassi ko‘zgudan qaytishi",
+            "page": 186
+          }
+        ]
+      }
+    ]
+  },
+  "7-sinf-informatika-cambridge.json": {
+    "grade": 7,
+    "subject": "informatika",
+    "title": "7-sinf Informatika (Cambridge)",
+    "chapters": [
+      {
+        "title": "Ma tnli hujjatdan maqsadli foydalanish",
+        "page": 6,
+        "subtopics": [
+          {
+            "title": "Matn uslubini sozlash va ulardan foydalanish",
+            "page": 7
+          },
+          {
+            "title": "Wrap text parametridan foydalanish",
+            "page": 9
+          },
+          {
+            "title": "Tasvirni qirqish va oʻlchamini oʻzgartirish",
+            "page": 12
+          },
+          {
+            "title": "Jadvalni varaqqa joylashtirish",
+            "page": 13
+          },
+          {
+            "title": "Belgili roʻyxat yaratish",
+            "page": 16
+          },
+          {
+            "title": "Hujjatga Header va Footer maydonlarini qoʻshish",
+            "page": 19
+          },
+          {
+            "title": "Matnni ustunlarga bo‘lish",
+            "page": 22
+          },
+          {
+            "title": "Sahifani formatlash buyruqlaridan foydalanish",
+            "page": 24
+          },
+          {
+            "title": "“Orientation” buyrug‘i",
+            "page": 24
+          },
+          {
+            "title": "Sahifa chegaralari hoshiyasi",
+            "page": 26
+          },
+          {
+            "title": "Qatorlar orasidagi interval",
+            "page": 26
+          },
+          {
+            "title": "Hujjatdagi matnning qatorlar orasidagi intervalni oʻzgartirish",
+            "page": 27
+          },
+          {
+            "title": "Sahifa hoshiyasi",
+            "page": 27
+          },
+          {
+            "title": "Hujjatingizdagi sahifalarga hoshiya qoʻshish",
+            "page": 27
+          },
+          {
+            "title": "Print preview buyrug‘idan foydalanish",
+            "page": 28
+          },
+          {
+            "title": "Topish va almashtirish",
+            "page": 30
+          },
+          {
+            "title": "Giperhavolalar",
+            "page": 31
+          },
+          {
+            "title": "Muqova sahifasini qoʻshish",
+            "page": 32
+          }
+        ]
+      },
+      {
+        "title": "Multimediadan maqsadli f oydalanish",
+        "page": 36,
+        "subtopics": [
+          {
+            "title": "Loyiha xususiyatlarini ishlab chiqish",
+            "page": 37
+          },
+          {
+            "title": "1.4-masg‘ulot",
+            "page": 39
+          },
+          {
+            "title": "1.5-masg‘ulot",
+            "page": 39
+          },
+          {
+            "title": "Slaydga oʻtish effektlarini qoʻshish",
+            "page": 40
+          },
+          {
+            "title": "Slaydlarga vaqt va audio qoʻshish",
+            "page": 42
+          },
+          {
+            "title": "Animatsiya effektini qoʻshish",
+            "page": 45
+          },
+          {
+            "title": "Animatsiya va vaqtni moslash",
+            "page": 48
+          },
+          {
+            "title": "Auditoriya va maqsadni bilish",
+            "page": 50
+          },
+          {
+            "title": "Siz hayvonot bogʻiga ketyapsiz!",
+            "page": 51
+          },
+          {
+            "title": "Slide Master orqali taqdimot yaratish",
+            "page": 53
+          },
+          {
+            "title": "Slaydga ovozli nutq qoʻshish",
+            "page": 56
+          },
+          {
+            "title": "Slayd-shou sozlamalaridan foydalanish",
+            "page": 58
+          }
+        ]
+      },
+      {
+        "title": "Elek tron jadvallardan maqsadli foydalanish",
+        "page": 63,
+        "subtopics": [
+          {
+            "title": "Elektron jadvalni loyihalash",
+            "page": 64
+          },
+          {
+            "title": "Maket tuzing",
+            "page": 66
+          },
+          {
+            "title": "Formulalarni kiritish",
+            "page": 69
+          },
+          {
+            "title": "Elektron jadvalni sinovdan o‘tkazish",
+            "page": 71
+          },
+          {
+            "title": "Modellashtirish",
+            "page": 74
+          },
+          {
+            "title": "Ma’lumot yigʻish shaklini tuzing",
+            "page": 78
+          },
+          {
+            "title": "Elektron jadvalni formatlash",
+            "page": 80
+          },
+          {
+            "title": "Elektron jadvalni baholash",
+            "page": 84
+          },
+          {
+            "title": "Elektron jadval natijalarini diagramma sifatida taqdim etish",
+            "page": 86
+          },
+          {
+            "title": "Keks savdosini rejalashtirish",
+            "page": 89
+          },
+          {
+            "title": "Shartli formatlash",
+            "page": 92
+          },
+          {
+            "title": "1-mashg ‘ulot",
+            "page": 93
+          },
+          {
+            "title": "Maqsadni qidirish",
+            "page": 93
+          }
+        ]
+      },
+      {
+        "title": "Ma ’lumotlar bazasidan maqsadli foydalanish",
+        "page": 98,
+        "subtopics": [
+          {
+            "title": "Ma’lumotlar bazasi uchun maqsadni aniqlash",
+            "page": 99
+          },
+          {
+            "title": "“Flying High” sport klubi",
+            "page": 100
+          },
+          {
+            "title": "Ma’lumotlar bazasi uchun",
+            "page": 103
+          },
+          {
+            "title": "Ma’lumot",
+            "page": 105
+          },
+          {
+            "title": "Ma’lumotlar bazasi",
+            "page": 106
+          },
+          {
+            "title": "Ochiladigan ro‘yxatni yaratish",
+            "page": 107
+          },
+          {
+            "title": "Maʼlumot kiritish formasini yarating",
+            "page": 110
+          },
+          {
+            "title": "Maʼlumotlar bazasini test qilish",
+            "page": 112
+          },
+          {
+            "title": "Maʼlumotlar xavfsizligi",
+            "page": 114
+          },
+          {
+            "title": "Maʼlumotlarni matn bilan ishlash dasturiga yuborish",
+            "page": 116
+          },
+          {
+            "title": "Maʼlumotlarni jadval bilan ishlash dasturiga yuborish",
+            "page": 121
+          },
+          {
+            "title": "Maktab kutubxonasi",
+            "page": 124
+          },
+          {
+            "title": "Validatsiya qoidalari",
+            "page": 126
+          },
+          {
+            "title": "Forma dizaynini oʻzgartirish",
+            "page": 128
+          },
+          {
+            "title": "Soʻrov yaratish",
+            "page": 129
+          },
+          {
+            "title": "Yangi soʻrov yaratish",
+            "page": 129
+          },
+          {
+            "title": "Hisobot yaratish",
+            "page": 131
+          }
+        ]
+      }
+    ]
+  },
+  "8-sinf-informatika-cambridge.json": {
+    "grade": 8,
+    "subject": "informatika",
+    "title": "8-sinf Informatika (Cambridge)",
+    "chapters": [
+      {
+        "title": "Maqsadni amalga oshirishda dasturlashdan foydalanish",
+        "page": 6,
+        "subtopics": [
+          {
+            "title": "Foydalanuvchi bilan o‘zaro aloqani aniqlash",
+            "page": 9
+          },
+          {
+            "title": "Foydalanuvchi bilan oʻzaro aloqani aniqlash",
+            "page": 11
+          },
+          {
+            "title": "Translyatsiya jarayoni: sprayt tanlanganda avtomobil harakatlansin.",
+            "page": 12
+          },
+          {
+            "title": "Oʻzgaruvchilar",
+            "page": 14
+          },
+          {
+            "title": "Tanlash",
+            "page": 19
+          },
+          {
+            "title": "Toʻqnashuvlar",
+            "page": 23
+          },
+          {
+            "title": "Maʼlumot kiritish",
+            "page": 26
+          },
+          {
+            "title": "Maʼlumotlarni tekshirish",
+            "page": 27
+          },
+          {
+            "title": "Kostyumlar",
+            "page": 29
+          },
+          {
+            "title": "Vaqt bilan ishlash",
+            "page": 31
+          },
+          {
+            "title": "Dasturni loyihalash",
+            "page": 32
+          },
+          {
+            "title": "Tugma oʻyini",
+            "page": 33
+          },
+          {
+            "title": "Natijani bashorat qilish",
+            "page": 35
+          },
+          {
+            "title": "Toʻti ovi",
+            "page": 37
+          },
+          {
+            "title": "Dasturni testlash",
+            "page": 40
+          },
+          {
+            "title": "Dasturni debaglash jarayoni (xatolarni tuzatish)",
+            "page": 42
+          },
+          {
+            "title": "Ajdarni parvarish qilish",
+            "page": 43
+          },
+          {
+            "title": "Labirint oʻyini",
+            "page": 48
+          }
+        ]
+      },
+      {
+        "title": "Maqsadni amalga oshirish uchun veb-sayt dizaynini yaratish",
+        "page": 54,
+        "subtopics": [
+          {
+            "title": "Veb-sahifani sozlash",
+            "page": 55
+          },
+          {
+            "title": "Veb-sahifaga matn kiritish",
+            "page": 60
+          },
+          {
+            "title": "Atrof bilan tanishish!",
+            "page": 62
+          },
+          {
+            "title": "Boshqa veb-saytga navigatsiya havolalarini kiritish",
+            "page": 64
+          },
+          {
+            "title": "Veb-sahifaga tasvir kiritish",
+            "page": 65
+          },
+          {
+            "title": "Veb-sahifa uchun yaxshi dizayn yaratish",
+            "page": 70
+          },
+          {
+            "title": "Super qahramonlar ajoyib!",
+            "page": 81
+          },
+          {
+            "title": "Roʻyxat kiritish",
+            "page": 82
+          },
+          {
+            "title": "Butunjahon oʻrgimchak toʻriga joylashtirish",
+            "page": 85
+          }
+        ]
+      },
+      {
+        "title": "Kompyuter tarmoqlaridan maqsadli foydalanish",
+        "page": 88,
+        "subtopics": [
+          {
+            "title": "Tarmoqning maqsadi",
+            "page": 89
+          },
+          {
+            "title": "Tarmoq turlari",
+            "page": 90
+          },
+          {
+            "title": "Tarmoq komponentlari",
+            "page": 92
+          },
+          {
+            "title": "Tarmoqni loyihalash",
+            "page": 98
+          },
+          {
+            "title": "Boshqarish vazifalarini aniqlash",
+            "page": 103
+          },
+          {
+            "title": "Tarmoq xavfsizligi muammolarini tushunish",
+            "page": 104
+          },
+          {
+            "title": "Uy tarmogʻi",
+            "page": 106
+          }
+        ]
+      },
+      {
+        "title": "Maqsadni amalga oshirish uchun video yoki animatsiya yaratish",
+        "page": 111,
+        "subtopics": [
+          {
+            "title": "Storyboard yaratish",
+            "page": 112
+          },
+          {
+            "title": "Video yoki animatsiya ishlab chiqish uchun dastlabki materiallarni yaratish",
+            "page": 114
+          },
+          {
+            "title": "Video ishlab chiqish uchun dastlabki materiallarni yaratish",
+            "page": 115
+          },
+          {
+            "title": "Animatsiya yaratish",
+            "page": 117
+          },
+          {
+            "title": "Yangi video yaratish",
+            "page": 124
+          },
+          {
+            "title": "Animatsiya yoki videongizga saundtrek yoki ovoz (Narration) qoʻshing",
+            "page": 132
+          },
+          {
+            "title": "Animatsiyaga tovush qoʻshish",
+            "page": 133
+          },
+          {
+            "title": "Videoga ovoz qoʻshish",
+            "page": 134
+          },
+          {
+            "title": "Auditoriya talablarini inobatga olish",
+            "page": 136
+          },
+          {
+            "title": "Mahsulotni reklama qilish",
+            "page": 138
+          },
+          {
+            "title": "Faylni ochish",
+            "page": 139
+          },
+          {
+            "title": "Tovush yozish",
+            "page": 139
+          },
+          {
+            "title": "Tovushni eshittirish",
+            "page": 140
+          },
+          {
+            "title": "Tovushni tanlash",
+            "page": 140
+          },
+          {
+            "title": "Effektlar qoʻshish",
+            "page": 140
+          },
+          {
+            "title": "Tovushni saqlash",
+            "page": 141
+          },
+          {
+            "title": "Tovushni eksport qilish",
+            "page": 141
+          }
+        ]
+      }
+    ]
+  },
+  "9-sinf-informatika-cambridge.json": {
+    "grade": 9,
+    "subject": "informatika",
+    "title": "9-sinf Informatika (Cambridge)",
+    "chapters": [
+      {
+        "title": "Kompyuter tizimining turlari va komponentlari",
+        "page": 1,
+        "subtopics": [
+          {
+            "title": "Kompyuter qurilmalari va dasturiy taʼminot",
+            "page": 2
+          },
+          {
+            "title": "Kompyuter tizimining asosiy komponentlari",
+            "page": 6
+          },
+          {
+            "title": "Operatsion tizimlar",
+            "page": 8
+          },
+          {
+            "title": "Kompyuter turlari",
+            "page": 9
+          },
+          {
+            "title": "Yangi texnologiyalarning taʼsiri",
+            "page": 10
+          }
+        ]
+      },
+      {
+        "title": "Kiritish va chiqarish qurilmalari",
+        "page": 16,
+        "subtopics": [
+          {
+            "title": "Kiritish qurilmalari va ularning qoʻllanilishi",
+            "page": 17
+          },
+          {
+            "title": "Maʼlumotni bevosita kiritishda foydalaniladigan qurilmalar",
+            "page": 24
+          },
+          {
+            "title": "Chiqarish qurilmalari va ulardan foydalanish",
+            "page": 28
+          }
+        ]
+      },
+      {
+        "title": "Xotira qurilmalari va ma’lumot almashish vositalari",
+        "page": 33,
+        "subtopics": [
+          {
+            "title": "Xotira qurilmalari va ma’lumot tashuvchilar",
+            "page": 34
+          },
+          {
+            "title": "Turli xotira mexanizmlarining afzalliklari va kamchiliklari",
+            "page": 39
+          }
+        ]
+      },
+      {
+        "title": "Kompyuter tarmoqlari va ulardan foydalanish",
+        "page": 41,
+        "subtopics": [
+          {
+            "title": "Kompyuter tarmoqlari",
+            "page": 42
+          },
+          {
+            "title": "Tarmoq muammolari va kommunikatsiya",
+            "page": 50
+          }
+        ]
+      },
+      {
+        "title": "Axborot texnologiyalarining ta’siri",
+        "page": 55,
+        "subtopics": [
+          {
+            "title": "5-bob haqida umumiy maʼlumot",
+            "page": 56
+          },
+          {
+            "title": "ATning bandlikka taʼsiri",
+            "page": 56
+          },
+          {
+            "title": "Tashkilotlarning ish uslublariga ATning taʼsiri",
+            "page": 60
+          },
+          {
+            "title": "Uydagi mikroprotsessor tomonidan boshqariladigan qurilmalar",
+            "page": 60
+          },
+          {
+            "title": "AT jihozlaridan uzoq muddat foydalanish bilan bogʻliq salomatlik muammolari",
+            "page": 61
+          }
+        ]
+      },
+      {
+        "title": "AKTni tadbiq etish",
+        "page": 64,
+        "subtopics": [
+          {
+            "title": "Kommunikatsiya dasturlari qamrovi",
+            "page": 65
+          },
+          {
+            "title": "Maʼlumotlarni boshqarish dasturlari",
+            "page": 69
+          },
+          {
+            "title": "Oʻlchash dasturlari",
+            "page": 71
+          },
+          {
+            "title": "Boshqaruv dasturlaridagi mikroprotsessorlar",
+            "page": 74
+          },
+          {
+            "title": "Modellashtirish dasturlari",
+            "page": 77
+          },
+          {
+            "title": "Ishlab chiqarish sohasidagi dasturlar",
+            "page": 78
+          },
+          {
+            "title": "Maktab boshqaruv tizimlari",
+            "page": 78
+          },
+          {
+            "title": "Bron qilish tizimlari",
+            "page": 79
+          },
+          {
+            "title": "Bank dasturlari",
+            "page": 80
+          },
+          {
+            "title": "Kompyuterlar tibbiyotda",
+            "page": 82
+          },
+          {
+            "title": "Kutubxonada foydalanish",
+            "page": 83
+          },
+          {
+            "title": "Ekspert tizimlar",
+            "page": 84
+          },
+          {
+            "title": "Kompyuterlar chakana savdo sohasida",
+            "page": 85
+          },
+          {
+            "title": "Tanib olish tizimlar",
+            "page": 86
+          },
+          {
+            "title": "Nazorat va kuzatuv tizimlari",
+            "page": 87
+          },
+          {
+            "title": "Sunʼiy yoʻldosh tizimlari",
+            "page": 88
+          }
+        ]
+      },
+      {
+        "title": "Tizimning hayot davri",
+        "page": 91,
+        "subtopics": [
+          {
+            "title": "Tahlil",
+            "page": 92
+          },
+          {
+            "title": "Loyihalash",
+            "page": 94
+          },
+          {
+            "title": "Ishlab chiqish va sinab koʻrish",
+            "page": 96
+          },
+          {
+            "title": "Amalga oshirish",
+            "page": 98
+          },
+          {
+            "title": "Hujjatlashtirish",
+            "page": 100
+          },
+          {
+            "title": "Baholash",
+            "page": 102
+          }
+        ]
+      },
+      {
+        "title": "Xavfsizlik texnikasi qoidalari",
+        "page": 105,
+        "subtopics": [
+          {
+            "title": "Xavfsizlik texnikasi muammolari",
+            "page": 106
+          },
+          {
+            "title": "Elektron xavfsizlik",
+            "page": 108
+          },
+          {
+            "title": "Ma’lumotlarning xavfsizligi",
+            "page": 111
+          }
+        ]
+      },
+      {
+        "title": "Auditoriya",
+        "page": 122,
+        "subtopics": [
+          {
+            "title": "Auditoriyaning bahosi",
+            "page": 123
+          },
+          {
+            "title": "Huquqiy, maʼnaviy, axloqiy va madaniy jihatdan baho berish",
+            "page": 124
+          }
+        ]
+      },
+      {
+        "title": "Kommunikatsiya",
+        "page": 130,
+        "subtopics": [
+          {
+            "title": "AKT foydalanuvchisi bilan email orqali muloqot qilish",
+            "page": 131
+          },
+          {
+            "title": "Internetdan samarali foydalanish",
+            "page": 133
+          }
+        ]
+      },
+      {
+        "title": "Fayllar boshqaruvi",
+        "page": 139,
+        "subtopics": [
+          {
+            "title": "Fayllarni samarali boshqarish",
+            "page": 140
+          },
+          {
+            "title": "Saqlash yoki uzatish uchun fayl hajmini kamaytirish.",
+            "page": 143
+          }
+        ]
+      },
+      {
+        "title": "Tasvirlar",
+        "page": 146,
+        "subtopics": [
+          {
+            "title": "Tasvirlarni joylashtirish va tahrirlash uchun dasturiy vositalardan foydalanish",
+            "page": 147
+          }
+        ]
+      },
+      {
+        "title": "Loyihalash",
+        "page": 160,
+        "subtopics": [
+          {
+            "title": "Auditoriyaning ehtiyojiga mos kontent yaratish uchun dasturiy vositalardan samarali foydalanish",
+            "page": 162
+          },
+          {
+            "title": "Header va Footer maydonlarini yaratish",
+            "page": 172
+          }
+        ]
+      },
+      {
+        "title": "Uslublar",
+        "page": 175,
+        "subtopics": [
+          {
+            "title": "14- bob haqida umumiy maʼlumot",
+            "page": 176
+          },
+          {
+            "title": "Korporativ brend va unga xos stil",
+            "page": 176
+          },
+          {
+            "title": "Korporativ stilga mos hujjatlar tayyorlash",
+            "page": 176
+          },
+          {
+            "title": "Sahifa/slayd uchun bir xil maketni taʼminlash.",
+            "page": 178
+          }
+        ]
+      },
+      {
+        "title": "Xatolarni tekshirish",
+        "page": 185,
+        "subtopics": [
+          {
+            "title": "15- bob haqida umumiy maʼlumot",
+            "page": 186
+          },
+          {
+            "title": "Xatolarni tekshirish uchun dasturlardan foydalanish",
+            "page": 186
+          },
+          {
+            "title": "Korrektura usullari",
+            "page": 190
+          }
+        ]
+      },
+      {
+        "title": "Grafik va xaritalar",
+        "page": 194,
+        "subtopics": [
+          {
+            "title": "Grafik yoki diagramma yaratish",
+            "page": 195
+          }
+        ]
+      },
+      {
+        "title": "Hujjatlar bilan ishlash",
+        "page": 204,
+        "subtopics": [
+          {
+            "title": "Matn va sahifa maketini formatlash",
+            "page": 205
+          },
+          {
+            "title": "Jadvallarni tahrirlash uchun dastur vositalaridan foydalanish",
+            "page": 209
+          },
+          {
+            "title": "Maʼlumot manbasi bilan hujjatni birlashtirib pochta orqali yuborish",
+            "page": 215
+          }
+        ]
+      },
+      {
+        "title": "Maʼlumotlarni boshqarish",
+        "page": 218,
+        "subtopics": [
+          {
+            "title": "18-bob haqida umumiy maʼlumot",
+            "page": 219
+          },
+          {
+            "title": "Ma’lumotlar bazasi tuzilmasini yaratish",
+            "page": 219
+          },
+          {
+            "title": "Maʼlumotlarni manipulyatsiya qilish",
+            "page": 229
+          },
+          {
+            "title": "Ma’lumotlarni taqdim etish",
+            "page": 235
+          }
+        ]
+      },
+      {
+        "title": "Taqdimot",
+        "page": 240,
+        "subtopics": [
+          {
+            "title": "Obyektlarni toʻgʻri joylash",
+            "page": 241
+          },
+          {
+            "title": "Taqdimot slaydlarini yaratish uchun muvofiq dastur vositalaridan foydalanish",
+            "page": 244
+          }
+        ]
+      },
+      {
+        "title": "Maʼlumotlar tahlili",
+        "page": 251,
+        "subtopics": [
+          {
+            "title": "Maʼlumotlar modelini yaratish",
+            "page": 252
+          },
+          {
+            "title": "Maʼlumotlar modelini sinang",
+            "page": 261
+          },
+          {
+            "title": "Maʼlumotlarni manipulyatsiya qilish",
+            "page": 264
+          },
+          {
+            "title": "Maʼlumotlarni taqdim etish",
+            "page": 269
+          }
+        ]
+      },
+      {
+        "title": "Veb-saytlar yaratish",
+        "page": 278,
+        "subtopics": [
+          {
+            "title": "Veb-dasturlashning uch qatlamini nimalar tashkil qiladi?",
+            "page": 279
+          },
+          {
+            "title": "Veb-sahifa yaratish",
+            "page": 280
+          },
+          {
+            "title": "Uslub jadvallaridan foydalanish",
+            "page": 288
+          },
+          {
+            "title": "Veb-saytni tekshiruvdan oʻtkazish va ommaga chiqarish",
+            "page": 293
+          },
+          {
+            "title": "(pablish qilish)",
+            "page": 293
+          }
+        ]
+      }
+    ]
+  }
+}

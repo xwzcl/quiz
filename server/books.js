@@ -5,70 +5,37 @@
    xotirada keshlab turadi. navoiy-ai kodiga hech qanday yozuv qilinmaydi.
    ========================================================================= */
 
-const config = require('./config');
+const fs = require('fs');
+const path = require('path');
 
-// Ilgari TOC/yillik reja/to'garak navoiy-ai.uz API'sidan (tashqi sayt,
-// biz boshqarmaymiz) olinardi. Kitob sahifalari matni (getBookPages) allaqachon
-// to'g'ridan-to'g'ri shu GitHub repodagi JSON'lardan o'qilardi — endi TOC/
-// yillik reja/to'garak ham xuddi shu manbadan, bevosita GitHub'dan o'qiladi,
-// navoiy-ai.uz saytiga umuman bog'liqlik qolmaydi.
-const RAW_BASE = 'https://raw.githubusercontent.com/xwzcl/Navoiy-ai/main/books/';
-const TOC_URL = RAW_BASE + 'toc.json';
-const YILLIK_URL = RAW_BASE + 'yillik_reja.json';
-const TOGARAK_URL = RAW_BASE + 'togarak.json';
-
-const TOC_TTL = 60 * 60e3; // 1 soat
-const BOOK_TTL = 24 * 60 * 60e3; // 1 kun (kitob matni deyarli o'zgarmaydi)
+// Ilgari TOC/yillik reja/to'garak/kitob matnlari navoiy-ai.uz API'sidan
+// yoki GitHub'dan (token bilan, tarmoq orqali) olinardi. Endi hammasi shu
+// loyihaning o'zida, `books-data/` papkasida turadi (xwzcl/Navoiy-ai
+// repo'sidagi JSON'lardan ko'chirilgan) — tashqi tarmoq/tokenga umuman
+// bog'liqlik yo'q, o'qish tezroq va ishonchliroq.
+const DATA_DIR = path.join(__dirname, 'books-data');
 const MAX_TOPIC_TEXT = 12000; // AI promptga uzatiladigan matn chegarasi
 
-let tocCache = null; // { at, data }
-let yillikCache = null; // { at, data }
-let togarakCache = null; // { at, data }
-const bookCache = new Map(); // file -> { at, data }
+let tocCache = null; // data
+let yillikCache = null; // data
+let togarakCache = null; // data
+const bookCache = new Map(); // file -> data
 
-function fetchJson(url, headers) {
-  return fetch(url, { headers: Object.assign({ accept: 'application/json' }, headers || {}) }).then((r) => {
-    if (!r.ok) throw new Error('http_' + r.status);
-    return r.json();
-  });
+function readJson(file) {
+  return JSON.parse(fs.readFileSync(path.join(DATA_DIR, file), 'utf8'));
 }
 
-// navoiy-ai repo shaxsiy (private) bo'lishi mumkin — token bo'lmasa GitHub
-// 404 qaytaradi (getBookPages'da ham xuddi shu holat).
-function githubHeaders() {
-  return config.github.token ? { Authorization: 'Bearer ' + config.github.token } : {};
-}
-
-// GitHub — biz boshqarmaydigan tashqi xizmat, vaqti-vaqti bilan
-// o'zi ham uzilib qolishi mumkin. Kesh muddati o'tgan bo'lsa ham, yangi
-// so'rov xato bersa ESKI (stale) ma'lumot bilan davom etamiz — mundarija
-// deyarli o'zgarmaydi, shuning uchun bir soat eskirgan ro'yxat ko'rsatish
-// "Yuklab bo'lmadi" xatosi bilan foydalanuvchini to'sib qo'yishdan yaxshiroq.
 async function getToc() {
-  if (tocCache && Date.now() - tocCache.at < TOC_TTL) return tocCache.data;
-  try {
-    const data = await fetchJson(TOC_URL, githubHeaders());
-    tocCache = { at: Date.now(), data: data };
-    return data;
-  } catch (e) {
-    if (tocCache) return tocCache.data;
-    throw e;
-  }
+  if (!tocCache) tocCache = readJson('toc.json');
+  return tocCache;
 }
 
 // "📅 Yillik reja" paneli uchun: fan -> sinf -> chorak/yarim yillik bo'lim ->
 // darslar ro'yxati (har bir darsda betlar oralig'i bor — shundan foydalanib
 // bir nechta bandga tegishli bo'lsa ham to'g'ri matn olinadi).
 async function getYillikReja() {
-  if (yillikCache && Date.now() - yillikCache.at < TOC_TTL) return yillikCache.data;
-  try {
-    const data = await fetchJson(YILLIK_URL, githubHeaders());
-    yillikCache = { at: Date.now(), data: data };
-    return data;
-  } catch (e) {
-    if (yillikCache) return yillikCache.data;
-    throw e;
-  }
+  if (!yillikCache) yillikCache = readJson('yillik_reja.json');
+  return yillikCache;
 }
 
 // "🚀 To'garak" paneli uchun: fan -> to'garak guruhi (masalan "5-7" ->
@@ -78,24 +45,17 @@ async function getYillikReja() {
 // uchun), ba'zi guruhlarda (masalan "AI & Automation") kitob umuman yo'q —
 // bunday darslar AI o'z bilimidan (mavzu rejimida) test tuzadi.
 async function getTogarak() {
-  if (togarakCache && Date.now() - togarakCache.at < TOC_TTL) return togarakCache.data;
-  try {
-    const data = await fetchJson(TOGARAK_URL, githubHeaders());
-    togarakCache = { at: Date.now(), data: data };
-    return data;
-  } catch (e) {
-    if (togarakCache) return togarakCache.data;
-    throw e;
-  }
+  if (!togarakCache) togarakCache = readJson('togarak.json');
+  return togarakCache;
 }
 
 async function getBookPages(file) {
   const safe = String(file || '').replace(/[^a-zA-Z0-9_.-]/g, '');
   if (!safe || !safe.endsWith('.json')) throw new Error('bad_file');
   const cached = bookCache.get(safe);
-  if (cached && Date.now() - cached.at < BOOK_TTL) return cached.data;
-  const data = await fetchJson(RAW_BASE + safe, githubHeaders());
-  bookCache.set(safe, { at: Date.now(), data: data });
+  if (cached) return cached;
+  const data = readJson(safe);
+  bookCache.set(safe, data);
   return data;
 }
 
