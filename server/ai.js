@@ -102,6 +102,21 @@ o'zing yozgan haqiqiy savol matni bilan savol tuz.
 Har bir savolni yuborishdan oldin o'zingga savol ber: "buni bilmagan o'quvchi bilganidan
 ajralib turadimi?" — javob "yo'q" bo'lsa, o'sha savolni tashlab yubor.`;
 
+  // Kitob sahifasi matnida ko'pincha bob/bo'lim nomi HAR BETDA qaytariladigan
+  // "yugurik sarlavha" (running header) sifatida chiqib turadi (masalan
+  // "1 Maqsadli dasturlash" — bu butun bobning umumiy nomi, aynan shu dars
+  // mavzusi emas). AI'ga aniq dars nomi (title/topic) berilgan bo'lsa, shuni
+  // ta'kidlab qo'yamiz — aks holda AI matn boshidagi umumiy bob sarlavhasiga
+  // chalg'ib, dars mavzusiga aloqasi kam umumiy savollar tuzib qo'yishi mumkin
+  // (masalan aniq "To'qnashuvlar" dars matnidan "Maqsadli dasturlash" haqida
+  // umumiy savol tuzib yuborish).
+  const lessonTitle = opts.mode !== 'topic' ? String(opts.title || '').trim() : '';
+  const topicAnchor = lessonTitle
+    ? `MUHIM: bu matn ANIQ "${lessonTitle}" darsiga tegishli. Matn boshida yoki ichida bobning UMUMIY
+nomi (masalan fan/bob sarlavhasi, har sahifada qaytarilishi mumkin) uchrasa — bunga chalg'ima,
+savollarni FAQAT "${lessonTitle}" mavzusining o'ziga (matndagi tegishli qism) qattiq bog'la.\n\n`
+    : '';
+
   // opts.allowBeyond — manba juda qisqa bo'lib, so'ralgan son undan chiqmasa:
   // matn ASOSIY manba bo'lib qoladi, lekin yetmagan qismini shu matn mavzusi
   // doirasida (darslik darajasida) to'ldirishga ruxsat beriladi. Aks holda
@@ -114,7 +129,7 @@ QAMROVNI KENGAYTIR: mavzudagi asosiy tushuncha/atamalarning ta'riflari, ular bil
 qo'llanilish sohalari, afzallik-kamchiliklari, o'xshash tushunchalar bilan taqqoslash haqida ham savol tuz —
 faqat mavzu doirasidan (shu fan/dars mavzusidan) chetga chiqma.`
       : opts.allowBeyond
-        ? `ASOSIY MANBA — pastda berilgan matn. Tartib qat'iy:
+        ? `${topicAnchor}ASOSIY MANBA — pastda berilgan matn. Tartib qat'iy:
 1) Avval manbadan MAKSIMAL darajada savol tuz: har bir ta'rif, atama, raqam, ism, sana,
    sabab-natija va misol alohida savol bo'lishi mumkin. Manbadan chiqadigan savollar
    ro'yxatning boshida turishi kerak.
@@ -124,7 +139,7 @@ faqat mavzu doirasidan (shu fan/dars mavzusidan) chetga chiqma.`
    o'ylab topilgan raqam/ism/sana ishlatma.
 
 ${practiceRule}`
-        : `QAT'IY QOIDA: savollarni FAQAT quyida berilgan manba matnidan tuz.
+        : `${topicAnchor}QAT'IY QOIDA: savollarni FAQAT quyida berilgan manba matnidan tuz.
 Manbada YO'Q bo'lgan hech qanday fakt, son, ism yoki sanani ishlatma va o'zingdan to'qima.
 Har bir savolning javobi manba matnida so'zma-so'z yoki bevosita mavjud bo'lishi shart.
 SO'RALGAN SONNI TO'LIQ TUZISH SHART — buni kam qaytarish oson yo'l, lekin noto'g'ri.
@@ -743,6 +758,7 @@ async function generateIndividualBank(source, lang) {
         mode: src.mode,
         text: src.text,
         topic: src.topic,
+        title: src.title,
         lang: lang || 'uz',
         // FAQAT "buttons" so'raladi — bu eng sodda va AI eng ishonchli
         // bajaradigan tur. "checkboxes"/"type"/"match" endi AI'dan emas,

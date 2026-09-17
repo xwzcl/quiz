@@ -706,7 +706,8 @@ async function api(req, res, url) {
         // bank ishlatiladi, har safar qayta generatsiya QILINMAYDI
         // (masalan video tagiga qo'yilib, ko'p marta ochiladigan havola
         // uchun kerak).
-        const source = aiMode === 'text' ? { mode: 'text', text: text } : { mode: 'topic', topic: topic };
+        const source =
+          aiMode === 'text' ? { mode: 'text', text: text, title: title || topic || '' } : { mode: 'topic', topic: topic };
         const bank = await ai.generateIndividualBank(source, ['uz', 'ru', 'en'].indexOf(body.lang) >= 0 ? body.lang : 'uz');
         const row = await quizzes.saveQuiz({
           mode: 'individual',
