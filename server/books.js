@@ -212,6 +212,67 @@ async function findTopicPageRange(file, titleHint) {
   return { from: best.page, to: next ? next.page : null };
 }
 
+// Tashqi API uchun: chaqiruvchi (Navoiy) faqat SINF+FAN+MAVZU nomini
+// yuborsa — xuddi saytda o'qituvchi "Yillik reja"dan qo'lda tanlaganidek,
+// server o'zi kitob faylini, dars bet oralig'ini (va TOC orqali tor,
+// aniqlashtirilgan oralig'ini) topadi. Bu chaqiruvchi tomonida bookFile/
+// pageFrom/pageTo hisoblashda xato qilish ehtimolini butunlay yo'q qiladi —
+// natija saytdan qo'lda tuzilgan test bilan bir xil aniqlikda bo'ladi.
+async function resolveYillikLesson(subject, grade, topicHint) {
+  const hint = normPhrase(topicHint);
+  if (!hint) return null;
+  const [reja, toc] = await Promise.all([getYillikReja(), getToc()]);
+  const gradeKey = String(grade);
+  const entry = reja[subject] && reja[subject][gradeKey];
+  if (!entry) return null;
+  const bookTitle = entry.book_title || '';
+  const gradesForSubject = toc[subject] || {};
+  let file = null;
+  for (const g of Object.keys(gradesForSubject)) {
+    const found = (gradesForSubject[g] || []).find((b) => b.title === bookTitle);
+    if (found) {
+      file = found.file;
+      break;
+    }
+  }
+  if (!file && gradesForSubject[gradeKey] && gradesForSubject[gradeKey][0]) file = gradesForSubject[gradeKey][0].file;
+  if (!file) return null;
+
+  const list = [];
+  (entry.sections || []).forEach((sec) => {
+    (sec.lessons || []).forEach((lesson) => list.push(lesson));
+  });
+  let idx = list.findIndex((l) => normPhrase(l.topic) === hint);
+  if (idx < 0) {
+    idx = list.findIndex((l) => {
+      if (l.assessment) return false;
+      const t = normPhrase(l.topic);
+      return t && (t.indexOf(hint) >= 0 || hint.indexOf(t) >= 0);
+    });
+  }
+  if (idx < 0) return null;
+  const lesson = list[idx];
+  const pages = Array.isArray(lesson.pages) ? lesson.pages : [];
+  if (!pages.length) return null;
+  const from = pages[0];
+  let to = pages.length > 1 ? pages[pages.length - 1] + 1 : null;
+  if (to == null) {
+    for (let k = idx + 1; k < list.length; k++) {
+      const p = list[k].pages;
+      if (Array.isArray(p) && p.length) {
+        to = p[0];
+        break;
+      }
+    }
+  }
+
+  // TOC'dagi mos (tor) bo'lim topilsa — shuni ustunlik bilan ishlatamiz
+  // (qarang findTopicPageRange).
+  const refined = await findTopicPageRange(file, lesson.topic);
+  if (refined) return { bookFile: file, bookTitle: bookTitle, from: refined.from, to: refined.to != null ? refined.to : to, lessonTopic: lesson.topic };
+  return { bookFile: file, bookTitle: bookTitle, from: from, to: to, lessonTopic: lesson.topic };
+}
+
 async function getBookPages(file) {
   const safe = String(file || '').replace(/[^a-zA-Z0-9_.-]/g, '');
   if (!safe || !safe.endsWith('.json')) throw new Error('bad_file');
@@ -338,4 +399,13 @@ async function getTopicText(file, fromPage, toPage) {
   return { title: book.title || file, text: text };
 }
 
-module.exports = { getToc, getTopicText, stripPractice, getYillikReja, searchInBook, getTogarak, findTopicPageRange };
+module.exports = {
+  getToc,
+  getTopicText,
+  stripPractice,
+  getYillikReja,
+  searchInBook,
+  getTogarak,
+  findTopicPageRange,
+  resolveYillikLesson
+};

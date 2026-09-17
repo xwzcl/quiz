@@ -277,17 +277,43 @@ async function api(req, res, url) {
       }
     }
 
+    const saveMode = body.mode === 'individual' ? 'individual' : 'fixed';
+    const saveBookFile = body.bookFile || (body.bookTopic ? body.bookTopic.file : null);
+    const savePageFrom = body.pageFrom != null ? body.pageFrom : body.bookTopic ? body.bookTopic.from : null;
+    const savePageTo = body.pageTo != null ? body.pageTo : body.bookTopic ? body.bookTopic.to : null;
+    // Kitobdan/Yillik reja/To'garak'dan har GENERATSIYADA (masalan
+    // o'qituvchi shu darsni qaytadan sinab ko'rganda) YANGI xona ochiladi,
+    // shuning uchun `room.savedSlug` bo'sh bo'ladi va bu joyga qadar
+    // avtomatik chaqiriladi. Aynan shu kitob bet oralig'i uchun test
+    // ALLAQACHON bor bo'lsa (kim saqlagani farqsiz — o'qituvchi yoki
+    // tashqi API) — yangi (deyarli bir xil) nusxa YARATMASDAN, mavjud
+    // havolani qaytaramiz (qarang quizzes.findExisting).
+    if (saveBookFile && savePageFrom != null) {
+      try {
+        const existing = await quizzes.findExisting({ mode: saveMode, bookFile: saveBookFile, pageFrom: savePageFrom, pageTo: savePageTo });
+        if (existing) {
+          if (body.code) {
+            const room = R.getRoom(body.code);
+            if (room) room.savedSlug = existing.slug;
+          }
+          return json(res, 200, { ok: true, slug: existing.slug, reused: true });
+        }
+      } catch (e) {
+        console.error('[quizzes.save] findExisting', e.message);
+      }
+    }
+
     try {
       const row = await quizzes.saveQuiz({
-        mode: body.mode === 'individual' ? 'individual' : 'fixed',
+        mode: saveMode,
         title: body.title,
         grade: parseInt(body.grade, 10),
         subject: body.subject,
         topic: body.bookTopic ? body.bookTopic.title : body.topic,
         bookTitle: body.bookTopic ? body.bookTopic.file : body.bookTitle,
-        bookFile: body.bookFile || (body.bookTopic ? body.bookTopic.file : null),
-        pageFrom: body.pageFrom != null ? body.pageFrom : (body.bookTopic ? body.bookTopic.from : null),
-        pageTo: body.pageTo != null ? body.pageTo : (body.bookTopic ? body.bookTopic.to : null),
+        bookFile: saveBookFile,
+        pageFrom: savePageFrom,
+        pageTo: savePageTo,
         source: body.source,
         teacherEmail: session.email,
         questions: body.questions,
@@ -641,36 +667,53 @@ async function api(req, res, url) {
     // keladi — chaqiruvchi matnni o'zi yubormaydi, faqat qaysi bet ekanini
     // ko'rsatadi. Natijada AI kitob matnidan tuzadi ('topic'dagi kabi o'z
     // bilimidan emas), va saqlanganda "Manba: Kitobdan" bo'lib chiqadi.
-    const srcMode = body.mode === 'book' ? 'book' : body.mode === 'text' ? 'text' : 'topic';
-    // Navoiy o'z tomonida "yillik reja"/"to'garak" dan chaqirayotganini
-    // bilsa, shuni ANIQ ko'rsatishi mumkin ('yillik'/'togarak') — shunda
-    // saqlangan test saytdagi xuddi shu manbadan tuzilgan testlar bilan bir
-    // xil belgilanadi ("Saqlangan testlar"da "Yillik reja" bo'limida ham
-    // ko'rinadi). Berilmasa (yoki noto'g'ri qiymat bo'lsa) — oddiy "Kitobdan"
-    // (`book`) sifatida saqlanadi, avvalgidek.
-    const saveSource = srcMode === 'book' && ['yillik', 'togarak'].indexOf(body.source) >= 0 ? body.source : srcMode;
+    // 'yillik': chaqiruvchi bookFile/pageFrom/pageTo hisoblamaydi ham —
+    // FAQAT sinf+fan+dars nomini beradi, serverning o'zi (xuddi saytda
+    // o'qituvchi "Yillik reja"dan qo'lda tanlaganidek) kitob faylini va
+    // aniq bet oralig'ini topadi (books.resolveYillikLesson). Bu
+    // chaqiruvchi tomonida bet hisoblashda xato qilish ehtimolini yo'q
+    // qiladi — natija qo'lda tuzilgan test bilan bir xil aniqlikda bo'ladi.
+    const isYillikLookup = body.mode === 'yillik';
+    const srcMode = body.mode === 'book' || isYillikLookup ? 'book' : body.mode === 'text' ? 'text' : 'topic';
     const topic = String(body.topic || '').slice(0, 300);
     const title = String(body.title || '').slice(0, 200);
     let text = String(body.text || '').slice(0, 120000);
-    const bookFile = String(body.bookFile || '').slice(0, 120);
-    const pageFrom = parseInt(body.pageFrom, 10);
-    const pageTo = parseInt(body.pageTo, 10);
+    let bookFile = String(body.bookFile || '').slice(0, 120);
+    let pageFrom = parseInt(body.pageFrom, 10);
+    let pageTo = parseInt(body.pageTo, 10);
     const grade = parseInt(body.grade, 10);
     let bookTitle = '';
     if (srcMode === 'topic' && !topic) return json(res, 400, { ok: false, error: 'no_topic' });
     if (srcMode === 'text' && text.replace(/\s+/g, ' ').trim().length < 120)
       return json(res, 400, { ok: false, error: 'text_too_short' });
-    if (srcMode === 'book' && (!bookFile || !Number.isFinite(pageFrom)))
+    if (isYillikLookup && (!body.subject || !Number.isFinite(grade) || !topic))
+      return json(res, 400, { ok: false, error: 'bad_yillik_lookup' });
+    if (srcMode === 'book' && !isYillikLookup && (!bookFile || !Number.isFinite(pageFrom)))
       return json(res, 400, { ok: false, error: 'bad_book_range' });
-    // Chaqiruvchi (masalan yillik reja) yuborgan bet oralig'i ko'pincha
-    // KENGROQ bo'ladi (o'sha oraliqda qo'shni mavzu ham bo'lishi mumkin) —
-    // TOC'dagi mos band (agar dars nomi ichida topilsa) ANIQROQ (tor)
-    // oraliq beradi, shuni ustunlik bilan ishlatamiz (qarang
-    // books.findTopicPageRange). Topilmasa — chaqiruvchi bergan oraliqning
-    // o'zi ishlatiladi (avvalgidek).
+    // Navoiy o'z tomonida "to'garak" dan chaqirayotganini bilsa, shuni ANIQ
+    // ko'rsatishi mumkin (`source:'togarak'`) — shunda saqlangan test
+    // saytdagi xuddi shu manbadan tuzilgan testlar bilan bir xil belgilanadi
+    // ("Saqlangan testlar"da "To'garak" bo'limida ham ko'rinadi).
+    const saveSource = isYillikLookup ? 'yillik' : srcMode === 'book' && body.source === 'togarak' ? 'togarak' : srcMode;
     let effFrom = pageFrom;
     let effTo = Number.isFinite(pageTo) ? pageTo : undefined;
-    if (srcMode === 'book' && (title || topic)) {
+    if (isYillikLookup) {
+      let lesson = null;
+      try {
+        lesson = await books.resolveYillikLesson(body.subject, grade, topic);
+      } catch (e) {
+        console.error('[external.create-quiz] resolveYillikLesson', e.message);
+      }
+      if (!lesson) return json(res, 404, { ok: false, error: 'lesson_not_found' });
+      bookFile = lesson.bookFile;
+      effFrom = lesson.from;
+      effTo = lesson.to == null ? undefined : lesson.to;
+    } else if (srcMode === 'book' && (title || topic)) {
+      // Chaqiruvchi yuborgan bet oralig'i ko'pincha KENGROQ bo'ladi (o'sha
+      // oraliqda qo'shni mavzu ham bo'lishi mumkin) — TOC'dagi mos band
+      // (agar dars nomi ichida topilsa) ANIQROQ (tor) oraliq beradi, shuni
+      // ustunlik bilan ishlatamiz. Topilmasa — berilgan oraliqning o'zi
+      // ishlatiladi (avvalgidek).
       try {
         const refined = await books.findTopicPageRange(bookFile, title || topic);
         if (refined) {
