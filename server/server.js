@@ -642,12 +642,20 @@ async function api(req, res, url) {
     // ko'rsatadi. Natijada AI kitob matnidan tuzadi ('topic'dagi kabi o'z
     // bilimidan emas), va saqlanganda "Manba: Kitobdan" bo'lib chiqadi.
     const srcMode = body.mode === 'book' ? 'book' : body.mode === 'text' ? 'text' : 'topic';
+    // Navoiy o'z tomonida "yillik reja"/"to'garak" dan chaqirayotganini
+    // bilsa, shuni ANIQ ko'rsatishi mumkin ('yillik'/'togarak') — shunda
+    // saqlangan test saytdagi xuddi shu manbadan tuzilgan testlar bilan bir
+    // xil belgilanadi ("Saqlangan testlar"da "Yillik reja" bo'limida ham
+    // ko'rinadi). Berilmasa (yoki noto'g'ri qiymat bo'lsa) — oddiy "Kitobdan"
+    // (`book`) sifatida saqlanadi, avvalgidek.
+    const saveSource = srcMode === 'book' && ['yillik', 'togarak'].indexOf(body.source) >= 0 ? body.source : srcMode;
     const topic = String(body.topic || '').slice(0, 300);
     const title = String(body.title || '').slice(0, 200);
     let text = String(body.text || '').slice(0, 120000);
     const bookFile = String(body.bookFile || '').slice(0, 120);
     const pageFrom = parseInt(body.pageFrom, 10);
     const pageTo = parseInt(body.pageTo, 10);
+    const grade = parseInt(body.grade, 10);
     let bookTitle = '';
     if (srcMode === 'topic' && !topic) return json(res, 400, { ok: false, error: 'no_topic' });
     if (srcMode === 'text' && text.replace(/\s+/g, ' ').trim().length < 120)
@@ -687,6 +695,17 @@ async function api(req, res, url) {
         return json(res, 502, { ok: false, error: 'book_unavailable', detail: String(e.message).slice(0, 200) });
       }
       if (text.replace(/\s+/g, ' ').trim().length < 120) return json(res, 400, { ok: false, error: 'text_too_short' });
+    }
+
+    // Saytning o'zida "Yillik reja"/"Kitobdan" orqali saqlangan testlar
+    // "Saqlangan testlar" ro'yxatida "<sinf>-sinf: <mavzu> (<bet>-bet)"
+    // ko'rinishida chiqadi — tashqi API orqali saqlanganda ham xuddi shu
+    // formatga moslashtiramiz, aks holda ikkalasi ro'yxatda turlicha
+    // ko'rinib, izlash/aniqlash qiyinlashardi.
+    let topicForSave = topic || title;
+    if (srcMode === 'book' && topicForSave) {
+      const betLabel = Number.isFinite(pageToSave) && pageToSave - 1 > effFrom ? effFrom + '–' + (pageToSave - 1) : String(effFrom);
+      topicForSave = (Number.isFinite(grade) ? grade + '-sinf: ' : '') + topicForSave + ' (' + betLabel + '-bet)';
     }
 
     // AI generatsiya funksiyalari faqat 'topic'/boshqa (matnga asoslangan)
@@ -729,14 +748,14 @@ async function api(req, res, url) {
         const row = await quizzes.saveQuiz({
           mode: 'individual',
           title: title || topic || bookTitle || 'Individual test',
-          grade: parseInt(body.grade, 10),
+          grade: grade,
           subject: body.subject,
-          topic: topic || title || bookTitle,
+          topic: topicForSave || bookTitle,
           bookTitle: bookTitle,
           bookFile: srcMode === 'book' ? bookFile : '',
           pageFrom: srcMode === 'book' ? effFrom : null,
           pageTo: srcMode === 'book' ? pageToSave : null,
-          source: srcMode,
+          source: saveSource,
           teacherEmail: 'api@quizai.uz',
           bank: bank,
           slotTemplate: QB.SLOT_TEMPLATE
@@ -765,14 +784,14 @@ async function api(req, res, url) {
       const row = await quizzes.saveQuiz({
         mode: 'fixed',
         title: title || out.title || topic || bookTitle,
-        grade: parseInt(body.grade, 10),
+        grade: grade,
         subject: body.subject,
-        topic: topic || title || out.title || bookTitle,
+        topic: topicForSave || out.title || bookTitle,
         bookTitle: bookTitle,
         bookFile: srcMode === 'book' ? bookFile : '',
         pageFrom: srcMode === 'book' ? effFrom : null,
         pageTo: srcMode === 'book' ? pageToSave : null,
-        source: srcMode,
+        source: saveSource,
         teacherEmail: 'api@quizai.uz',
         questions: out.questions
       });
