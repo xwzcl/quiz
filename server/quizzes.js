@@ -220,19 +220,28 @@ async function saveQuiz(data) {
 // bog'lanib qolmasin.
 async function findExisting(f) {
   const mode = f.mode === 'individual' ? 'individual' : 'fixed';
+  // Kitob bet oralig'i bo'yicha qidirilganda (`bookFile` berilgan) — kim
+  // saqlagani (o'qituvchi saytdan yoki API) farqi yo'q, chunki bir xil
+  // kitob+bet+rejim aynan bir xil mavzuni bildiradi. Agar o'qituvchi
+  // savollarni qo'lda tuzatgan bo'lsa, o'sha TUZATILGAN versiya qaytadi —
+  // bu foydali (Navoiy'ga eskirmagan/tuzatilgan test boradi). Mavzu nomi
+  // bo'yicha (matnli) qidiruvda esa faqat shu API o'zi saqlagan testlar
+  // orasidan izlanadi — chunki mavzu nomi umumiyroq, o'qituvchining
+  // aloqasiz shaxsiy testiga tasodifan bog'lanib qolmasin.
   if (!config.supabase.enabled) {
     return local.find((r) => {
-      if (r.mode !== mode || r.teacher_email !== f.teacherEmail) return false;
+      if (r.mode !== mode) return false;
       if (f.bookFile) return r.book_file === f.bookFile && r.page_from === f.pageFrom && (r.page_to || null) === (f.pageTo || null);
-      return (r.subject || '') === (f.subject || '') && (r.topic || '') === (f.topic || '');
+      return r.teacher_email === f.teacherEmail && (r.subject || '') === (f.subject || '') && (r.topic || '') === (f.topic || '');
     });
   }
-  const params = ['select=*', 'limit=1', 'mode=eq.' + mode, 'teacher_email=eq.' + encodeURIComponent(f.teacherEmail)];
+  const params = ['select=*', 'limit=1', 'mode=eq.' + mode];
   if (f.bookFile) {
     params.push('book_file=eq.' + encodeURIComponent(f.bookFile));
     params.push('page_from=eq.' + f.pageFrom);
     params.push(f.pageTo != null ? 'page_to=eq.' + f.pageTo : 'page_to=is.null');
   } else {
+    params.push('teacher_email=eq.' + encodeURIComponent(f.teacherEmail));
     params.push('subject=eq.' + encodeURIComponent(f.subject || ''));
     params.push('topic=eq.' + encodeURIComponent(f.topic || ''));
   }
