@@ -132,7 +132,7 @@
      yangramaydi), e'lon tugagach yumshoq ravishda o'z ovoziga qaytadi.
      Avval bu 12 sekundlik taymer edi — e'lon uzun bo'lsa musiqa gap ustiga
      chiqib ketardi. */
-  const DUCK_VOL = 0.07;
+  const DUCK_VOL = 0.03;
   let ducked = false;
   let fadeTimer = null;
   let stopTimer = null;

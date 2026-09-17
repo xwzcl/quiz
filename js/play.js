@@ -354,7 +354,7 @@
                 '<li data-type="' + esc(type) + '" data-id="' + esc(q.id) + '">' +
                 '<button type="button" class="review-del" title="Bu savolni o‘chirish">✕</button>' +
                 (editable
-                  ? '<textarea class="rev-qtext" rows="1" data-qtype="' + esc(type) + '" data-qid="' + esc(q.id) + '">' + esc(q.text) + '</textarea>'
+                  ? '<textarea class="rev-qtext" rows="2" data-qtype="' + esc(type) + '" data-qid="' + esc(q.id) + '">' + esc(q.text) + '</textarea>'
                   : '<b>' + esc(q.text) + '</b><br>') +
                 reviewQuestionHtml(q) +
                 '</li>'
@@ -1495,10 +1495,10 @@
     startConfetti();
     // Sovg'a videosi FAQAT hostda ko'rsatiladi (o'quvchilarda umuman
     // chiqmaydi) — 1-o'rin ISMI ovozda aytib bo'lingandan KEYIN chiqadi.
-    // Musiqa TTS boshida pasaygan (duckStart) — video davomida ham PASAYGAN
-    // holda qoladi (video o'z ovozi bilan aniq eshitilsin), video tugagach
-    // (yoki umuman video bo'lmasa) musiqa yana balandlashadi va 30 soniyadan
-    // keyin o'chadi.
+    // Musiqa TTS boshida pasaygan (duckStart) — video davomida ham, undan
+    // keyin ham (yoki umuman video bo'lmasa ham) natijalar ekranida
+    // OXIRIGACHA shu PASAYGAN (past) holda qoladi, baland ovozga
+    // qaytarilmaydi — 30 soniyadan keyin o'zi yumshoq o'chadi.
     if (state.role === 'host') {
       // TTS ba'zan (brauzer ovoz ro'yxati yuklanmasa) hech qachon
       // tugamasligi mumkin — video shu sabab abadiy kutib qolmasin
@@ -1509,14 +1509,12 @@
     }
   }
 
-  // Video tugagach (yoki umuman ko'rsatilmasa/xato bersa) musiqa yana
-  // balandlashadi va 30 soniyadan keyin yumshoq o'chadi.
+  // Video tugagach (yoki umuman ko'rsatilmasa/xato bersa) musiqa OLDINGI
+  // baland ovoziga QAYTARILMAYDI — natijalar ekranida oxirigacha PASAYGAN
+  // (past) holda qoladi, so'ng o'zi (30 soniyadan keyin) yumshoq o'chadi.
   const FINAL_MUSIC_MS = 30000;
   function restoreMusicAfterGift() {
-    if (QZ.music) {
-      QZ.music.duckEnd();
-      QZ.music.stopAfter(FINAL_MUSIC_MS);
-    }
+    if (QZ.music) QZ.music.stopAfter(FINAL_MUSIC_MS);
   }
 
   // Natijalarni ovoz chiqarib e'lon qilish: uchinchi -> ikkinchi -> birinchi.

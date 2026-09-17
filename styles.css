@@ -1408,7 +1408,7 @@ input[type='range']::-moz-range-thumb {
 }
 #reviewWrap {
   text-align: left;
-  max-width: 640px;
+  max-width: 900px;
   margin: 16px auto 0;
   background: var(--surface-2);
   border: 1px solid var(--line);
@@ -1421,7 +1421,7 @@ input[type='range']::-moz-range-thumb {
   font-size: 14px;
 }
 .review-list {
-  max-height: 320px;
+  max-height: 65vh;
   overflow-y: auto;
   margin-top: 10px;
   font-size: 13.5px;
