@@ -1525,6 +1525,12 @@ input[type='range']::-moz-range-thumb {
   border-color: var(--line);
   background: var(--surface-3, rgba(255, 255, 255, 0.06));
 }
+.rev-pair-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 10px;
+}
 /* individual testni saqlash paneli (host lobbi) */
 .save-indiv {
   text-align: left;

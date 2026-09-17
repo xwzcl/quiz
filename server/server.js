@@ -1173,15 +1173,16 @@ function handle(ctx, sock, m) {
     // mazmunan xato javobni "to'g'ri" deb belgilashi mumkin (masalan
     // "Ctrl+V" o'rniga "Ctrl+Z") YOKI savol/variant matnini noaniq
     // yozishi mumkin — o'qituvchi ko'rib chiqib shu yerda tuzatadi.
-    // Xabarda `correct`/`correctSet` (to'g'ri javob), `text` (savol matni)
-    // va/yoki `options` (variantlar matni) — qaysi biri kelsa, shuni
-    // yangilaydi. Faqat lobbi bosqichida.
+    // Xabarda `correct`/`correctSet` (tugma/checkbox to'g'ri javobi),
+    // `text` (savol matni), `options` (tugma/checkbox variantlari),
+    // `answer` (yozma javob) va/yoki `pairs` (moslashtirish juftlari) —
+    // qaysi biri kelsa, shuni yangilaydi. Faqat lobbi bosqichida.
     case 'host_edit_bank_q': {
       if (ctx.role !== 'host' || !ctx.room) return;
       const room = ctx.room;
       if (room.phase !== 'lobby' || room.mode !== 'individual' || !room.deck || !room.deck.bank) return;
       const type = String(m.qtype || '');
-      if (type !== 'buttons' && type !== 'checkboxes') return;
+      if (['buttons', 'checkboxes', 'type', 'match'].indexOf(type) < 0) return;
       const list = room.deck.bank[type];
       if (!Array.isArray(list)) return;
       const q = list.find((x) => x.id === m.qid);
@@ -1194,6 +1195,7 @@ function handle(ctx, sock, m) {
         changed = true;
       }
       if (Array.isArray(m.options)) {
+        if (type !== 'buttons' && type !== 'checkboxes') return;
         const options = m.options.map((o) => String(o == null ? '' : o).trim().slice(0, 200));
         if (options.length !== q.options.length || options.some((o) => !o)) return;
         q.options = options;
@@ -1213,6 +1215,23 @@ function handle(ctx, sock, m) {
           : null;
         if (!set || !set.length) return;
         q.correctSet = set;
+        changed = true;
+      }
+      if (typeof m.answer === 'string') {
+        if (type !== 'type') return;
+        const answer = m.answer.trim().slice(0, 200);
+        if (!answer) return;
+        q.answer = answer;
+        changed = true;
+      }
+      if (Array.isArray(m.pairs)) {
+        if (type !== 'match') return;
+        const pairs = m.pairs.map((p) => ({
+          left: String((p && p.left) == null ? '' : p.left).trim().slice(0, 150),
+          right: String((p && p.right) == null ? '' : p.right).trim().slice(0, 150)
+        }));
+        if (pairs.length !== q.pairs.length || pairs.some((p) => !p.left || !p.right)) return;
+        q.pairs = pairs;
         changed = true;
       }
       if (!changed) return;

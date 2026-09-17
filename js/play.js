@@ -197,9 +197,26 @@
       case 'reorder':
         return q.items.map((o, i) => i + 1 + '. ' + esc(o)).join('  ');
       case 'type':
-        return 'Javob: <b>' + esc(q.answer) + '</b>';
+        return (
+          'Javob: <input type="text" class="rev-opt-input" value="' + esc(q.answer) +
+          '" data-qtype="type" data-qid="' + esc(q.id) + '" />'
+        );
       case 'match':
-        return q.pairs.map((p) => esc(p.left) + ' → ' + esc(p.right)).join(' · ');
+        return (
+          '<span class="rev-opts">' +
+          q.pairs
+            .map(
+              (p, i) =>
+                '<span class="rev-pair-row">' +
+                '<input type="text" class="rev-opt-input" value="' + esc(p.left) + '" data-qtype="match" data-qid="' +
+                esc(q.id) + '" data-j="' + i + '" data-side="left" /> → ' +
+                '<input type="text" class="rev-opt-input" value="' + esc(p.right) + '" data-qtype="match" data-qid="' +
+                esc(q.id) + '" data-j="' + i + '" data-side="right" />' +
+                '</span>'
+            )
+            .join('') +
+          '</span>'
+        );
       default:
         return '';
     }
@@ -332,7 +349,7 @@
         '<ol>' +
           list
             .map((q) => {
-              const editable = type === 'buttons' || type === 'checkboxes';
+              const editable = type === 'buttons' || type === 'checkboxes' || type === 'type' || type === 'match';
               return (
                 '<li data-type="' + esc(type) + '" data-id="' + esc(q.id) + '">' +
                 '<button type="button" class="review-del" title="Bu savolni o‘chirish">✕</button>' +
@@ -1927,12 +1944,20 @@
             return;
           }
           const optEl = e.target.closest('.rev-opt-input');
-          if (optEl) {
-            const options = Array.prototype.map.call(
-              optEl.closest('.rev-opts').querySelectorAll('.rev-opt-input'),
-              (el) => el.value
-            );
-            QZ.send({ t: 'host_edit_bank_q', qtype: optEl.dataset.qtype, qid: optEl.dataset.qid, options: options });
+          if (!optEl) return;
+          const qtype = optEl.dataset.qtype;
+          const qid = optEl.dataset.qid;
+          if (qtype === 'type') {
+            QZ.send({ t: 'host_edit_bank_q', qtype: qtype, qid: qid, answer: optEl.value });
+          } else if (qtype === 'match') {
+            const pairs = Array.prototype.map.call(optEl.closest('.rev-opts').querySelectorAll('.rev-pair-row'), (row) => ({
+              left: row.querySelector('[data-side="left"]').value,
+              right: row.querySelector('[data-side="right"]').value
+            }));
+            QZ.send({ t: 'host_edit_bank_q', qtype: qtype, qid: qid, pairs: pairs });
+          } else {
+            const options = Array.prototype.map.call(optEl.closest('.rev-opts').querySelectorAll('.rev-opt-input'), (el) => el.value);
+            QZ.send({ t: 'host_edit_bank_q', qtype: qtype, qid: qid, options: options });
           }
         },
         true
