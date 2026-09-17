@@ -1169,6 +1169,58 @@ function handle(ctx, sock, m) {
       return;
     }
 
+    // Individual test bankidagi bitta savolni tuzatish — AI ba'zan
+    // mazmunan xato javobni "to'g'ri" deb belgilashi mumkin (masalan
+    // "Ctrl+V" o'rniga "Ctrl+Z") YOKI savol/variant matnini noaniq
+    // yozishi mumkin — o'qituvchi ko'rib chiqib shu yerda tuzatadi.
+    // Xabarda `correct`/`correctSet` (to'g'ri javob), `text` (savol matni)
+    // va/yoki `options` (variantlar matni) — qaysi biri kelsa, shuni
+    // yangilaydi. Faqat lobbi bosqichida.
+    case 'host_edit_bank_q': {
+      if (ctx.role !== 'host' || !ctx.room) return;
+      const room = ctx.room;
+      if (room.phase !== 'lobby' || room.mode !== 'individual' || !room.deck || !room.deck.bank) return;
+      const type = String(m.qtype || '');
+      if (type !== 'buttons' && type !== 'checkboxes') return;
+      const list = room.deck.bank[type];
+      if (!Array.isArray(list)) return;
+      const q = list.find((x) => x.id === m.qid);
+      if (!q) return;
+      let changed = false;
+      if (typeof m.text === 'string') {
+        const text = m.text.trim().slice(0, 400);
+        if (!text) return;
+        q.text = text;
+        changed = true;
+      }
+      if (Array.isArray(m.options)) {
+        const options = m.options.map((o) => String(o == null ? '' : o).trim().slice(0, 200));
+        if (options.length !== q.options.length || options.some((o) => !o)) return;
+        q.options = options;
+        changed = true;
+      }
+      if (m.correct !== undefined) {
+        if (type !== 'buttons') return;
+        const j = parseInt(m.correct, 10);
+        if (!Number.isFinite(j) || j < 0 || j >= q.options.length) return;
+        q.correct = j;
+        changed = true;
+      }
+      if (m.correctSet !== undefined) {
+        if (type !== 'checkboxes') return;
+        const set = Array.isArray(m.correctSet)
+          ? Array.from(new Set(m.correctSet.map((x) => parseInt(x, 10)).filter((x) => Number.isFinite(x) && x >= 0 && x < q.options.length)))
+          : null;
+        if (!set || !set.length) return;
+        q.correctSet = set;
+        changed = true;
+      }
+      if (!changed) return;
+      R.rebuildIndividualDeck(room);
+      R.send(sock, { t: 'bank_updated', bank: room.deck.bank });
+      return;
+    }
+
     // Individual test bankiga AI'dan qo'shimcha "buttons" savol so'rash —
     // faqat lobbi bosqichida va manba AI'dan generatsiya qilingan bo'lsa
     // (mavzu-bank rejimida asl manba matni saqlanmaydi, shu sabab tugma

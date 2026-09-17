@@ -1463,6 +1463,68 @@ input[type='range']::-moz-range-thumb {
 .review-list b {
   color: var(--ok);
 }
+/* "Savollarni ko'rib chiqish"da savol/variant matnini tahrirlash va
+   "✓" bilan to'g'ri javobni belgilash — AI xato yozgan/belgilagan
+   bo'lsa, o'qituvchi shu yerda tuzatib qo'yadi. */
+.rev-qtext {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  resize: vertical;
+  padding: 2px 4px;
+  margin-bottom: 2px;
+}
+.rev-qtext:hover,
+.rev-qtext:focus {
+  border-color: var(--line);
+  background: var(--surface-3, rgba(255, 255, 255, 0.06));
+}
+.rev-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.rev-opt-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.rev-mark {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ok);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+.rev-mark.is-on {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+.rev-opt-input {
+  background: transparent;
+  border: 1px solid transparent;
+  color: inherit;
+  font: inherit;
+  padding: 1px 3px;
+  border-radius: 4px;
+  min-width: 60px;
+}
+.rev-opt-input:hover,
+.rev-opt-input:focus {
+  border-color: var(--line);
+  background: var(--surface-3, rgba(255, 255, 255, 0.06));
+}
 /* individual testni saqlash paneli (host lobbi) */
 .save-indiv {
   text-align: left;

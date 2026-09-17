@@ -172,12 +172,28 @@
     match: 'Moslashtirish'
   };
 
+  // AI ba'zan mazmunan xato javobni "to'g'ri" deb belgilaydi (masalan
+  // "Ctrl+V" o'rniga "Ctrl+Z") — bunday xatoni matn/indeks solishtirish
+  // orqali (server/ai.js) avtomatik tutib bo'lmaydi, chunki AI ikkalasida
+  // ham bir xil (lekin noto'g'ri) fikrda bo'ladi. Shuning uchun o'qituvchi
+  // "Savollarni ko'rib chiqish"da variantni bosib, to'g'ri javobni o'zi
+  // belgilab qo'ya oladi (host_edit_bank_q).
+  function reviewOptionRow(q, o, i, on) {
+    return (
+      '<span class="rev-opt-row">' +
+      '<button type="button" class="rev-mark' + (on ? ' is-on' : '') + '" title="To‘g‘ri javob qilib belgilash" ' +
+      'data-qtype="' + esc(q.type) + '" data-qid="' + esc(q.id) + '" data-j="' + i + '">' + (on ? '✓' : '') + '</button>' +
+      '<input type="text" class="rev-opt-input" value="' + esc(o) + '" data-qtype="' + esc(q.type) + '" data-qid="' +
+      esc(q.id) + '" data-j="' + i + '" />' +
+      '</span>'
+    );
+  }
   function reviewQuestionHtml(q) {
     switch (q.type) {
       case 'buttons':
-        return q.options.map((o, i) => (i === q.correct ? '<b>' + esc(o) + '</b>' : esc(o))).join(' · ');
+        return '<span class="rev-opts">' + q.options.map((o, i) => reviewOptionRow(q, o, i, i === q.correct)).join('') + '</span>';
       case 'checkboxes':
-        return q.options.map((o, i) => (q.correctSet.indexOf(i) >= 0 ? '<b>' + esc(o) + '</b>' : esc(o))).join(' · ');
+        return '<span class="rev-opts">' + q.options.map((o, i) => reviewOptionRow(q, o, i, q.correctSet.indexOf(i) >= 0)).join('') + '</span>';
       case 'reorder':
         return q.items.map((o, i) => i + 1 + '. ' + esc(o)).join('  ');
       case 'type':
@@ -315,12 +331,18 @@
       parts.push(
         '<ol>' +
           list
-            .map(
-              (q) =>
+            .map((q) => {
+              const editable = type === 'buttons' || type === 'checkboxes';
+              return (
                 '<li data-type="' + esc(type) + '" data-id="' + esc(q.id) + '">' +
                 '<button type="button" class="review-del" title="Bu savolni o‘chirish">✕</button>' +
-                '<b>' + esc(q.text) + '</b><br>' + reviewQuestionHtml(q) + '</li>'
-            )
+                (editable
+                  ? '<textarea class="rev-qtext" rows="1" data-qtype="' + esc(type) + '" data-qid="' + esc(q.id) + '">' + esc(q.text) + '</textarea>'
+                  : '<b>' + esc(q.text) + '</b><br>') +
+                reviewQuestionHtml(q) +
+                '</li>'
+              );
+            })
             .join('') +
           '</ol>'
       );
@@ -1874,6 +1896,47 @@
         if (!li) return;
         QZ.send({ t: 'host_remove_bank_q', qtype: li.dataset.type, qid: li.dataset.id });
       });
+      // "✓" tugmasini bosib, AI xato belgilagan to'g'ri javobni tuzatish.
+      reviewListEl.addEventListener('click', (e) => {
+        const mark = e.target.closest('.rev-mark');
+        if (!mark) return;
+        const qtype = mark.dataset.qtype;
+        const qid = mark.dataset.qid;
+        const j = parseInt(mark.dataset.j, 10);
+        if (qtype === 'buttons') {
+          QZ.send({ t: 'host_edit_bank_q', qtype: qtype, qid: qid, correct: j });
+        } else if (qtype === 'checkboxes') {
+          const siblings = mark.closest('.rev-opts').querySelectorAll('.rev-mark');
+          const set = [];
+          siblings.forEach((s, i) => {
+            const willBeOn = s === mark ? !mark.classList.contains('is-on') : s.classList.contains('is-on');
+            if (willBeOn) set.push(i);
+          });
+          QZ.send({ t: 'host_edit_bank_q', qtype: qtype, qid: qid, correctSet: set });
+        }
+      });
+      // Savol matnini yoki variant matnini o'zgartirib, boshqa joyga
+      // o'tganda (blur) yuboriladi — AI'ning to'g'ri javobi rost bo'lsa
+      // ham, savol/variant matni noaniq/xato yozilgan bo'lishi mumkin.
+      reviewListEl.addEventListener(
+        'change',
+        (e) => {
+          const qtextEl = e.target.closest('.rev-qtext');
+          if (qtextEl) {
+            QZ.send({ t: 'host_edit_bank_q', qtype: qtextEl.dataset.qtype, qid: qtextEl.dataset.qid, text: qtextEl.value });
+            return;
+          }
+          const optEl = e.target.closest('.rev-opt-input');
+          if (optEl) {
+            const options = Array.prototype.map.call(
+              optEl.closest('.rev-opts').querySelectorAll('.rev-opt-input'),
+              (el) => el.value
+            );
+            QZ.send({ t: 'host_edit_bank_q', qtype: optEl.dataset.qtype, qid: optEl.dataset.qid, options: options });
+          }
+        },
+        true
+      );
     }
 
     /* individual bank: AI'dan qo'shimcha savol so'rash (host, lobbi bosqichida) —
