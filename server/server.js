@@ -690,10 +690,11 @@ async function api(req, res, url) {
       return json(res, 400, { ok: false, error: 'bad_yillik_lookup' });
     if (srcMode === 'book' && !isYillikLookup && (!bookFile || !Number.isFinite(pageFrom)))
       return json(res, 400, { ok: false, error: 'bad_book_range' });
-    // Navoiy o'z tomonida "to'garak" dan chaqirayotganini bilsa, shuni ANIQ
-    // ko'rsatishi mumkin (`source:'togarak'`) — shunda saqlangan test
-    // saytdagi xuddi shu manbadan tuzilgan testlar bilan bir xil belgilanadi
-    // ("Saqlangan testlar"da "To'garak" bo'limida ham ko'rinadi).
+    // Navoiy o'z tomonida "yillik reja"/"to'garak" dan chaqirayotganini
+    // bilsa, shuni ANIQ ko'rsatishi mumkin (`source:'yillik'`/`'togarak'`) —
+    // shunda saqlangan test saytdagi xuddi shu manbadan tuzilgan testlar
+    // bilan bir xil belgilanadi ("Saqlangan testlar"da tegishli bo'limda
+    // ham ko'rinadi).
     const saveSource =
       isYillikLookup ? 'yillik' : srcMode === 'book' && ['yillik', 'togarak'].indexOf(body.source) >= 0 ? body.source : srcMode;
     let effFrom = pageFrom;
