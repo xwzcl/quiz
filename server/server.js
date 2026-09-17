@@ -694,7 +694,8 @@ async function api(req, res, url) {
     // ko'rsatishi mumkin (`source:'togarak'`) — shunda saqlangan test
     // saytdagi xuddi shu manbadan tuzilgan testlar bilan bir xil belgilanadi
     // ("Saqlangan testlar"da "To'garak" bo'limida ham ko'rinadi).
-    const saveSource = isYillikLookup ? 'yillik' : srcMode === 'book' && body.source === 'togarak' ? 'togarak' : srcMode;
+    const saveSource =
+      isYillikLookup ? 'yillik' : srcMode === 'book' && ['yillik', 'togarak'].indexOf(body.source) >= 0 ? body.source : srcMode;
     let effFrom = pageFrom;
     let effTo = Number.isFinite(pageTo) ? pageTo : undefined;
     if (isYillikLookup) {
