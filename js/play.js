@@ -354,7 +354,7 @@
                 '<li data-type="' + esc(type) + '" data-id="' + esc(q.id) + '">' +
                 '<button type="button" class="review-del" title="Bu savolni o‘chirish">✕</button>' +
                 (editable
-                  ? '<textarea class="rev-qtext" rows="1" data-qtype="' + esc(type) + '" data-qid="' + esc(q.id) + '">' + esc(q.text) + '</textarea>'
+                  ? '<textarea class="rev-qtext" rows="2" data-qtype="' + esc(type) + '" data-qid="' + esc(q.id) + '">' + esc(q.text) + '</textarea>'
                   : '<b>' + esc(q.text) + '</b><br>') +
                 reviewQuestionHtml(q) +
                 '</li>'
