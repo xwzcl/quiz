@@ -150,6 +150,68 @@ async function getTogarak() {
   }
 }
 
+function normPhrase(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/[ʻʼ‘’`´']/g, "'")
+    .replace(/[^\p{L}\p{N}'\s]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function findBookInToc(toc, file) {
+  for (const subj of Object.keys(toc)) {
+    for (const grade of Object.keys(toc[subj])) {
+      const found = (toc[subj][grade] || []).find((b) => b.file === file);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+
+// Kitobning barcha bob/band (subtopic) sarlavhalarini bet raqami bo'yicha
+// tekis (bitta) ro'yxatga tekislaydi — TOC eng MAYDA (aniq) bo'linish shu.
+function flattenSubtopics(book) {
+  const list = [];
+  (book.chapters || []).forEach((ch) => {
+    const subs = ch.subtopics && ch.subtopics.length ? ch.subtopics : [ch];
+    subs.forEach((st) => {
+      if (st && st.page != null) list.push({ title: st.title, page: st.page });
+    });
+  });
+  list.sort((a, b) => a.page - b.page);
+  return list;
+}
+
+// Yillik reja/to'garakdagi dars nomi (masalan "Shartli dasturlash.
+// To'qnashuvlar asosidagi ssenariy") ko'pincha bir nechta TOC bandini
+// (bitta betda bir nechtasi boshlanishi ham mumkin) qamrab oladigan
+// KENGROQ bo'lakka ishora qiladi — shu bet oralig'ida boshqa (qo'shni)
+// mavzu ham bo'lishi mumkin (masalan bitta sahifada "To'qnashuvlar"
+// tugab, "Ma'lumot kiritish" boshlanadi). AI'ga esa faqat AYNAN shu dars
+// tegishli qism kerak. TOC'dagi bandlar YILLIK REJADAGI darslardan ANIQROQ
+// (kichikroq) bo'laklarga bo'lingani uchun — agar dars nomi ichida bironta
+// TOC bandi (masalan "To'qnashuvlar") so'zma-so'z uchrasa, o'sha bandning
+// O'ZINING (undan keyingi bandgacha bo'lgan) tor bet oralig'ini qaytaramiz —
+// bu chaqiruvchi (masalan tashqi API) yuborgan kengroq oraliqdan ANIQROQ.
+async function findTopicPageRange(file, titleHint) {
+  const hint = normPhrase(titleHint);
+  if (!hint) return null;
+  const toc = await getToc();
+  const book = findBookInToc(toc, file);
+  if (!book) return null;
+  const subs = flattenSubtopics(book);
+  let best = null;
+  subs.forEach((st, i) => {
+    const t = normPhrase(st.title);
+    if (!t || t.length < 3 || hint.indexOf(t) < 0) return;
+    if (!best || t.length > best.t.length) best = { i: i, t: t, page: st.page };
+  });
+  if (!best) return null;
+  const next = subs[best.i + 1];
+  return { from: best.page, to: next ? next.page : null };
+}
+
 async function getBookPages(file) {
   const safe = String(file || '').replace(/[^a-zA-Z0-9_.-]/g, '');
   if (!safe || !safe.endsWith('.json')) throw new Error('bad_file');
@@ -276,4 +338,4 @@ async function getTopicText(file, fromPage, toPage) {
   return { title: book.title || file, text: text };
 }
 
-module.exports = { getToc, getTopicText, stripPractice, getYillikReja, searchInBook, getTogarak };
+module.exports = { getToc, getTopicText, stripPractice, getYillikReja, searchInBook, getTogarak, findTopicPageRange };
