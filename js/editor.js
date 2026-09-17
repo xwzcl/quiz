@@ -1147,6 +1147,68 @@
     return books[0] ? books[0].file : null;
   }
 
+  // Faylni bookToc bo'ylab (fan/sinf'dan qat'i nazar) qidiradi — TOC bo'limi
+  // bo'yicha aniqlashtirish uchun kerak (qarang findTocSubtopicRange).
+  function findBookByFile(file) {
+    if (!bookToc) return null;
+    for (const subj of Object.keys(bookToc)) {
+      for (const g of Object.keys(bookToc[subj])) {
+        const found = (bookToc[subj][g] || []).find((b) => b.file === file);
+        if (found) return found;
+      }
+    }
+    return null;
+  }
+
+  function normPhrase(s) {
+    return String(s || '')
+      .toLowerCase()
+      .replace(/[ʻʼ‘’`´']/g, "'")
+      .replace(/[^\p{L}\p{N}'\s]+/gu, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // Yillik reja/to'garakdagi dars nomi ko'pincha KENGROQ bet oralig'iga
+  // ishora qiladi (o'sha oraliqda qo'shni mavzu ham bo'lishi mumkin) — TOC
+  // (kitob mundarijasi) darsdan ANIQROQ (mayda) bo'linishga ega. Agar dars
+  // nomi ichida TOC bandi (masalan "To'qnashuvlar") so'zma-so'z uchrasa,
+  // o'sha bandning TOR (keyingi banddan oldingi) bet oralig'ini qaytaramiz —
+  // bu server/books.js'dagi findTopicPageRange bilan bir xil mantiq
+  // (tashqi API'da ham shu tarzda aniqlashtiriladi).
+  function findTocSubtopicRange(file, titleHint) {
+    const hint = normPhrase(titleHint);
+    if (!hint) return null;
+    const book = findBookByFile(file);
+    if (!book) return null;
+    const list = [];
+    (book.chapters || []).forEach((ch) => {
+      bookSubtopics(ch).forEach((st) => {
+        if (st && st.page != null) list.push({ title: st.title, page: st.page });
+      });
+    });
+    list.sort((a, b) => a.page - b.page);
+    let best = null;
+    list.forEach((st, i) => {
+      const t = normPhrase(st.title);
+      if (!t || t.length < 3 || hint.indexOf(t) < 0) return;
+      if (!best || t.length > best.t.length) best = { i: i, t: t, page: st.page };
+    });
+    if (!best) return null;
+    const next = list[best.i + 1];
+    return { from: best.page, to: next ? next.page : null };
+  }
+
+  // `range` (inferLessonRanges'dan) TOC bo'yicha aniqlashtirilishi mumkin
+  // bo'lsa — TOR oraliqni ustunlik bilan qaytaradi, aks holda `range`ning
+  // o'zi qaytadi (avvalgidek ishlayveradi).
+  function refineRangeWithToc(range, file, title) {
+    if (!range || range.from == null || !file || !title) return range;
+    const refined = findTocSubtopicRange(file, title);
+    if (!refined) return range;
+    return Object.assign({}, range, { from: refined.from, to: refined.to != null ? refined.to : range.to, matched: true });
+  }
+
   // Yillik rejada bet ko'rsatilmagan dars uchun so'nggi imkoniyat: kitobning
   // HAQIQIY sahifa matnidan mavzu nomiga eng yaqin sahifani qidiramiz
   // (server/books.js -> searchInBook, TF-IDF'ga o'xshash so'z-mosligi bilan
@@ -1251,6 +1313,11 @@
   async function resolveYillikRanges(subject, grade, entry, file) {
     const list = flattenLessons(entry);
     const base = file ? inferLessonRanges(list) : list.map(() => null);
+    // TOC'da mos (tor) bo'lim topilsa, shuni ustunlik bilan ishlatamiz —
+    // qarang refineRangeWithToc.
+    base.forEach((r, i) => {
+      if (r && r.from != null) base[i] = refineRangeWithToc(r, file, list[i].lesson.topic);
+    });
     // Hint bergan (lekin hali aniq bet topilmagan) darslar uchun — kitob
     // matnidan mavzu nomi bo'yicha parallel qidiruv.
     const searches = base.map((r, i) => {
@@ -1440,6 +1507,12 @@
       const subRanges = inferLessonRanges(subList);
       run.idx.forEach((globalI, j) => {
         ranges[globalI] = subRanges[j];
+      });
+      // TOC'da mos (tor) bo'lim topilsa, shuni ustunlik bilan ishlatamiz —
+      // qarang refineRangeWithToc.
+      run.idx.forEach((globalI) => {
+        const r = ranges[globalI];
+        if (r && r.from != null) ranges[globalI] = refineRangeWithToc(r, run.file, list[globalI].lesson.topic);
       });
       run.idx.forEach((globalI) => {
         const r = ranges[globalI];
