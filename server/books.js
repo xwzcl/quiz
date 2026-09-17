@@ -218,15 +218,28 @@ async function findTopicPageRange(file, titleHint) {
 // aniqlashtirilgan oralig'ini) topadi. Bu chaqiruvchi tomonida bookFile/
 // pageFrom/pageTo hisoblashda xato qilish ehtimolini butunlay yo'q qiladi —
 // natija saytdan qo'lda tuzilgan test bilan bir xil aniqlikda bo'ladi.
+// Obyektdan kalitni katta-kichik harfga qaramay topadi — chaqiruvchi
+// (Navoiy) "Informatika" (bosh harf katta) yuborishi mumkin, repo'dagi
+// JSON'larda esa fan nomlari doim kichik harf ("informatika"). Aynan shu
+// farq "lesson_not_found" xatosining eng ehtimoliy sababi edi.
+function getCI(obj, key) {
+  if (!obj) return undefined;
+  if (Object.prototype.hasOwnProperty.call(obj, key)) return obj[key];
+  const target = String(key || '').toLowerCase();
+  const realKey = Object.keys(obj).find((k) => k.toLowerCase() === target);
+  return realKey != null ? obj[realKey] : undefined;
+}
+
 async function resolveYillikLesson(subject, grade, topicHint) {
   const hint = normPhrase(topicHint);
   if (!hint) return null;
   const [reja, toc] = await Promise.all([getYillikReja(), getToc()]);
   const gradeKey = String(grade);
-  const entry = reja[subject] && reja[subject][gradeKey];
+  const rejaSubj = getCI(reja, subject);
+  const entry = rejaSubj && rejaSubj[gradeKey];
   if (!entry) return null;
   const bookTitle = entry.book_title || '';
-  const gradesForSubject = toc[subject] || {};
+  const gradesForSubject = getCI(toc, subject) || {};
   let file = null;
   for (const g of Object.keys(gradesForSubject)) {
     const found = (gradesForSubject[g] || []).find((b) => b.title === bookTitle);
