@@ -654,15 +654,32 @@ async function api(req, res, url) {
       return json(res, 400, { ok: false, error: 'text_too_short' });
     if (srcMode === 'book' && (!bookFile || !Number.isFinite(pageFrom)))
       return json(res, 400, { ok: false, error: 'bad_book_range' });
+    // Chaqiruvchi (masalan yillik reja) yuborgan bet oralig'i ko'pincha
+    // KENGROQ bo'ladi (o'sha oraliqda qo'shni mavzu ham bo'lishi mumkin) —
+    // TOC'dagi mos band (agar dars nomi ichida topilsa) ANIQROQ (tor)
+    // oraliq beradi, shuni ustunlik bilan ishlatamiz (qarang
+    // books.findTopicPageRange). Topilmasa — chaqiruvchi bergan oraliqning
+    // o'zi ishlatiladi (avvalgidek).
+    let effFrom = pageFrom;
+    let effTo = Number.isFinite(pageTo) ? pageTo : undefined;
+    if (srcMode === 'book' && (title || topic)) {
+      try {
+        const refined = await books.findTopicPageRange(bookFile, title || topic);
+        if (refined) {
+          effFrom = refined.from;
+          effTo = refined.to == null ? undefined : refined.to;
+        }
+      } catch (e) {}
+    }
     // getTopicText o'zi ichida bet oralig'ini kamida 1 betga to'g'irlaydi
     // (pageTo pageFrom'dan katta bo'lmasa ham) — "Manba"da HAQIQIY
     // o'qilgan oraliq ko'rinishi uchun saqlashda ham shu to'g'irlangan
     // qiymatni ishlatamiz, so'rovdagi xom (masalan pageFrom bilan teng)
     // qiymatni emas.
-    let pageToSave = Number.isFinite(pageTo) ? Math.max(pageTo, pageFrom + 1) : null;
+    let pageToSave = Number.isFinite(effTo) ? Math.max(effTo, effFrom + 1) : null;
     if (srcMode === 'book') {
       try {
-        const bookText = await books.getTopicText(bookFile, pageFrom, Number.isFinite(pageTo) ? pageTo : undefined);
+        const bookText = await books.getTopicText(bookFile, effFrom, effTo);
         text = bookText.text;
         bookTitle = bookText.title || '';
       } catch (e) {
@@ -687,7 +704,7 @@ async function api(req, res, url) {
         mode: testMode,
         teacherEmail: 'api@quizai.uz',
         bookFile: srcMode === 'book' ? bookFile : '',
-        pageFrom: srcMode === 'book' ? pageFrom : null,
+        pageFrom: srcMode === 'book' ? effFrom : null,
         pageTo: srcMode === 'book' ? pageToSave : null,
         subject: body.subject,
         topic: topic || title
@@ -717,7 +734,7 @@ async function api(req, res, url) {
           topic: topic || title || bookTitle,
           bookTitle: bookTitle,
           bookFile: srcMode === 'book' ? bookFile : '',
-          pageFrom: srcMode === 'book' ? pageFrom : null,
+          pageFrom: srcMode === 'book' ? effFrom : null,
           pageTo: srcMode === 'book' ? pageToSave : null,
           source: srcMode,
           teacherEmail: 'api@quizai.uz',
@@ -753,7 +770,7 @@ async function api(req, res, url) {
         topic: topic || title || out.title || bookTitle,
         bookTitle: bookTitle,
         bookFile: srcMode === 'book' ? bookFile : '',
-        pageFrom: srcMode === 'book' ? pageFrom : null,
+        pageFrom: srcMode === 'book' ? effFrom : null,
         pageTo: srcMode === 'book' ? pageToSave : null,
         source: srcMode,
         teacherEmail: 'api@quizai.uz',
