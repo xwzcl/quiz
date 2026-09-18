@@ -216,13 +216,11 @@ async function callGemini(prompt, source, temperature, count) {
           responseMimeType: 'application/json',
           responseSchema: SCHEMA,
           maxOutputTokens: maxTokensFor(count),
-          // navoiy-ai.uz aynan "reasoning_effort='low'" ishlatadi — bu
-          // fikrlashni BUTUNLAY o'chirish emas, balki PASAYTIRISH (past
-          // daraja). Avval bu yerda "thinkingBudget: 0" (to'liq o'chirish)
-          // qo'yilgan edi — bu ular ishlatgan sozlamadan qattiqroq va
-          // ehtimol sifatga (demak savol soniga ham) salbiy ta'sir qilgan.
-          // Endi aynan ularning qiymati — "low" — string sifatida beriladi.
-          thinkingConfig: { thinkingLevel: 'low' }
+          // "medium" — modelga javobni yuborishdan oldin ko'proq token
+          // sarflab chuqurroq tekshirish (masalan to'g'ri javobni ikki marta
+          // tasdiqlash) imkonini beradi — "low"ga nisbatan sekinroq va
+          // qimmatroq, lekin xato/aniqsiz savol-javob ehtimolini kamaytiradi.
+          thinkingConfig: { thinkingLevel: 'medium' }
         }
       })
     }
