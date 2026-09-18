@@ -279,10 +279,17 @@ async function resolveYillikLesson(subject, grade, topicHint) {
     }
   }
 
-  // TOC'dagi mos (tor) bo'lim topilsa — shuni ustunlik bilan ishlatamiz
-  // (qarang findTopicPageRange).
+  // TOC'dagi mos (tor) bo'lim topilsa — shuni ishlatamiz, LEKIN yillik
+  // rejaning o'zi ko'rsatgan bet oralig'idan TORROQ bo'lib qolmasligi kerak
+  // (TOC ba'zan darsning bir qismini "yutib" yuborishi mumkin — natijada
+  // matn kamayib, savollar sifati/soniga zarar keladi). Shuning uchun har
+  // ikkala chegara ham KENGROGI bo'yicha birlashtiriladi (union).
   const refined = await findTopicPageRange(file, lesson.topic);
-  if (refined) return { bookFile: file, bookTitle: bookTitle, from: refined.from, to: refined.to != null ? refined.to : to, lessonTopic: lesson.topic };
+  if (refined) {
+    const mergedFrom = Math.min(from, refined.from);
+    const mergedTo = to == null ? refined.to : refined.to == null ? to : Math.max(to, refined.to);
+    return { bookFile: file, bookTitle: bookTitle, from: mergedFrom, to: mergedTo, lessonTopic: lesson.topic };
+  }
   return { bookFile: file, bookTitle: bookTitle, from: from, to: to, lessonTopic: lesson.topic };
 }
 

@@ -1200,13 +1200,19 @@
   }
 
   // `range` (inferLessonRanges'dan) TOC bo'yicha aniqlashtirilishi mumkin
-  // bo'lsa — TOR oraliqni ustunlik bilan qaytaradi, aks holda `range`ning
-  // o'zi qaytadi (avvalgidek ishlayveradi).
+  // bo'lsa — shuni ishlatamiz, LEKIN yillik rejaning o'zi ko'rsatgan bet
+  // oralig'idan TORROQ bo'lib qolmasligi kerak (TOC ba'zan darsning bir
+  // qismini "yutib" yuborishi mumkin — natijada matn kamayib, savollar
+  // sifati/soniga zarar keladi). Shuning uchun ikkala chegara ham KENGROGI
+  // bo'yicha birlashtiriladi (union).
   function refineRangeWithToc(range, file, title) {
     if (!range || range.from == null || !file || !title) return range;
     const refined = findTocSubtopicRange(file, title);
     if (!refined) return range;
-    return Object.assign({}, range, { from: refined.from, to: refined.to != null ? refined.to : range.to, matched: true });
+    const mergedFrom = Math.min(range.from, refined.from);
+    const mergedTo =
+      range.to == null ? refined.to : refined.to == null ? range.to : Math.max(range.to, refined.to);
+    return Object.assign({}, range, { from: mergedFrom, to: mergedTo, matched: true });
   }
 
   // Yillik rejada bet ko'rsatilmagan dars uchun so'nggi imkoniyat: kitobning
