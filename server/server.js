@@ -819,12 +819,23 @@ async function api(req, res, url) {
         title: title,
         text: text,
         pdf: '',
-        count: Math.max(1, Math.min(20, parseInt(body.count, 10) || 6)),
         lang: ['uz', 'ru', 'en'].indexOf(body.lang) >= 0 ? body.lang : 'uz',
-        types: Array.isArray(body.types) ? body.types : null,
         time: Math.max(5, Math.min(120, parseInt(body.time, 10) || 20))
       };
-      const out = await ai.generateFilled(opts);
+      // MUHIM: bu yerda avval `ai.generateFilled(opts)` ishlatilardi — u
+      // "buttons"dan tashqari turlarni (type/checkboxes) va "final"
+      // (moslashtirish) savolini TO'G'RIDAN-TO'G'RI AI'dan, IKKITA MUSTAQIL
+      // PARALLEL so'rovdan (manba+mavzu) olardi. Bu ikki so'rov bir-birini
+      // KO'RMAYDI, shuning uchun bir xil atama/tushunchani ikki xil (ba'zan
+      // bir-biriga ZID) tarzda ta'riflashi mumkin edi — masalan bitta savolda
+      // "X = pasaytirish" deb, "final" moslashtirishda "X = sekinlashtirish"
+      // deb yozib qo'yishi (aynan shu turdagi xato haqiqiy testda topilgan).
+      // Saytning o'z "Test yaratish" oqimi buni allaqachon
+      // `generateFilledTemplated` bilan hal qilgan: AI'dan FAQAT "buttons"
+      // so'raladi, checkbox/type/match esa O'SHA BUTTONS matnidan MAHALLIY
+      // (kodda, so'zma-so'z) yasaladi — demak ziddiyat FIZIK jihatdan
+      // mumkin emas. Tashqi API ham endi AYNAN shu xavfsiz yo'ldan foydalanadi.
+      const out = await ai.generateFilledTemplated(opts, QB.SLOT_TEMPLATE);
       if (!out.questions.length) return json(res, 502, { ok: false, error: 'empty_result' });
       const row = await quizzes.saveQuiz({
         mode: 'fixed',
