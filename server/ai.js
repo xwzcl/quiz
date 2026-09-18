@@ -216,11 +216,14 @@ async function callGemini(prompt, source, temperature, count) {
           responseMimeType: 'application/json',
           responseSchema: SCHEMA,
           maxOutputTokens: maxTokensFor(count),
-          // "medium" — modelga javobni yuborishdan oldin ko'proq token
-          // sarflab chuqurroq tekshirish (masalan to'g'ri javobni ikki marta
-          // tasdiqlash) imkonini beradi — "low"ga nisbatan sekinroq va
-          // qimmatroq, lekin xato/aniqsiz savol-javob ehtimolini kamaytiradi.
-          thinkingConfig: { thinkingLevel: 'medium' }
+          // "medium" sinovda XATOGA olib keldi: "fikrlash" ("thinking")
+          // tokenlari xuddi shu "maxOutputTokens" chegarasidan joy egallar
+          // ekan — natijada asosiy JSON javobga yetarli joy qolmay, javob
+          // O'RTADA KESILGAN holda qaytib, "bad_json" xatosi bilan
+          // muvaffaqiyatsiz tugadi (barcha urinishlarda). Shuning uchun
+          // ishonchli ishlaydigan "low"ga qaytarildi — navoiy-ai.uz ham
+          // aynan shu qiymatni ishlatadi.
+          thinkingConfig: { thinkingLevel: 'low' }
         }
       })
     }
