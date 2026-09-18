@@ -826,7 +826,8 @@ function revealInner(room) {
       return;
     }
     const g = QT.grade(q, p.ans.payload);
-    const gain = Math.round(p.ans.frozen * g.ratio);
+    const maxPts = Number.isFinite(q.points) ? q.points : QT.MAX_POINTS;
+    const gain = Math.max(0, Math.min(maxPts, Math.round(p.ans.frozen * g.ratio)));
     p.score += gain;
     if (g.correct) p.streak++;
     else p.streak = 0;
