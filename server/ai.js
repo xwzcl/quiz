@@ -180,6 +180,16 @@ ${opts.variantNote ? opts.variantNote + '\n' : ''}Qo'shimcha talablar:
 - Oxirida MAJBURIY: "final" obyekti — aynan 4 ta juftlik (pairs) bo'lgan moslashtirish savoli.
   Juftliklar ham ${opts.mode === 'topic' ? 'mavzuga' : 'manba matniga'} asoslangan bo'lsin (masalan: atama -> ta'rif, sana -> voqea).
 
+ICHKI IZCHILLIK (MUHIM, tez-tez uchraydigan xato): butun testda (barcha "questions" + "final" birga) bitta
+atama/tushuncha FAQAT BITTA ma'noda ishlatilishi shart. Barcha savollarni yozib bo'lgach, oxirida o'zingga
+tekshiruv o'tkaz: "Agar shu testdagi ikkita savol bitta atama haqida gapirsa, ular BIR-BIRIGA ZID
+JAVOB BERMAYAPTIMI?" — masalan bitta savolda "X klip sokin boshlanib balandlashadi" deb yozib, keyingi
+savolda yoki "final" moslashtirishda xuddi shu "X klip" ni "baland boshlanib pasayadi" deb yozish —
+KECHIRILMAYDIGAN XATO (ikkalasi bir vaqtda to'g'ri bo'la olmaydi). Xuddi shunday: bitta savolda biror
+amalning maqsadini bir xil tushuntirib, boshqa savolda (yoki moslashtirishda) TESKARI maqsad yozish ham
+shu xatoning bir turi. Har bir atama/tushunchaning ta'rifi/xossasi test davomida FAQAT bitta, o'zaro mos
+keladigan tarzda takrorlanishi kerak.
+
 Javobni FAQAT JSON obyekt sifatida qaytar, hech qanday izoh yoki markdown bo'lmasin.`;
 }
 
