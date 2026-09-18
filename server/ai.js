@@ -177,8 +177,30 @@ ${opts.variantNote ? opts.variantNote + '\n' : ''}Qo'shimcha talablar:
   (masalan "kompyuterning asosiy ICHKI qurilmasi" kabi savolda tashqi qurilmani, yoki "TASHQI
   qurilma" so'ralganda ichki qurilmani to'g'ri deb belgilash — KECHIRILMAYDIGAN XATO).
 - "explain" maydoniga to'g'ri javob nega to'g'riligini bir jumlada yoz.
+- Raqam, sana va ism/atama ANIQLIGI: manbada aniq son, sana yoki nom uchrasa (masalan "128 MB", "1995-yil",
+  "Blez Paskal"), savol/javobda ANIQ SHU qiymatni so'zma-so'z ishlat — yaxlitlama, taxminiy yozma va
+  o'zingdan boshqa son/sana/ism to'qima.
+- Qiyinlik balansi: savollar orasida juda oddiy (bir so'zga qarab topiladigan) va biroz o'ylashni talab
+  qiladigan savollarni aralashtir — lekin "chalg'ituvchi"lik hech qachon noaniqlik yoki noto'g'rilik
+  hisobiga bo'lmasin (variant hamon aniq to'g'ri yoki aniq noto'g'ri bo'lishi shart).
+- Savollarni yozishdan oldin, ICHINGDA (javobga chiqarmasdan) matndagi asosiy atama/tushunchalarning
+  har biriga BITTA aniq ta'rif/xossa belgilab ol — keyingi barcha savol va "final" juftliklarni FAQAT
+  shu bitta ta'rifga tayanib yoz (bu quyidagi ICHKI IZCHILLIK qoidasini amalda ta'minlash usuli).
 - Oxirida MAJBURIY: "final" obyekti — aynan 4 ta juftlik (pairs) bo'lgan moslashtirish savoli.
   Juftliklar ham ${opts.mode === 'topic' ? 'mavzuga' : 'manba matniga'} asoslangan bo'lsin (masalan: atama -> ta'rif, sana -> voqea).
+  "final" tayyor bo'lgach, HAR BIR juftlikni alohida savol sifatida o'qib chiq: "left" va "right" haqiqatan
+  ham bir-biriga mos keladimi va boshqa savollardagi faktlarga ZID emasmi — shu qism aynan eng ko'p xato
+  chiqargan joy, shuning uchun alohida diqqat talab qiladi.
+
+ICHKI IZCHILLIK (MUHIM, tez-tez uchraydigan xato): butun testda (barcha "questions" + "final" birga) bitta
+atama/tushuncha FAQAT BITTA ma'noda ishlatilishi shart. Barcha savollarni yozib bo'lgach, oxirida o'zingga
+tekshiruv o'tkaz: "Agar shu testdagi ikkita savol bitta atama haqida gapirsa, ular BIR-BIRIGA ZID
+JAVOB BERMAYAPTIMI?" — masalan bitta savolda "X klip sokin boshlanib balandlashadi" deb yozib, keyingi
+savolda yoki "final" moslashtirishda xuddi shu "X klip" ni "baland boshlanib pasayadi" deb yozish —
+KECHIRILMAYDIGAN XATO (ikkalasi bir vaqtda to'g'ri bo'la olmaydi). Xuddi shunday: bitta savolda biror
+amalning maqsadini bir xil tushuntirib, boshqa savolda (yoki moslashtirishda) TESKARI maqsad yozish ham
+shu xatoning bir turi. Har bir atama/tushunchaning ta'rifi/xossasi test davomida FAQAT bitta, o'zaro mos
+keladigan tarzda takrorlanishi kerak.
 
 ICHKI IZCHILLIK (MUHIM, tez-tez uchraydigan xato): butun testda (barcha "questions" + "final" birga) bitta
 atama/tushuncha FAQAT BITTA ma'noda ishlatilishi shart. Barcha savollarni yozib bo'lgach, oxirida o'zingga
