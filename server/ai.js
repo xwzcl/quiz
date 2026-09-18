@@ -190,9 +190,16 @@ Javobni FAQAT JSON obyekt sifatida qaytar, hech qanday izoh yoki markdown bo'lma
 // (1) model javobni o'rtada "kesib" qo'ymaydi (juda kam maxOutputTokens
 // bilan uzun JSON massiv yozib ulgurmay qolishi mumkin edi), (2) xarajat
 // nazoratda qoladi (cheksiz emas).
+// THINKING_BUFFER — "thinkingLevel: medium" bilan model javobni yozishdan
+// oldin ancha token sarflab "o'ylaydi", va bu tokenlar ham xuddi shu
+// "maxOutputTokens" chegarasidan joy egallaydi. Bu buferni qo'shmasak,
+// fikrlash asosiy JSON javobning joyini yeb, javob o'rtada kesilib
+// qolardi ("bad_json" xatosi — aynan shu sabab bilan bir marta chiqqan edi).
+const THINKING_BUFFER = 3000;
+
 function maxTokensFor(count) {
   const n = Math.max(1, Math.min(20, parseInt(count, 10) || 6));
-  return Math.max(300, Math.min(2200, n * 180 + 300));
+  return Math.max(300, Math.min(2200, n * 180 + 300)) + THINKING_BUFFER;
 }
 
 async function callGemini(prompt, source, temperature, count) {
@@ -216,14 +223,9 @@ async function callGemini(prompt, source, temperature, count) {
           responseMimeType: 'application/json',
           responseSchema: SCHEMA,
           maxOutputTokens: maxTokensFor(count),
-          // "medium" sinovda XATOGA olib keldi: "fikrlash" ("thinking")
-          // tokenlari xuddi shu "maxOutputTokens" chegarasidan joy egallar
-          // ekan — natijada asosiy JSON javobga yetarli joy qolmay, javob
-          // O'RTADA KESILGAN holda qaytib, "bad_json" xatosi bilan
-          // muvaffaqiyatsiz tugadi (barcha urinishlarda). Shuning uchun
-          // ishonchli ishlaydigan "low"ga qaytarildi — navoiy-ai.uz ham
-          // aynan shu qiymatni ishlatadi.
-          thinkingConfig: { thinkingLevel: 'low' }
+          // "medium" — sifat uchun (qarang THINKING_BUFFER yuqorida —
+          // shuning hisobiga endi maxOutputTokens ham yetarlicha katta).
+          thinkingConfig: { thinkingLevel: 'medium' }
         }
       })
     }
