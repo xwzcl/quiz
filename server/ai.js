@@ -843,9 +843,17 @@ const VERIFY_SCHEMA = {
         properties: { id: { type: 'string' }, correct: { type: 'integer' } },
         required: ['id', 'correct']
       }
-    }
+    },
+    // Ba'zan xato "to'g'ri javob indeksi noto'g'ri" emas, balki "barcha 4
+    // variant ham savol mavzusiga aloqasi yo'q" turida bo'ladi (masalan
+    // audio-tahrir savoliga video/rasm effektlari variant qilib berilishi)
+    // — bunday holatda hech qanday indeks tuzatish yordam bermaydi, savol
+    // BUTUNLAY olib tashlanishi kerak. FAQAT shu (indeks bilan tuzatib
+    // bo'lmaydigan) holatlar uchun ishlatiladi — oddiy xato javob "fixes"
+    // orqali tuzatiladi, bu yerga tushmaydi.
+    remove: { type: 'array', items: { type: 'string' } }
   },
-  required: ['fixes']
+  required: ['fixes', 'remove']
 };
 
 async function verifyButtons(list, lang) {
@@ -874,11 +882,19 @@ Til: ${language}.
 Savollar (JSON massiv):
 ${JSON.stringify(payload)}
 
-Har bir savolni ALOHIDA-ALOHIDA tahlil qil. FAQAT "markedCorrect" НОТО'G'RI ekaniga 100% ISHONCH
-HOSIL QILGAN savollaring uchun — "options" ichidan HAQIQIY to'g'ri variantning INDEKSINI (0 dan
-boshlab hisoblanadi) "fixes" ro'yxatiga qo'sh. "markedCorrect" to'g'ri bo'lsa yoki shubhang bo'lsa —
-o'sha savolni "fixes"ga QO'SHMA (aralashma). Javobni FAQAT JSON obyekt sifatida qaytar: {"fixes": [...]}
-— xato topilmasa "fixes" bo'sh massiv bo'lsin.`;
+Har bir savolni ALOHIDA-ALOHIDA tahlil qil, ikki xil holatni farqla:
+1) "markedCorrect" NOTO'G'RI, lekin variantlar ORASIDA haqiqiy to'g'ri javob BOR — shunda "options"
+   ichidan HAQIQIY to'g'ri variantning INDEKSINI (0 dan boshlab) "fixes" ro'yxatiga qo'sh.
+2) Savolning O'ZI yoki BARCHA 4 varianti savol mavzusiga umuman ALOQASI YO'Q (masalan audio-tahrir
+   savoliga video/rasm effektlari variant qilib berilgan, yoki variantlar orasida haqiqiy to'g'ri
+   javob umuman yo'q) — bunday holatda indeks tuzatish yordam bermaydi, savol IDsini "remove"
+   ro'yxatiga qo'sh (fixes'ga emas).
+"markedCorrect" to'g'ri bo'lsa yoki shubhang bo'lsa — o'sha savolni ikkalasiga ham QO'SHMA
+(aralashma, savolni tegmasdan qoldir). "remove"ni FAQAT chindan ham tuzatib bo'lmaydigan, aniq
+buzuq savollar uchun ishlat — bu OXIRGI chora, birinchi tanlov emas.
+
+Javobni FAQAT JSON obyekt sifatida qaytar: {"fixes": [...], "remove": [...]} — xato topilmasa
+ikkalasi ham bo'sh massiv bo'lsin.`;
 
   try {
     const { key, model } = config.ai.gemini;
@@ -920,7 +936,16 @@ o'sha savolni "fixes"ga QO'SHMA (aralashma). Javobni FAQAT JSON obyekt sifatida 
     list.forEach((q) => {
       q.verified = true;
     });
-    return list;
+    // "remove" — indeks bilan tuzatib bo'lmaydigan (butunlay buzuq) savollar.
+    // XAVFSIZLIK CHEGARASI: bitta tekshiruv butun ro'yxatni "buzuq" deb
+    // e'lon qilib, hammasini olib tashlab qo'ymasligi uchun — ko'pi bilan
+    // ro'yxatning UCHDAN BIR qismigacha olib tashlanadi (qolganlari, agar
+    // bo'lsa, e'tiborsiz qoldiriladi). Bu real xatoni tuzatish bilan
+    // AI'ning haddan tashqari qattiqqo'l bo'lib ketishi orasidagi muvozanat.
+    const removeIds = Array.isArray(parsed.remove) ? parsed.remove.map(String) : [];
+    const maxRemove = Math.floor(list.length / 3);
+    const removeSet = new Set(removeIds.slice(0, maxRemove));
+    return removeSet.size ? list.filter((q) => !removeSet.has(q.id)) : list;
   } catch (e) {
     return list;
   }
@@ -1050,6 +1075,10 @@ async function generateIndividualBank(source, lang) {
   // Match/type shu savollardan so'zma-so'z olingani uchun bu yerdagi
   // tuzatish ularga ham avtomatik o'tadi.
   bank.buttons = await verifyButtons(bank.buttons, lang || 'uz');
+  // verifyButtons butunlay buzuq savol(lar)ni olib tashlagan bo'lishi
+  // mumkin — son kamayib qolgan bo'lsa, farqni to'ldiramiz (bu yangi
+  // savollar VERIFY qilinmaydi, lekin ozchilik va ehtimoli kam xato).
+  if (bank.buttons.length < MIN_BUTTONS) await topUpButtons(guessTopic(src), 2);
 
   // 9/10-slotlar (type/match) endi AI'dan ALOHIDA so'ralmaydi — shu
   // "buttons" bankidan MAHALLIY (kodda) yasaladi. Sabab: bu turlar uchun
@@ -1144,11 +1173,55 @@ async function addMoreButtons(source, lang, bank) {
   return bank;
 }
 
+// Alohida "Tekshirish" tugmasi uchun: MAVJUD bankni (qayta tuzmasdan,
+// faqat) qayta tekshiradi — verifyButtons orqali xato javoblarni tuzatadi,
+// tuzatib bo'lmaydigan (butunlay buzuq) savollarni olib tashlaydi va
+// o'rniga xuddi shu manbadan yangi savol(lar) bilan to'ldiradi. Type/match
+// buttons'dan qaytadan yasaladi (yangilangan/almashtirilgan savollarga
+// mos bo'lishi uchun).
+async function verifyAndFixBank(bank, source, lang) {
+  const before = bank.buttons.length;
+  bank.buttons = await verifyButtons(bank.buttons, lang || 'uz');
+
+  if (bank.buttons.length < before) {
+    const src = typeof source === 'string' ? { mode: 'text', text: source } : source || {};
+    const topic = guessTopic(src);
+    for (let i = 0; i < 2 && bank.buttons.length < before; i++) {
+      try {
+        const asked = bank.buttons.map((q) => '- ' + q.text).join('\n');
+        const value = await generate({
+          mode: 'topic',
+          topic: topic,
+          lang: lang || 'uz',
+          types: ['buttons'],
+          time: 20,
+          count: before - bank.buttons.length + 1,
+          temperature: 0.8 + i * 0.05,
+          allowBeyond: true,
+          variantNote: "Quyidagilar allaqachon bor — TAKRORLAMA:\n" + asked
+        });
+        (value.questions || []).forEach((q) => {
+          if (q.type === 'buttons' && bank.buttons.length < before) bank.buttons.push(q);
+        });
+      } catch (e) {}
+    }
+  }
+
+  // Type/match eski (endi almashtirilgan/olib tashlangan) savollarga
+  // bog'lanib qolmasligi uchun qaytadan, yangilangan buttons'dan yasaladi.
+  bank.type = [];
+  bank.match = [];
+  deriveTypeFromButtons(bank);
+  deriveMatchFromButtons(bank);
+  return bank;
+}
+
 module.exports = {
   generate,
   generateFilled,
   generateFilledTemplated,
   addMoreButtons,
   generateIndividualBank,
+  verifyAndFixBank,
   providerInfo: () => ({ provider: config.ai.provider, enabled: config.ai.enabled, pdfNative: config.ai.supportsPdfNative })
 };

@@ -283,6 +283,11 @@
       regenBtn.disabled = false;
       regenBtn.textContent = '🔄 Hammasini qaytadan tuzish';
     }
+    const verifyBtn = $('#verifyBankQBtn');
+    if (verifyBtn) {
+      verifyBtn.disabled = false;
+      verifyBtn.textContent = '🔍 Tekshirish';
+    }
   }
 
   // 'no_new_questions'/'more_failed' xatosi keldi: birinchi marta bo'lsa —
@@ -388,6 +393,7 @@
     wrap.hidden = false;
     if ($('#moreBankQBtn')) $('#moreBankQBtn').hidden = !canAddMoreBank;
     if ($('#regenBankQBtn')) $('#regenBankQBtn').hidden = !canAddMoreBank;
+    if ($('#verifyBankQBtn')) $('#verifyBankQBtn').hidden = !canAddMoreBank;
   }
 
   /* Individual test: ko'rib chiqqandan keyin saqlash + ulashish havolasi.
@@ -2015,6 +2021,21 @@
         if (moreBankQBtn) moreBankQBtn.disabled = true;
         regenBankQBtn.textContent = 'Qaytadan tuzilmoqda...';
         QZ.send({ t: 'host_regen_bank_q' });
+      });
+    }
+
+    // Mavjud savollarni QAYTA TUZMASDAN nazorat qilish: xato javobni
+    // tuzatadi, tuzatib bo'lmaydigan savolni olib tashlab, o'rniga
+    // yangisi bilan to'ldiradi. To'g'ri savollarga tegmaydi — tasdiq
+    // so'ralmaydi (regen'dan farqli, bu qaytarilmas ma'lumot yo'qotmaydi).
+    const verifyBankQBtn = $('#verifyBankQBtn');
+    if (verifyBankQBtn) {
+      verifyBankQBtn.addEventListener('click', () => {
+        verifyBankQBtn.disabled = true;
+        if (moreBankQBtn) moreBankQBtn.disabled = true;
+        if (regenBankQBtn) regenBankQBtn.disabled = true;
+        verifyBankQBtn.textContent = 'Tekshirilmoqda...';
+        QZ.send({ t: 'host_verify_bank_q' });
       });
     }
 
