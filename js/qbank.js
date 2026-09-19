@@ -180,23 +180,27 @@
     return q.pool[q.order.pop()];
   }
 
-  // Oxirgi 2 savol (9, 10 — yozma javob va moslashtirish) boshqacha
-  // formatda va qiyinroq hisoblanadi — ko'proq ball beradi. Kalit — slot
-  // indeksi (0 asosli), qolganlari (1-8, hammasi "buttons") standart
-  // (1000) balda qoladi.
-  const POINTS_BY_SLOT = { 8: 3000, 9: 4000 };
+  // Yozma javob va moslashtirish boshqacha formatda va qiyinroq hisoblanadi —
+  // ko'proq ball beradi. MUHIM: kalit — savolning O'ZI turi (type/match),
+  // SLOT INDEKSI (pozitsiya) EMAS. Avval indeks bo'yicha (8-,9-slot) belgilangan
+  // edi — bu o'qituvchi "Savol turlari tartibini o'zgartirish" orqali
+  // tartibni almashtirsa (masalan "type"ni 8-o'ringa qo'ysa), o'sha joyga
+  // tasodifan tushib qolgan oddiy "buttons" savoli ham noto'g'ri 3000/4000
+  // ball olib qolishiga olib kelardi. Endi bunday xato FIZIK JIHATDAN mumkin
+  // emas — ball qat'iy ravishda savol turiga qarab belgilanadi.
+  const POINTS_BY_TYPE = { type: 2000, match: 3000 };
 
   function buildQuestion(type, raw, slotIndex) {
     const q = raw ? QT.normalize(Object.assign({}, raw, { type: type })) : QT.blank(type);
     q.time = TIME_BY_TYPE[type] || q.time;
-    if (Number.isInteger(slotIndex) && POINTS_BY_SLOT[slotIndex] != null) q.points = POINTS_BY_SLOT[slotIndex];
+    q.points = POINTS_BY_TYPE[type] != null ? POINTS_BY_TYPE[type] : QT.MAX_POINTS;
     return q;
   }
 
   // Bir xil turdagi savollar (masalan 1-8-slot, hammasi "buttons") o'zaro
   // qaysi BOSQICHDA (index) kelishini har o'quvchi uchun mustaqil
   // aralashtiradi — vaqt/ball turga bog'liq bo'lgani uchun (TIME_BY_TYPE,
-  // POINTS_BY_SLOT allaqachon har savolning o'zida qotib qolgan) bu xavfsiz:
+  // POINTS_BY_TYPE allaqachon har savolning o'zida qotib qolgan) bu xavfsiz:
   // faqat "kim qaysi bosqichda qaysi savolni ko'rishi" farqlanadi, shuning
   // uchun qo'shni partadagi ikkovi bir vaqtda turli savolda bo'ladi.
   // "type"/"match" (9-, 10-slot) yagona bo'lgani uchun bu ularga tegmaydi.

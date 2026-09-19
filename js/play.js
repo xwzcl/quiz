@@ -356,9 +356,17 @@
           list
             .map((q) => {
               const editable = type === 'buttons' || type === 'checkboxes' || type === 'type' || type === 'match';
+              // AI'ning ikkinchi, mustaqil so'rovi orqali qayta tekshirilgan
+              // savol ekanini bildiruvchi kichik belgi (qarang server/ai.js
+              // -> verifyButtons). O'qituvchiga qaysi savollar allaqachon
+              // nazoratdan o'tganini ko'rsatadi.
+              const verifiedBadge = q.verified
+                ? '<span class="rev-verified" title="AI ikkinchi, mustaqil so‘rov bilan qayta tekshirgan">✓ tekshirildi</span>'
+                : '';
               return (
                 '<li data-type="' + esc(type) + '" data-id="' + esc(q.id) + '">' +
                 '<button type="button" class="review-del" title="Bu savolni o‘chirish">✕</button>' +
+                verifiedBadge +
                 (editable
                   ? '<textarea class="rev-qtext" rows="2" data-qtype="' + esc(type) + '" data-qid="' + esc(q.id) + '">' + esc(q.text) + '</textarea>'
                   : '<b>' + esc(q.text) + '</b><br>') +

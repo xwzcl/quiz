@@ -1460,6 +1460,17 @@ input[type='range']::-moz-range-thumb {
   background: var(--bad, #e35d5d);
   color: #fff;
 }
+.rev-verified {
+  float: right;
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ok, #22c55e);
+  background: color-mix(in srgb, var(--ok, #22c55e) 15%, transparent);
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
 .review-list b {
   color: var(--ok);
 }

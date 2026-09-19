@@ -765,17 +765,38 @@ function deriveCheckboxFromButtons(bank) {
 // avtomatik "buttons"ga almashtiradi.
 function deriveTypeFromButtons(bank) {
   if (bank.type.length) return;
-  const cand = bank.buttons.find((q) => {
+  // Chet tili atamalarida javob "Krossfeyd (Crossfade)" kabi qavs bilan
+  // kelishi mumkin ("CHET TILI ATAMALARI" qoidasi) — bu "bitta so'z"
+  // shartiga to'g'ridan-to'g'ri mos kelmaydi, lekin qavsdan OLDINGI qismi
+  // ko'pincha bitta so'z bo'ladi. Shuning uchun qavsni olib tashlab ham
+  // tekshiramiz — javob sifatida esa faqat SHU (qavssiz) qismi ishlatiladi,
+  // o'quvchidan ingliz variantini ham yozishni talab qilib bo'lmaydi.
+  let cand = null;
+  let answer = '';
+  for (const q of bank.buttons) {
     const correct = String(q.options[q.correct] || '').trim();
-    return correct && oneWord(correct) === correct;
-  });
+    if (!correct) continue;
+    if (oneWord(correct) === correct) {
+      cand = q;
+      answer = correct;
+      break;
+    }
+    const base = correct.replace(/\s*\([^)]*\)\s*$/, '').trim();
+    if (base && oneWord(base) === base) {
+      cand = q;
+      answer = base;
+      break;
+    }
+  }
   if (!cand) return;
   bank.type.push({
+    id: QT.uid(),
     type: 'type',
     text: cand.text,
-    answer: cand.options[cand.correct],
+    answer: answer,
     accept: [],
-    explain: cand.explain || ''
+    explain: cand.explain || '',
+    verified: !!cand.verified
   });
 }
 
@@ -784,12 +805,125 @@ function deriveTypeFromButtons(bank) {
 // moslashtirish yasaydi — takrorlash/mustahkamlash roli o'ynaydi.
 function deriveMatchFromButtons(bank) {
   if (bank.match.length || bank.buttons.length < 2) return;
-  const pairs = bank.buttons
-    .slice(0, 4)
+  const source = bank.buttons.slice(0, 4);
+  const pairs = source
     .map((q) => ({ left: q.text, right: q.options[q.correct] }))
     .filter((p) => p.left && p.right);
   if (pairs.length < 2) return;
-  bank.match.push({ type: 'match', text: "Savollarni to'g'ri javoblari bilan moslang", pairs: pairs });
+  bank.match.push({
+    id: QT.uid(),
+    type: 'match',
+    text: "Savollarni to'g'ri javoblari bilan moslang",
+    pairs: pairs,
+    verified: source.every((q) => q.verified)
+  });
+}
+
+// IKKINCHI, MUSTAQIL tekshiruv bosqichi: bitta so'rovda savol yozib TURIB
+// o'zini tekshirish (promptdagi "ikki marta tekshir" qoidasi) amalda ko'p
+// hollarda yetarli emas ekan — real testlarda TAKROR uchragan xato turi:
+// JUFT/QARAMA-QARSHI atamalarni almashtirib yuborish (masalan "Fade"
+// o'rniga "Trim", yoki "Crossfade" o'rniga "Fade" belgilash). Shuning
+// uchun savollar tayyor bo'lgach, ULARNI BUTUNLAY ALOHIDA, YANGI so'rovda
+// (o'ziga xos "sinov o'quvchisi" nuqtai nazaridan) qayta tekshirtiramiz —
+// birinchi so'rov qay tartibda javob yozgani bu ikkinchisiga UMUMAN
+// ta'sir qilmaydi, shuning uchun birinchi so'rovda qilingan xatoni
+// ko'rmasdan, faqat savol+variantlarning o'ziga qarab baholaydi.
+// Faqat 100% ANIQ xato deb topilgan savollarning "correct" INDEKSI
+// tuzatiladi — savol/variant MATNI o'zgarmaydi (xavfsiz, kam ta'sirli).
+// Tekshiruv o'zi ishlamasa (tarmoq xatosi va h.k.) — asl ro'yxat
+// o'zgarishsiz qaytadi, bank generatsiyasi UMUMAN buzilmaydi.
+const VERIFY_SCHEMA = {
+  type: 'object',
+  properties: {
+    fixes: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: { id: { type: 'string' }, correct: { type: 'integer' } },
+        required: ['id', 'correct']
+      }
+    }
+  },
+  required: ['fixes']
+};
+
+async function verifyButtons(list, lang) {
+  if (!Array.isArray(list) || list.length < 2) return list;
+  const language = LANGS[lang] || LANGS.uz;
+  const payload = list.map((q) => ({
+    id: q.id,
+    text: q.text,
+    options: q.options,
+    markedCorrect: q.options[q.correct]
+  }));
+  const prompt = `Sen tajribali fan o'qituvchisi va testologsan — vazifang: tayyor test savollarini NAZORAT
+qilish (savollarni O'ZING TUZMAGANSAN, faqat tekshirasan). Har bir savolda "markedCorrect" maydonida
+avval BOSHQA birov (ehtimol xato qilgan) belgilagan javob ko'rsatilgan — buni HAQIQATdan ham to'g'ri
+ekanini shubha bilan qayta tekshir.
+
+ALOHIDA DIQQAT: eng ko'p uchraydigan xato — JUFT/QARAMA-QARSHI, bir-biriga YAQIN lekin FARQLI
+atamalarni almashtirib yuborish. Masalan (audio/video tahrirda): "Fade" — BITTA klipning boshi/oxirida
+ovozni asta-sekin pasaytirish/kuchaytirish; "Crossfade" — IKKITA klipni bir-biriga o'tkazib ulash;
+"Trim/Kesish" — ortiqcha qismni shunchaki kesib tashlash — bularning har biri BOSHQA-BOSHQA amal,
+almashtirib bo'lmaydi. Xuddi shunday: jadval qatori (Yozuv) vs ustuni (Maydon), Kommutator (lokal
+ulash) vs Marshrutizator (tarmoqlararo ulash) kabi juftliklarga ham shu xil ehtiyotkorlik bilan qara.
+
+Til: ${language}.
+
+Savollar (JSON massiv):
+${JSON.stringify(payload)}
+
+Har bir savolni ALOHIDA-ALOHIDA tahlil qil. FAQAT "markedCorrect" НОТО'G'RI ekaniga 100% ISHONCH
+HOSIL QILGAN savollaring uchun — "options" ichidan HAQIQIY to'g'ri variantning INDEKSINI (0 dan
+boshlab hisoblanadi) "fixes" ro'yxatiga qo'sh. "markedCorrect" to'g'ri bo'lsa yoki shubhang bo'lsa —
+o'sha savolni "fixes"ga QO'SHMA (aralashma). Javobni FAQAT JSON obyekt sifatida qaytar: {"fixes": [...]}
+— xato topilmasa "fixes" bo'sh massiv bo'lsin.`;
+
+  try {
+    const { key, model } = config.ai.gemini;
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.1,
+            responseMimeType: 'application/json',
+            responseSchema: VERIFY_SCHEMA,
+            maxOutputTokens: Math.min(4000, 400 + list.length * 150),
+            thinkingConfig: { thinkingLevel: 'medium' }
+          }
+        })
+      }
+    );
+    if (!res.ok) return list;
+    const data = await res.json();
+    const cand = data.candidates && data.candidates[0];
+    const text = ((cand && cand.content && cand.content.parts) || []).map((p) => p.text || '').join('');
+    if (!text) return list;
+    const parsed = parseJson(text);
+    const fixes = Array.isArray(parsed.fixes) ? parsed.fixes : [];
+    const byId = new Map(list.map((q) => [q.id, q]));
+    fixes.forEach((f) => {
+      const q = byId.get(String(f.id));
+      const idx = parseInt(f.correct, 10);
+      if (q && Number.isFinite(idx) && idx >= 0 && idx < q.options.length && idx !== q.correct) {
+        q.correct = idx;
+      }
+    });
+    // Tekshiruv HAQIQATDA muvaffaqiyatli o'tgan bo'lsa (bu qatorgacha
+    // yetgan bo'lsa) — har bir savolni "tekshirildi" deb belgilaymiz,
+    // review panelida o'qituvchiga kichik belgi ko'rsatish uchun.
+    list.forEach((q) => {
+      q.verified = true;
+    });
+    return list;
+  } catch (e) {
+    return list;
+  }
 }
 
 // IKKINCHI, MUSTAQIL tekshiruv bosqichi: bitta so'rovda savol yozib TURIB
