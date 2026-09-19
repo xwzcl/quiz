@@ -3658,6 +3658,22 @@ button.ans:hover:not(:disabled) {
   box-shadow: 0 0 0 2px #ef4444;
   border-radius: 50%;
 }
+/* O'quvchi ekranidagi (kichik, .team-col) yetakchi guruh tojini
+   .team-col-lg (host, katta ekran)dan mustaqil, joyga sig'adigan
+   o'lchamda ko'rsatamiz. Bitta o'yinda faqat BITTA guruh yetakchi
+   bo'lgani uchun bir vaqtda ko'pi bilan bitta toj animatsiya qiladi —
+   sahifaga og'irlik solmaydi. */
+.team-col.is-leader {
+  position: relative;
+}
+.team-col.is-leader .team-crown {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  filter: none;
+}
 
 /* Hostning (proyektor, 65" interaktiv doska) guruh ustunlari — shisha
    effektli (glass) kartalar, guruh rangida porlash (glow), yetakchi

@@ -618,10 +618,15 @@
     // g'alaba keltirmasin. Jami ball kichikroq, ikkinchi darajali sifatida.
     const avgOf = (tm) => (Number.isFinite(tm.avg) ? tm.avg : tm.score || 0);
     const max = Math.max(1, ...teams.map(avgOf));
-    // O'quvchi ekrani: joy tor — faqat avatar rangli halqa (kim to'g'ri/xato).
+    const anyScoreForPlayer = teams.some((tm) => avgOf(tm) > 0);
+    // O'quvchi ekrani: joy tor — faqat avatar rangli halqa (kim to'g'ri/xato),
+    // yetakchi guruh ustida esa kichik 👑 — server allaqachon hisoblagan
+    // `tm.rank`dan foydalanamiz, qo'shimcha so'rov/hisoblash yo'q, shuning
+    // uchun sahifa og'irlashmaydi/qotmaydi.
     const playerHtml = teams
       .map((tm) => {
         const pct = Math.max(6, Math.round((avgOf(tm) / max) * 100));
+        const isLeader = anyScoreForPlayer && tm.rank === 1;
         const members = (tm.members || [])
           .map(
             (mm) =>
@@ -630,7 +635,8 @@
           )
           .join('');
         return (
-          '<div class="team-col" style="--tc:' + esc(tm.color) + '">' +
+          '<div class="team-col' + (isLeader ? ' is-leader' : '') + '" style="--tc:' + esc(tm.color) + '">' +
+          (isLeader ? '<span class="team-crown" aria-hidden="true">👑</span>' : '') +
           '<div class="team-col-bar-wrap"><div class="team-col-bar" style="height:' + pct + '%"></div></div>' +
           '<b class="team-col-score">' + avgOf(tm) + '</b>' +
           '<span class="team-col-name">' + esc(tm.name) + '</span>' +
@@ -1727,6 +1733,10 @@
         rosterWrap.hidden = false;
         rosterWrap.innerHTML = teams
           .map((tm, i) => {
+            // Yutgan guruh (rank 1) a'zolari ismi oldida ham kichik toj —
+            // qo'shimcha so'rovsiz, faqat CSS/emoji, sahifa og'irlashmaydi
+            // (statik matn, hech qanday qo'shimcha hisoblash/so'rov yo'q).
+            const isWinningTeam = tm.rank === 1;
             const members = (tm.members || [])
               .slice()
               .sort((a, b) => (b.score || 0) - (a.score || 0))
@@ -1736,7 +1746,7 @@
                   (state.you && state.role === 'player' && mm.pid === state.you.pid ? ' is-you' : '') +
                   '">' +
                   window.avatarBadge(mm.avatar, 24) +
-                  '<span class="final-team-mem-name">' + esc(mm.nick) + '</span>' +
+                  '<span class="final-team-mem-name">' + (isWinningTeam ? '👑 ' : '') + esc(mm.nick) + '</span>' +
                   '<b class="final-team-mem-score">' + (mm.score || 0) + '</b></li>'
               )
               .join('');
@@ -1748,7 +1758,7 @@
             const depth = Math.floor(i / 2) + 1;
             const order = side * depth;
             return (
-              '<div class="final-team-card" style="--tc:' + esc(tm.color) + ';order:' + order + '">' +
+              '<div class="final-team-card' + (isWinningTeam ? ' is-winner' : '') + '" style="--tc:' + esc(tm.color) + ';order:' + order + '">' +
               '<h4>' + esc(tm.name) + '</h4>' +
               '<ul class="final-team-mem-list">' + members + '</ul>' +
               '</div>'
