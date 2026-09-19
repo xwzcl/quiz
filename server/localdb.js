@@ -57,7 +57,7 @@ function list(filter) {
     const r = getBySlug(n.replace(/\.json$/, ''));
     if (!r) return;
     if (filter && Number.isFinite(filter.grade) && r.grade !== filter.grade) return;
-    if (filter && filter.subject && r.subject !== filter.subject) return;
+    if (filter && filter.subject && String(r.subject || '').toLowerCase() !== String(filter.subject).toLowerCase()) return;
     rows.push({
       slug: r.slug,
       mode: r.mode,
