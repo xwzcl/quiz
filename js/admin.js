@@ -519,6 +519,31 @@
     });
 
     if ($('#quizReload')) $('#quizReload').addEventListener('click', loadQuizzes);
+    // Bir martalik texnik xizmat: eski qatorlardagi "subject" (fan)
+    // maydonidagi katta-kichik harf farqini (masalan "Informatika" va
+    // "informatika" ikkita alohida fan bo'lib ko'rinishi) tekislaydi.
+    if ($('#quizFixSubjectCase'))
+      $('#quizFixSubjectCase').addEventListener('click', async () => {
+        const btn = $('#quizFixSubjectCase');
+        btn.disabled = true;
+        const orig = btn.textContent;
+        btn.textContent = 'Tekislanmoqda...';
+        try {
+          const r = await fetch('/api/admin/normalize-subjects', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: token() })
+          });
+          const d = await r.json();
+          if (!d.ok) throw new Error(d.error || 'fail');
+          QZ.toast(d.fixed + ' ta test tuzatildi (' + d.checked + ' tasi tekshirildi).', 'ok');
+          loadQuizzes();
+        } catch (e) {
+          QZ.toast('Tekislab bo‘lmadi. Qayta urinib ko‘ring.', 'bad');
+        }
+        btn.disabled = false;
+        btn.textContent = orig;
+      });
     if ($('#quizSearch')) $('#quizSearch').addEventListener('input', renderQuizzes);
 
     // Filtrlar bir-biriga bog'liq: fan o'zgarsa sinf/mavzu qaytadan yig'iladi.
