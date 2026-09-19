@@ -672,7 +672,9 @@ async function generateFilledTemplated(opts, slotTemplate) {
   const buttonsWant = Math.max(1, buttonSlots + extraForTemplate(template));
 
   const btnOut = await generateFilled(Object.assign({}, opts, { count: buttonsWant, types: ['buttons'] }));
-  const pool = btnOut.questions.filter((q) => q.type === 'buttons');
+  // Mustaqil ikkinchi bosqichda tekshiruv (qarang verifyButtons) — match/type
+  // shu ro'yxatdan so'zma-so'z olingani uchun tuzatish ularga ham o'tadi.
+  const pool = await verifyButtons(btnOut.questions.filter((q) => q.type === 'buttons'), opts.lang || 'uz');
   const visible = pool.slice(0, buttonSlots);
   const spare = pool.slice(buttonSlots);
 
@@ -788,6 +790,108 @@ function deriveMatchFromButtons(bank) {
     .filter((p) => p.left && p.right);
   if (pairs.length < 2) return;
   bank.match.push({ type: 'match', text: "Savollarni to'g'ri javoblari bilan moslang", pairs: pairs });
+}
+
+// IKKINCHI, MUSTAQIL tekshiruv bosqichi: bitta so'rovda savol yozib TURIB
+// o'zini tekshirish (promptdagi "ikki marta tekshir" qoidasi) amalda ko'p
+// hollarda yetarli emas ekan — real testlarda TAKROR uchragan xato turi:
+// JUFT/QARAMA-QARSHI atamalarni almashtirib yuborish (masalan "Fade"
+// o'rniga "Trim", yoki "Crossfade" o'rniga "Fade" belgilash). Shuning
+// uchun savollar tayyor bo'lgach, ULARNI BUTUNLAY ALOHIDA, YANGI so'rovda
+// (o'ziga xos "sinov o'quvchisi" nuqtai nazaridan) qayta tekshirtiramiz —
+// birinchi so'rov qay tartibda javob yozgani bu ikkinchisiga UMUMAN
+// ta'sir qilmaydi, shuning uchun birinchi so'rovda qilingan xatoni
+// ko'rmasdan, faqat savol+variantlarning o'ziga qarab baholaydi.
+// Faqat 100% ANIQ xato deb topilgan savollarning "correct" INDEKSI
+// tuzatiladi — savol/variant MATNI o'zgarmaydi (xavfsiz, kam ta'sirli).
+// Tekshiruv o'zi ishlamasa (tarmoq xatosi va h.k.) — asl ro'yxat
+// o'zgarishsiz qaytadi, bank generatsiyasi UMUMAN buzilmaydi.
+const VERIFY_SCHEMA = {
+  type: 'object',
+  properties: {
+    fixes: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: { id: { type: 'string' }, correct: { type: 'integer' } },
+        required: ['id', 'correct']
+      }
+    }
+  },
+  required: ['fixes']
+};
+
+async function verifyButtons(list, lang) {
+  if (!Array.isArray(list) || list.length < 2) return list;
+  const language = LANGS[lang] || LANGS.uz;
+  const payload = list.map((q) => ({
+    id: q.id,
+    text: q.text,
+    options: q.options,
+    markedCorrect: q.options[q.correct]
+  }));
+  const prompt = `Sen tajribali fan o'qituvchisi va testologsan — vazifang: tayyor test savollarini NAZORAT
+qilish (savollarni O'ZING TUZMAGANSAN, faqat tekshirasan). Har bir savolda "markedCorrect" maydonida
+avval BOSHQA birov (ehtimol xato qilgan) belgilagan javob ko'rsatilgan — buni HAQIQATdan ham to'g'ri
+ekanini shubha bilan qayta tekshir.
+
+ALOHIDA DIQQAT: eng ko'p uchraydigan xato — JUFT/QARAMA-QARSHI, bir-biriga YAQIN lekin FARQLI
+atamalarni almashtirib yuborish. Masalan (audio/video tahrirda): "Fade" — BITTA klipning boshi/oxirida
+ovozni asta-sekin pasaytirish/kuchaytirish; "Crossfade" — IKKITA klipni bir-biriga o'tkazib ulash;
+"Trim/Kesish" — ortiqcha qismni shunchaki kesib tashlash — bularning har biri BOSHQA-BOSHQA amal,
+almashtirib bo'lmaydi. Xuddi shunday: jadval qatori (Yozuv) vs ustuni (Maydon), Kommutator (lokal
+ulash) vs Marshrutizator (tarmoqlararo ulash) kabi juftliklarga ham shu xil ehtiyotkorlik bilan qara.
+
+Til: ${language}.
+
+Savollar (JSON massiv):
+${JSON.stringify(payload)}
+
+Har bir savolni ALOHIDA-ALOHIDA tahlil qil. FAQAT "markedCorrect" НОТО'G'RI ekaniga 100% ISHONCH
+HOSIL QILGAN savollaring uchun — "options" ichidan HAQIQIY to'g'ri variantning INDEKSINI (0 dan
+boshlab hisoblanadi) "fixes" ro'yxatiga qo'sh. "markedCorrect" to'g'ri bo'lsa yoki shubhang bo'lsa —
+o'sha savolni "fixes"ga QO'SHMA (aralashma). Javobni FAQAT JSON obyekt sifatida qaytar: {"fixes": [...]}
+— xato topilmasa "fixes" bo'sh massiv bo'lsin.`;
+
+  try {
+    const { key, model } = config.ai.gemini;
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.1,
+            responseMimeType: 'application/json',
+            responseSchema: VERIFY_SCHEMA,
+            maxOutputTokens: Math.min(4000, 400 + list.length * 150),
+            thinkingConfig: { thinkingLevel: 'medium' }
+          }
+        })
+      }
+    );
+    if (!res.ok) return list;
+    const data = await res.json();
+    const cand = data.candidates && data.candidates[0];
+    const text = ((cand && cand.content && cand.content.parts) || []).map((p) => p.text || '').join('');
+    if (!text) return list;
+    const parsed = parseJson(text);
+    const fixes = Array.isArray(parsed.fixes) ? parsed.fixes : [];
+    if (!fixes.length) return list;
+    const byId = new Map(list.map((q) => [q.id, q]));
+    fixes.forEach((f) => {
+      const q = byId.get(String(f.id));
+      const idx = parseInt(f.correct, 10);
+      if (q && Number.isFinite(idx) && idx >= 0 && idx < q.options.length && idx !== q.correct) {
+        q.correct = idx;
+      }
+    });
+    return list;
+  } catch (e) {
+    return list;
+  }
 }
 
 // `source` — { mode: 'text', text } (kitob/matn — faqat shu matndan) yoki
@@ -908,6 +1012,12 @@ async function generateIndividualBank(source, lang) {
     // o'z bilimidan to'ldiradi.
     await topUpButtons(topic, 3);
   }
+
+  // Type/match yasashdan OLDIN — barcha "buttons" javoblarini mustaqil
+  // ikkinchi bosqichda tekshirtiramiz (qarang verifyButtons yuqorida).
+  // Match/type shu savollardan so'zma-so'z olingani uchun bu yerdagi
+  // tuzatish ularga ham avtomatik o'tadi.
+  bank.buttons = await verifyButtons(bank.buttons, lang || 'uz');
 
   // 9/10-slotlar (type/match) endi AI'dan ALOHIDA so'ralmaydi — shu
   // "buttons" bankidan MAHALLIY (kodda) yasaladi. Sabab: bu turlar uchun
