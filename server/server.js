@@ -1354,6 +1354,30 @@ function handle(ctx, sock, m) {
       return;
     }
 
+    // Hammasini AYNI shu manbadan (room.aiSource) BUTUNLAY qaytadan
+    // tuzish — hozirgi bank (jumladan o'qituvchining qo'lda tuzatishlari)
+    // to'liq TASHLAB YUBORILADI va yangi generatsiya bilan ALMASHTIRILADI.
+    // "Yana savol qo'shish"dan farqi: u mavjudlarga QO'SHADI, bu esa
+    // hammasini yangidan yozadi — ko'p savol xato/mos kelmasa, birma-bir
+    // tuzatish o'rniga AI'ga qaytadan urinish qildirish uchun.
+    case 'host_regen_bank_q': {
+      if (ctx.role !== 'host' || !ctx.room) return;
+      const room = ctx.room;
+      if (room.phase !== 'lobby' || room.mode !== 'individual' || !room.deck || !room.deck.bank || !room.aiSource)
+        return err(sock, 'no_source');
+      ai.generateIndividualBank(room.aiSource, room.aiLang)
+        .then((bank) => {
+          room.deck.bank = bank;
+          R.rebuildIndividualDeck(room);
+          R.send(sock, { t: 'bank_updated', bank: room.deck.bank });
+        })
+        .catch((e) => {
+          console.error('[host_regen_bank_q]', e.message);
+          err(sock, 'regen_failed', e.detail || e.message);
+        });
+      return;
+    }
+
     // Yuqoridagi 'host_more_bank_q' shu mavzuda hech narsa topa olmay
     // ('no_new_questions'/'more_failed') tugasa — klient OLDINGI mavzu
     // matnini o'zi topib (kitob mundarijasi/yillik reja/to'garak — buni
