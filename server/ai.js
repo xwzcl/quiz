@@ -765,17 +765,38 @@ function deriveCheckboxFromButtons(bank) {
 // avtomatik "buttons"ga almashtiradi.
 function deriveTypeFromButtons(bank) {
   if (bank.type.length) return;
-  const cand = bank.buttons.find((q) => {
+  // Chet tili atamalarida javob "Krossfeyd (Crossfade)" kabi qavs bilan
+  // kelishi mumkin ("CHET TILI ATAMALARI" qoidasi) — bu "bitta so'z"
+  // shartiga to'g'ridan-to'g'ri mos kelmaydi, lekin qavsdan OLDINGI qismi
+  // ko'pincha bitta so'z bo'ladi. Shuning uchun qavsni olib tashlab ham
+  // tekshiramiz — javob sifatida esa faqat SHU (qavssiz) qismi ishlatiladi,
+  // o'quvchidan ingliz variantini ham yozishni talab qilib bo'lmaydi.
+  let cand = null;
+  let answer = '';
+  for (const q of bank.buttons) {
     const correct = String(q.options[q.correct] || '').trim();
-    return correct && oneWord(correct) === correct;
-  });
+    if (!correct) continue;
+    if (oneWord(correct) === correct) {
+      cand = q;
+      answer = correct;
+      break;
+    }
+    const base = correct.replace(/\s*\([^)]*\)\s*$/, '').trim();
+    if (base && oneWord(base) === base) {
+      cand = q;
+      answer = base;
+      break;
+    }
+  }
   if (!cand) return;
   bank.type.push({
+    id: QT.uid(),
     type: 'type',
     text: cand.text,
-    answer: cand.options[cand.correct],
+    answer: answer,
     accept: [],
-    explain: cand.explain || ''
+    explain: cand.explain || '',
+    verified: !!cand.verified
   });
 }
 
@@ -784,12 +805,18 @@ function deriveTypeFromButtons(bank) {
 // moslashtirish yasaydi — takrorlash/mustahkamlash roli o'ynaydi.
 function deriveMatchFromButtons(bank) {
   if (bank.match.length || bank.buttons.length < 2) return;
-  const pairs = bank.buttons
-    .slice(0, 4)
+  const source = bank.buttons.slice(0, 4);
+  const pairs = source
     .map((q) => ({ left: q.text, right: q.options[q.correct] }))
     .filter((p) => p.left && p.right);
   if (pairs.length < 2) return;
-  bank.match.push({ type: 'match', text: "Savollarni to'g'ri javoblari bilan moslang", pairs: pairs });
+  bank.match.push({
+    id: QT.uid(),
+    type: 'match',
+    text: "Savollarni to'g'ri javoblari bilan moslang",
+    pairs: pairs,
+    verified: source.every((q) => q.verified)
+  });
 }
 
 // IKKINCHI, MUSTAQIL tekshiruv bosqichi: bitta so'rovda savol yozib TURIB
@@ -879,7 +906,6 @@ o'sha savolni "fixes"ga QO'SHMA (aralashma). Javobni FAQAT JSON obyekt sifatida 
     if (!text) return list;
     const parsed = parseJson(text);
     const fixes = Array.isArray(parsed.fixes) ? parsed.fixes : [];
-    if (!fixes.length) return list;
     const byId = new Map(list.map((q) => [q.id, q]));
     fixes.forEach((f) => {
       const q = byId.get(String(f.id));
@@ -887,6 +913,12 @@ o'sha savolni "fixes"ga QO'SHMA (aralashma). Javobni FAQAT JSON obyekt sifatida 
       if (q && Number.isFinite(idx) && idx >= 0 && idx < q.options.length && idx !== q.correct) {
         q.correct = idx;
       }
+    });
+    // Tekshiruv HAQIQATDA muvaffaqiyatli o'tgan bo'lsa (bu qatorgacha
+    // yetgan bo'lsa) — har bir savolni "tekshirildi" deb belgilaymiz,
+    // review panelida o'qituvchiga kichik belgi ko'rsatish uchun.
+    list.forEach((q) => {
+      q.verified = true;
     });
     return list;
   } catch (e) {
