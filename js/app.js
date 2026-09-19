@@ -749,7 +749,8 @@
       ai_bank_empty: 'Savol tuzilmadi — AI javob qaytarmadi. Bir daqiqadan keyin qayta urinib ko‘ring.',
       no_new_questions: 'Hozircha yangi (takrorlanmagan) savol topilmadi. Birozdan keyin qayta urinib ko‘ring.',
       no_source: 'Bu testga qo‘shimcha savol qo‘shib bo‘lmaydi (manba saqlanmagan).',
-      more_failed: 'AI savol tuzib bermadi. Bir daqiqadan keyin qayta urinib ko‘ring.'
+      more_failed: 'AI savol tuzib bermadi. Bir daqiqadan keyin qayta urinib ko‘ring.',
+      regen_failed: 'Hammasini qaytadan tuzib bo‘lmadi. Bir daqiqadan keyin qayta urinib ko‘ring — eski savollar o‘zgarishsiz qoldi.'
     };
     // Individual/guruhli bank "Yana savol qo'shish": shu mavzuda hech narsa
     // topa olmasa — play.js o'zi holatni boshqaradi (birinchi marta bo'lsa
@@ -758,7 +759,7 @@
       QZ.play.handleMoreBankErr();
       return;
     }
-    if (m.code === 'no_source' && QZ.play && QZ.play.resetMoreBankBtn) {
+    if ((m.code === 'no_source' || m.code === 'regen_failed') && QZ.play && QZ.play.resetMoreBankBtn) {
       QZ.play.resetMoreBankBtn();
     }
     const msg = AI_ERR[m.code]

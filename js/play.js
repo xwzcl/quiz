@@ -274,9 +274,15 @@
   }
   function resetMoreBankBtn() {
     const btn = $('#moreBankQBtn');
-    if (!btn) return;
-    btn.disabled = false;
-    btn.textContent = "➕ Yana savol qo‘shish (AI'dan)";
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "➕ Yana savol qo‘shish (AI'dan)";
+    }
+    const regenBtn = $('#regenBankQBtn');
+    if (regenBtn) {
+      regenBtn.disabled = false;
+      regenBtn.textContent = '🔄 Hammasini qaytadan tuzish';
+    }
   }
 
   // 'no_new_questions'/'more_failed' xatosi keldi: birinchi marta bo'lsa —
@@ -373,6 +379,7 @@
     $('#reviewList').innerHTML = parts.join('');
     wrap.hidden = false;
     if ($('#moreBankQBtn')) $('#moreBankQBtn').hidden = !canAddMoreBank;
+    if ($('#regenBankQBtn')) $('#regenBankQBtn').hidden = !canAddMoreBank;
   }
 
   /* Individual test: ko'rib chiqqandan keyin saqlash + ulashish havolasi.
@@ -1985,6 +1992,21 @@
           moreBankQBtn.textContent = 'Qo‘shilmoqda...';
           QZ.send({ t: 'host_more_bank_q' });
         }
+      });
+    }
+
+    // Hammasini AYNI shu manbadan BUTUNLAY qaytadan tuzish — hozirgi
+    // savollarning barchasi almashtiriladi (qo'lda kiritgan tuzatishlar
+    // ham yo'qoladi), shuning uchun bosishdan oldin tasdiq so'raladi.
+    const regenBankQBtn = $('#regenBankQBtn');
+    if (regenBankQBtn) {
+      regenBankQBtn.addEventListener('click', () => {
+        if (!confirm('Diqqat: barcha savollar AI tomonidan butunlay qaytadan tuziladi va hozirgi (jumladan qo‘lda tuzatilgan) savollar yo‘qoladi. Davom etasizmi?'))
+          return;
+        regenBankQBtn.disabled = true;
+        if (moreBankQBtn) moreBankQBtn.disabled = true;
+        regenBankQBtn.textContent = 'Qaytadan tuzilmoqda...';
+        QZ.send({ t: 'host_regen_bank_q' });
       });
     }
 

@@ -176,7 +176,24 @@ ${opts.variantNote ? opts.variantNote + '\n' : ''}Qo'shimcha talablar:
   indeksdagi "options" elementi haqiqatan ham to'g'ri javob ekanini yana bir bor o'qib tekshir
   (masalan "kompyuterning asosiy ICHKI qurilmasi" kabi savolda tashqi qurilmani, yoki "TASHQI
   qurilma" so'ralganda ichki qurilmani to'g'ri deb belgilash — KECHIRILMAYDIGAN XATO).
+- JUFT/QARAMA-QARSHI TUSHUNCHALARNI ALMASHTIRIB YUBORISH — ALOHIDA keng tarqalgan xato turi:
+  ko'p sohaviy atamalar juft-juft (bir-biriga yaqin, lekin farqli) keladi — masalan jadval
+  QATORI vs USTUNI (Yozuv/Record vs Maydon/Field), tarmoqda LOKAL qurilmalarni ulovchi vosita
+  vs turli tarmoqlarni ulovchi vosita (Kommutator/Switch vs Marshrutizator/Router), ovozni
+  ASTA-SEKIN o'tkazish effekti vs ovoz balandligini oddiy pasaytirish (Fade/Krossfeyd vs shunchaki
+  "pasaytirish"). Bunday juftlik uchraganda ikkalasini ALOHIDA-ALOHIDA aniq ta'riflab, savol aynan
+  QAYSI biriga tegishli ekanini so'zma-so'z o'qib, ADASHTIRMAY to'g'ri javobni belgila — bu turdagi
+  almashtirib yuborish xatosi boshqalarga qaraganda ko'proq uchraydi, shuning uchun alohida ehtiyot bo'l.
 - "explain" maydoniga to'g'ri javob nega to'g'riligini bir jumlada yoz.
+- CHET TILI ATAMALARI: agar savol matnida yoki variantlarda dasturiy ta'minot/soha atamasi
+  inglizcha (yoki boshqa chet tilidan) so'z bo'lsa (masalan dastur interfeysidagi asl nomi —
+  "Crossfade", "Trim", "Router" kabi), UNI TARJIMA/TRANSLITERATSIYA bilan BIRGA, qavs ichida
+  ASL INGLIZCHA SHAKLIDA ham yoz: masalan "Krossfeyd (Crossfade)", "Marshrutizator (Router)".
+  Bu o'quvchiga atama dastur/darslikdagi asl nomi bilan tanish bo'lishiga yordam beradi.
+  Agar atama allaqachon inglizcha yozilgan bo'lsa (masalan "Trim"), qo'shimcha qavs shart emas.
+  MUHIM: bu qoida "variantlar bir-biriga yaqin uzunlikda bo'lsin" talabini bekor qilmaydi — agar
+  faqat TO'G'RI javobga qavs qo'shish uni boshqalardan sezilarli uzun qilib, o'zini fosh qilib
+  qo'yadigan bo'lsa, image o'rniga BOSHQA variant(lar)ga ham mos qavs qo'shib uzunlikni tenglashtir.
 - Raqam, sana va ism/atama ANIQLIGI: manbada aniq son, sana yoki nom uchrasa (masalan "128 MB", "1995-yil",
   "Blez Paskal"), savol/javobda ANIQ SHU qiymatni so'zma-so'z ishlat — yaxlitlama, taxminiy yozma va
   o'zingdan boshqa son/sana/ism to'qima.
