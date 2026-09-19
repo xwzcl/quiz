@@ -470,6 +470,11 @@
             <summary>Savollarni ko‘rib chiqish (o‘quvchilarga berishdan oldin tekshiring)</summary>
             <div id="reviewList" class="review-list"></div>
             <button type="button" class="btn btn-sm" id="moreBankQBtn" hidden>➕ Yana savol qo‘shish (AI'dan)</button>
+            <!-- Mavjud savollarni QAYTA TUZMASDAN nazorat qiladi: xato
+                 javobni tuzatadi, tuzatib bo'lmaydigan savolni olib
+                 tashlab, o'rniga yangisi bilan to'ldiradi. To'g'ri
+                 savollarga tegmaydi. -->
+            <button type="button" class="btn btn-sm" id="verifyBankQBtn" hidden>🔍 Tekshirish</button>
             <!-- Barcha savollarni AYNI shu manbadan BUTUNLAY qaytadan tuzadi
                  (hozirgi savollar to'liq almashtiriladi) — noto'g'ri/mos
                  kelmagan savollar ko'p bo'lsa, qo'lda birma-bir tuzatish

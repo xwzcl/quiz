@@ -1173,11 +1173,55 @@ async function addMoreButtons(source, lang, bank) {
   return bank;
 }
 
+// Alohida "Tekshirish" tugmasi uchun: MAVJUD bankni (qayta tuzmasdan,
+// faqat) qayta tekshiradi — verifyButtons orqali xato javoblarni tuzatadi,
+// tuzatib bo'lmaydigan (butunlay buzuq) savollarni olib tashlaydi va
+// o'rniga xuddi shu manbadan yangi savol(lar) bilan to'ldiradi. Type/match
+// buttons'dan qaytadan yasaladi (yangilangan/almashtirilgan savollarga
+// mos bo'lishi uchun).
+async function verifyAndFixBank(bank, source, lang) {
+  const before = bank.buttons.length;
+  bank.buttons = await verifyButtons(bank.buttons, lang || 'uz');
+
+  if (bank.buttons.length < before) {
+    const src = typeof source === 'string' ? { mode: 'text', text: source } : source || {};
+    const topic = guessTopic(src);
+    for (let i = 0; i < 2 && bank.buttons.length < before; i++) {
+      try {
+        const asked = bank.buttons.map((q) => '- ' + q.text).join('\n');
+        const value = await generate({
+          mode: 'topic',
+          topic: topic,
+          lang: lang || 'uz',
+          types: ['buttons'],
+          time: 20,
+          count: before - bank.buttons.length + 1,
+          temperature: 0.8 + i * 0.05,
+          allowBeyond: true,
+          variantNote: "Quyidagilar allaqachon bor — TAKRORLAMA:\n" + asked
+        });
+        (value.questions || []).forEach((q) => {
+          if (q.type === 'buttons' && bank.buttons.length < before) bank.buttons.push(q);
+        });
+      } catch (e) {}
+    }
+  }
+
+  // Type/match eski (endi almashtirilgan/olib tashlangan) savollarga
+  // bog'lanib qolmasligi uchun qaytadan, yangilangan buttons'dan yasaladi.
+  bank.type = [];
+  bank.match = [];
+  deriveTypeFromButtons(bank);
+  deriveMatchFromButtons(bank);
+  return bank;
+}
+
 module.exports = {
   generate,
   generateFilled,
   generateFilledTemplated,
   addMoreButtons,
   generateIndividualBank,
+  verifyAndFixBank,
   providerInfo: () => ({ provider: config.ai.provider, enabled: config.ai.enabled, pdfNative: config.ai.supportsPdfNative })
 };
