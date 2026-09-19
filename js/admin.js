@@ -495,6 +495,31 @@
 
   /* ---------------------------------------------------------------- ochish */
 
+  // Fan (subject) nomidagi eski katta-kichik harf farqini (masalan
+  // "Informatika" va "informatika" ikkita alohida fan bo'lib ko'rinishi)
+  // admin panel ochilganda O'ZI, sezdirmasdan bir marta tekislaydi —
+  // o'qituvchi/admin hech narsa bosishi shart emas. Bir sessiyada faqat
+  // bir marta yuboriladi (ortiqcha so'rov yubormaslik uchun), va xavfsiz —
+  // necha marta chaqirilsa ham hech narsani buzmaydi.
+  let subjectCaseChecked = false;
+  function autoFixSubjectCase() {
+    if (subjectCaseChecked) return;
+    subjectCaseChecked = true;
+    fetch('/api/admin/normalize-subjects', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: token() })
+    })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.ok && d.fixed > 0) {
+          QZ.toast(d.fixed + " ta eski testning fan nomi avtomatik tuzatildi.", 'ok');
+          if (quizLoaded) loadQuizzes();
+        }
+      })
+      .catch(() => {});
+  }
+
   function open() {
     QZ.show('admin');
     if (!loaded) load();
@@ -504,6 +529,7 @@
     closeQuizEdit();
     if (!quizLoaded) loadQuizzes();
     else renderQuizzes();
+    autoFixSubjectCase();
   }
 
   function wire() {
