@@ -125,7 +125,14 @@ async function saveQuiz(data) {
     mode: individual ? 'individual' : 'fixed',
     title: String(data.title || '').slice(0, 80) || 'Quiz',
     grade: Number.isFinite(data.grade) ? data.grade : null,
-    subject: data.subject ? String(data.subject).slice(0, 60) : null,
+    // Kichik harfga o'tkaziladi: sayt o'zi "Yillik reja"da fan nomlarini
+    // repo JSON kalitlaridek (kichik harf, masalan "informatika") ishlatadi,
+    // tashqi API esa (Navoiy) katta harf bilan yuborishi mumkin (masalan
+    // "Informatika"). Agar bu yerda saqlanmasdan tekislab qo'yilmasa,
+    // "Saqlangan testlar" ro'yxatidagi fan bo'yicha filtr (eq., katta-kichik
+    // harfga SEZGIR) tashqi API orqali saqlangan testlarni topolmay, ⚡
+    // belgisi ko'rinmay qolardi.
+    subject: data.subject ? String(data.subject).slice(0, 60).toLowerCase() : null,
     topic: data.topic ? String(data.topic).slice(0, 200) : null,
     book_title: data.bookTitle ? String(data.bookTitle).slice(0, 200) : null,
     // Kitobdan/Yillik reja orqali saqlangan bo'lsa — band aynan qaysi kitob
@@ -280,7 +287,7 @@ async function listQuizzes(filter) {
 
   const common = [];
   if (filter && Number.isFinite(filter.grade)) common.push('grade=eq.' + filter.grade);
-  if (filter && filter.subject) common.push('subject=eq.' + encodeURIComponent(filter.subject));
+  if (filter && filter.subject) common.push('subject=eq.' + encodeURIComponent(String(filter.subject).toLowerCase()));
 
   async function run(select) {
     const params = ['select=' + select, 'order=created_at.desc', 'limit=100'].concat(common);
