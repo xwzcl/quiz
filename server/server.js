@@ -880,6 +880,28 @@ async function api(req, res, url) {
   }
 
   /* ========================================================= ADMIN PANEL */
+  // Bir martalik texnik xizmat: eski saqlangan testlardagi "subject"
+  // maydonini kichik harfga tekislaydi (qarang quizzes.normalizeSubjectCase)
+  // — "Saqlangan testlar" fan filtridagi "Informatika"/"informatika" kabi
+  // dublikat bandlarni birlashtiradi. Xavfsiz — bir necha marta chaqirilsa
+  // ham hech narsani buzmaydi (allaqachon kichik bo'lganlarga tegmaydi).
+  if (url === '/api/admin/normalize-subjects' && req.method === 'POST') {
+    let body;
+    try {
+      body = await readBody(req, 5e3);
+    } catch (e) {
+      body = {};
+    }
+    if (!requireAdmin(res, body.token)) return;
+    try {
+      const result = await quizzes.normalizeSubjectCase();
+      return json(res, 200, { ok: true, checked: result.checked, fixed: result.fixed });
+    } catch (e) {
+      console.error('[normalize-subjects]', e.message);
+      return json(res, 502, { ok: false, error: 'failed', detail: e.message });
+    }
+  }
+
   // Foydalanuvchilar ro'yxati
   if (url === '/api/admin/users' && req.method === 'GET') {
     const token = new URL(req.url, 'http://x').searchParams.get('token');

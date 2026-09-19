@@ -414,5 +414,64 @@ async function updateQuiz(slug, data) {
   return out[0] || null;
 }
 
-module.exports = { saveQuiz, findExisting, getBySlug, listQuizzes, removeQuiz, removeQuizzes, updateQuiz, sanitizeBank, bankOf };
+// Bir martalik texnik xizmat: eski qatorlarda "subject" katta harf bilan
+// saqlangan bo'lishi mumkin (masalan tashqi API "Informatika" yuborgan,
+// bu esa saqlashda kichik harfga tekislash tuzatilishidan OLDIN sodir
+// bo'lgan). Natijada "Saqlangan testlar" fan filtrida bitta fan ikkita
+// alohida band ("Informatika" va "informatika") bo'lib ko'rinib qoladi.
+// Bu funksiya BARCHA mavjud qatorlarni bir martalik kichik harfga
+// tekislaydi — admin panelidan bir marta chaqiriladi.
+async function normalizeSubjectCase() {
+  let checked = 0;
+  let fixed = 0;
+  if (!config.supabase.enabled) {
+    const rows = local.list({});
+    for (const row of rows) {
+      checked++;
+      if (row.subject && row.subject !== row.subject.toLowerCase()) {
+        local.update(row.slug, { subject: row.subject.toLowerCase() });
+        fixed++;
+      }
+    }
+    return { checked, fixed };
+  }
+  const PAGE = 500;
+  let offset = 0;
+  for (;;) {
+    const r = await fetch(
+      restUrl(TABLE) + '?select=slug,subject&order=created_at.asc&limit=' + PAGE + '&offset=' + offset,
+      { headers: headers() }
+    );
+    if (!r.ok) throw new Error('supabase_list_failed_' + r.status);
+    const rows = await r.json();
+    if (!rows.length) break;
+    for (const row of rows) {
+      checked++;
+      if (row.subject && row.subject !== row.subject.toLowerCase()) {
+        const pr = await fetch(restUrl(TABLE) + '?slug=eq.' + encodeURIComponent(row.slug), {
+          method: 'PATCH',
+          headers: headers({ Prefer: 'return=minimal' }),
+          body: JSON.stringify({ subject: row.subject.toLowerCase() })
+        });
+        if (pr.ok) fixed++;
+      }
+    }
+    if (rows.length < PAGE) break;
+    offset += PAGE;
+  }
+  return { checked, fixed };
+}
+
+module.exports = {
+  saveQuiz,
+  findExisting,
+  getBySlug,
+  listQuizzes,
+  removeQuiz,
+  removeQuizzes,
+  updateQuiz,
+  sanitizeBank,
+  bankOf,
+  normalizeSubjectCase
+};
 

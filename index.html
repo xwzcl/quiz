@@ -417,6 +417,10 @@
                 <select id="quizTopic"><option value="">— barchasi —</option></select>
               </label>
               <button class="btn btn-quiet" id="quizReload" type="button">Yangilash</button>
+              <!-- Bir martalik texnik xizmat: fan nomidagi katta-kichik
+                   harf farqini (masalan "Informatika" va "informatika"
+                   ikkita alohida fan bo'lib ko'rinishi) tuzatadi. -->
+              <button class="btn btn-quiet btn-sm" id="quizFixSubjectCase" type="button" title="Fan nomlaridagi katta-kichik harf dublikatlarini birlashtiradi">🔧 Fan nomlarini tekislash</button>
             </div>
             <div class="admin-bar admin-bulk" id="quizBulkBar" hidden>
               <span class="hint" id="quizPickedInfo">0 ta belgilandi</span>
