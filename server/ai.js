@@ -927,28 +927,16 @@ Javobni FAQAT JSON obyekt sifatida qaytar: {"fixes": [...], "remove": [...]} —
 ikkalasi ham bo'sh massiv bo'lsin.`;
 
   try {
-    const { key, model } = config.ai.gemini;
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+    const text = await requestGeminiSDK(
+      [{ role: 'user', parts: [{ text: prompt }] }],
       {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.1,
-            responseMimeType: 'application/json',
-            responseSchema: VERIFY_SCHEMA,
-            maxOutputTokens: Math.min(4000, 400 + list.length * 150),
-            thinkingConfig: { thinkingLevel: 'medium' }
-          }
-        })
+        temperature: 0.1,
+        responseMimeType: 'application/json',
+        responseSchema: VERIFY_SCHEMA,
+        maxOutputTokens: Math.min(4000, 400 + list.length * 150),
+        thinkingConfig: { thinkingLevel: 'medium' }
       }
     );
-    if (!res.ok) return list;
-    const data = await res.json();
-    const cand = data.candidates && data.candidates[0];
-    const text = ((cand && cand.content && cand.content.parts) || []).map((p) => p.text || '').join('');
     if (!text) return list;
     const parsed = parseJson(text);
     const fixes = Array.isArray(parsed.fixes) ? parsed.fixes : [];
