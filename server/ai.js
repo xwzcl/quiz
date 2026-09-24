@@ -8,6 +8,7 @@
 const config = require('./config');
 const QT = require('../js/qtypes');
 const QB = require('../js/qbank');
+const { GoogleGenAI } = require('@google/genai');
 
 const LANGS = {
   uz: "o'zbek tilida (lotin yozuvida)",
@@ -241,8 +242,54 @@ function maxTokensFor(count) {
   return Math.max(300, Math.min(2200, n * 180 + 300)) + THINKING_BUFFER;
 }
 
+// Rasmiy Google GenAI SDK mijozlari ro'yxati (barcha kalitlar bilan)
+function getGeminiClients() {
+  const raw = process.env.GEMINI_API_KEYS || process.env.GEMINI_API_KEY || (config.ai && config.ai.gemini && config.ai.gemini.key) || '';
+  const keys = raw.split(',').map((k) => k.trim()).filter(Boolean);
+  return keys.map((key) => new GoogleGenAI({ apiKey: key }));
+}
+
+// SDK orqali navbatma-navbat (ko'p kalitli) so'rov yuborish
+async function requestGeminiSDK(contents, genConfig) {
+  const clients = getGeminiClients();
+  if (!clients.length) throw new Error('ai_not_configured');
+  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+
+  const n = clients.length;
+  const start = Math.floor(Math.random() * n);
+  let lastErr = null;
+
+  for (let step = 0; step < n; step++) {
+    const idx = (start + step) % n;
+    const ai = clients[idx];
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const response = await ai.models.generateContent({
+          model: model,
+          contents: contents,
+          config: genConfig
+        });
+
+        const text = response.text || '';
+        if (!text) throw new Error('gemini_empty');
+        return text;
+      } catch (err) {
+        lastErr = err;
+        const msg = String(err.message || '').toLowerCase();
+        console.warn(`GEMINI SDK: kalit #${idx + 1}/${n} xato berdi (${err.message}). Keyingisiga o'tilmoqda...`);
+        if (msg.includes('429') || msg.includes('503') || msg.includes('500') || msg.includes('resource_exhausted') || msg.includes('unavailable')) {
+          await delay(1200);
+          continue;
+        }
+        break;
+      }
+    }
+  }
+  throw lastErr || new Error('gemini_failed');
+}
+
 async function callGemini(prompt, source, temperature, count) {
-  const { key, model } = config.ai.gemini;
   const parts = [{ text: prompt }];
   if (source && source.text) parts.push({ text: '\n\n--- MANBA MATN BOSHI ---\n' + source.text + '\n--- MANBA MATN OXIRI ---' });
   if (source && source.pdf) {
@@ -250,33 +297,16 @@ async function callGemini(prompt, source, temperature, count) {
     parts.push({ text: '\nYuqoridagi PDF hujjat — yagona manba. Faqat undagi ma\'lumotdan foydalan.' });
   }
 
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+  return await requestGeminiSDK(
+    [{ role: 'user', parts: parts }],
     {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: parts }],
-        generationConfig: {
-          temperature: temperature != null ? temperature : (source ? 0.35 : 0.8),
-          responseMimeType: 'application/json',
-          responseSchema: SCHEMA,
-          maxOutputTokens: maxTokensFor(count),
-          // "medium" — sifat uchun (qarang THINKING_BUFFER yuqorida —
-          // shuning hisobiga endi maxOutputTokens ham yetarlicha katta).
-          thinkingConfig: { thinkingLevel: 'medium' }
-        }
-      })
+      temperature: temperature != null ? temperature : (source ? 0.35 : 0.8),
+      responseMimeType: 'application/json',
+      responseSchema: SCHEMA,
+      maxOutputTokens: maxTokensFor(count),
+      thinkingConfig: { thinkingLevel: 'medium' }
     }
   );
-  if (!res.ok) throw new Error('gemini_' + res.status + '_' + (await res.text()).slice(0, 300));
-  const data = await res.json();
-  const cand = data.candidates && data.candidates[0];
-  const text = ((cand && cand.content && cand.content.parts) || [])
-    .map((p) => p.text || '')
-    .join('');
-  if (!text) throw new Error('gemini_empty');
-  return text;
 }
 
 function parseJson(raw) {
