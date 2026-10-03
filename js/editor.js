@@ -2072,7 +2072,7 @@
       if (f && /pdf$/i.test(f.name)) onPdfPicked(f);
     });
 
-    /* individual test uchun manba: "Matn" yoki "Kitobdan" bo'limidan olinadi */
+/* individual test uchun manba: "Matn" yoki "Kitobdan" bo'limidan olinadi */
     function getIndividualSource() {
       if (aiSource === 'book' && bookTopicData && bookTopicData.mode === 'topic') {
         return {
@@ -2092,6 +2092,7 @@
         return {
           mode: 'text',
           text: bookTopicData.text,
+          topic: bookTopicData.title || bookTopicData.topic || '',
           title: bookTopicData.displayTitle || bookTopicData.title,
           grade: bookTopicData.grade || '',
           subject: bookTopicData.subject || ($('#bookSubject') ? $('#bookSubject').value : ''),
@@ -2103,11 +2104,15 @@
         };
       }
       const txt = ($('#aiText').value || '').trim();
-      if (aiSource === 'text' && txt.length >= 120) {
+      if (aiSource === 'text' && txt.length > 0) {
+        // Matnning birinchi qatoridan nom yasaymiz (agar sarlavha kiritilmagan bo'lsa)
+        const firstLine = txt.split('\n')[0].slice(0, 50).trim();
+        const customTitle = ($('#quizTitle').value || '').trim() || firstLine || 'Matn asosida test';
         return {
           mode: 'text',
           text: txt,
-          title: ($('#quizTitle').value || '').trim() || 'Individual test',
+          topic: customTitle,
+          title: customTitle,
           grade: '',
           subject: '',
           bookTitle: '',
