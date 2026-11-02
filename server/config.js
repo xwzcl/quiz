@@ -130,10 +130,11 @@ const config = {
   // TTS_PROVIDER=azure  -> Azure Speech (o'zbekcha talaffuzi eng yaxshisi)
   // TTS_PROVIDER=navoiy -> navoiy-ai.uz yoki boshqa mos endpoint
   tts: {
-    provider: (env.TTS_PROVIDER || 'azure').trim().toLowerCase(),
+    provider: (env.TTS_PROVIDER || 'edge').trim().toLowerCase(),
+    edge: {
+      voice: envStr(env.EDGE_TTS_VOICE) || 'uz-UZ-SardorNeural'
+    },
     azure: {
-      // Nom bir necha xil yozilishi mumkin вЂ” hammasini qabul qilamiz,
-      // qiymat atrofidagi qo'shtirnoq/bo'shliq ham tozalanadi.
       key: envStr(env.AZURE_SPEECH_KEY || env.AZURE_KEY || env.SPEECH_KEY),
       region: envStr(env.AZURE_SPEECH_REGION || env.AZURE_REGION || env.SPEECH_REGION) || 'westeurope',
       voice: envStr(env.AZURE_TTS_VOICE || env.AZURE_SPEECH_VOICE || env.AZURE_VOICE) || 'uz-UZ-SardorNeural'
@@ -155,6 +156,7 @@ config.supabase.enabled = !!(config.supabase.url && config.supabase.serviceKey);
 config.telegram.enabled = !!(config.telegram.botToken && config.telegram.botUsername);
 
 config.tts.enabled = (function () {
+  if (config.tts.provider === 'edge') return true;
   if (config.tts.provider === 'azure') return !!config.tts.azure.key;
   if (config.tts.provider === 'navoiy') return !!config.tts.navoiy.url;
   return false;

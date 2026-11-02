@@ -12,6 +12,7 @@
   "engines": { "node": ">=20" },
   "dependencies": {
     "@google/genai": "*",
+    "msedge-tts": "^2.1.1",
     "ws": "^8.18.0"
   }
 }
