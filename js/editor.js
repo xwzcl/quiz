@@ -2605,15 +2605,22 @@
     if (!items || items.length < 2) {
       throw new Error("Kamida 2 ta mavzu yoki test tanlanishi kerak.");
     }
-    const N = items.length;
-    const neededTotal = N * 5;
-    const neededButtons = neededTotal - 2;
+    const statusEl = $('#multiTopicStatus');
+    const updateProgress = (msg) => {
+      if (statusEl) statusEl.textContent = msg;
+    };
 
     const topicQuestionsList = [];
+    let lastErrDetail = '';
+
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
       let qList = [];
+      const cleanTitle = (it.title || '').replace(/^\d+-(?:mashg[‘'']ulot|dars|DARS):?\s*/i, '').trim() || it.title;
 
+      updateProgress('(' + (i + 1) + '/' + items.length + ') "' + cleanTitle + '" mavzusidan savollar yig‘ilmoqda...');
+
+      // 1. Saqlangan test bo'lsa
       if (Array.isArray(it.questions) && it.questions.length) {
         qList = it.questions.slice();
       } else if (it.slug) {
@@ -2632,23 +2639,68 @@
         } catch (_) {}
       }
 
-      if (!qList.length && it.title) {
+      // 2. Kitob fayli va sahifasi bo'lsa, darslik matnidan AI test yasash
+      if (!qList.length && it.file && it.from) {
+        try {
+          const pTo = it.to || (it.from + 3);
+          const tr = await fetch('/api/books/topic-text?file=' + encodeURIComponent(it.file) + '&from=' + it.from + '&to=' + pTo);
+          const td = await tr.json();
+          if (td.ok && td.text && td.text.length >= 80) {
+            updateProgress('(' + (i + 1) + '/' + items.length + ') "' + cleanTitle + '" darslik matnidan AI test tuzmoqda...');
+            const body = {
+              token: state.session ? state.session.token : '',
+              mode: 'text',
+              title: cleanTitle,
+              text: td.text,
+              count: 5,
+              types: ['buttons'],
+              lang: $('#aiLang') ? $('#aiLang').value : 'uz'
+            };
+            const r = await fetch('/api/ai/generate', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(body)
+            });
+            const d = await r.json();
+            if (d.ok && Array.isArray(d.questions) && d.questions.length) {
+              qList = d.questions;
+            } else if (!d.ok) {
+              lastErrDetail = d.detail || d.error || '';
+            }
+          }
+        } catch (err) {
+          console.warn('[multi book text fail]', cleanTitle, err);
+        }
+      }
+
+      // 3. Agar hali ham savollar olinmagan bo'lsa, mavzu nomi asosida AI generatsiya
+      if (!qList.length && cleanTitle) {
+        updateProgress('(' + (i + 1) + '/' + items.length + ') "' + cleanTitle + '" AI yordamida generatsiya qilinmoqda...');
+        const topicPrompt = cleanTitle + (it.subject ? ' (' + it.subject + (it.grade ? ', ' + it.grade + '-sinf' : '') + ')' : '');
         const body = {
           token: state.session ? state.session.token : '',
           mode: 'topic',
-          topic: it.title + (it.subject ? ' (' + it.subject + (it.grade ? ', ' + it.grade + '-sinf' : '') + ')' : ''),
+          topic: topicPrompt,
           count: 5,
           types: ['buttons'],
           lang: $('#aiLang') ? $('#aiLang').value : 'uz'
         };
-        const r = await fetch('/api/ai/generate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body)
-        });
-        const d = await r.json();
-        if (d.ok && Array.isArray(d.questions) && d.questions.length) {
-          qList = d.questions;
+        try {
+          const r = await fetch('/api/ai/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          });
+          const d = await r.json();
+          if (d.ok && Array.isArray(d.questions) && d.questions.length) {
+            qList = d.questions;
+          } else {
+            lastErrDetail = d.detail || d.error || ('HTTP ' + r.status);
+            console.warn('[multi ai fail]', cleanTitle, d);
+          }
+        } catch (err) {
+          lastErrDetail = err.message;
+          console.warn('[multi ai error]', cleanTitle, err);
         }
       }
 
@@ -2658,8 +2710,13 @@
     }
 
     if (topicQuestionsList.length < 2) {
-      throw new Error("Kamida 2 ta mavzudan savollarni olib bo‘lmadi.");
+      const reason = lastErrDetail ? ' (Sabab: ' + lastErrDetail + ')' : '';
+      throw new Error("Kamida 2 ta mavzudan savollarni olib bo‘lmadi" + reason);
     }
+
+    const actualN = topicQuestionsList.length;
+    const neededTotal = actualN * 5;
+    const neededButtons = neededTotal - 2;
 
     let allButtons = [];
     let allType = [];
@@ -3483,16 +3540,26 @@
             return;
           }
           const group = togarakToc[subject][groupKey];
+          const cached = await resolveTogarakRanges(subject, groupKey, group).catch(() => null);
+          const ranges = (cached && cached.ranges) || [];
+          const files = (cached && cached.files) || [];
+          const navGrade = (group.grades && group.grades[0]) || '';
           const html = [];
+          let idx = 0;
           (group.sections || []).forEach((sec, si) => {
             html.push('<div class="topic-group-title">' + esc(sec.title || ('Bo‘lim ' + (si + 1))) + '</div>');
             (sec.lessons || []).forEach((lesson, li) => {
               const key = 'tg:' + si + ':' + li;
+              const range = ranges[idx];
+              const file = files[idx];
+              idx++;
               const label = lesson.n + '-mashg‘ulot: ' + lesson.topic;
+              const pageTxt = range ? (range.from + '–' + (range.to - 1) + '-bet') : '';
               html.push(
                 '<label class="multi-topic-item">' +
-                  '<input type="checkbox" class="multi-chk" data-key="' + esc(key) + '" data-title="' + esc(lesson.topic) + '" data-source="togarak" />' +
+                  '<input type="checkbox" class="multi-chk" data-key="' + esc(key) + '" data-title="' + esc(lesson.topic) + '" data-source="togarak" data-file="' + esc(file || '') + '" data-from="' + (range ? range.from : '') + '" data-to="' + (range ? range.to : '') + '" data-grade="' + esc(navGrade) + '" data-subject="' + esc(subject) + '" />' +
                   '<span class="multi-topic-name">' + esc(label) + '</span>' +
+                  (pageTxt ? '<span class="topic-row-page">' + esc(pageTxt) + '</span>' : '') +
                 '</label>'
               );
             });
@@ -3529,7 +3596,7 @@
                 const pageTxt = t.page ? t.page + '-bet' : '';
                 html.push(
                   '<label class="multi-topic-item" data-group="c-' + bi + '-' + ci + '">' +
-                    '<input type="checkbox" class="multi-chk" data-key="' + esc(key) + '" data-title="' + esc(t.title) + '" data-source="book" data-file="' + esc(book.file || '') + '" data-from="' + (t.page || '') + '" />' +
+                    '<input type="checkbox" class="multi-chk" data-key="' + esc(key) + '" data-title="' + esc(t.title) + '" data-source="book" data-file="' + esc(book.file || '') + '" data-from="' + (t.page || '') + '" data-grade="' + esc(grade) + '" data-subject="' + esc(subject) + '" />' +
                     '<span class="multi-topic-name">' + esc(t.title) + '</span>' +
                     (pageTxt ? '<span class="topic-row-page">' + esc(pageTxt) + '</span>' : '') +
                   '</label>'
@@ -3565,7 +3632,7 @@
             const pageTxt = range ? (range.from + '–' + (range.to - 1) + '-bet') : '';
             html.push(
               '<label class="multi-topic-item">' +
-                '<input type="checkbox" class="multi-chk" data-key="' + esc(key) + '" data-title="' + esc(lesson.topic) + '" data-source="yillik" data-from="' + (range ? range.from : '') + '" data-to="' + (range ? range.to : '') + '" />' +
+                '<input type="checkbox" class="multi-chk" data-key="' + esc(key) + '" data-title="' + esc(lesson.topic) + '" data-source="yillik" data-file="' + esc(entry.file || '') + '" data-from="' + (range ? range.from : '') + '" data-to="' + (range ? range.to : '') + '" data-grade="' + esc(grade) + '" data-subject="' + esc(subject) + '" />' +
                 '<span class="multi-topic-name">' + esc(label) + '</span>' +
                 (pageTxt ? '<span class="topic-row-page">' + esc(pageTxt) + '</span>' : '') +
               '</label>'
@@ -3593,8 +3660,8 @@
           file: chk.dataset.file || null,
           from: chk.dataset.from ? parseInt(chk.dataset.from, 10) : null,
           to: chk.dataset.to ? parseInt(chk.dataset.to, 10) : null,
-          subject: subjSel.value,
-          grade: gradeSel.value
+          subject: chk.dataset.subject || subjSel.value,
+          grade: chk.dataset.grade || gradeSel.value
         });
         if (row) row.classList.add('is-selected');
       } else {
@@ -3625,8 +3692,8 @@
             file: c.dataset.file || null,
             from: c.dataset.from ? parseInt(c.dataset.from, 10) : null,
             to: c.dataset.to ? parseInt(c.dataset.to, 10) : null,
-            subject: subjSel.value,
-            grade: gradeSel.value
+            subject: c.dataset.subject || subjSel.value,
+            grade: c.dataset.grade || gradeSel.value
           });
           if (row) row.classList.add('is-selected');
         } else {
