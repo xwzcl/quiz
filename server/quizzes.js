@@ -268,10 +268,18 @@ async function getBySlug(slug) {
 
   if (!config.supabase.enabled) return local.getBySlug(safe);
 
-  const r = await fetch(restUrl(TABLE) + '?slug=eq.' + encodeURIComponent(safe) + '&select=*&limit=1', { headers: headers() });
-  if (!r.ok) throw new Error('supabase_read_failed_' + r.status);
-  const rows = await r.json();
-  return rows[0] || null;
+  try {
+    const r = await fetch(restUrl(TABLE) + '?slug=eq.' + encodeURIComponent(safe) + '&select=*&limit=1', { headers: headers() });
+    if (!r.ok) {
+      console.warn('[quizzes.getBySlug] Supabase status:', r.status, 'fallback to localdb');
+      return local.getBySlug(safe);
+    }
+    const rows = await r.json();
+    return (rows && rows[0]) || local.getBySlug(safe);
+  } catch (err) {
+    console.warn('[quizzes.getBySlug] Supabase error:', err.message, 'fallback to localdb');
+    return local.getBySlug(safe);
+  }
 }
 
 const LIST_SELECT = 'id,slug,mode,title,grade,subject,topic,book_title,book_file,page_from,page_to,source,teacher_email,created_at';
@@ -294,11 +302,20 @@ async function listQuizzes(filter) {
     return fetch(restUrl(TABLE) + '?' + params.join('&'), { headers: headers() });
   }
 
-  let r = await run(LIST_SELECT);
-  if (!r.ok && r.status === 400) r = await run(LIST_SELECT_NO_SOURCE);
-  if (!r.ok && r.status === 400) r = await run(LIST_SELECT_FALLBACK);
-  if (!r.ok) throw new Error('supabase_list_failed_' + r.status);
-  return r.json();
+  try {
+    let r = await run(LIST_SELECT);
+    if (!r.ok && r.status === 400) r = await run(LIST_SELECT_NO_SOURCE);
+    if (!r.ok && r.status === 400) r = await run(LIST_SELECT_FALLBACK);
+    if (!r.ok) {
+      console.warn('[quizzes.list] Supabase status:', r.status, 'fallback to localdb');
+      return local.list(filter);
+    }
+    const data = await r.json();
+    return Array.isArray(data) ? data : local.list(filter);
+  } catch (err) {
+    console.warn('[quizzes.list] Supabase error:', err.message, 'fallback to localdb');
+    return local.list(filter);
+  }
 }
 
 async function removeQuiz(slug) {

@@ -338,12 +338,14 @@ async function api(req, res, url) {
       const grade = q.get('grade') ? parseInt(q.get('grade'), 10) : null;
       const session = auth.getSession(q.get('token'));
       const rows = await quizzes.listQuizzes({ grade: grade, subject: q.get('subject') });
-      rows.forEach((row) => {
+      const list = Array.isArray(rows) ? rows : [];
+      list.forEach((row) => {
         row.canDelete = !!session && (auth.isAdmin(session.email) || String(row.teacher_email || '').toLowerCase() === session.email);
       });
-      return json(res, 200, { ok: true, quizzes: rows });
+      return json(res, 200, { ok: true, quizzes: list });
     } catch (e) {
-      return json(res, 502, { ok: false, error: 'list_failed' });
+      console.error('[quizzes.list]', e.message);
+      return json(res, 200, { ok: true, quizzes: [] });
     }
   }
 
