@@ -2943,14 +2943,16 @@
     if (sourceTabs) {
       sourceTabs.addEventListener('click', (e) => {
         const b = e.target.closest('button[data-source]');
-        if (!b || !all) return;
+        if (!b) return;
         curSource = b.dataset.source;
         $$('#savedSourceTabs button').forEach((x) => x.classList.toggle('is-on', x === b));
         subjSel.value = '';
         gradeSel.value = '';
         topicSel.value = '';
-        refreshFilterOptions();
-        renderList();
+        if (all) {
+          refreshFilterOptions();
+          renderList();
+        }
       });
     }
 
@@ -3286,6 +3288,9 @@
       subjSel.innerHTML =
         (curSource === 'saved' ? '<option value="">— barcha fanlar —</option>' : '<option value="">— fan tanlang —</option>') +
         sorted.map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
+      if (sorted.length && curSource !== 'saved' && (!subjSel.value || !subjects.has(subjSel.value))) {
+        subjSel.value = sorted[0];
+      }
     }
 
     function onSubjChange() {

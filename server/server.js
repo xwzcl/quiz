@@ -77,7 +77,12 @@ function serveStatic(req, res, urlPath) {
     res.writeHead(200, {
       'Content-Type': type,
       'Content-Length': st.size,
-      'Cache-Control': rel === 'index.html' ? 'no-cache' : isAsset ? 'public, max-age=604800' : 'public, max-age=300'
+      'Cache-Control':
+        rel === 'index.html' || rel.endsWith('.js')
+          ? 'no-cache, must-revalidate'
+          : isAsset
+          ? 'public, max-age=604800'
+          : 'public, max-age=300'
     });
     fs.createReadStream(full).pipe(res);
   });
