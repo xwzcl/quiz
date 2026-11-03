@@ -185,36 +185,42 @@ async function saveQuiz(data) {
   // ishlamaydi, lekin saqlash ishlayveradi).
   let droppedBookLink = false;
   // Bir xil slug (juda kam ehtimol) bo'lsa — oxirini yangilab qayta uriniladi.
-  for (let attempt = 0; ; attempt++) {
-    const r = await fetch(restUrl(TABLE), {
-      method: 'POST',
-      headers: headers({ Prefer: 'return=representation' }),
-      body: JSON.stringify(row)
-    });
-    if (r.ok) {
-      const out = await r.json();
-      return out[0];
-    }
-    if (r.status === 409 && attempt < 3) {
-      row.slug = newSlug({ grade: row.grade, subject: row.subject, topic: row.topic, title: row.title });
-      continue;
-    }
-    if (
-      r.status === 400 && !droppedBookLink &&
-      ('book_file' in row || 'page_from' in row || 'page_to' in row || 'source' in row)
-    ) {
-      const detail = await r.text().catch(() => '');
-      if (/book_file|page_from|page_to|source|column/i.test(detail)) {
-        droppedBookLink = true;
-        delete row.book_file;
-        delete row.page_from;
-        delete row.page_to;
-        delete row.source;
-        console.error('[quizzes.save] book_file/page_from/page_to/source ustunlari topilmadi — migratsiya (002/003) ishga tushirilmagan. Shularsiz saqlanmoqda.');
+  try {
+    for (let attempt = 0; ; attempt++) {
+      const r = await fetch(restUrl(TABLE), {
+        method: 'POST',
+        headers: headers({ Prefer: 'return=representation' }),
+        body: JSON.stringify(row)
+      });
+      if (r.ok) {
+        const out = await r.json();
+        return out[0];
+      }
+      if (r.status === 409 && attempt < 3) {
+        row.slug = newSlug({ grade: row.grade, subject: row.subject, topic: row.topic, title: row.title });
         continue;
       }
+      if (
+        r.status === 400 && !droppedBookLink &&
+        ('book_file' in row || 'page_from' in row || 'page_to' in row || 'source' in row)
+      ) {
+        const detail = await r.text().catch(() => '');
+        if (/book_file|page_from|page_to|source|column/i.test(detail)) {
+          droppedBookLink = true;
+          delete row.book_file;
+          delete row.page_from;
+          delete row.page_to;
+          delete row.source;
+          console.error('[quizzes.save] book_file/page_from/page_to/source ustunlari topilmadi — migratsiya (002/003) ishga tushirilmagan. Shularsiz saqlanmoqda.');
+          continue;
+        }
+      }
+      console.warn('[quizzes.save] Supabase insert status:', r.status, 'fallback to localdb');
+      return local.insert(row);
     }
-    throw new Error('supabase_insert_failed_' + r.status);
+  } catch (err) {
+    console.warn('[quizzes.save] Supabase error:', err.message, 'fallback to localdb');
+    return local.insert(row);
   }
 }
 
