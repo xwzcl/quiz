@@ -834,6 +834,8 @@
       else openLogin();
     });
     $('#topCreateBtn').addEventListener('click', () => {
+      const multiWrap = $('#multiTopicWrap');
+      if (multiWrap) { multiWrap.open = false; multiWrap.hidden = true; }
       if (state.session) newDash();
       else openLogin();
     });
@@ -842,14 +844,36 @@
     // o'zgartiradi). Boshlash tugmasi shu tanlovni o'qib guruh rejimini yoqadi.
     $('#topTeamBtn').addEventListener('click', () => {
       if (!state.session) return openLogin();
+      const multiWrap = $('#multiTopicWrap');
+      if (multiWrap) { multiWrap.open = false; multiWrap.hidden = true; }
       newDash();
       const sel = $('#teamCountSel');
       if (sel) sel.value = '2';
       toast("Guruh sonini tanlab, savollarni tayyorlab \"O'yinni boshlash\"ni bosing", 'ok');
     });
+    const multiBtn = $('#topMultiBtn');
+    if (multiBtn) {
+      multiBtn.addEventListener('click', () => {
+        if (!state.session) return openLogin();
+        enterDash();
+        if ($('.dash')) $('.dash').hidden = true;
+        const savedWrap = $('#savedBrowseWrap');
+        if (savedWrap) { savedWrap.open = false; savedWrap.hidden = true; }
+        const wrap = $('#multiTopicWrap');
+        if (wrap) {
+          wrap.hidden = false;
+          wrap.open = true;
+        }
+        if (QZ.editor && QZ.editor.openMultiTopic) {
+          QZ.editor.openMultiTopic();
+        }
+      });
+    }
     $('#topSavedBtn').addEventListener('click', () => {
       if (!state.session) return openLogin();
       enterDash();
+      const multiWrap = $('#multiTopicWrap');
+      if (multiWrap) { multiWrap.open = false; multiWrap.hidden = true; }
       // Faqat saqlangan testlar ro'yxati ko'rinsin — yaratish bo'limi
       // (Savollar/Mavzu/... va h.k.) shu payt kerak emas.
       if ($('.dash')) $('.dash').hidden = true;

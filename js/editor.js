@@ -2569,18 +2569,24 @@
       state.role = 'host';
       const teamSel = $('#teamCountSel');
       const teamCount = teamSel ? parseInt(teamSel.value, 10) || 0 : 0;
+      const quizPayload = {
+        title: ($('#quizTitle').value || '').trim(),
+        questions: list,
+        teamCount: teamCount || undefined
+      };
+      if (state.quiz.bank && state.quiz.slotTemplate) {
+        quizPayload.bank = state.quiz.bank;
+        quizPayload.slotTemplate = state.quiz.slotTemplate;
+      }
       QZ.send({
         t: 'host_create',
         token: state.session.token,
-        quiz: {
-          title: ($('#quizTitle').value || '').trim(),
-          questions: list,
-          teamCount: teamCount || undefined
-        }
+        quiz: quizPayload
       });
     });
 
     initSavedBrowse();
+    initMultiTopicFeature();
 
     setSource('topic');
     switchTab('topic');
@@ -2780,6 +2786,11 @@
       browseWrap.open = false;
       browseWrap.hidden = true;
     }
+    const multiWrap = $('#multiTopicWrap');
+    if (multiWrap) {
+      multiWrap.open = false;
+      multiWrap.hidden = true;
+    }
     // Avval ochilgan (saqlangan yoki qoralama) testdan qolgan savollar
     // "Test yaratish" bosilganda olib tashlanadi — chinakam bo'sh boshlanadi.
     state.quiz.questions = [];
@@ -2892,6 +2903,492 @@
     render();
   }
 
+
+  /* =========================================================================
+     Alohida bo'lim: Bob yoki bir nechta mavzudan test yaratish
+     ========================================================================= */
+  async function openMultiTopic() {
+    if (!bookTocLoaded) await loadBookToc();
+    const subjSel = $('#multiSubjSel');
+    if (subjSel && (!subjSel.options || subjSel.options.length <= 1)) {
+      const subjects = new Set();
+      if (bookToc) Object.keys(bookToc).forEach((s) => subjects.add(s));
+      if (yillikToc) Object.keys(yillikToc).forEach((s) => subjects.add(s));
+      const sorted = Array.from(subjects).sort();
+      subjSel.innerHTML =
+        '<option value="">— tanlang —</option>' +
+        sorted.map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
+    }
+  }
+
+  function initMultiTopicFeature() {
+    const wrap = $('#multiTopicWrap');
+    if (!wrap) return;
+    const subjSel = $('#multiSubjSel');
+    const gradeSel = $('#multiGradeSel');
+    const sourceSel = $('#multiSourceSel');
+    const listEl = $('#multiTopicList');
+    const status = $('#multiTopicStatus');
+    const bar = $('#multiActionBar');
+    const countPill = $('#multiSelectedCount');
+    const hintPill = $('#multiSelectedHint');
+    const createBtn = $('#multiDoCreateBtn');
+    const clearBtn = $('#multiDoClearBtn');
+
+    const selected = new Map();
+
+    function updateMultiBar() {
+      const count = selected.size;
+      if (count === 0) {
+        if (bar) bar.hidden = true;
+        if (createBtn) createBtn.disabled = true;
+        return;
+      }
+      if (bar) bar.hidden = false;
+      if (count >= 2) {
+        if (createBtn) createBtn.disabled = false;
+        if (countPill) countPill.textContent = count + ' ta mavzu tanlandi';
+        const total = count * 5;
+        const btnCount = total - 2;
+        if (hintPill) {
+          hintPill.textContent =
+            total + ' ta savol: ' + btnCount + ' ta test (1000 ball) + 1 ta yozma (2000 ball) + 1 ta moslashtirish (3000 ball)';
+        }
+      } else {
+        if (createBtn) createBtn.disabled = true;
+        if (countPill) countPill.textContent = '1 ta mavzu tanlandi';
+        if (hintPill) hintPill.textContent = 'Kamida 2 ta mavzu tanlang (har biridan 5 tadan savol)';
+      }
+    }
+
+    function onSubjChange() {
+      const subject = subjSel.value;
+      gradeSel.innerHTML = '<option value="">— sinf tanlang —</option>';
+      listEl.innerHTML = '';
+      selected.clear();
+      updateMultiBar();
+      if (!subject) {
+        gradeSel.disabled = true;
+        return;
+      }
+      const grades = new Set();
+      if (bookToc && bookToc[subject]) {
+        Object.keys(bookToc[subject]).forEach((g) => grades.add(Number(g)));
+      }
+      if (yillikToc && yillikToc[subject]) {
+        Object.keys(yillikToc[subject]).forEach((g) => grades.add(Number(g)));
+      }
+      const sortedGrades = Array.from(grades).sort((a, b) => a - b);
+      if (!sortedGrades.length) {
+        gradeSel.disabled = true;
+        return;
+      }
+      gradeSel.disabled = false;
+      sortedGrades.forEach((g) => {
+        const opt = document.createElement('option');
+        opt.value = String(g);
+        opt.textContent = g + '-sinf';
+        gradeSel.appendChild(opt);
+      });
+      if (sortedGrades.length) {
+        gradeSel.value = String(sortedGrades[0]);
+        renderMultiList();
+      }
+    }
+
+    async function renderMultiList() {
+      const subject = subjSel.value;
+      const grade = gradeSel.value;
+      const source = sourceSel.value;
+      if (!subject || !grade) {
+        listEl.innerHTML = '<p class="hint">Fan va sinfni tanlang.</p>';
+        return;
+      }
+      listEl.innerHTML = '<p class="hint">Mavzular yuklanmoqda...</p>';
+      selected.clear();
+      updateMultiBar();
+
+      await loadSavedMap(subject, grade);
+
+      if (source === 'book') {
+        if (!bookTocLoaded) await loadBookToc();
+        const books = bookToc && bookToc[subject] && bookToc[subject][grade] ? bookToc[subject][grade] : [];
+        if (!books.length) {
+          listEl.innerHTML = '<p class="hint">Bu sinf uchun darslik topilmadi.</p>';
+          return;
+        }
+        const html = [];
+        books.forEach((book, bi) => {
+          (book.chapters || []).forEach((ch, ci) => {
+            const subs = bookSubtopics(ch);
+            if (!subs.length) return;
+            html.push('<div class="multi-chap-group" data-chap-idx="' + bi + '-' + ci + '">');
+            html.push(
+              '<div class="multi-chap-head">' +
+                '<span><b>' + (ci + 1) + '-bob:</b> ' + esc(ch.title) + '</span>' +
+                '<button type="button" class="btn btn-quiet btn-xs multi-chap-toggle" data-target="c-' + bi + '-' + ci + '">Bobni tanlash</button>' +
+              '</div>'
+            );
+            subs.forEach((t, ti) => {
+              const key = 'b:' + bi + ':' + ci + ':' + ti;
+              const nextTopic = subs[ti + 1];
+              const from = t.page;
+              const to = nextTopic ? nextTopic.page : ch.page && book.chapters[ci + 1] ? book.chapters[ci + 1].page : null;
+              const testSlug = book.file ? savedSlugFor('fixed', book.file, from, to) : null;
+              const indivSlug = book.file ? savedSlugFor('individual', book.file, from, to) : null;
+              const slug = indivSlug || testSlug || null;
+              const pageTxt = t.page ? t.page + '-bet' : '';
+              html.push(
+                '<label class="multi-topic-item" data-group="c-' + bi + '-' + ci + '">' +
+                  '<input type="checkbox" class="multi-chk" data-key="' + esc(key) + '" data-title="' + esc(t.title) + '" data-source="book" data-slug="' + esc(slug || '') + '" data-file="' + esc(book.file || '') + '" data-from="' + (from || '') + '" data-to="' + (to || '') + '" />' +
+                  '<span class="multi-topic-name">' + esc(t.title) + '</span>' +
+                  (slug ? '<span class="badge-saved">⚡ Saqlangan test bor</span>' : '') +
+                  (pageTxt ? '<span class="topic-row-page">' + esc(pageTxt) + '</span>' : '') +
+                '</label>'
+              );
+            });
+            html.push('</div>');
+          });
+        });
+        listEl.innerHTML = html.join('') || '<p class="hint">Mavzular topilmadi.</p>';
+      } else if (source === 'yillik') {
+        if (!yillikTocLoaded) await loadYillikToc();
+        const entry = yillikToc && yillikToc[subject] && yillikToc[subject][grade];
+        if (!entry) {
+          listEl.innerHTML = '<p class="hint">Bu sinf uchun yillik reja topilmadi.</p>';
+          return;
+        }
+        const file = bookFileFor(subject, grade, entry.book);
+        const { list, ranges } = await resolveYillikRanges(subject, grade, entry, file);
+        const html = [];
+        let lastSi = -1;
+        list.forEach((item, i) => {
+          if (item.si !== lastSi) {
+            html.push('<div class="topic-group-title">' + esc(item.section.section) + '</div>');
+            lastSi = item.si;
+          }
+          const lesson = item.lesson;
+          if (lesson.assessment) return;
+          const range = ranges[i];
+          const label = lesson.n + '-dars: ' + lesson.topic;
+          const key = 'y:' + item.si + ':' + item.li;
+          const testSlug = range && file ? savedSlugFor('fixed', file, range.from, range.to) : savedSlugForTopic('fixed', subject, lesson.topic);
+          const indivSlug = range && file ? savedSlugFor('individual', file, range.from, range.to) : savedSlugForTopic('individual', subject, lesson.topic);
+          const slug = indivSlug || testSlug || null;
+          const pageTxt = range ? (range.from + '–' + (range.to - 1) + '-bet') : '';
+          html.push(
+            '<label class="multi-topic-item">' +
+              '<input type="checkbox" class="multi-chk" data-key="' + esc(key) + '" data-title="' + esc(lesson.topic) + '" data-source="yillik" data-slug="' + esc(slug || '') + '" data-file="' + esc(file || '') + '" data-from="' + (range ? range.from : '') + '" data-to="' + (range ? range.to : '') + '" />' +
+              '<span class="multi-topic-name">' + esc(label) + '</span>' +
+              (slug ? '<span class="badge-saved">⚡ Saqlangan test bor</span>' : '') +
+              (pageTxt ? '<span class="topic-row-page">' + esc(pageTxt) + '</span>' : '') +
+            '</label>'
+          );
+        });
+        listEl.innerHTML = html.join('') || '<p class="hint">Reja darslari topilmadi.</p>';
+      } else if (source === 'saved') {
+        const token = state.session ? state.session.token : '';
+        const qs = 'subject=' + encodeURIComponent(subject) + '&grade=' + encodeURIComponent(grade) + (token ? '&token=' + encodeURIComponent(token) : '');
+        const r = await fetch('/api/quizzes/list?' + qs);
+        const d = await r.json();
+        const quizzes = d.ok && Array.isArray(d.quizzes) ? d.quizzes : [];
+        if (!quizzes.length) {
+          listEl.innerHTML = '<p class="hint">Bu fan va sinf uchun saqlangan testlar topilmadi.</p>';
+          return;
+        }
+        const html = quizzes.map((q, idx) => {
+          const key = 's:' + (q.slug || idx);
+          return (
+            '<label class="multi-topic-item">' +
+              '<input type="checkbox" class="multi-chk" data-key="' + esc(key) + '" data-title="' + esc(q.title || q.topic || 'Test') + '" data-source="saved" data-slug="' + esc(q.slug) + '" />' +
+              '<span class="multi-topic-name">' + esc(q.title || q.topic || 'Test') + '</span>' +
+              '<span class="badge-saved">⚡ ' + esc(q.topic || q.subject || '') + '</span>' +
+            '</label>'
+          );
+        });
+        listEl.innerHTML = html.join('');
+      }
+    }
+
+    listEl.addEventListener('change', (e) => {
+      const chk = e.target.closest('.multi-chk');
+      if (!chk) return;
+      const key = chk.dataset.key;
+      const row = chk.closest('.multi-topic-item');
+      if (chk.checked) {
+        selected.set(key, {
+          key: key,
+          title: chk.dataset.title,
+          slug: chk.dataset.slug || null,
+          source: chk.dataset.source,
+          file: chk.dataset.file || null,
+          from: chk.dataset.from ? parseInt(chk.dataset.from, 10) : null,
+          to: chk.dataset.to ? parseInt(chk.dataset.to, 10) : null,
+          subject: subjSel.value,
+          grade: gradeSel.value
+        });
+        if (row) row.classList.add('is-selected');
+      } else {
+        selected.delete(key);
+        if (row) row.classList.remove('is-selected');
+      }
+      updateMultiBar();
+    });
+
+    listEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.multi-chap-toggle');
+      if (!btn) return;
+      e.preventDefault();
+      const targetGroup = btn.dataset.target;
+      const items = $$('.multi-topic-item[data-group="' + targetGroup + '"] .multi-chk', listEl);
+      if (!items.length) return;
+      const allChecked = items.every((c) => c.checked);
+      items.forEach((c) => {
+        c.checked = !allChecked;
+        const key = c.dataset.key;
+        const row = c.closest('.multi-topic-item');
+        if (c.checked) {
+          selected.set(key, {
+            key: key,
+            title: c.dataset.title,
+            slug: c.dataset.slug || null,
+            source: c.dataset.source,
+            file: c.dataset.file || null,
+            from: c.dataset.from ? parseInt(c.dataset.from, 10) : null,
+            to: c.dataset.to ? parseInt(c.dataset.to, 10) : null,
+            subject: subjSel.value,
+            grade: gradeSel.value
+          });
+          if (row) row.classList.add('is-selected');
+        } else {
+          selected.delete(key);
+          if (row) row.classList.remove('is-selected');
+        }
+      });
+      btn.textContent = allChecked ? 'Bobni tanlash' : 'Tanlovni bekor qilish';
+      updateMultiBar();
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        selected.clear();
+        $$('.multi-chk', listEl).forEach((c) => (c.checked = false));
+        $$('.multi-topic-item', listEl).forEach((r) => r.classList.remove('is-selected'));
+        $$('.multi-chap-toggle', listEl).forEach((b) => (b.textContent = 'Bobni tanlash'));
+        updateMultiBar();
+      });
+    }
+
+    if (createBtn) {
+      createBtn.addEventListener('click', async () => {
+        if (selected.size < 2) return;
+        const topics = Array.from(selected.values());
+        const N = topics.length;
+        const origText = createBtn.textContent;
+        createBtn.disabled = true;
+        createBtn.textContent = 'Savollar yig‘ilmoqda...';
+        if (status) status.textContent = N + ' ta mavzudan savollar yig‘ilmoqda, kuting...';
+
+        try {
+          const topicQuestionsList = [];
+          for (let i = 0; i < topics.length; i++) {
+            const tp = topics[i];
+            let qList = [];
+            if (tp.slug) {
+              try {
+                const r = await fetch('/api/quizzes/' + encodeURIComponent(tp.slug));
+                const d = await r.json();
+                if (d.ok && d.quiz) {
+                  if (d.quiz.bank && d.quiz.bank.buttons && d.quiz.bank.buttons.length) {
+                    qList = d.quiz.bank.buttons.slice();
+                    if (d.quiz.bank.type && d.quiz.bank.type.length) qList.push(...d.quiz.bank.type);
+                    if (d.quiz.bank.match && d.quiz.bank.match.length) qList.push(...d.quiz.bank.match);
+                  } else if (Array.isArray(d.quiz.questions) && d.quiz.questions.length) {
+                    qList = d.quiz.questions.slice();
+                  }
+                }
+              } catch (_) {}
+            }
+            if (!qList.length) {
+              if (status) status.textContent = '(' + (i + 1) + '/' + N + ') "' + tp.title + '" mavzusidan savollar tuzilmoqda...';
+              const body = {
+                token: state.session ? state.session.token : '',
+                mode: 'topic',
+                topic: tp.title + (tp.subject ? ' (' + tp.subject + (tp.grade ? ', ' + tp.grade + '-sinf' : '') + ')' : ''),
+                count: 5,
+                types: ['buttons'],
+                lang: $('#aiLang') ? $('#aiLang').value : 'uz'
+              };
+              const r = await fetch('/api/ai/generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+              });
+              const d = await r.json();
+              if (d.ok && Array.isArray(d.questions) && d.questions.length) {
+                qList = d.questions;
+              }
+            }
+            if (qList.length) {
+              topicQuestionsList.push({ topic: tp, questions: qList });
+            }
+          }
+
+          if (topicQuestionsList.length < 2) {
+            throw new Error('Kamida 2 ta mavzudan savollarni olib bo‘lmadi.');
+          }
+
+          const neededTotal = N * 5;
+          const neededButtons = neededTotal - 2;
+
+          let allButtons = [];
+          let allType = [];
+          let allMatch = [];
+
+          topicQuestionsList.forEach((tData) => {
+            tData.questions.forEach((q) => {
+              const norm = QT.normalize(q);
+              if (norm.type === 'buttons') allButtons.push(norm);
+              else if (norm.type === 'type') allType.push(norm);
+              else if (norm.type === 'match') allMatch.push(norm);
+            });
+          });
+
+          allButtons = allButtons.filter((q, idx, arr) => arr.findIndex((x) => x.text === q.text) === idx);
+          allButtons.forEach((q) => {
+            q.pts = 1000;
+            q.time = 20;
+          });
+
+          let typeQ = allType.length ? allType[0] : null;
+          if (!typeQ) {
+            const cand = allButtons.find((q) => {
+              const corr = String(q.options[q.correct] || '').trim();
+              return corr && !corr.includes(' ') && corr.length <= 25;
+            });
+            if (cand) {
+              typeQ = {
+                id: QT.uid(),
+                type: 'type',
+                text: cand.text,
+                answer: String(cand.options[cand.correct] || '').trim(),
+                accept: [],
+                explain: cand.explain || '',
+                pts: 2000,
+                time: 25
+              };
+            } else if (allButtons.length) {
+              const fallback = allButtons[allButtons.length - 1];
+              typeQ = {
+                id: QT.uid(),
+                type: 'type',
+                text: fallback.text,
+                answer: String(fallback.options[fallback.correct] || '').trim(),
+                accept: [],
+                explain: fallback.explain || '',
+                pts: 2000,
+                time: 25
+              };
+            }
+          }
+          if (typeQ) {
+            typeQ.pts = 2000;
+            typeQ.time = 25;
+          }
+
+          let matchQ = allMatch.length ? allMatch[0] : null;
+          if (!matchQ && allButtons.length >= 2) {
+            const sample = allButtons.slice(0, 4);
+            const pairs = sample
+              .map((q) => ({
+                left: (q.text || '').replace(/\?+$/, '').trim(),
+                right: String(q.options[q.correct] || '').trim()
+              }))
+              .filter((p) => p.left && p.right);
+            if (pairs.length >= 2) {
+              matchQ = {
+                id: QT.uid(),
+                type: 'match',
+                text: "Savollarni to'g'ri javoblari bilan moslang",
+                pairs: pairs,
+                pts: 3000,
+                time: 40
+              };
+            }
+          }
+          if (matchQ) {
+            matchQ.pts = 3000;
+            matchQ.time = 40;
+          }
+
+          const finalButtons = allButtons.slice(0, neededButtons);
+          while (finalButtons.length < neededButtons && allButtons.length > 0) {
+            const clone = QT.clone(allButtons[finalButtons.length % allButtons.length]);
+            clone.id = QT.uid();
+            finalButtons.push(clone);
+          }
+
+          const assembled = [...finalButtons];
+          if (typeQ) assembled.push(typeQ);
+          if (matchQ) assembled.push(matchQ);
+
+          const slotTemplate = [
+            ...Array(finalButtons.length).fill('buttons'),
+            ...(typeQ ? ['type'] : []),
+            ...(matchQ ? ['match'] : [])
+          ];
+
+          const bank = {
+            buttons: finalButtons,
+            type: typeQ ? [typeQ] : [],
+            match: matchQ ? [matchQ] : []
+          };
+
+          const subjName = subjSel.value;
+          const grName = gradeSel.value;
+          const finalTitle =
+            subjName + (grName ? ' (' + grName + '-sinf)' : '') + ': ' + N + ' ta mavzudan individual oraliq test';
+
+          resetView();
+          state.quiz.title = finalTitle;
+          state.quiz.questions = assembled;
+          state.quiz.bank = bank;
+          state.quiz.slotTemplate = slotTemplate;
+          if ($('#quizTitle')) $('#quizTitle').value = finalTitle;
+
+          editingSlug = null;
+          if ($('#updateQuizBtn')) $('#updateQuizBtn').hidden = true;
+          if ($('#saveLinkBtn')) $('#saveLinkBtn').hidden = false;
+          render();
+
+          wrap.open = false;
+          wrap.hidden = true;
+          QZ.show('dash');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          QZ.toast(
+            N + ' ta mavzudan ' + assembled.length + ' talik Individual test tayyorlandi! (1-' + finalButtons.length + ': oddiy test, ' + (finalButtons.length + 1) + ': yozma, ' + assembled.length + ': moslashtirish)',
+            'ok'
+          );
+        } catch (err) {
+          console.error('[multi-topic]', err);
+          QZ.toast('Testni yaratishda xatolik: ' + err.message, 'bad');
+          if (status) status.textContent = 'Xatolik: ' + err.message;
+        } finally {
+          createBtn.disabled = false;
+          createBtn.textContent = origText;
+        }
+      });
+    }
+
+    subjSel.addEventListener('change', onSubjChange);
+    gradeSel.addEventListener('change', renderMultiList);
+    sourceSel.addEventListener('change', renderMultiList);
+    wrap.addEventListener('toggle', () => {
+      if (wrap.open) openMultiTopic();
+    });
+  }
+
   QZ.editor = {
     init: init,
     render: render,
@@ -2900,6 +3397,7 @@
     addType: addType,
     loadSaved: loadSaved,
     resetView: resetView,
+    openMultiTopic: openMultiTopic,
     getPreviousTopicSource: getPreviousTopicSource
   };
 })();

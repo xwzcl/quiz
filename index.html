@@ -49,6 +49,7 @@
 
         <button class="btn btn-quiet" id="topCreateBtn" type="button">Test yaratish</button>
         <button class="btn btn-quiet" id="topTeamBtn" type="button">⚔️ Guruh bilim jangi</button>
+        <button class="btn btn-quiet" id="topMultiBtn" type="button">📚 Bob / bir nechta mavzudan test</button>
         <button class="btn btn-quiet" id="topSavedBtn" type="button">Saqlangan testlar</button>
         <button class="btn btn-quiet" id="aboutBtn" type="button">Biz haqimizda</button>
 
@@ -168,6 +169,50 @@
           </div>
           <p class="hint" id="savedBrowseStatus"></p>
           <div id="savedBrowseList" class="saved-list"></div>
+        </details>
+
+        <!-- Alohida bo'lim: Bob yoki bir nechta mavzudan test yaratish -->
+        <details id="multiTopicWrap" class="multi-topic-wrap" hidden>
+          <summary>📚 Bob yoki bir nechta mavzudan test yaratish</summary>
+          <div class="multi-topic-card">
+            <p class="hint">Fan va sinfni tanlang, so‘ng o‘tilgan bob yoki bir nechta mavzuni belgilang (kamida 2 ta) — har bir mavzudan 5 tadan savol olinib, yakunda 1 ta yozma (2000 ball) va 1 ta moslashtirish (3000 ball) bilan Individual test tuziladi.</p>
+
+            <div class="ai-form">
+              <label class="field">
+                <span>Fan</span>
+                <select id="multiSubjSel"><option value="">— tanlang —</option></select>
+              </label>
+              <label class="field">
+                <span>Sinf</span>
+                <select id="multiGradeSel" disabled><option value="">— avval fanni tanlang —</option></select>
+              </label>
+              <label class="field grow">
+                <span>Manba</span>
+                <select id="multiSourceSel">
+                  <option value="book">📚 Darslik (Bob va mavzular)</option>
+                  <option value="yillik">📅 Yillik reja (Darslar)</option>
+                  <option value="saved">⚡ Saqlangan testlar</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Tanlangan mavzular va individual test yaratish paneli -->
+            <div class="multi-action-bar" id="multiActionBar" hidden>
+              <div class="multi-action-info">
+                <span class="pill pill-primary" id="multiSelectedCount">0 ta mavzu tanlandi</span>
+                <span class="hint" id="multiSelectedHint">Kamida 2 ta mavzu tanlang (har biridan 5 tadan savol)</span>
+              </div>
+              <div class="multi-action-btns">
+                <button type="button" class="btn btn-primary btn-sm" id="multiDoCreateBtn" disabled>
+                  ⚡ Individual test yaratish
+                </button>
+                <button type="button" class="btn btn-quiet btn-sm" id="multiDoClearBtn">Tanlovni tozalash</button>
+              </div>
+            </div>
+
+            <p class="hint" id="multiTopicStatus"></p>
+            <div id="multiTopicList" class="multi-topic-list"></div>
+          </div>
         </details>
 
         <div class="dash">

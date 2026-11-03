@@ -129,6 +129,10 @@ async function createRoom(session, quizRaw) {
   if (q.savedSlug) return createRoomFromSaved(session, q);
   if (q.topicId) return createIndividualRoom(session, q);
   if (q.bookTopic) return createIndividualRoomFromBook(session, q);
+  if (q.bank) {
+    const deck = QB.createDeckFromBank(q.bank, q.slotTemplate);
+    if (deck) return registerIndividualRoom(session, deck, q.title, 'Oraliq test', null, q.slotTimes);
+  }
   return createFixedRoom(session, q);
 }
 
