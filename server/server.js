@@ -347,7 +347,7 @@ async function api(req, res, url) {
       list.forEach((row) => {
         row.canDelete = !!session && (auth.isAdmin(session.email) || String(row.teacher_email || '').toLowerCase() === session.email);
       });
-      return json(res, 200, { ok: true, quizzes: list });
+      return json(res, 200, { ok: true, quizzes: list, _debug: quizzes.getListDebug() });
     } catch (e) {
       console.error('[quizzes.list]', e.message);
       return json(res, 200, { ok: true, quizzes: [] });

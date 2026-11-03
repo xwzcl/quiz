@@ -290,8 +290,31 @@ const LIST_SELECT = 'id,slug,mode,title,grade,subject,topic,book_title,book_file
 const LIST_SELECT_NO_SOURCE = 'id,slug,mode,title,grade,subject,topic,book_title,book_file,page_from,page_to,teacher_email,created_at';
 const LIST_SELECT_FALLBACK = 'id,slug,mode,title,grade,subject,topic,book_title,teacher_email,created_at';
 
+let lastListDebug = {};
+
+function getListDebug() {
+  let role = null;
+  try {
+    const parts = (config.supabase.serviceKey || '').split('.');
+    if (parts.length === 3) {
+      const payload = JSON.parse(Buffer.from(parts[1], 'base64').toString('utf8'));
+      role = payload.role;
+    }
+  } catch (_) {}
+  return Object.assign({}, lastListDebug, {
+    keyRole: role,
+    url: config.supabase.url ? config.supabase.url.slice(0, 35) + '...' : null
+  });
+}
+
 async function listQuizzes(filter) {
-  if (!config.supabase.enabled) return local.list(filter);
+  lastListDebug = { enabled: config.supabase.enabled, filter: filter };
+  if (!config.supabase.enabled) {
+    const res = local.list(filter);
+    lastListDebug.source = 'localdb';
+    lastListDebug.count = res.length;
+    return res;
+  }
 
   const common = [];
   if (filter && Number.isFinite(filter.grade)) common.push('grade=eq.' + filter.grade);
@@ -304,16 +327,24 @@ async function listQuizzes(filter) {
 
   try {
     let r = await run(LIST_SELECT);
+    lastListDebug.lastStatus = r.status;
     if (!r.ok && r.status === 400) r = await run(LIST_SELECT_NO_SOURCE);
     if (!r.ok && r.status === 400) r = await run(LIST_SELECT_FALLBACK);
     if (!r.ok) {
-      console.warn('[quizzes.list] Supabase status:', r.status, 'fallback to localdb');
+      const errTxt = await r.text();
+      console.warn('[quizzes.list] Supabase status:', r.status, errTxt, 'fallback to localdb');
+      lastListDebug.error = errTxt;
+      lastListDebug.source = 'localdb_fallback';
       return local.list(filter);
     }
     const data = await r.json();
+    lastListDebug.source = 'supabase';
+    lastListDebug.count = Array.isArray(data) ? data.length : 0;
     return Array.isArray(data) ? data : local.list(filter);
   } catch (err) {
     console.warn('[quizzes.list] Supabase error:', err.message, 'fallback to localdb');
+    lastListDebug.catchError = err.message;
+    lastListDebug.source = 'localdb_catch';
     return local.list(filter);
   }
 }
@@ -480,6 +511,7 @@ async function normalizeSubjectCase() {
 }
 
 module.exports = {
+  getListDebug,
   saveQuiz,
   findExisting,
   getBySlug,
