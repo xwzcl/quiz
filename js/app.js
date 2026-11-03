@@ -874,13 +874,15 @@
       enterDash();
       const multiWrap = $('#multiTopicWrap');
       if (multiWrap) { multiWrap.open = false; multiWrap.hidden = true; }
-      // Faqat saqlangan testlar ro'yxati ko'rinsin — yaratish bo'limi
-      // (Savollar/Mavzu/... va h.k.) shu payt kerak emas.
       if ($('.dash')) $('.dash').hidden = true;
-      const wrap = $('#savedBrowseWrap');
-      if (wrap) {
-        wrap.hidden = false;
-        wrap.open = true;
+      if (QZ.editor && QZ.editor.openSavedBrowse) {
+        QZ.editor.openSavedBrowse(true);
+      } else {
+        const wrap = $('#savedBrowseWrap');
+        if (wrap) {
+          wrap.hidden = false;
+          wrap.open = true;
+        }
       }
     });
     $('#hostChipName').addEventListener('click', () => {

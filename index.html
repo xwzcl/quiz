@@ -168,6 +168,18 @@
             </label>
           </div>
           <p class="hint" id="savedBrowseStatus"></p>
+          <div class="saved-multi-bar" id="savedMultiBar" hidden>
+            <div class="saved-multi-info">
+              <span class="pill pill-primary" id="savedMultiCount">0 ta test tanlandi</span>
+              <span class="hint" id="savedMultiDetail">Kamida 2 ta test tanlang (har biridan 5 tadan savol)</span>
+            </div>
+            <div class="saved-multi-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="savedMultiCreateBtn" disabled>
+                ⚡ Individual test yaratish
+              </button>
+              <button type="button" class="btn btn-quiet btn-sm" id="savedMultiClearBtn">Bekor qilish</button>
+            </div>
+          </div>
           <div id="savedBrowseList" class="saved-list"></div>
         </details>
 
@@ -175,24 +187,48 @@
         <details id="multiTopicWrap" class="multi-topic-wrap" hidden>
           <summary>📚 Bob yoki bir nechta mavzudan test yaratish</summary>
           <div class="multi-topic-card">
-            <p class="hint">Fan va sinfni tanlang, so‘ng o‘tilgan bob yoki bir nechta mavzuni belgilang (kamida 2 ta) — har bir mavzudan 5 tadan savol olinib, yakunda 1 ta yozma (2000 ball) va 1 ta moslashtirish (3000 ball) bilan Individual test tuziladi.</p>
+            <p class="hint">Darslik, yillik reja, to‘garak, saqlangan testlar yoki ixtiyoriy mavzular ro‘yxatidan bir nechtasini tanlang (kamida 2 ta) — har bir mavzudan 5 tadan savol olinib, yakunda 1 ta yozma (2000 ball) va 1 ta moslashtirish (3000 ball) bilan Individual test tuziladi.</p>
 
-            <div class="ai-form">
-              <label class="field">
+            <div class="tabs" id="multiSourceTabs" role="tablist">
+              <button type="button" class="is-on" data-msource="book">📚 Darslik (Kitobdan)</button>
+              <button type="button" data-msource="yillik">📅 Yillik reja</button>
+              <button type="button" data-msource="togarak">🚀 To‘garak</button>
+              <button type="button" data-msource="saved">⚡ Saqlangan testlar</button>
+              <button type="button" data-msource="custom">📝 Mavzular (AI orqali)</button>
+            </div>
+
+            <div class="ai-form" id="multiFiltersForm">
+              <label class="field" id="multiSubjField">
                 <span>Fan</span>
-                <select id="multiSubjSel"><option value="">— tanlang —</option></select>
+                <select id="multiSubjSel"><option value="">— fan tanlang —</option></select>
               </label>
-              <label class="field">
+              <label class="field" id="multiGradeField">
                 <span>Sinf</span>
-                <select id="multiGradeSel" disabled><option value="">— avval fanni tanlang —</option></select>
+                <select id="multiGradeSel" disabled><option value="">— sinf tanlang —</option></select>
               </label>
-              <label class="field grow">
-                <span>Manba</span>
-                <select id="multiSourceSel">
-                  <option value="book">📚 Darslik (Bob va mavzular)</option>
-                  <option value="yillik">📅 Yillik reja (Darslar)</option>
-                  <option value="saved">⚡ Saqlangan testlar</option>
+              <label class="field" id="multiGroupField" hidden>
+                <span>To‘garak guruhi</span>
+                <select id="multiGroupSel"><option value="">— guruh tanlang —</option></select>
+              </label>
+              <label class="field" id="multiSavedSourceField" hidden>
+                <span>Manba turi</span>
+                <select id="multiSavedSourceSel">
+                  <option value="">— barcha manbalar —</option>
+                  <option value="topic">Mavzudan</option>
+                  <option value="text">Matndan</option>
+                  <option value="pdf">PDFdan</option>
+                  <option value="book">Kitobdan</option>
+                  <option value="yillik">Yillik rejadan</option>
+                  <option value="togarak">To‘garakdan</option>
                 </select>
+              </label>
+            </div>
+
+            <!-- AI orqali erkin mavzular kiritish bloki -->
+            <div id="multiCustomWrap" hidden>
+              <label class="field grow">
+                <span>Mavzular ro‘yxati (har bir mavzuni yangi qatordan yozing, kamida 2 ta):</span>
+                <textarea id="multiCustomText" rows="4" placeholder="1-mavzu: Kompyuter grafikasi asoslari&#10;2-mavzu: Vektorli grafika tushunchasi&#10;3-mavzu: Rastorli grafikada tahrirlash"></textarea>
               </label>
             </div>
 
