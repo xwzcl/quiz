@@ -795,36 +795,69 @@ function deriveCheckboxFromButtons(bank) {
 // avtomatik "buttons"ga almashtiradi.
 function deriveTypeFromButtons(bank) {
   if (bank.type.length) return;
-  // Chet tili atamalarida javob "Krossfeyd (Crossfade)" kabi qavs bilan
-  // kelishi mumkin ("CHET TILI ATAMALARI" qoidasi) — bu "bitta so'z"
-  // shartiga to'g'ridan-to'g'ri mos kelmaydi, lekin qavsdan OLDINGI qismi
-  // ko'pincha bitta so'z bo'ladi. Shuning uchun qavsni olib tashlab ham
-  // tekshiramiz — javob sifatida esa faqat SHU (qavssiz) qismi ishlatiladi,
-  // o'quvchidan ingliz variantini ham yozishni talab qilib bo'lmaydi.
   let cand = null;
   let answer = '';
+  let accept = [];
+  let isEnglish = false;
+
+  // 1-ustuvorlik: Qavs ichidagi yoki toza inglizcha terminlarni qidiramiz (masalan: Cloning, Control, Scratch, Variable)
   for (const q of bank.buttons) {
     const correct = String(q.options[q.correct] || '').trim();
     if (!correct) continue;
-    if (oneWord(correct) === correct) {
+
+    // Qavs ichida inglizcha termin bo'lsa: "Klonlash (Cloning)" -> "Cloning"
+    const paren = correct.match(/\(([a-zA-Z]{3,25})\)/);
+    if (paren) {
       cand = q;
-      answer = correct;
+      answer = paren[1];
+      const base = correct.replace(/\s*\([^)]*\)\s*$/, '').trim();
+      accept = [answer.toLowerCase()];
+      if (base) accept.push(base.toLowerCase());
+      isEnglish = true;
       break;
     }
-    const base = correct.replace(/\s*\([^)]*\)\s*$/, '').trim();
-    if (base && oneWord(base) === base) {
+
+    // O'zi bitta toza inglizcha so'z bo'lsa: "Control", "Cloning", "Scratch"
+    if (/^[a-zA-Z]{3,25}$/.test(correct)) {
       cand = q;
-      answer = base;
+      answer = correct;
+      accept = [correct.toLowerCase()];
+      isEnglish = true;
       break;
     }
   }
+
+  // 2-ustuvorlik: agar inglizcha termin topilmasa, bir so'zli variant
+  if (!cand) {
+    for (const q of bank.buttons) {
+      const correct = String(q.options[q.correct] || '').trim();
+      if (!correct) continue;
+      if (oneWord(correct) === correct) {
+        cand = q;
+        answer = correct;
+        accept = [correct.toLowerCase()];
+        break;
+      }
+      const base = correct.replace(/\s*\([^)]*\)\s*$/, '').trim();
+      if (base && oneWord(base) === base) {
+        cand = q;
+        answer = base;
+        accept = [base.toLowerCase()];
+        break;
+      }
+    }
+  }
+
   if (!cand) return;
+
+  const promptNote = isEnglish && !cand.text.includes('inglizcha') ? ' (Javobni inglizcha bitta so‘z bilan yozing)' : '';
+
   bank.type.push({
     id: QT.uid(),
     type: 'type',
-    text: cand.text,
+    text: cand.text + promptNote,
     answer: answer,
-    accept: [],
+    accept: accept,
     explain: cand.explain || '',
     verified: !!cand.verified
   });
