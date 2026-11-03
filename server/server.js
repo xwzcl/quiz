@@ -342,12 +342,13 @@ async function api(req, res, url) {
     try {
       const grade = q.get('grade') ? parseInt(q.get('grade'), 10) : null;
       const session = auth.getSession(q.get('token'));
-      const rows = await quizzes.listQuizzes({ grade: grade, subject: q.get('subject') });
-      const list = Array.isArray(rows) ? rows : [];
+      const resData = await quizzes.listQuizzes({ grade: grade, subject: q.get('subject') });
+      const list = Array.isArray(resData) ? resData : (resData && resData.list) || [];
+      const dbPaused = !!(resData && resData.dbPaused);
       list.forEach((row) => {
         row.canDelete = !!session && (auth.isAdmin(session.email) || String(row.teacher_email || '').toLowerCase() === session.email);
       });
-      return json(res, 200, { ok: true, quizzes: list, _debug: quizzes.getListDebug() });
+      return json(res, 200, { ok: true, quizzes: list, dbPaused: dbPaused });
     } catch (e) {
       console.error('[quizzes.list]', e.message);
       return json(res, 200, { ok: true, quizzes: [] });

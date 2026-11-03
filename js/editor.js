@@ -2923,6 +2923,11 @@
         all = Array.isArray(d.quizzes) ? d.quizzes : [];
         refreshFilterOptions();
         renderList();
+        if (d.dbPaused && all.length === 0) {
+          status.innerHTML =
+            '⚠️ <b style="color:#f59e0b;">Supabase maʼlumotlar bazasi vaqtincha toʻxtatilgan (paused).</b><br>' +
+            'Sizning testlaringiz oʻchmagan! Bazani qayta faollashtirish uchun <a href="https://supabase.com/dashboard/project/kihcracrpzxgtxormncz" target="_blank" style="color:#38bdf8;text-decoration:underline;font-weight:600;">Supabase boshqaruv paneliga</a> kirib <b>«Restore project»</b> tugmasini bosing (1 daqiqada yana barchasi chiqadi).';
+        }
       } catch (e) {
         console.error('[savedBrowse load err]', e);
         status.textContent = 'Ro‘yxatni yuklab bo‘lmadi (' + (e.message || 'xato') + ').';
@@ -3424,6 +3429,11 @@
             const r = await fetch('/api/quizzes/list' + (token ? '?token=' + encodeURIComponent(token) : ''));
             const d = await r.json();
             quizzes = (d && d.ok && Array.isArray(d.quizzes)) ? d.quizzes : [];
+            if (d && d.dbPaused && quizzes.length === 0) {
+              listEl.innerHTML =
+                '<p class="hint" style="color:#f59e0b;">⚠️ <b>Supabase maʼlumotlar bazasi toʻxtatilgan (paused).</b> Saqlangan testlarni qayta koʻrish uchun <a href="https://supabase.com/dashboard/project/kihcracrpzxgtxormncz" target="_blank" style="color:#38bdf8;text-decoration:underline;font-weight:600;">Supabase panelidan</a> «Restore project» qiling.</p>';
+              return;
+            }
           } catch (e) {
             quizzes = [];
           }

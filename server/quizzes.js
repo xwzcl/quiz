@@ -333,19 +333,13 @@ async function listQuizzes(filter) {
     if (!r.ok) {
       const errTxt = await r.text();
       console.warn('[quizzes.list] Supabase status:', r.status, errTxt, 'fallback to localdb');
-      lastListDebug.error = errTxt;
-      lastListDebug.source = 'localdb_fallback';
-      return local.list(filter);
+      return { list: local.list(filter), dbPaused: true, status: r.status };
     }
     const data = await r.json();
-    lastListDebug.source = 'supabase';
-    lastListDebug.count = Array.isArray(data) ? data.length : 0;
     return Array.isArray(data) ? data : local.list(filter);
   } catch (err) {
     console.warn('[quizzes.list] Supabase error:', err.message, 'fallback to localdb');
-    lastListDebug.catchError = err.message;
-    lastListDebug.source = 'localdb_catch';
-    return local.list(filter);
+    return { list: local.list(filter), dbPaused: true, error: err.message };
   }
 }
 
