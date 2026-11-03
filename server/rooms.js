@@ -131,7 +131,14 @@ async function createRoom(session, quizRaw) {
   if (q.bookTopic) return createIndividualRoomFromBook(session, q);
   if (q.bank) {
     const deck = QB.createDeckFromBank(q.bank, q.slotTemplate);
-    if (deck) return registerIndividualRoom(session, deck, q.title, 'Oraliq test', null, q.slotTimes);
+    if (deck) {
+      const aiSrc = q.aiSource || (q.title ? { mode: 'topic', topic: q.title } : null);
+      const room = registerIndividualRoom(session, deck, q.title, 'Oraliq test', q.savedSlug || null, q.slotTimes, aiSrc, q.lang || 'uz');
+      if (q.bookFile) room.bookFile = q.bookFile;
+      if (q.pageFrom != null) room.pageFrom = q.pageFrom;
+      if (q.pageTo != null) room.pageTo = q.pageTo;
+      return room;
+    }
   }
   return createFixedRoom(session, q);
 }

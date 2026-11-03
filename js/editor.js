@@ -2740,33 +2740,71 @@
 
     let typeQ = allType.length ? allType[0] : null;
     if (!typeQ) {
-      const cand = allButtons.find((q) => {
+      // 1. Darslikdagi inglizcha bitta so'zli terminlarni qidiramiz (masalan: Cloning, Control, Scratch, Variable, Loop)
+      let englishCand = null;
+      let englishWord = '';
+
+      for (const q of allButtons) {
         const corr = String(q.options[q.correct] || '').trim();
-        return corr && !corr.includes(' ') && corr.length <= 25;
-      });
-      if (cand) {
+        // Qavs ichidagi inglizcha termin: masalan "Klonlash (Cloning)" -> "Cloning"
+        const parenMatch = corr.match(/\(([a-zA-Z]{3,25})\)/);
+        if (parenMatch) {
+          englishCand = q;
+          englishWord = parenMatch[1];
+          break;
+        }
+        // Faqat bitta toza inglizcha so'z: masalan "Control", "Cloning", "Scratch"
+        if (/^[a-zA-Z]{3,25}$/.test(corr)) {
+          englishCand = q;
+          englishWord = corr;
+          break;
+        }
+      }
+
+      if (englishCand && englishWord) {
         typeQ = {
           id: QT.uid(),
           type: 'type',
-          text: cand.text,
-          answer: String(cand.options[cand.correct] || '').trim(),
-          accept: [],
-          explain: cand.explain || '',
+          text: englishCand.text + " (Javobni inglizcha bitta so‘z bilan yozing)",
+          answer: englishWord,
+          accept: [englishWord.toLowerCase(), String(englishCand.options[englishCand.correct] || '').trim().toLowerCase()],
+          explain: englishCand.explain || '',
           pts: 2000,
           time: 25
         };
-      } else if (allButtons.length) {
-        const fallback = allButtons[allButtons.length - 1];
-        typeQ = {
-          id: QT.uid(),
-          type: 'type',
-          text: fallback.text,
-          answer: String(fallback.options[fallback.correct] || '').trim(),
-          accept: [],
-          explain: fallback.explain || '',
-          pts: 2000,
-          time: 25
-        };
+      } else {
+        // Zaxira: bitta so'zli variant
+        const cand = allButtons.find((q) => {
+          const corr = String(q.options[q.correct] || '').trim();
+          return corr && !corr.includes(' ') && corr.length <= 25;
+        });
+        if (cand) {
+          const ans = String(cand.options[cand.correct] || '').trim();
+          typeQ = {
+            id: QT.uid(),
+            type: 'type',
+            text: cand.text,
+            answer: ans,
+            accept: [ans.toLowerCase()],
+            explain: cand.explain || '',
+            pts: 2000,
+            time: 25
+          };
+        } else if (allButtons.length) {
+          const fallback = allButtons[allButtons.length - 1];
+          const words = String(fallback.options[fallback.correct] || '').trim().split(/\s+/);
+          const ans = words[0] || 'Javob';
+          typeQ = {
+            id: QT.uid(),
+            type: 'type',
+            text: fallback.text,
+            answer: ans,
+            accept: [ans.toLowerCase()],
+            explain: fallback.explain || '',
+            pts: 2000,
+            time: 25
+          };
+        }
       }
     }
     if (typeQ) {
@@ -2853,12 +2891,17 @@
     // 1 talik Individual test kabi: to'g'ridan-to'g'ri xona ochib PIN-kodni ko'rsatamiz!
     if (QZ.requireHost && QZ.requireHost()) {
       state.role = 'host';
+      const cleanTopics = items.map((it) => (it.title || '').replace(/^\d+-(?:mashg[‘'']ulot|dars|DARS):?\s*/i, '').trim()).filter(Boolean);
       state.indivMeta = {
         title: finalTitle,
         subject: items[0] ? items[0].subject : '',
         grade: items[0] ? items[0].grade : '',
-        topic: N + ' ta mavzudan individual test',
-        source: 'multi'
+        topic: cleanTopics.slice(0, 3).join(', '),
+        source: items[0] && items[0].source ? items[0].source : 'togarak',
+        bookTitle: items[0] && items[0].file ? items[0].file : '',
+        bookFile: items[0] && items[0].file ? items[0].file : '',
+        pageFrom: items[0] && items[0].from ? items[0].from : null,
+        pageTo: items[items.length - 1] && items[items.length - 1].to ? items[items.length - 1].to : null
       };
       const teamSel = $('#teamCountSel');
       const teamCount = teamSel ? parseInt(teamSel.value, 10) || 0 : 0;
@@ -2867,6 +2910,14 @@
         questions: assembled,
         bank: bank,
         slotTemplate: slotTemplate,
+        aiSource: {
+          mode: 'topic',
+          topic: cleanTopics.join(', ')
+        },
+        lang: $('#aiLang') ? $('#aiLang').value : 'uz',
+        bookFile: items[0] && items[0].file ? items[0].file : null,
+        pageFrom: items[0] && items[0].from ? items[0].from : null,
+        pageTo: items[items.length - 1] && items[items.length - 1].to ? items[items.length - 1].to : null,
         teamCount: teamCount || undefined
       };
       QZ.send({
