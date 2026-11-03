@@ -2743,7 +2743,7 @@
 
     const finalButtons = allButtons.slice(0, neededButtons);
     while (finalButtons.length < neededButtons && allButtons.length > 0) {
-      const clone = QT.clone(allButtons[finalButtons.length % allButtons.length]);
+      const clone = JSON.parse(JSON.stringify(allButtons[finalButtons.length % allButtons.length]));
       clone.id = QT.uid();
       finalButtons.push(clone);
     }

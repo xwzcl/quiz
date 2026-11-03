@@ -456,8 +456,14 @@
     }
   }
 
+  function clone(q) {
+    if (!q) return null;
+    return JSON.parse(JSON.stringify(q));
+  }
+
   return {
     MAX_POINTS,
+    clone,
     TYPES,
     TYPE_ORDER,
     uid,
