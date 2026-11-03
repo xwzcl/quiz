@@ -2605,6 +2605,7 @@
     if (!items || items.length < 2) {
       throw new Error("Kamida 2 ta mavzu yoki test tanlanishi kerak.");
     }
+    const N = items.length;
     const statusEl = $('#multiTopicStatus');
     const updateProgress = (msg) => {
       if (statusEl) statusEl.textContent = msg;
@@ -2843,13 +2844,40 @@
       $('#multiTopicWrap').open = false;
       $('#multiTopicWrap').hidden = true;
     }
-    QZ.show('dash');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
 
     QZ.toast(
-      N + ' ta mavzudan ' + assembled.length + ' talik Individual test tayyorlandi! (1-' + finalButtons.length + ': oddiy test, ' + (finalButtons.length + 1) + ': yozma, ' + assembled.length + ': moslashtirish)',
+      N + ' ta mavzudan ' + assembled.length + ' talik Individual test tayyorlandi! Xona ochilmoqda...',
       'ok'
     );
+
+    // 1 talik Individual test kabi: to'g'ridan-to'g'ri xona ochib PIN-kodni ko'rsatamiz!
+    if (QZ.requireHost && QZ.requireHost()) {
+      state.role = 'host';
+      state.indivMeta = {
+        title: finalTitle,
+        subject: items[0] ? items[0].subject : '',
+        grade: items[0] ? items[0].grade : '',
+        topic: N + ' ta mavzudan individual test',
+        source: 'multi'
+      };
+      const teamSel = $('#teamCountSel');
+      const teamCount = teamSel ? parseInt(teamSel.value, 10) || 0 : 0;
+      const quizPayload = {
+        title: finalTitle,
+        questions: assembled,
+        bank: bank,
+        slotTemplate: slotTemplate,
+        teamCount: teamCount || undefined
+      };
+      QZ.send({
+        t: 'host_create',
+        token: state.session.token,
+        quiz: quizPayload
+      });
+    } else {
+      QZ.show('dash');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   function initSavedBrowse() {
