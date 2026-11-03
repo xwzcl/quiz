@@ -1612,5 +1612,35 @@ server.listen(config.port, () => {
   // Telegram bot webhookni ro'yxatdan o'tkazadi (fon rejimida — serverni
   // ishga tushishini to'sib qo'ymaydi).
   telegramBot.registerWebhook().catch((e) => console.error('[telegramBot.registerWebhook]', e.message));
+
+  // Supabase bazasini doim uyg'oq (active) tutish uchun kunlik avto-ping
+  startSupabaseKeepAlive();
 });
+
+/* ------------------------------------------- Supabase avtomatik uyg'otuvchi (keep-alive)
+   Supabase bepul tarifda 7 kun so'rov bo'lmasa uyqu rejimiga (pause) tushadi.
+   Server har 24 soatda yengil so'rov yuborib turadi, natijada baza hech qachon to'xtamaydi. */
+function startSupabaseKeepAlive() {
+  if (!config.supabase.enabled) return;
+  const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+
+  async function ping() {
+    try {
+      const url = config.supabase.url + '/rest/v1/saved_quizzes?select=id&limit=1';
+      const r = await fetch(url, {
+        headers: {
+          apikey: config.supabase.serviceKey,
+          Authorization: 'Bearer ' + config.supabase.serviceKey
+        }
+      });
+      console.log('[Supabase keep-alive]', new Date().toISOString(), 'Status:', r.status);
+    } catch (e) {
+      console.warn('[Supabase keep-alive]', e.message);
+    }
+  }
+
+  // Server ishga tushgandan 30 soniya o'tib birinchi marta, so'ng har 24 soatda
+  setTimeout(ping, 30 * 1000);
+  setInterval(ping, ONE_DAY_MS);
+}
 
