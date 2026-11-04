@@ -16,6 +16,7 @@ const RAW_BASE = 'https://raw.githubusercontent.com/xwzcl/Navoiy-ai/main/books/'
 const TOC_URL = RAW_BASE + 'toc.json';
 const YILLIK_URL = RAW_BASE + 'yillik_reja.json';
 const TOGARAK_URL = RAW_BASE + 'togarak.json';
+const NAVOIY_TOGARAK_URL = 'https://navoiy-ai.uz/api/togarak';
 
 const TOC_TTL = 60 * 60e3; // 1 soat
 const BOOK_TTL = 24 * 60 * 60e3; // 1 kun (kitob matni deyarli o'zgarmaydi)
@@ -141,7 +142,8 @@ async function getYillikReja() {
 async function getTogarak() {
   if (togarakCache && Date.now() - togarakCache.at < TOC_TTL) return togarakCache.data;
   try {
-    const data = await fetchJson(TOGARAK_URL, githubHeaders());
+    const raw = await fetchJson(NAVOIY_TOGARAK_URL).catch(() => null);
+    const data = (raw && raw.subjects) || raw || (await fetchJson(TOGARAK_URL, githubHeaders()));
     togarakCache = { at: Date.now(), data: data };
     return data;
   } catch (e) {
