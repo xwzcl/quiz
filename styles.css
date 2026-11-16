@@ -2647,6 +2647,12 @@ button.ans:hover:not(:disabled) {
   background: transparent;
   border-style: dashed;
 }
+.pd-ans.is-submitted {
+  font-weight: 600;
+  color: var(--ok, #10b981);
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.35);
+}
 .typed-live {
   display: flex;
   flex-direction: column;

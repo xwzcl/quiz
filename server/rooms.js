@@ -710,7 +710,7 @@ function cleanPayload(q, payload) {
   return { text: one.slice(0, 60) };
 }
 
-// Yozma javobda host kim nima yozganini jonli ko'rib turadi (faqat host ekrani).
+// Yozma javobda host kim javob yozganini jonli ko'rib turadi (matn ko'rsatilmaydi — ko'chirishga qarshi).
 function pushTyped(room) {
   if (room.phase !== 'question') return;
   const cur = room.mode === 'individual' ? room.hostSample && room.hostSample[room.index] : room.questions[room.index];
@@ -718,11 +718,12 @@ function pushTyped(room) {
   const list = [];
   room.players.forEach((p) => {
     if (!isActive(p)) return;
+    const hasTyped = !!(p.ans && p.ans.payload && String(p.ans.payload.text || '').trim());
     list.push({
       pid: p.pid,
       nick: p.nick,
       avatar: p.avatar,
-      text: p.ans && p.ans.payload ? String(p.ans.payload.text || '') : '',
+      typed: hasTyped,
       ms: p.ans ? Math.max(0, p.ans.at - room.qStart) : -1
     });
   });

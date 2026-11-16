@@ -1301,7 +1301,13 @@
     const detWrap = $('#hPlayerDetailsWrap');
     if (detWrap) {
       detWrap.hidden = !m.playerDetails;
-      if (m.playerDetails) $('#hPlayerDetails').innerHTML = playerDetailsHtml(m.playerDetails);
+      if (m.playerDetails) {
+        const titleEl = detWrap.querySelector('.mini-title');
+        if (titleEl) {
+          titleEl.textContent = q && q.type === 'type' ? (t('typedRevealTitle') || 'Kim nima deb javob berdi') : (t('playerDetailsTitle') || 'Kim qaysi savolga javob berdi');
+        }
+        $('#hPlayerDetails').innerHTML = playerDetailsHtml(m.playerDetails);
+      }
     }
 
     $('#hNextBtn').textContent = m.isLast ? t('showResults') : t('nextQ');
@@ -1340,7 +1346,7 @@
     autoTimer = setInterval(paint, 250);
   }
 
-  /* Yozma javob — host kim nima yozganini jonli ko'rib turadi */
+  /* Yozma javob — host kim javob berganini ko'rib turadi (ko'chirishga qarshi matn yashirilgan) */
   function onTyped(m) {
     if (state.role !== 'host') return;
     const ol = $('#hStage [data-typed]');
@@ -1351,14 +1357,18 @@
     }
     ol.innerHTML = m.list
       .map(
-        (p) =>
-          '<li class="' + (p.text ? 'is-typed' : 'is-empty') + '">' +
-          window.avatarBadge(p.avatar, 26) +
-          '<span class="pd-nick">' + esc(p.nick) + '</span>' +
-          (p.text
-            ? '<span class="pd-ans">' + esc(p.text) + '</span>'
-            : '<span class="pd-ans is-muted">' + esc(t('notTypedYet')) + '</span>') +
-          '</li>'
+        (p) => {
+          const has = !!(p.typed || (p.text && p.text !== ''));
+          return (
+            '<li class="' + (has ? 'is-typed' : 'is-empty') + '">' +
+            window.avatarBadge(p.avatar, 26) +
+            '<span class="pd-nick">' + esc(p.nick) + '</span>' +
+            (has
+              ? '<span class="pd-ans is-submitted">' + esc(t('typedSent') || 'Javob berildi ✓') + '</span>'
+              : '<span class="pd-ans is-muted">' + esc(t('notTypedYet')) + '</span>') +
+            '</li>'
+          );
+        }
       )
       .join('');
   }
