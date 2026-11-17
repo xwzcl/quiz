@@ -867,7 +867,7 @@ function revealInner(room) {
   });
 
   const board = ranking(room);
-  const top = board.slice(0, 10);
+  const top = board;
   let answered = 0;
   let active = 0;
   room.players.forEach((p) => {

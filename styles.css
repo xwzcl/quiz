@@ -455,6 +455,58 @@ main {
 .pill b {
   color: var(--text);
 }
+#hCodePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.45);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+#hCodePill .code-lbl {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 800;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.22);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+#hCodePill b {
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.pill-code-player {
+  background: color-mix(in srgb, var(--accent, #6366f1) 15%, var(--surface));
+  color: var(--accent, #6366f1);
+  border: 1.5px solid color-mix(in srgb, var(--accent, #6366f1) 40%, transparent);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 11px;
+}
+.pill-code-player .code-lbl {
+  font-size: 11px;
+  opacity: 0.85;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.pill-code-player b {
+  color: var(--accent, #4f46e5);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
 .err-line {
   color: var(--bad);
   font-size: 13.5px;
@@ -2545,6 +2597,11 @@ button.ans:hover:not(:disabled) {
   flex-direction: column;
   gap: 6px;
   margin-bottom: 16px;
+}
+#pMiniBoard {
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 .mini-board li,
 .rank-list li {

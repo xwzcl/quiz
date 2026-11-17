@@ -742,7 +742,7 @@
     if (g.isHost) {
       QZ.show('host');
       $('#hQCounter').textContent = t('qOf') + ' ' + (m.index + 1) + ' / ' + m.total;
-      $('#hCodePill').textContent = t('inRoom') + ' ' + (state.code || '');
+      $('#hCodePill').innerHTML = '<span class="code-lbl">' + esc(t('inRoom')) + '</span> <b>' + esc(state.code || '') + '</b>';
       $('#hProgress').style.width = pct + '%';
       $('#hQType').innerHTML = QZ.editor.icon(q.type) + '<span>' + esc(t('t_' + q.type)) + '</span>';
       $('#hFinalBadge').hidden = !m.isFinal;
@@ -757,6 +757,8 @@
       QZ.show('play');
       $('#pQCounter').textContent = t('qOf') + ' ' + (m.index + 1) + ' / ' + m.total +
         (m.variant ? ' · ' + m.variant + ' variant' : '');
+      const pCode = $('#pCodePill');
+      if (pCode) pCode.innerHTML = '<span class="code-lbl">' + esc(t('inRoom')) + '</span> <b>' + esc(state.code || '') + '</b>';
       $('#pProgress').style.width = pct + '%';
       $('#pQType').innerHTML = QZ.editor.icon(q.type) + '<span>' + esc(t('t_' + q.type)) + '</span>';
       $('#pFinalBadge').hidden = !m.isFinal;
@@ -1834,6 +1836,8 @@
     }
     $('#finalMsg').textContent = msg;
     $('#finalTitlePill').textContent = m.title || '';
+    const fCode = $('#finalCodePill');
+    if (fCode) fCode.innerHTML = '<span class="code-lbl">' + esc(t('inRoom')) + '</span> <b>' + esc(state.code || '') + '</b>';
     $('#newGameBtn').hidden = state.role !== 'host';
     $('#newQuizBtn').hidden = state.role !== 'host';
     // Sessiyani tugatish — faqat hostda; sessiyadan chiqish — faqat o'quvchida.

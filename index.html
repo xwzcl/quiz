@@ -653,7 +653,7 @@
           </div>
           <aside class="host-side">
             <div class="team-cols" id="hTeamCols" hidden></div>
-            <h3 class="mini-title" id="hMiniBoardTitle" data-i18n="miniBoard">Yetakchilar (top 10)</h3>
+            <h3 class="mini-title" id="hMiniBoardTitle" data-i18n="miniBoard">Yetakchilar</h3>
             <ol class="mini-board" id="hMiniBoard"><li class="empty-note">—</li></ol>
           </aside>
         </div>
@@ -708,7 +708,10 @@
       <section class="screen" id="screen-play">
         <div class="game-wrap">
           <div class="game-top">
-            <span class="pill" id="pQCounter">1 / 5</span>
+            <div class="game-top-left">
+              <span class="pill" id="pQCounter">1 / 5</span>
+              <span class="pill pill-code pill-code-player" id="pCodePill"></span>
+            </div>
             <div class="timer">
               <svg viewBox="0 0 44 44" class="timer-ring" aria-hidden="true">
                 <circle class="ring-bg" cx="22" cy="22" r="19" />
@@ -759,6 +762,7 @@
         <div class="final">
           <p class="eyebrow">
             <span class="dot"></span> <span data-i18n="finalTitle">Yakuniy natijalar</span>
+            <span class="pill pill-code pill-code-player" id="finalCodePill"></span>
             <span class="pill" id="finalTitlePill"></span>
           </p>
           <h2 class="final-msg" id="finalMsg"></h2>
