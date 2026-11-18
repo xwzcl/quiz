@@ -755,6 +755,12 @@
       if (q.type === 'location') mountMap($('#hStage [data-map]'), null, false);
     } else {
       QZ.show('play');
+      if (m.rank) {
+        if (!state.you) state.you = {};
+        state.you.rank = m.rank;
+        if (m.players) state.you.players = m.players;
+      }
+      renderPlayerRankPill();
       $('#pQCounter').textContent = t('qOf') + ' ' + (m.index + 1) + ' / ' + m.total +
         (m.variant ? ' · ' + m.variant + ' variant' : '');
       const pCode = $('#pCodePill');
@@ -1494,11 +1500,26 @@
       : '';
     $('#pExplain').textContent = a.explain || '';
     $('#pExplain').hidden = !a.explain;
+
+    if (me.rank) {
+      if (!state.you) state.you = {};
+      state.you.rank = me.rank;
+      if (me.players) state.you.players = me.players;
+    }
+    renderPlayerRankPill();
+
+    const myRank = me.rank || (state.you && state.you.rank) || 1;
+    const totalPlayers = me.players || (state.you && state.you.players) || 1;
+    const rankBadge = formatRankBadge(myRank);
+    const gainText = me.gain ? ' <span class="prh-gain">+' + me.gain + '</span>' : '';
+
     $('#pRevealHead').innerHTML =
-      '<span class="pill">' + (me.rank || '-') + ' / ' + (me.players || 1) + ' ' + esc(t('place')) + '</span>' +
-      '<span class="pill">' + (me.score || 0) + ' ' + esc(t('points')) + '</span>' +
-      (me.detail && Number.isFinite(me.detail.distKm) ? '<span class="pill">' + esc(t('distance')) + ': ' + me.detail.distKm + ' km</span>' : '') +
-      (me.streak >= 2 ? '<span class="pill pill-streak">🔥 ' + me.streak + ' ' + esc(t('streak')) + '</span>' : '');
+      '<div class="player-rank-hero rank-' + Math.min(4, myRank) + '">' +
+        '<div class="prh-badge">' + rankBadge + '</div>' +
+        '<div class="prh-sub">' + totalPlayers + ' ' + esc(t('playersJoined') || 'o‘quvchidan') + '</div>' +
+        '<div class="prh-score">' + (me.score || 0) + ' ' + esc(t('points')) + gainText + '</div>' +
+        (me.streak >= 2 ? '<div class="prh-streak">🔥 ' + me.streak + ' ' + esc(t('streak')) + '</div>' : '') +
+      '</div>';
     $('#pMiniBoard').innerHTML = miniBoard(m.top);
     $('#pRevealBox').hidden = false;
     setTimeout(() => {
@@ -1508,17 +1529,42 @@
     }, 140);
   }
 
+  function formatRankBadge(rank) {
+    if (rank === 1) return '🥇 1-o‘rin';
+    if (rank === 2) return '🥈 2-o‘rin';
+    if (rank === 3) return '🥉 3-o‘rin';
+    return '🏅 ' + rank + '-o‘rin';
+  }
+
+  function renderPlayerRankPill() {
+    const el = $('#pRankPill');
+    if (!el) return;
+    if (state.role !== 'player' || !state.you || !state.you.rank) {
+      el.hidden = true;
+      return;
+    }
+    const rank = state.you.rank;
+    el.hidden = false;
+    el.className = 'pill pill-rank rank-' + Math.min(4, rank);
+    const totalP = state.you.players ? ' <small class="rank-total">/' + state.you.players + '</small>' : '';
+    el.innerHTML = formatRankBadge(rank) + totalP;
+  }
+
   function miniBoard(top) {
     if (!top || !top.length) return '<li class="empty-note">—</li>';
     return top
       .map(
-        (p) =>
-          '<li' + (state.you && p.pid === state.you.pid ? ' class="is-you"' : '') + '>' +
-          '<span class="rank-num">' + p.rank + '</span>' +
-          window.avatarBadge(p.avatar, 30) +
-          '<span class="rank-nick">' + esc(p.nick) + '</span>' +
-          (p.gain ? '<span class="rank-gain">+' + p.gain + '</span>' : '') +
-          '<b>' + p.score + '</b></li>'
+        (p) => {
+          const isYou = state.you && p.pid === state.you.pid;
+          return (
+            '<li' + (isYou ? ' class="is-you"' : '') + '>' +
+            '<span class="rank-num">' + p.rank + '</span>' +
+            window.avatarBadge(p.avatar, 30) +
+            '<span class="rank-nick">' + esc(p.nick) + (isYou ? ' <span class="you-badge">Siz</span>' : '') + '</span>' +
+            (p.gain ? '<span class="rank-gain">+' + p.gain + '</span>' : '') +
+            '<b>' + p.score + '</b></li>'
+          );
+        }
       )
       .join('');
   }
@@ -1813,17 +1859,39 @@
       $('#rankList').innerHTML = r
         .slice(3)
         .map(
-          (p) =>
-            '<li' + (state.you && p.pid === state.you.pid ? ' class="is-you"' : '') + '>' +
-            '<span class="rank-num">' + p.rank + '</span>' +
-            window.avatarBadge(p.avatar, 32) +
-            '<span class="rank-nick">' + esc(p.nick) + '</span>' +
-            '<b>' + p.score + ' ' + esc(t('points')) + '</b></li>'
+          (p) => {
+            const isYou = state.you && p.pid === state.you.pid;
+            return (
+              '<li' + (isYou ? ' class="is-you"' : '') + '>' +
+              '<span class="rank-num">' + p.rank + '</span>' +
+              window.avatarBadge(p.avatar, 32) +
+              '<span class="rank-nick">' + esc(p.nick) + (isYou ? ' <span class="you-badge">Siz</span>' : '') + '</span>' +
+              '<b>' + p.score + ' ' + esc(t('points')) + '</b></li>'
+            );
+          }
         )
         .join('');
       $('#rankWrap').hidden = r.length <= 3;
     }
     renderFinalLast(m.last);
+
+    const me = (m.ranking || []).find((x) => state.you && x.pid === state.you.pid);
+    const pCard = $('#playerFinalHero');
+    if (pCard) {
+      if (me && state.role === 'player') {
+        pCard.hidden = false;
+        pCard.className = 'player-final-hero rank-' + Math.min(4, me.rank);
+        const icon = me.rank === 1 ? '🥇' : me.rank === 2 ? '🥈' : me.rank === 3 ? '🥉' : '🎖️';
+        pCard.innerHTML =
+          '<div class="pfh-icon">' + icon + '</div>' +
+          '<div class="pfh-body">' +
+            '<div class="pfh-title">Siz <b>' + me.rank + '-o‘rin</b>ni egalladingiz!</div>' +
+            '<div class="pfh-sub">' + (m.ranking ? m.ranking.length : 1) + ' ta o‘quvchi orasida · ' + me.score + ' ' + esc(t('points')) + '</div>' +
+          '</div>';
+      } else {
+        pCard.hidden = true;
+      }
+    }
 
     let msg = t('thanks');
     if (teams) {

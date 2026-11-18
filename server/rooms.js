@@ -641,9 +641,18 @@ function nextQuestionInner(room) {
   toHost(room, base);
   // Har o'quvchiga o'z tartibidagi nusxa: savol va variantlar matni bir xil,
   // faqat joylashuvi boshqacha. Host ekranida asl tartib qoladi.
+  const board = ranking(room);
   room.players.forEach((p) => {
     const pq = (p.questions || [])[room.index] || q;
-    send(p.sock, pq === q ? base : Object.assign({}, base, { q: QT.publicView(pq) }));
+    const meRank = board.find((b) => b.pid === p.pid);
+    send(
+      p.sock,
+      Object.assign({}, base, {
+        q: QT.publicView(pq),
+        rank: meRank ? meRank.rank : 1,
+        players: board.length
+      })
+    );
   });
   toHost(room, { t: 'answered', n: 0, total: activeCount(room) });
   if (q.type === 'type') pushTyped(room);
@@ -659,10 +668,12 @@ function nextQuestionIndividual(room, total) {
   room.qStart = nowMs();
   room.qEnd = room.qStart + sample.time * 1000;
   const teams = room.teamCount ? teamBoard(room) : null;
+  const board = ranking(room);
 
   room.players.forEach((p) => {
     const q = (p.questions || [])[room.index];
     if (!q) return;
+    const meRank = board.find((b) => b.pid === p.pid);
     send(p.sock, {
       t: 'question',
       index: room.index,
@@ -673,6 +684,8 @@ function nextQuestionIndividual(room, total) {
       isFinal: q.type === 'match',
       variant: QB.variantLabel(p.variant),
       teams: teams,
+      rank: meRank ? meRank.rank : 1,
+      players: board.length,
       q: QT.publicView(q)
     });
   });

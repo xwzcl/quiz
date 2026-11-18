@@ -1130,6 +1130,8 @@ function sendCurrentState(room, p, sock) {
   if (room.phase === 'question') {
     const q = R.questionFor(room, p);
     const total = R.totalQuestions(room);
+    const board = R.ranking(room);
+    const meRank = board.find((b) => b.pid === p.pid);
     if (q)
       R.send(sock, {
         t: 'question',
@@ -1140,6 +1142,8 @@ function sendCurrentState(room, p, sock) {
         isLast: room.index === total - 1,
         isFinal: q.type === 'match',
         teams: room.teamCount ? R.teamBoard(room) : null,
+        rank: meRank ? meRank.rank : 1,
+        players: board.length,
         q: require('../js/qtypes').publicView(q)
       });
     R.pushTyped(room);
