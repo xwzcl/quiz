@@ -1602,24 +1602,30 @@
     if (QZ.music) QZ.music.stopAfter(FINAL_MUSIC_MS);
   }
 
-  // Natijalarni ovoz chiqarib e'lon qilish: uchinchi -> ikkinchi -> birinchi.
-  // Musiqa shu e'lon boshida pasayadi (gap ustidan yangramaydi) — TTS
-  // tugagandan keyin ham PASAYGAN holda qoladi, chunki keyin sovg'a videosi
-  // o'z ovozi bilan ko'rsatiladi (qarang onFinal/restoreMusicAfterGift).
+  // Natijalarni ovoz chiqarib e'lon qilish: birinchi -> ikkinchi -> uchinchi.
+  // Foydalanuvchi talabi:
+  // 1) Guruhli jang: "o'rtacha" so'zi aytilmaydi va yozilmaydi — "G'olib" va ball aytiladi.
+  // 2) Donalik (yakka tartib): 1-o'rindan boshlab (1 -> 2 -> 3), ism birinchi aytiladi,
+  //    keyin o'rin raqami va balli, 1-o'ringa sovg'a tabrigi aytiladi.
+  // Musiqa e'lon boshida pasayadi — TTS tugagach ham PASAYGAN holda qoladi,
+  // chunki keyin sovg'a videosi o'z ovozi bilan chiqadi.
   async function announceWinners(ranking, teams) {
     if (QZ.music) QZ.music.duckStart();
-    // Guruhli jang: individual o'rinlar o'rniga G'OLIB GURUH e'lon qilinadi
-    // (sovg'a videosi ham shu guruhga bag'ishlanadi).
+    // Guruhli jang: guruhlar natijasi ("o'rtacha" so'zisiz)
     if (QZ.tts && Array.isArray(teams) && teams.length) {
       const topTeams = teams.slice(0, 3);
       const lines = ["Diqqat! O'yin tugadi. Guruhlar natijasini e'lon qilamiz."];
-      const place = ["Va g'olib guruh", 'Ikkinchi o‘rin', 'Uchinchi o‘rin'];
-      for (let i = topTeams.length - 1; i >= 0; i--) {
+      const place = ["G‘olib guruh", 'Ikkinchi o‘rin', 'Uchinchi o‘rin'];
+      for (let i = 0; i < topTeams.length; i++) {
         const tm = topTeams[i];
         const voiceName = teamNameForVoice(tm);
-        const avgScore = Number.isFinite(tm.avg) ? tm.avg : tm.score;
-        lines.push(place[i] + ' — ' + voiceName + '! O‘rtacha ' + avgScore + ' ball!');
-        if (i === 0) lines.push(voiceName + ", sizlarga sovg'amiz bor, tabriklaymiz!");
+        const scoreVal = Number.isFinite(tm.avg) ? tm.avg : tm.score;
+        if (i === 0) {
+          lines.push(voiceName + ' — G‘olib! ' + scoreVal + ' ball!');
+          lines.push(voiceName + ", sizlarga sovg'amiz bor, tabriklaymiz!");
+        } else {
+          lines.push(voiceName + ', ' + place[i] + '! ' + scoreVal + ' ball!');
+        }
       }
       try {
         await QZ.tts.sayLines(lines);
@@ -1628,19 +1634,16 @@
     }
     if (QZ.tts && Array.isArray(ranking) && ranking.length) {
       const top = ranking.slice(0, 3);
-      // Talaffuz: "yakunlandi" azure ovozida noto'g'ri eshitilardi —
-      // oddiy, aniq so'zlar ishlatiladi.
       const lines = ["Diqqat! O'yin tugadi. Natijalarni e'lon qilamiz."];
-      // place[i] — top[i] (rank i+1) uchun to'g'ri unvon. Avval bu teskari
-      // ishlatilib, 1-o'rin "uchinchi", 3-o'rin "birinchi" deb aytilardi.
-      const place = ["Va birinchi o'rin", "Ikkinchi o'rin", "Uchinchi o'rin"];
-      // teskari tartibda e'lon qilinadi: 3 -> 2 -> 1
-      for (let i = top.length - 1; i >= 0; i--) {
+      // 1-o'rin -> 2-o'rin -> 3-o'rin tartibida: ism birinchi, keyin o'rin
+      for (let i = 0; i < top.length; i++) {
         const p = top[i];
-        lines.push(place[i] + ' — ' + p.nick + '! ' + p.score + ' ball!');
-        // 1-o'rin (i===0) aytilgandan keyin g'olibga sovg'a haqida aytiladi —
-        // video shundan KEYIN chiqadi (qarang onFinal: TTS tugagach ko'rsatiladi).
-        if (i === 0) lines.push(p.nick + ", sizga sovg'amiz bor, tabriklaymiz!");
+        const placeNum = (i + 1) + '-o‘rin';
+        if (i === 0) {
+          lines.push(p.nick + ', 1-o‘rin! ' + p.score + ' ball! Tabriklaymiz, sizga sovg‘amiz bor!');
+        } else {
+          lines.push(p.nick + ', ' + placeNum + '! ' + p.score + ' ball!');
+        }
       }
       try {
         await QZ.tts.sayLines(lines);
@@ -1895,7 +1898,7 @@
 
     let msg = t('thanks');
     if (teams) {
-      if (r[0]) msg = '🏆 ' + r[0].name + ' — o‘rtacha ' + (Number.isFinite(r[0].avg) ? r[0].avg : r[0].score) + ' ' + t('points');
+      if (r[0]) msg = '🏆 ' + r[0].name + ' — G‘olib! ' + (Number.isFinite(r[0].avg) ? r[0].avg : r[0].score) + ' ' + t('points');
     } else if (state.role === 'player' && state.you) {
       const me = r.find((x) => x.pid === state.you.pid);
       if (me) msg = t('youFinished') + ': ' + me.rank + ' ' + t('place') + ' · ' + me.score + ' ' + t('points');
@@ -2299,7 +2302,7 @@
         const off = QZ.tts.toggle();
         paintTtsBtn();
         // yoqilganda — natijalarni qaytadan e'lon qiladi
-        if (!off && state.lastFinal) announceWinners(state.lastFinal.ranking);
+        if (!off && state.lastFinal) announceWinners(state.lastFinal.ranking, state.lastFinal.teams);
       });
 
     /* o'yinchi javobni yuborish */
