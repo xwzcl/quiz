@@ -458,54 +458,65 @@ main {
 #hCodePill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 18px;
+  gap: 10px;
+  padding: 8px 22px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #d946ef 100%);
   color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.45);
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
+  border: 2.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 6px 24px rgba(124, 58, 237, 0.55);
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
 }
 #hCodePill .code-lbl {
-  font-size: 11.5px;
+  font-size: 13px;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 800;
+  letter-spacing: 1.2px;
+  font-weight: 900;
   color: #ffffff;
-  background: rgba(0, 0, 0, 0.22);
-  padding: 2px 7px;
-  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.32);
+  padding: 3px 10px;
+  border-radius: 7px;
 }
 #hCodePill b {
   color: #ffffff;
-  font-size: 21px;
+  font-size: 25px;
   font-weight: 900;
-  letter-spacing: 2px;
+  letter-spacing: 2.5px;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
 }
 .pill-code-player {
-  background: color-mix(in srgb, var(--accent, #6366f1) 15%, var(--surface));
-  color: var(--accent, #6366f1);
-  border: 1.5px solid color-mix(in srgb, var(--accent, #6366f1) 40%, transparent);
-  font-size: 12.5px;
-  font-weight: 700;
-  padding: 4px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
+  color: #ffffff !important;
+  border: 2px solid #7dd3fc;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 5px 14px;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.5);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 .pill-code-player .code-lbl {
   font-size: 11px;
-  opacity: 0.85;
+  font-weight: 900;
   text-transform: uppercase;
-  font-weight: 700;
+  letter-spacing: 0.8px;
+  background: rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 6px;
 }
 .pill-code-player b {
-  color: var(--accent, #4f46e5);
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
+  color: #ffffff !important;
+  font-size: 15.5px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  font-variant-numeric: tabular-nums;
 }
 /* O'quvchining o'z o'rni nishoni (o'yin paytida tepada chiqib turadigan) */
 .pill-rank {

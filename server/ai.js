@@ -29,7 +29,8 @@ Savol turlari (har biri uchun maydonlar):
 - "reorder"     : 4 element, TO'G'RI TARTIBDA. -> items: string[4]
 - "range"       : son taxmin qilish. -> min, max, answer, tolerance (answer manbadagi aniq son bo'lsin)
 - "type"        : javobni yozish. Javob AYNAN BITTA SO'Z bo'lishi shart: bo'shliqsiz, tire (-) belgisisiz,
-                  ikki so'zli yoki qo'shma so'z bo'lmasin (masalan "audio-video" emas, "audio" yoki "video").
+                  ikki so'zli yoki qo'shma so'z bo'lmasin. Mavzuga oid inglizcha sohaviy termin bo'lsa
+                  (masalan "Sharpen", "Timeline", "Crop", "Cloning", "Render"), javob aynan shu inglizcha termin bo'lsin.
                   -> answerText: bitta so'z, accept: string[] (shu bitta so'zning sinonim/imlo variantlari, ular ham bitta so'z)
 - "info"        : savol emas, qisqa ma'lumot slaydi. -> note
 `;
@@ -164,11 +165,22 @@ Savollar soni: aniq ${count} ta (final savol bundan tashqari).
 Ruxsat etilgan turlar: ${types.join(', ')}. Turlarni aralashtir, lekin ${types.join('/')} doirasidan chiqma.
 ${TYPE_HELP}
 ${opts.variantNote ? opts.variantNote + '\n' : ''}Qo'shimcha talablar:
-- Savol matni qisqa va tushunarli (120 belgidan oshmasin), haqiqiy savol shaklida (nima? qachon? qaysi? kabi) —
-  manbadagi bo'lim sarlavhasi yoki topshiriq matnini aynan ko'chirib yozma.
-- Bitta savol ichidagi barcha variantlar (options) bir-biriga YAQIN UZUNLIKDA bo'lsin — to'g'ri javob
-  boshqalardan sezilarli uzun yoki qisqa bo'lib, o'zini fosh qilmasin. "hammasi to'g'ri" kabi variantlar bo'lmasin.
-- Noto'g'ri variantlar ham ishonarli bo'lsin.
+- SAVOL MATNI: qisqa, aniq va lo'nda — AYNAN 1 TA SAVOL GAPI (100 belgidan oshmasin).
+  Haqiqiy mazmunli test savoli shaklida (nima? qaysi? qanday? kabi) — bo'lim sarlavhasini shunchaki ko'chirib yozma.
+  Agar savolda dasturiy ta'minot yoki soha atamasi inglizcha bo'lsa (masalan "Sharpen", "Timeline", "Crop", "Layer"),
+  uni savol ichida tabiiy 1 marta ishlat — HECH QACHON atamani o'ziga o'zi qavsda takrorlama
+  ("Sharpen (Sharpen)" kabi xatoga aslo yo'l qo'yilmasin).
+- JAVOB VARIANTLARI (options):
+  1) QISQA VA LO'NDA: har bir variant 1 tadan 3 tagacha so'z (maksimum 4 so'z) bo'lsin, toki o'quvchi
+     20 soniyalik vaqt ichida barcha 4 variantni oson va tez o'qib, o'ylab ulgursin.
+  2) MA'NOLI VA ANIQ: qisqa bo'lsin deb ma'nosiz so'zga aylanmasin — haqiqiy test varianti kabi aniq ma'no bersin.
+  3) ENG MUHIM QOIDA — JAVOBNI FOSh QILMASLIK:
+     - Variantlar ichiga (ayniqsa to'g'ri javobga) savol matnidagi so'zni yoki mavzu atamasini qavsda
+       qo'shib yozish (masalan "... (Kinoposter)", "... (Sharpen)", "... (Titr)") MUTLAQO TAQIQLANADI!
+     - 4 ta variantning hammasi bir xil uslubda va yaqin uzunlikda bo'lsin.
+     - To'g'ri javob uzunligi, qavslari yoki tuzilishi bilan boshqa variantlardan ajralib turib,
+       o'zini sira fosh qilmasin! "hammasi to'g'ri" kabi variantlar bo'lmasin.
+  4) Noto'g'ri variantlar ham ishonarli va mavzuga mos bo'lsin.
 - Har bir savolni yozgandan keyin to'g'ri javobni O'ZING IKKI MARTA TEKSHIR — xato yoki noaniq
   savol/javob qo'ymaslikka alohida e'tibor ber. Bu maktab o'quvchilari uchun, xato ma'lumot
   berish mumkin emas.
@@ -186,15 +198,6 @@ ${opts.variantNote ? opts.variantNote + '\n' : ''}Qo'shimcha talablar:
   QAYSI biriga tegishli ekanini so'zma-so'z o'qib, ADASHTIRMAY to'g'ri javobni belgila — bu turdagi
   almashtirib yuborish xatosi boshqalarga qaraganda ko'proq uchraydi, shuning uchun alohida ehtiyot bo'l.
 - "explain" maydoniga to'g'ri javob nega to'g'riligini bir jumlada yoz.
-- CHET TILI ATAMALARI: agar savol matnida yoki variantlarda dasturiy ta'minot/soha atamasi
-  inglizcha (yoki boshqa chet tilidan) so'z bo'lsa (masalan dastur interfeysidagi asl nomi —
-  "Crossfade", "Trim", "Router" kabi), UNI TARJIMA/TRANSLITERATSIYA bilan BIRGA, qavs ichida
-  ASL INGLIZCHA SHAKLIDA ham yoz: masalan "Krossfeyd (Crossfade)", "Marshrutizator (Router)".
-  Bu o'quvchiga atama dastur/darslikdagi asl nomi bilan tanish bo'lishiga yordam beradi.
-  Agar atama allaqachon inglizcha yozilgan bo'lsa (masalan "Trim"), qo'shimcha qavs shart emas.
-  MUHIM: bu qoida "variantlar bir-biriga yaqin uzunlikda bo'lsin" talabini bekor qilmaydi — agar
-  faqat TO'G'RI javobga qavs qo'shish uni boshqalardan sezilarli uzun qilib, o'zini fosh qilib
-  qo'yadigan bo'lsa, image o'rniga BOSHQA variant(lar)ga ham mos qavs qo'shib uzunlikni tenglashtir.
 - Raqam, sana va ism/atama ANIQLIGI: manbada aniq son, sana yoki nom uchrasa (masalan "128 MB", "1995-yil",
   "Blez Paskal"), savol/javobda ANIQ SHU qiymatni so'zma-so'z ishlat — yaxlitlama, taxminiy yozma va
   o'zingdan boshqa son/sana/ism to'qima.
@@ -377,6 +380,30 @@ function normQ(s) {
     .replace(/[^a-z0-9а-яёʻʼ']+/gi, ' ')
     .trim();
 }
+
+// Savol matnini tozalash: "Sharpen (Sharpen)" kabi o'z-o'zini qavsda takrorlashni tozalaydi
+function cleanQuestionText(text) {
+  let s = String(text || '').trim().slice(0, 300);
+  // O'z-o'zini qavsda takrorlash: "Sharpen (Sharpen)" -> "Sharpen"
+  s = s.replace(/\b([\p{L}0-9ʼ'ʻ]+)\s*\(\1\)/gui, '$1');
+  return s;
+}
+
+// Variant matnini tozalash: fosh qiluvchi "(Kinoposter)", "(Sharpen)" kabi qavslarni yo'qotadi
+function cleanOptionText(opt, qText) {
+  let s = String(opt || '').trim();
+  // Variant oxirida qavs ichida so'z bo'lsa: masalan "Kompozitsiya... (Kinoposter)"
+  s = s.replace(/\s*\(([\p{L}0-9ʼ'ʻ\s]{2,30})\)\s*$/u, (match, inside) => {
+    const insideNorm = inside.toLowerCase().trim();
+    const qNorm = (qText || '').toLowerCase();
+    // Agar qavs ichidagi so'z savolda uchrasa yoki qisqa atama bo'lsa, qavsni olib tashlaymiz
+    if (qNorm.includes(insideNorm) || insideNorm.length <= 15) {
+      return '';
+    }
+    return match;
+  });
+  return s.trim();
+}
 // MUHIM: avval bu yerda FAQAT javob (masalan "buttons" uchun to'g'ri
 // variant matni) solishtirilardi, savol matni umuman hisobga olinmasdi.
 // Bu tor/atama-asosli mavzularda (masalan bir nechta savolning to'g'ri
@@ -437,38 +464,35 @@ function toQuestions(data, opts) {
       }
     }
     const q = QT.blank(type, opts.lang);
-    q.text = String(r.text || '').slice(0, 300);
+    q.text = cleanQuestionText(r.text);
     q.time = opts.time || 20;
     q.explain = String(r.explain || '').slice(0, 240);
     if (type === 'buttons') {
-      q.options = (r.options || []).map(String).slice(0, 4);
-      while (q.options.length < 4) q.options.push('—');
+      const rawOptions = (r.options || []).map(String).slice(0, 4);
       let correctIdx = Math.max(0, Math.min(3, parseInt(r.correct, 10) || 0));
       // Model ba'zan to'g'ri javobni "bilib turib" ham indeksini
-      // chalkashtirib yuborishi mumkin (masalan printerni "asosiy ichki
-      // qurilma" deb belgilash) — shuning uchun alohida so'ralgan
-      // "correctText" (variantning aniq matni) bilan ham TEKSHIRAMIZ: mos
-      // variant topilsa, indeks EMAS, MATNGA ishoniladi (matn ko'proq
-      // "modelning haqiqiy niyati"ni aks ettiradi).
+      // chalkashtirib yuborishi mumkin — shuning uchun alohida so'ralgan
+      // "correctText" bilan tekshiramiz.
       if (r.correctText) {
         const wanted = normQ(r.correctText);
-        const foundIdx = q.options.findIndex((o) => normQ(o) === wanted);
+        const foundIdx = rawOptions.findIndex((o) => normQ(o) === wanted);
         if (foundIdx >= 0) correctIdx = foundIdx;
       }
+      q.options = rawOptions.map((o) => cleanOptionText(o, q.text));
+      while (q.options.length < 4) q.options.push('—');
       q.correct = correctIdx;
       shuffleOptions(q);
     } else if (type === 'checkboxes') {
-      q.options = (r.options || []).map(String).slice(0, 4);
-      while (q.options.length < 4) q.options.push('—');
-      let set = (r.correctSet || []).map((n) => parseInt(n, 10)).filter((n) => n >= 0 && n < q.options.length);
+      const rawOptions = (r.options || []).map(String).slice(0, 4);
+      let set = (r.correctSet || []).map((n) => parseInt(n, 10)).filter((n) => n >= 0 && n < rawOptions.length);
       if (Array.isArray(r.correctSetText) && r.correctSetText.length) {
         const wantedIdxs = r.correctSetText
-          .map((s) => q.options.findIndex((o) => normQ(o) === normQ(s)))
+          .map((s) => rawOptions.findIndex((o) => normQ(o) === normQ(s)))
           .filter((i) => i >= 0);
         if (wantedIdxs.length >= 2) set = wantedIdxs;
       }
-      // Bu yerga faqat kamida 2 ta to'g'ri javobi bor savol keladi (yuqorida
-      // filtrlangan), lekin himoya sifatida yana tekshiramiz.
+      q.options = rawOptions.map((o) => cleanOptionText(o, q.text));
+      while (q.options.length < 4) q.options.push('—');
       q.correctSet = Array.from(new Set(set)).slice(0, q.options.length - 1);
       if (q.correctSet.length < 2) q.correctSet = [0, 1];
       shuffleOptions(q);

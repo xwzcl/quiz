@@ -180,7 +180,7 @@
       lobbyTitle: 'Kutish xonasi',
       lobbyWait: 'Host o‘yinni boshlashini kuting…',
       youAre: 'Siz',
-      inRoom: 'Xona',
+      inRoom: 'PIN kod',
 
       /* --- o'yin --- */
       qOf: 'Savol',
@@ -416,7 +416,7 @@
       lobbyTitle: 'Комната ожидания',
       lobbyWait: 'Ждём, пока ведущий начнёт…',
       youAre: 'Вы',
-      inRoom: 'Комната',
+      inRoom: 'PIN-код',
 
       qOf: 'Вопрос',
       answered: 'ответили',
@@ -649,7 +649,7 @@
       lobbyTitle: 'Waiting room',
       lobbyWait: 'Waiting for the host to start…',
       youAre: 'You are',
-      inRoom: 'Room',
+      inRoom: 'Game PIN',
 
       qOf: 'Question',
       answered: 'answered',
