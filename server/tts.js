@@ -144,14 +144,20 @@ async function navoiySpeak(text, voiceOverride) {
   throw new Error('navoiy_no_audio');
 }
 
-// O'zbek lotin alifbosida "o'" va "g'" — bittalik harflar (oʻ/gʻ), ularning
-// rasmiy belgisi ʻ (U+02BB), lekin matnda odatda oddiy apostrof (') bilan
-// yoziladi. Azure va Edge'ning o'zbekcha ovozi ('sovg'a' so'zida bo'lgani kabi)
-// oddiy apostrofni noto'g'ri talaffuz qiladi ("sovgazmiz" kabi eshitiladi) —
-// TTS'ga yuborishdan oldin shu ikki digraf uchun to'g'ri Unicode belgiga
-// almashtiriladi, matndagi boshqa apostroflarga (masalan ismlarda) tegmaydi.
+// O'zbek lotin alifbosidagi o‘ va g‘ harflarini to'g'ri o'qish va
+// TTS ovoz sintezatori xatolarini (masalan "sovg'a" -> "sovfag", "1-o'rin" -> "birinchi bir")
+// oldini olish uchun matnni fonetik tozalaymiz.
 function fixUzbekApostrophe(s) {
-  return String(s).replace(/([oOgG])'/g, '$1ʻ');
+  let str = String(s);
+  // O'zbek lotin o‘ va g‘ harflari
+  str = str.replace(/([oOgG])[ʻ'‘`]/g, '$1ʻ');
+  // Edge TTS'da "sovg'a" / "sovg'amiz" so'zi buzilib "sovfagmiz" bo'lib qoladi — uni mukofot bilan almashtiramiz
+  str = str.replace(/sovg[ʻ'‘`]a(miz)?/gi, 'mukofot$1');
+  // Raqamli "1-o'rin", "2-o'rin", "3-o'rin" kelib qolsa, "birinchi bir" deb aytmasligi uchun to'liq so'zga o'giramiz
+  str = str.replace(/\b1-(o[ʻ'‘`]rin)?/gi, 'birinchi $1');
+  str = str.replace(/\b2-(o[ʻ'‘`]rin)?/gi, 'ikkinchi $1');
+  str = str.replace(/\b3-(o[ʻ'‘`]rin)?/gi, 'uchinchi $1');
+  return str;
 }
 
 /* ----------------------------------------------------------------- API */

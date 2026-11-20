@@ -181,6 +181,18 @@ ${opts.variantNote ? opts.variantNote + '\n' : ''}Qo'shimcha talablar:
      - To'g'ri javob uzunligi, qavslari yoki tuzilishi bilan boshqa variantlardan ajralib turib,
        o'zini sira fosh qilmasin! "hammasi to'g'ri" kabi variantlar bo'lmasin.
   4) Noto'g'ri variantlar ham ishonarli va mavzuga mos bo'lsin.
+- SOHAVIY VA INGLIZCHA ATAMALAR (MAJBURIY):
+  IT, dasturlash, kompyuter grafikasi, ma'lumotlar bazasi, sun'iy intellekt, tarmoq va texnik mavzularda
+  (masalan Data Mining, Big Data, Photoshop, Python, Scratch, Web, Algoritm va h.k.) mavzuning
+  asosiy xalqaro INGLIZCHA ATAMALARI (masalan "Dataset", "Clustering", "Storage", "Volume", "Mining", "Layer", "Render", "Keyframe", "Filter")
+  savol matnida yoki javob variantlarida MAJBURIY ISHTIROK ETISHI SHART!
+  O'quvchi bu atamalarni bilishi kerak. Masalan:
+  * Savolda inglizcha atama berilib, vazifasi so'ralishi mumkin ("Big Data tushunchasidagi 3V modeliga nimalar kiradi?", "Data Mining jarayonida Clustering qanday vazifa bajaradi?").
+  * Yoki savolda vazifa berilib, variantlarda toza inglizcha atamalar bo'lishi mumkin ("Katta ma'lumotlar to'plami nima deyiladi?" -> Dataset).
+- JAVOB YOZISH ("type" turi):
+  Agar ruxsat etilgan turlar orasida "type" bo'lsa (yoki mavzuda inglizcha terminlar bo'lsa),
+  kamida bitta savol "type" shaklida bo'lib, uning to'g'ri javobi (answerText) AYNAN BITTA INGLIZCHA ATAMA
+  (masalan: "Dataset", "Clustering", "Storage", "Volume", "Mining", "Layer") bo'lishi shart!
 - Har bir savolni yozgandan keyin to'g'ri javobni O'ZING IKKI MARTA TEKSHIR — xato yoki noaniq
   savol/javob qo'ymaslikka alohida e'tibor ber. Bu maktab o'quvchilari uchun, xato ma'lumot
   berish mumkin emas.
@@ -841,11 +853,21 @@ function deriveTypeFromButtons(bank) {
       break;
     }
 
-    // O'zi bitta toza inglizcha so'z bo'lsa: "Control", "Cloning", "Scratch"
+    // O'zi bitta toza inglizcha so'z bo'lsa: "Control", "Cloning", "Scratch", "Dataset", "Sharpen"
     if (/^[a-zA-Z]{3,25}$/.test(correct)) {
       cand = q;
       answer = correct;
       accept = [correct.toLowerCase()];
+      isEnglish = true;
+      break;
+    }
+
+    // Variant ichidagi alohida inglizcha so'z: masalan "Dataset tushunchasi" -> "Dataset"
+    const engWordMatch = correct.match(/\b([a-zA-Z]{4,25})\b/);
+    if (engWordMatch) {
+      cand = q;
+      answer = engWordMatch[1];
+      accept = [answer.toLowerCase()];
       isEnglish = true;
       break;
     }

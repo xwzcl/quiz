@@ -1615,14 +1615,13 @@
     if (QZ.tts && Array.isArray(teams) && teams.length) {
       const topTeams = teams.slice(0, 3);
       const lines = ["Diqqat! O'yin tugadi. Guruhlar natijasini e'lon qilamiz."];
-      const place = ["G‘olib guruh", 'Ikkinchi o‘rin', 'Uchinchi o‘rin'];
+      const place = ["G‘olib guruh", 'ikkinchi o‘rin', 'uchinchi o‘rin'];
       for (let i = 0; i < topTeams.length; i++) {
         const tm = topTeams[i];
         const voiceName = teamNameForVoice(tm);
         const scoreVal = Number.isFinite(tm.avg) ? tm.avg : tm.score;
         if (i === 0) {
-          lines.push(voiceName + ' — G‘olib! ' + scoreVal + ' ball!');
-          lines.push(voiceName + ", sizlarga sovg'amiz bor, tabriklaymiz!");
+          lines.push(voiceName + ' — G‘olib guruh! ' + scoreVal + ' ball! Tabriklaymiz, sizlar mutlaq g‘olibsiz!');
         } else {
           lines.push(voiceName + ', ' + place[i] + '! ' + scoreVal + ' ball!');
         }
@@ -1635,14 +1634,14 @@
     if (QZ.tts && Array.isArray(ranking) && ranking.length) {
       const top = ranking.slice(0, 3);
       const lines = ["Diqqat! O'yin tugadi. Natijalarni e'lon qilamiz."];
-      // 1-o'rin -> 2-o'rin -> 3-o'rin tartibida: ism birinchi, keyin o'rin
+      // 1-o'rin -> 2-o'rin -> 3-o'rin tartibida: raqamsiz, to'liq o'zbekcha so'z bilan
+      const placeWords = ['birinchi o‘rin', 'ikkinchi o‘rin', 'uchinchi o‘rin'];
       for (let i = 0; i < top.length; i++) {
         const p = top[i];
-        const placeNum = (i + 1) + '-o‘rin';
         if (i === 0) {
-          lines.push(p.nick + ', 1-o‘rin! ' + p.score + ' ball! Tabriklaymiz, sizga sovg‘amiz bor!');
+          lines.push(p.nick + ', birinchi o‘rin! ' + p.score + ' ball! Tabriklaymiz, siz mutlaq g‘olibsiz!');
         } else {
-          lines.push(p.nick + ', ' + placeNum + '! ' + p.score + ' ball!');
+          lines.push(p.nick + ', ' + (placeWords[i] || ((i + 1) + '-o‘rin')) + '! ' + p.score + ' ball!');
         }
       }
       try {

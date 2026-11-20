@@ -2654,7 +2654,7 @@
               title: cleanTitle,
               text: td.text,
               count: 5,
-              types: ['buttons'],
+              types: ['buttons', 'type'],
               lang: $('#aiLang') ? $('#aiLang').value : 'uz'
             };
             const r = await fetch('/api/ai/generate', {
@@ -2683,7 +2683,7 @@
           mode: 'topic',
           topic: topicPrompt,
           count: 5,
-          types: ['buttons'],
+          types: ['buttons', 'type'],
           lang: $('#aiLang') ? $('#aiLang').value : 'uz'
         };
         try {
