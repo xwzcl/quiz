@@ -2084,8 +2084,8 @@ input[type='range']::-moz-range-thumb {
 /* ------------------------------------------------------------------ profil */
 .nick-card {
   display: flex;
-  align-items: flex-end;
-  gap: 14px;
+  align-items: center;
+  gap: 16px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
@@ -2095,6 +2095,10 @@ input[type='range']::-moz-range-thumb {
 }
 .nick-preview {
   flex: none;
+  transition: transform 0.2s ease;
+}
+.nick-preview:hover {
+  transform: scale(1.06);
 }
 .field-label {
   font-size: 12.5px;
@@ -2105,29 +2109,47 @@ input[type='range']::-moz-range-thumb {
 .avatar-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
-  gap: 8px;
+  gap: 10px;
   margin-bottom: 22px;
-  /* Avatarlar soni ko'p bo'lsa (masalan 25 ta) ro'yxat ekranni to'ldirib
+  /* Avatarlar soni ko'p bo'lsa ro'yxat ekranni to'ldirib
      "Tayyor" tugmasini pastga surib yubormasin — ichida aylantiriladi. */
-  max-height: min(46vh, 340px);
+  max-height: min(48vh, 360px);
   overflow-y: auto;
-  padding-right: 4px;
+  overflow-x: hidden;
+  padding: 12px 8px 18px 8px;
 }
 .av-pick {
+  position: relative;
   display: grid;
   place-items: center;
   padding: 6px;
   border-radius: var(--r);
   border: 1.5px solid var(--line);
   background: var(--surface);
-  transition: 0.15s;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.22s ease,
+              border-color 0.18s ease,
+              background 0.18s ease;
+  z-index: 1;
+  cursor: pointer;
 }
-.av-pick:hover {
-  border-color: var(--line-2);
+@media (hover: hover) {
+  .av-pick:hover {
+    transform: scale(1.6) translateY(-6px);
+    z-index: 35;
+    border-color: var(--brand);
+    background: color-mix(in srgb, var(--brand) 16%, var(--surface));
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.78),
+                0 0 20px color-mix(in srgb, var(--brand) 55%, transparent);
+  }
+}
+.av-pick:active {
+  transform: scale(0.95);
 }
 .av-pick.is-on {
   border-color: var(--brand);
-  background: color-mix(in srgb, var(--brand) 8%, var(--surface));
+  background: color-mix(in srgb, var(--brand) 10%, var(--surface));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 45%, transparent);
 }
 .av-badge {
   display: grid;

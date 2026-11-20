@@ -533,7 +533,7 @@
         (a) =>
           '<button type="button" class="av-pick' +
           (state.you && state.you.avatar === a.id ? ' is-on' : '') +
-          '" data-av="' + a.id + '" aria-label="' + esc(a.label) + '">' +
+          '" data-av="' + a.id + '" aria-label="' + esc(a.label) + '" title="' + esc(a.label) + '">' +
           window.avatarBadge(a.id) + '</button>'
       )
       .join('');
@@ -2152,13 +2152,32 @@
     }
 
     /* profil */
-    $('#avatarGrid').addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-av]');
-      if (!b || !state.you) return;
-      state.you.avatar = b.dataset.av;
-      renderAvatarGrid();
-      renderNickPreview();
-    });
+    const avGrid = $('#avatarGrid');
+    if (avGrid) {
+      avGrid.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-av]');
+        if (!b || !state.you) return;
+        state.you.avatar = b.dataset.av;
+        renderAvatarGrid();
+        renderNickPreview();
+      });
+
+      // Sichqoncha avatarga borganda (hover) tepada katta qilib oldindan ko'rsatish
+      let previewAv = null;
+      avGrid.addEventListener('pointerover', (e) => {
+        const b = e.target.closest('button[data-av]');
+        if (!b) return;
+        const avId = b.dataset.av;
+        if (avId && avId !== previewAv) {
+          previewAv = avId;
+          $('#nickPreview').innerHTML = window.avatarBadge(avId, 88);
+        }
+      });
+      avGrid.addEventListener('pointerleave', () => {
+        previewAv = null;
+        renderNickPreview();
+      });
+    }
     $('#shuffleBtn').addEventListener('click', () => {
       if (!state.you) return;
       const list = window.avatarList ? window.avatarList() : QZ.avatars;

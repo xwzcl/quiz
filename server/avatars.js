@@ -33,9 +33,50 @@ function files() {
   return cache;
 }
 
+const LABELS = {
+  '01.webp': 'Al-Xorazmiy',
+  '02.webp': 'Ibn Sino',
+  '03.webp': 'Mirzo Ulug‘bek',
+  '04.webp': 'Abu Rayhon Beruniy',
+  '05.webp': 'Alisher Navoiy',
+  '06.webp': 'Amir Temur',
+  '07.webp': 'Steve Jobs',
+  '08.webp': 'Elon Musk',
+  '09.webp': 'Lionel Messi',
+  '10.webp': 'Cristiano Ronaldo',
+  '11.webp': 'Michael Jordan',
+  '12.webp': 'Mark Zuckerberg',
+  '13.webp': 'Leonardo da Vinci',
+  '14.webp': 'Walt Disney',
+  '15.webp': 'Nelson Mandela',
+  '16.webp': 'Jennie (BLACKPINK)',
+  '17.webp': 'Benjamin Franklin',
+  '18.webp': 'Lee Jae-yong (Samsung)',
+  '19.webp': 'Adam Mosseri (Instagram)',
+  '20.webp': 'Neal Mohan (YouTube)',
+  '21.webp': 'Zulfiyaxonim',
+  '22.webp': 'To‘maris',
+  '23.webp': 'Zulfiya',
+  '24.webp': 'Nodirabegim',
+  '25.webp': 'Uvaysiy',
+  '26.webp': 'Lisa (BLACKPINK)',
+  '27.webp': 'Rosé (BLACKPINK)',
+  '28.webp': 'Jisoo (BLACKPINK)',
+  '29.webp': 'Bill Gates (Microsoft)',
+  '30.webp': 'Pavel Durov (Telegram)',
+  '31.webp': 'Albert Einstein',
+  '32.webp': 'Nikola Tesla',
+  '33.webp': 'Jaloliddin Manguberdi',
+  '34.webp': 'Zahiriddin Muhammad Bobur',
+  '35.webp': 'Muhammad Ali'
+};
+
 /** Mijozga yuboriladigan ko'rinish: [{ id, label }]. */
 function list() {
-  return files().map((name) => ({ id: name, label: name.replace(/\.[a-z0-9]+$/i, '') }));
+  return files().map((name) => ({
+    id: name,
+    label: LABELS[name] || name.replace(/\.[a-z0-9]+$/i, '')
+  }));
 }
 
 /** Tasodifiy rasm nomi yoki null (papka bo'sh bo'lsa). */
