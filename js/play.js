@@ -2154,29 +2154,99 @@
     /* profil */
     const avGrid = $('#avatarGrid');
     if (avGrid) {
+      function showAvatar7xPreview(btn, avId, label) {
+        let card = document.getElementById('av7xCard');
+        if (!card) {
+          card = document.createElement('div');
+          card.id = 'av7xCard';
+          card.className = 'av-hover-card';
+          card.setAttribute('aria-hidden', 'true');
+          document.body.appendChild(card);
+        }
+
+        const list = window.avatarList ? window.avatarList() : [];
+        const found = list.find((x) => x.id === avId);
+        const src = found && found.src ? found.src : 'avatar/' + encodeURIComponent(avId);
+        const isImg = /\.(webp|png|jpe?g|avif|svg)$/i.test(avId);
+
+        let contentHtml = '';
+        if (isImg) {
+          contentHtml = '<div class="av-hover-card-img-wrap"><img class="av-hover-card-img" src="' + src + '" alt="" width="310" height="310" decoding="async"></div>';
+        } else {
+          contentHtml = '<div class="av-hover-card-img-wrap" style="display:grid;place-items:center;">' + (window.avatarSvg ? window.avatarSvg(avId, 'av-hover-card-img') : '') + '</div>';
+        }
+
+        card.innerHTML = contentHtml + '<div class="av-hover-card-meta"><div class="av-hover-card-name">' + esc(label || avId) + '</div></div>';
+        card.hidden = false;
+
+        const gridRect = avGrid.getBoundingClientRect();
+        const btnRect = btn.getBoundingClientRect();
+        const cardWidth = 334;
+        const cardHeight = 370;
+        const pad = 16;
+
+        let left, top;
+        if (gridRect.right + pad + cardWidth <= window.innerWidth) {
+          left = gridRect.right + pad;
+          top = Math.max(pad, Math.min(window.innerHeight - cardHeight - pad, btnRect.top + btnRect.height / 2 - cardHeight / 2));
+        } else if (gridRect.left - pad - cardWidth >= 0) {
+          left = gridRect.left - pad - cardWidth;
+          top = Math.max(pad, Math.min(window.innerHeight - cardHeight - pad, btnRect.top + btnRect.height / 2 - cardHeight / 2));
+        } else {
+          if (btnRect.right + pad + cardWidth <= window.innerWidth) {
+            left = btnRect.right + pad;
+          } else if (btnRect.left - pad - cardWidth >= 0) {
+            left = btnRect.left - pad - cardWidth;
+          } else {
+            left = Math.max(pad, (window.innerWidth - cardWidth) / 2);
+          }
+          top = Math.max(pad, Math.min(window.innerHeight - cardHeight - pad, btnRect.top - cardHeight - 8));
+          if (top < pad) top = btnRect.bottom + 8;
+        }
+
+        card.style.left = Math.round(left) + 'px';
+        card.style.top = Math.round(top) + 'px';
+      }
+
+      function hideAvatar7xPreview() {
+        const card = document.getElementById('av7xCard');
+        if (card) card.hidden = true;
+      }
+
       avGrid.addEventListener('click', (e) => {
         const b = e.target.closest('button[data-av]');
         if (!b || !state.you) return;
         state.you.avatar = b.dataset.av;
         renderAvatarGrid();
         renderNickPreview();
+        hideAvatar7xPreview();
       });
 
-      // Sichqoncha avatarga borganda (hover) tepada katta qilib oldindan ko'rsatish
+      // Sichqoncha avatarga borganda (hover) — 7 barobar katta HD ko'rinish va profil preview
       let previewAv = null;
       avGrid.addEventListener('pointerover', (e) => {
         const b = e.target.closest('button[data-av]');
         if (!b) return;
         const avId = b.dataset.av;
+        const label = b.getAttribute('title') || b.getAttribute('aria-label') || '';
         if (avId && avId !== previewAv) {
           previewAv = avId;
-          $('#nickPreview').innerHTML = window.avatarBadge(avId, 88);
+          const np = $('#nickPreview');
+          if (np) np.innerHTML = window.avatarBadge(avId, 88);
+          showAvatar7xPreview(b, avId, label);
         }
       });
+
       avGrid.addEventListener('pointerleave', () => {
         previewAv = null;
+        hideAvatar7xPreview();
         renderNickPreview();
       });
+
+      avGrid.addEventListener('scroll', () => {
+        previewAv = null;
+        hideAvatar7xPreview();
+      }, { passive: true });
     }
     $('#shuffleBtn').addEventListener('click', () => {
       if (!state.you) return;
