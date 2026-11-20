@@ -68,7 +68,17 @@ const LABELS = {
   '32.webp': 'Nikola Tesla',
   '33.webp': 'Jaloliddin Manguberdi',
   '34.webp': 'Zahiriddin Muhammad Bobur',
-  '35.webp': 'Muhammad Ali'
+  '35.webp': 'Muhammad Ali',
+  '36.webp': 'Mahmudxo‘ja Behbudiy',
+  '37.webp': 'Ishoqxon Ibrat',
+  '38.webp': 'Abdulla Avloniy',
+  '39.webp': 'Munavvarqori',
+  '40.webp': 'Abdurauf Fitrat',
+  '41.webp': 'Abu Nasr Forobiy',
+  '42.webp': 'Arastu (Aristotel)',
+  '43.webp': 'Isaak Nyuton',
+  '44.webp': 'Mariya Kyuri',
+  '45.webp': 'Konfutsiy'
 };
 
 /** Mijozga yuboriladigan ko'rinish: [{ id, label }]. */

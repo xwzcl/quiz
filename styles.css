@@ -2132,6 +2132,8 @@ input[type='range']::-moz-range-thumb {
               background 0.18s ease;
   z-index: 1;
   cursor: pointer;
+  content-visibility: auto;
+  contain-intrinsic-size: 58px;
 }
 @media (hover: hover) {
   .av-pick:hover,

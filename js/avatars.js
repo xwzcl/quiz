@@ -181,7 +181,8 @@
           id: id,
           label: (it && it.label) || id.replace(/\.[a-z0-9]+$/i, ''),
           tint: 'var(--brand)',
-          src: 'avatar/' + encodeURIComponent(id)
+          src: 'avatar/' + encodeURIComponent(id),
+          thumb: 'avatar/thumb/' + encodeURIComponent(id)
         };
       })
       .filter(Boolean);
@@ -195,16 +196,22 @@
   }
 
   /** Returns an <svg> (yoki <img>) string for an avatar id. */
-  function avatarSvg(id, cls) {
+  function avatarSvg(id, cls, useThumb) {
     const img = imgById[id];
-    if (img)
+    if (img) {
+      const srcUrl = useThumb && img.thumb ? img.thumb : img.src;
       return (
         '<img class="' +
         (cls || 'av-svg') +
         ' av-img" src="' +
+        srcUrl +
+        '" onerror="if(this.src!=\'' +
         img.src +
-        '" alt="" width="96" height="96" loading="lazy" decoding="async">'
+        '\')this.src=\'' +
+        img.src +
+        '\'" alt="" width="96" height="96" loading="lazy" decoding="async">'
       );
+    }
     const a = byId[id] || AVATARS[0];
     return (
       '<svg class="' +
@@ -218,8 +225,9 @@
   }
 
   /** Avatar badge (rounded tile + svg) used in lists, lobby, podium. */
-  function avatarBadge(id, size) {
+  function avatarBadge(id, size, useThumb) {
     const a = imgById[id] || byId[id] || AVATARS[0];
+    const thumb = useThumb !== undefined ? useThumb : !size || size <= 64;
     return (
       '<span class="av-badge' +
       (imgById[id] ? ' av-badge-img' : '') +
@@ -227,7 +235,7 @@
       a.tint +
       (size ? ';--av-size:' + size + 'px' : '') +
       '">' +
-      avatarSvg(id) +
+      avatarSvg(id, '', thumb) +
       '</span>'
     );
   }
