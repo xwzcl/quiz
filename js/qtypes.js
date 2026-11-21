@@ -315,11 +315,26 @@
     return Math.max(0, Math.round(points * Math.max(0, Math.min(1, left))));
   }
 
+  function cyrToLat(s) {
+    if (!s || !/[\u0400-\u04FF]/.test(s)) return s;
+    const map = {
+      'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'yo','ж':'j',
+      'з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o',
+      'п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'x','ц':'ts',
+      'ч':'ch','ш':'sh','щ':'sh','ъ':'\'','ь':'','э':'e','ю':'yu','я':'ya',
+      'ў':'o\'','қ':'q','ғ':'g\'','ҳ':'h'
+    };
+    return s
+      .replace(/(^|[\s\p{P}])е/gu, '$1ye')
+      .replace(/([аеёиоуўэюя])е/g, '$1ye')
+      .replace(/[\u0400-\u04FF]/g, (ch) => (map[ch] !== undefined ? map[ch] : ch));
+  }
+
   function norm(s) {
-    return String(s == null ? '' : s)
-      .toLowerCase()
+    let str = String(s == null ? '' : s).toLowerCase();
+    str = cyrToLat(str);
+    return str
       .replace(/[ʻʼ‘’`´']/g, "'")
-      .replace(/ё/g, 'е')
       .replace(/[^\p{L}\p{N}']+/gu, ' ')
       .trim()
       .replace(/\s+/g, ' ');

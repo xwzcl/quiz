@@ -71,14 +71,15 @@ const LABELS = {
   '35.webp': 'Muhammad Ali',
   '36.webp': 'Mahmudxo‘ja Behbudiy',
   '37.webp': 'Ishoqxon Ibrat',
-  '38.webp': 'Abdulla Avloniy',
-  '39.webp': 'Munavvarqori',
-  '40.webp': 'Abdurauf Fitrat',
-  '41.webp': 'Abu Nasr Forobiy',
-  '42.webp': 'Arastu (Aristotel)',
-  '43.webp': 'Isaak Nyuton',
-  '44.webp': 'Mariya Kyuri',
-  '45.webp': 'Konfutsiy'
+  '38.webp': 'Neymar Jr.',
+  '39.webp': 'Abdulla Avloniy',
+  '40.webp': 'Munavvarqori',
+  '41.webp': 'Abdurauf Fitrat',
+  '42.webp': 'Abu Nasr Forobiy',
+  '43.webp': 'Arastu (Aristotel)',
+  '44.webp': 'Isaak Nyuton',
+  '45.webp': 'Mariya Kyuri',
+  '46.webp': 'Konfutsiy'
 };
 
 /** Mijozga yuboriladigan ko'rinish: [{ id, label }]. */
