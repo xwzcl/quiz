@@ -824,84 +824,140 @@ function deriveCheckboxFromButtons(bank) {
   });
 }
 
-// 9-slot (type/yozib javob berish): "buttons" savollari orasidan to'g'ri
-// javobi TABIIY ravishda bitta so'z bo'lganini tanlab, xuddi shu savolni
-// "yozib javob berish"ga aylantiradi (variantlarsiz, javobi o'sha so'z).
-// Bunday nomzod topilmasa hech narsa qo'shmaydi — qbank.js bo'sh slotni
-// avtomatik "buttons"ga almashtiradi.
+// 9-slot (type/yozib javob berish): "buttons" savollari orasidan mavzuga
+// oid xalqaro INGLIZCHA terminni tanlab oladi. Javob QAT'IY ravishda AYNAN
+// 1 DONA INGLIZCHA SO'Z bo'lishi shart (masalan "Dataset", "Clustering", "Layer", "Crop").
+// O'zbekcha so'z javob bo'lib qolmasligi uchun faqat inglizcha atamalar olinadi.
+const UZ_TO_EN_TERMS = {
+  'klonlash': 'Cloning',
+  'nusxalash': 'Copy',
+  'qatlam': 'Layer',
+  'qirqish': 'Crop',
+  'kesish': 'Cut',
+  'o‘lcham': 'Size',
+  'olcham': 'Size',
+  'massiv': 'Array',
+  'o‘zgaruvchi': 'Variable',
+  'ozgaruvchi': 'Variable',
+  'shart': 'Condition',
+  'takrorlash': 'Loop',
+  'tsikl': 'Loop',
+  'sikl': 'Loop',
+  'funksiya': 'Function',
+  'baza': 'Database',
+  'malumot': 'Data',
+  'ma’lumot': 'Data',
+  'toplam': 'Dataset',
+  'to‘plam': 'Dataset',
+  'saqlash': 'Storage',
+  'tarmoq': 'Network',
+  'qidiruv': 'Search',
+  'xotira': 'Memory',
+  'algoritm': 'Algorithm',
+  'xavfsizlik': 'Security',
+  'server': 'Server',
+  'mijoz': 'Client',
+  'brauzer': 'Browser',
+  'fayl': 'File',
+  'dastur': 'Software',
+  'qurilma': 'Device',
+  'filtr': 'Filter',
+  'animatsiya': 'Animation',
+  'loyihalash': 'Design',
+  'model': 'Model',
+  'klasterlash': 'Clustering',
+  'tasniflash': 'Classification',
+  'piksellar': 'Pixels',
+  'piksel': 'Pixel',
+  'kadr': 'Frame',
+  'xronologiya': 'Timeline',
+  'vaqt': 'Timeline',
+  'vosita': 'Tool',
+  'shablon': 'Template',
+  'bulut': 'Cloud',
+  'blokcheyn': 'Blockchain',
+  'protokol': 'Protocol',
+  'buyruq': 'Command',
+  'kod': 'Code'
+};
+
 function deriveTypeFromButtons(bank) {
   if (bank.type.length) return;
   let cand = null;
   let answer = '';
   let accept = [];
-  let isEnglish = false;
 
-  // 1-ustuvorlik: Qavs ichidagi yoki toza inglizcha terminlarni qidiramiz (masalan: Cloning, Control, Scratch, Variable)
+  // 1-ustuvorlik: To'g'ri variant ichida qavsda yoki o'zi toza inglizcha so'z bo'lsa
   for (const q of bank.buttons) {
     const correct = String(q.options[q.correct] || '').trim();
     if (!correct) continue;
 
-    // Qavs ichida inglizcha termin bo'lsa: "Klonlash (Cloning)" -> "Cloning"
+    // Qavs ichidagi inglizcha termin: "Klonlash (Cloning)" -> "Cloning"
     const paren = correct.match(/\(([a-zA-Z]{3,25})\)/);
     if (paren) {
       cand = q;
       answer = paren[1];
-      const base = correct.replace(/\s*\([^)]*\)\s*$/, '').trim();
-      accept = [answer.toLowerCase()];
-      if (base) accept.push(base.toLowerCase());
-      isEnglish = true;
       break;
     }
 
-    // O'zi bitta toza inglizcha so'z bo'lsa: "Control", "Cloning", "Scratch", "Dataset", "Sharpen"
+    // O'zi bitta toza inglizcha so'z: "Dataset", "Clustering", "Storage", "Layer", "Crop"
     if (/^[a-zA-Z]{3,25}$/.test(correct)) {
       cand = q;
       answer = correct;
-      accept = [correct.toLowerCase()];
-      isEnglish = true;
       break;
     }
 
-    // Variant ichidagi alohida inglizcha so'z: masalan "Dataset tushunchasi" -> "Dataset"
+    // Variant ichidagi alohida inglizcha so'z: "Dataset tushunchasi" -> "Dataset"
     const engWordMatch = correct.match(/\b([a-zA-Z]{4,25})\b/);
     if (engWordMatch) {
       cand = q;
       answer = engWordMatch[1];
-      accept = [answer.toLowerCase()];
-      isEnglish = true;
       break;
     }
   }
 
-  // 2-ustuvorlik: agar inglizcha termin topilmasa, bir so'zli variant
+  // 2-ustuvorlik: Savol matnining o'zida yoki variantlarda qatnashgan inglizcha sohaviy atamani aniqlash
   if (!cand) {
     for (const q of bank.buttons) {
       const correct = String(q.options[q.correct] || '').trim();
-      if (!correct) continue;
-      if (oneWord(correct) === correct) {
+      const normWord = correct.toLowerCase().replace(/[^a-zʻʼ'a-яёa-z0-9]+/gi, '').trim();
+      if (UZ_TO_EN_TERMS[normWord]) {
         cand = q;
-        answer = correct;
-        accept = [correct.toLowerCase()];
+        answer = UZ_TO_EN_TERMS[normWord];
         break;
       }
-      const base = correct.replace(/\s*\([^)]*\)\s*$/, '').trim();
-      if (base && oneWord(base) === base) {
-        cand = q;
-        answer = base;
-        accept = [base.toLowerCase()];
-        break;
+      const qEng = String(q.text || '').match(/\b([A-Z][a-zA-Z]{3,20})\b/);
+      if (qEng && !['Qaysi', 'Nima', 'Qanday', 'Qachon', 'Nega', 'Ushbu', 'Barcha'].includes(qEng[1])) {
+        // Savol ichidagi inglizcha termin
+        const correctClean = correct.toLowerCase();
+        if (UZ_TO_EN_TERMS[correctClean]) {
+          cand = q;
+          answer = UZ_TO_EN_TERMS[correctClean];
+          break;
+        }
       }
     }
   }
 
-  if (!cand) return;
+  // Agar umuman inglizcha atama topilmasa, 9-savolga o'zbekcha so'zni majburlab qo'ymaymiz
+  // (bunda qbank.js bo'sh slot o'rniga xavfsiz buttons variantini qoldiradi).
+  if (!cand || !answer) return;
 
-  const promptNote = isEnglish && !cand.text.includes('inglizcha') ? ' (Javobni inglizcha bitta so‘z bilan yozing)' : '';
+  // Javob va qabul qilinadigan variantlar (kichik, bosh harf, kirillcha o'xshashlik)
+  accept = [
+    answer.toLowerCase(),
+    answer.toUpperCase(),
+    answer
+  ];
+
+  // Savol matnini toza shakllantirish: oxiriga (Javobni bitta inglizcha so‘z bilan yozing) qo'shiladi
+  let qText = cand.text.trim().replace(/\s*\([^)]*inglizcha[^)]*\)\s*$/i, '');
+  qText = qText.replace(/[:.?!]+$/, '') + '? (Javobni bitta inglizcha so‘z bilan yozing)';
 
   bank.type.push({
     id: QT.uid(),
     type: 'type',
-    text: cand.text + promptNote,
+    text: qText,
     answer: answer,
     accept: accept,
     explain: cand.explain || '',

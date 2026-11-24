@@ -79,7 +79,8 @@ const LABELS = {
   '43.webp': 'Arastu (Aristotel)',
   '44.webp': 'Isaak Nyuton',
   '45.webp': 'Mariya Kyuri',
-  '46.webp': 'Konfutsiy'
+  '46.webp': 'Konfutsiy',
+  '47.webp': 'Soniya Safarova'
 };
 
 /** Mijozga yuboriladigan ko'rinish: [{ id, label }]. */
