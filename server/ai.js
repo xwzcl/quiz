@@ -827,45 +827,95 @@ function deriveCheckboxFromButtons(bank) {
 // 9-slot (type/yozib javob berish): "buttons" savollari orasidan mavzuga
 // oid xalqaro INGLIZCHA terminni tanlab oladi. Javob QAT'IY ravishda AYNAN
 // 1 DONA INGLIZCHA SO'Z bo'lishi shart (masalan "Dataset", "Clustering", "Layer", "Crop").
-// O'zbekcha so'z javob bo'lib qolmasligi uchun faqat inglizcha atamalar olinadi.
+// O'zbekcha so'z javob bo'lib qolmasligi uchun faqat haqiqiy inglizcha atamalar olinadi.
+
+const KNOWN_ENGLISH_IT_TERMS = new Set([
+  'crop', 'resize', 'rotate', 'flip', 'filter', 'brush', 'eraser', 'zoom', 'fill',
+  'stamp', 'lasso', 'wand', 'layer', 'layers', 'mask', 'timeline', 'keyframe',
+  'render', 'pixel', 'pixels', 'resolution', 'vector', 'bitmap', 'format',
+  'dataset', 'clustering', 'classification', 'mining', 'storage', 'volume',
+  'velocity', 'variety', 'variable', 'variables', 'loop', 'loops', 'array',
+  'arrays', 'function', 'functions', 'condition', 'boolean', 'integer', 'string',
+  'float', 'code', 'command', 'script', 'scripts', 'sprite', 'sprites', 'costume',
+  'stage', 'backdrop', 'scratch', 'python', 'compiler', 'interpreter', 'debug',
+  'debugging', 'algorithm', 'algorithms', 'database', 'table', 'query', 'sql',
+  'server', 'servers', 'client', 'clients', 'browser', 'browsers', 'network',
+  'protocol', 'router', 'switch', 'modem', 'ip', 'tcp', 'udp', 'dns', 'http',
+  'https', 'cloud', 'backup', 'cache', 'cookie', 'cookies', 'firewall',
+  'security', 'cybersecurity', 'malware', 'phishing', 'token', 'blockchain',
+  'model', 'models', 'prompt', 'prompts', 'training', 'neural', 'inference',
+  'hardware', 'software', 'device', 'devices', 'cpu', 'gpu', 'ram', 'rom',
+  'memory', 'disk', 'ssd', 'hdd', 'monitor', 'keyboard', 'mouse', 'scanner',
+  'printer', 'sensor', 'input', 'output', 'file', 'files', 'folder', 'folders',
+  'link', 'links', 'web', 'internet', 'site', 'page', 'online', 'offline',
+  'download', 'upload', 'stream', 'audio', 'video', 'image', 'images', 'graphic',
+  'graphics', 'animation', 'design', 'template', 'tool', 'tools', 'window',
+  'button', 'menu', 'icon', 'dialog', 'cursor', 'desktop', 'tag', 'element',
+  'attribute', 'style', 'css', 'html', 'js', 'json', 'xml', 'clone', 'cloning',
+  'copy', 'paste', 'cut', 'delete', 'undo', 'redo', 'save', 'open', 'new', 'edit',
+  'view', 'insert', 'control', 'motion', 'event', 'message', 'broadcast',
+  'operator', 'operators', 'sensing', 'score', 'level', 'game', 'play', 'start',
+  'stop', 'pause', 'resume', 'exit', 'import', 'export', 'publish', 'share',
+  'user', 'admin', 'profile', 'avatar', 'chat', 'bot', 'data', 'text', 'program'
+]);
+
 const UZ_TO_EN_TERMS = {
   'klonlash': 'Cloning',
   'nusxalash': 'Copy',
   'qatlam': 'Layer',
+  'qatlamlar': 'Layers',
   'qirqish': 'Crop',
-  'kesish': 'Cut',
-  'o‘lcham': 'Size',
-  'olcham': 'Size',
+  'kesish': 'Crop',
+  'qirqib': 'Crop',
+  'kesib': 'Crop',
+  'o‘lcham': 'Resize',
+  'olcham': 'Resize',
+  'kattalashtirish': 'Zoom',
+  'kichiklashtirish': 'Zoom',
+  'yaqinlashtirish': 'Zoom',
+  'aylantirish': 'Rotate',
+  'burish': 'Rotate',
   'massiv': 'Array',
   'o‘zgaruvchi': 'Variable',
   'ozgaruvchi': 'Variable',
+  'o‘zgaruvchilar': 'Variables',
   'shart': 'Condition',
   'takrorlash': 'Loop',
+  'takrorlanish': 'Loop',
   'tsikl': 'Loop',
   'sikl': 'Loop',
   'funksiya': 'Function',
   'baza': 'Database',
+  'ma’lumotlar bazasi': 'Database',
+  'malumotlar bazasi': 'Database',
   'malumot': 'Data',
   'ma’lumot': 'Data',
   'toplam': 'Dataset',
   'to‘plam': 'Dataset',
+  'ma’lumotlar to‘plami': 'Dataset',
+  'malumotlar toplami': 'Dataset',
+  'katta ma’lumotlar': 'BigData',
+  'katta malumotlar': 'BigData',
   'saqlash': 'Storage',
+  'xotira': 'Memory',
   'tarmoq': 'Network',
   'qidiruv': 'Search',
-  'xotira': 'Memory',
   'algoritm': 'Algorithm',
   'xavfsizlik': 'Security',
+  'kiberxavfsizlik': 'Cybersecurity',
   'server': 'Server',
   'mijoz': 'Client',
   'brauzer': 'Browser',
   'fayl': 'File',
-  'dastur': 'Software',
+  'dastur': 'Program',
+  'dasturiy': 'Software',
   'qurilma': 'Device',
   'filtr': 'Filter',
   'animatsiya': 'Animation',
   'loyihalash': 'Design',
   'model': 'Model',
   'klasterlash': 'Clustering',
+  'guruhlash': 'Clustering',
   'tasniflash': 'Classification',
   'piksellar': 'Pixels',
   'piksel': 'Pixel',
@@ -873,13 +923,37 @@ const UZ_TO_EN_TERMS = {
   'xronologiya': 'Timeline',
   'vaqt': 'Timeline',
   'vosita': 'Tool',
+  'asbob': 'Tool',
   'shablon': 'Template',
   'bulut': 'Cloud',
   'blokcheyn': 'Blockchain',
   'protokol': 'Protocol',
   'buyruq': 'Command',
-  'kod': 'Code'
+  'kod': 'Code',
+  'qahramon': 'Sprite',
+  'sahna': 'Stage',
+  'fon': 'Backdrop',
+  'libos': 'Costume',
+  'tahrirlash': 'Edit',
+  'chizish': 'Brush',
+  'o‘chirish': 'Eraser',
+  'ochirish': 'Eraser',
+  'to‘ldirish': 'Fill',
+  'toldirish': 'Fill',
+  'shtamp': 'Stamp',
+  'tanlash': 'Select',
+  'bog‘lanish': 'Link',
+  'sahifa': 'Page',
+  'oyna': 'Window',
+  'tugma': 'Button'
 };
+
+function isEnglishTerm(w) {
+  if (!w || typeof w !== 'string') return false;
+  const clean = w.toLowerCase().replace(/[^a-z]/g, '');
+  if (clean.length < 2 || clean.length > 25) return false;
+  return KNOWN_ENGLISH_IT_TERMS.has(clean);
+}
 
 function deriveTypeFromButtons(bank) {
   if (bank.type.length) return;
@@ -887,61 +961,121 @@ function deriveTypeFromButtons(bank) {
   let answer = '';
   let accept = [];
 
-  // 1-ustuvorlik: To'g'ri variant ichida qavsda yoki o'zi toza inglizcha so'z bo'lsa
+  // 1-ustuvorlik: To'g'ri variant ichida qavsda haqiqiy inglizcha termin bo'lsa
+  // masalan: "Klonlash (Cloning)" -> "Cloning", "Kesish (Crop)" -> "Crop"
   for (const q of bank.buttons) {
     const correct = String(q.options[q.correct] || '').trim();
     if (!correct) continue;
 
-    // Qavs ichidagi inglizcha termin: "Klonlash (Cloning)" -> "Cloning"
-    const paren = correct.match(/\(([a-zA-Z]{3,25})\)/);
-    if (paren) {
+    const paren = correct.match(/\(([a-zA-Z]{2,25})\)/);
+    if (paren && (isEnglishTerm(paren[1]) || /^[A-Z][a-z]+$/.test(paren[1]))) {
       cand = q;
       answer = paren[1];
       break;
     }
-
-    // O'zi bitta toza inglizcha so'z: "Dataset", "Clustering", "Storage", "Layer", "Crop"
-    if (/^[a-zA-Z]{3,25}$/.test(correct)) {
-      cand = q;
-      answer = correct;
-      break;
-    }
-
-    // Variant ichidagi alohida inglizcha so'z: "Dataset tushunchasi" -> "Dataset"
-    const engWordMatch = correct.match(/\b([a-zA-Z]{4,25})\b/);
-    if (engWordMatch) {
-      cand = q;
-      answer = engWordMatch[1];
-      break;
-    }
   }
 
-  // 2-ustuvorlik: Savol matnining o'zida yoki variantlarda qatnashgan inglizcha sohaviy atamani aniqlash
+  // 2-ustuvorlik: To'g'ri variantning o'zi bevosita xalqaro inglizcha atama bo'lsa
+  // masalan: "Dataset", "Clustering", "Storage", "Layer", "Crop", "Variable", "Loop"
   if (!cand) {
     for (const q of bank.buttons) {
       const correct = String(q.options[q.correct] || '').trim();
-      const normWord = correct.toLowerCase().replace(/[^a-zʻʼ'a-яёa-z0-9]+/gi, '').trim();
+      if (!correct) continue;
+
+      if (isEnglishTerm(correct)) {
+        cand = q;
+        answer = correct;
+        break;
+      }
+
+      // Variant ichidagi toza inglizcha atama (masalan "Dataset modeli")
+      const words = correct.split(/[\s,.:;()]+/);
+      for (const w of words) {
+        if (isEnglishTerm(w)) {
+          cand = q;
+          answer = w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+          break;
+        }
+      }
+      if (cand) break;
+    }
+  }
+
+  // 3-ustuvorlik: To'g'ri variant o'zbekcha bo'lsa, uni xalqaro inglizcha atamaga o'girish
+  // masalan: "Qatlam" -> "Layer", "Klonlash" -> "Cloning", "To'plam" -> "Dataset"
+  if (!cand) {
+    for (const q of bank.buttons) {
+      const correct = String(q.options[q.correct] || '').trim();
+      if (!correct) continue;
+      const normWord = correct.toLowerCase().replace(/[^a-zʻʼ'a-яё0-9]+/gi, '').trim();
       if (UZ_TO_EN_TERMS[normWord]) {
         cand = q;
         answer = UZ_TO_EN_TERMS[normWord];
         break;
       }
-      const qEng = String(q.text || '').match(/\b([A-Z][a-zA-Z]{3,20})\b/);
-      if (qEng && !['Qaysi', 'Nima', 'Qanday', 'Qachon', 'Nega', 'Ushbu', 'Barcha'].includes(qEng[1])) {
-        // Savol ichidagi inglizcha termin
-        const correctClean = correct.toLowerCase();
-        if (UZ_TO_EN_TERMS[correctClean]) {
-          cand = q;
-          answer = UZ_TO_EN_TERMS[correctClean];
-          break;
-        }
-      }
     }
   }
 
-  // Agar umuman inglizcha atama topilmasa, 9-savolga o'zbekcha so'zni majburlab qo'ymaymiz
-  // (bunda qbank.js bo'sh slot o'rniga xavfsiz buttons variantini qoldiradi).
-  if (!cand || !answer) return;
+  // 4-ustuvorlik: Barcha 8 ta savol matni yoki variantlari ichidan mavzuga oid
+  // xalqaro inglizcha atamani qidirib topish (savollar ichida inglizcha so'z albatta bor)
+  if (!cand) {
+    for (const q of bank.buttons) {
+      // Savol matnidagi inglizcha so'z
+      const qWords = (q.text || '').split(/[\s,.:;()?!'"`]+/);
+      for (const w of qWords) {
+        if (isEnglishTerm(w)) {
+          cand = q;
+          answer = w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+          break;
+        }
+      }
+      if (cand) break;
+
+      // Variantlardagi inglizcha so'z
+      for (const opt of q.options || []) {
+        const optWords = String(opt).split(/[\s,.:;()?!'"`]+/);
+        for (const w of optWords) {
+          if (isEnglishTerm(w)) {
+            cand = q;
+            answer = w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+            break;
+          }
+        }
+        if (cand) break;
+      }
+      if (cand) break;
+    }
+  }
+
+  // 5-ustuvorlik: Savollardagi o'zbekcha kalit tushunchalarni inglizcha atamaga bog'lash
+  if (!cand) {
+    for (const q of bank.buttons) {
+      const fullText = ((q.text || '') + ' ' + (q.options || []).join(' ')).toLowerCase();
+      for (const [uzTerm, enTerm] of Object.entries(UZ_TO_EN_TERMS)) {
+        if (fullText.includes(uzTerm)) {
+          cand = q;
+          answer = enTerm;
+          break;
+        }
+      }
+      if (cand) break;
+    }
+  }
+
+  // Agar umuman hech narsa topilmasa, zaxira sifatida mavzuning eng asosiy
+  // xalqaro kompyuter atamasi tanlanadi (hech qachon o'zbekcha so'z javob bo'lmaydi!)
+  if (!cand || !answer) {
+    if (bank.buttons.length) {
+      cand = bank.buttons[0];
+      answer = 'Program';
+    } else {
+      return;
+    }
+  }
+
+  // Qat'iy tekshiruv: javob faqat bitta inglizcha so'z bo'lishi shart
+  answer = answer.replace(/[^a-zA-Z]/g, '');
+  if (!answer) answer = 'Data';
 
   // Javob va qabul qilinadigan variantlar (kichik, bosh harf, kirillcha o'xshashlik)
   accept = [
