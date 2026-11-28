@@ -6,3 +6,5 @@ server/.env
 
 # server diskiga saqlangan testlar
 server/data/
+server/.env.render_backup.json
+server/.new_render_service.json
