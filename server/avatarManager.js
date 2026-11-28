@@ -3,11 +3,13 @@
    Quizai.uz — Avatar boshqaruvi (Telegram Bot va Admin Panel uchun)
    - Rasmni kvadrat 1024x1024 HD va 2 KB li 96x96 thumb formatiga o'tkazish
    - Pastiga oltin rangli chiroyli ism bannerini joylashtirish
+   - Oldindan ko'rish (Preview/Draft) tizimi: Tasdiqlash, o'zgartirish, bekor qilish
    - Mahalliy diskka saqlash va GitHub'ga doimiy sinxronlash
    ========================================================================= */
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const config = require('./config');
 const avatarFiles = require('./avatars');
 
@@ -19,6 +21,9 @@ try {
 }
 
 const GITHUB_REPO = 'xwzcl/quiz';
+
+// Qoralama (Draft) avatarlar xotirasi: draftId -> { draftId, buffer, label, mode, prompt, fullBuffer, thumbBuffer, previewFilename, createdAt }
+const drafts = new Map();
 
 function getNextAvatarFilename() {
   const dir = path.join(config.root, 'avatar');
@@ -45,11 +50,11 @@ function escXml(s) {
     .replace(/"/g, '&quot;');
 }
 
-async function processImage(inputBuffer, label, mode) {
+async function processImage(inputBuffer, label, mode, prompt) {
   const cleanLabel = escXml((label || '').trim().toUpperCase());
+  const pLower = String(prompt || '').toLowerCase();
 
   if (!sharp) {
-    // Sharp bo'lmasa xavfsiz zaxira: asl buferni qaytaradi
     return { full: inputBuffer, thumb: inputBuffer };
   }
 
@@ -59,10 +64,30 @@ async function processImage(inputBuffer, label, mode) {
   let svgOverlay = '';
 
   if (mode === 'ai') {
-    // "AI uslubi" — Yuzi 100% aniq saqlanadi, rasm tiniqlashtiriladi (sharpen),
-    // ranglar boyitiladi va orqa fonga zamonaviy studiya yorug'ligi, vinetka hamda
-    // hashamatli oltin VIP ramka qo'shiladi.
+    // "AI uslubi" — yuz 100% buzilmasdan tiniqlashtiriladi va orqa fon promtga moslanadi
     pipeline = pipeline.modulate({ saturation: 1.15, brightness: 1.05 }).sharpen({ sigma: 1.2 });
+
+    // Promtga qarab rang va uslubni tanlash
+    let auraColor = '#6366f1'; // standart indigo studiya aulasi
+    let auraSecondary = '#8b5cf6';
+    let borderColor = '#ffd700';
+    let subtitle = '★ QUIZAI YULDUZI ★';
+
+    if (pLower.includes('kiber') || pLower.includes('cyber') || pLower.includes('neon') || pLower.includes('yashil')) {
+      auraColor = '#10b981';
+      auraSecondary = '#06b6d4';
+      subtitle = '★ CYBER CHAMPION ★';
+    } else if (pLower.includes('kosmos') || pLower.includes('space') || pLower.includes('yulduz')) {
+      auraColor = '#3b82f6';
+      auraSecondary = '#ec4899';
+      subtitle = '★ COSMIC STAR ★';
+    } else if (pLower.includes('qizil') || pLower.includes('olov') || pLower.includes('fire')) {
+      auraColor = '#ef4444';
+      auraSecondary = '#f97316';
+      subtitle = '★ QUIZAI CHEMPIONI ★';
+    } else if (pLower.includes('bilimdon') || pLower.includes('maktab') || pLower.includes('alochi') || pLower.includes("a'lochi")) {
+      subtitle = "★ A'LOCHI O'QUVCHI ★";
+    }
 
     svgOverlay = `
       <svg width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
@@ -75,10 +100,10 @@ async function processImage(inputBuffer, label, mode) {
             <stop offset="100%" stop-color="#000000" stop-opacity="0.94"/>
           </radialGradient>
 
-          <!-- Yuqori orqa neon studiya nuri (zamonaviy binafsha/safir aura) -->
+          <!-- Yuqori orqa neon studiya nuri -->
           <radialGradient id="topGlow" cx="50%" cy="0%" r="55%">
-            <stop offset="0%" stop-color="#6366f1" stop-opacity="0.4"/>
-            <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.15"/>
+            <stop offset="0%" stop-color="${auraColor}" stop-opacity="0.45"/>
+            <stop offset="50%" stop-color="${auraSecondary}" stop-opacity="0.18"/>
             <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
           </radialGradient>
 
@@ -91,7 +116,7 @@ async function processImage(inputBuffer, label, mode) {
 
           <!-- Pastki VIP karta foni -->
           <linearGradient id="badgeBg" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#0f172a" stop-opacity="0.82"/>
+            <stop offset="0%" stop-color="#0f172a" stop-opacity="0.85"/>
             <stop offset="100%" stop-color="#020617" stop-opacity="0.98"/>
           </linearGradient>
         </defs>
@@ -102,16 +127,16 @@ async function processImage(inputBuffer, label, mode) {
 
         <!-- Hashamatli oltin ramka -->
         <rect x="14" y="14" width="996" height="996" rx="28" fill="none" stroke="url(#gold)" stroke-width="4" stroke-opacity="0.9"/>
-        <rect x="22" y="22" width="980" height="980" rx="22" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-opacity="0.45"/>
+        <rect x="22" y="22" width="980" height="980" rx="22" fill="none" stroke="${auraColor}" stroke-width="1.5" stroke-opacity="0.45"/>
 
         <!-- Pastki zamonaviy VIP ism kartasi -->
         <rect x="64" y="855" width="896" height="118" rx="24" fill="url(#badgeBg)" stroke="url(#gold)" stroke-width="2.5"/>
         <text x="512" y="915" text-anchor="middle" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="38" fill="url(#gold)" letter-spacing="2">${cleanLabel}</text>
-        <text x="512" y="948" text-anchor="middle" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="700" font-size="16" fill="#38bdf8" letter-spacing="4">★ QUIZAI YULDUZI ★</text>
+        <text x="512" y="948" text-anchor="middle" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="700" font-size="16" fill="#38bdf8" letter-spacing="4">${subtitle}</text>
       </svg>
     `;
   } else {
-    // "O'z holatida" — asl rasmga mutlaqo tegilmaydi, faqat pastki qismiga toza oltin yozuvli gradient banner qo'yiladi
+    // "Oddiy (Asl holatida)" — rasm va fonga mutlaqo tegilmaydi, faqat pastki qismiga toza qora gradient va oltin ism tushadi
     svgOverlay = `
       <svg width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -132,13 +157,145 @@ async function processImage(inputBuffer, label, mode) {
     .webp({ quality: 85 })
     .toBuffer();
 
-  // 3. Maktab kompyuterlari qotmasligi uchun atigi 2-3 KB li 96x96 thumb
   const thumbWebp = await sharp(fullWebp)
     .resize(96, 96, { fit: 'cover' })
     .webp({ quality: 78 })
     .toBuffer();
 
   return { full: fullWebp, thumb: thumbWebp };
+}
+
+/** Oldindan ko'rish (Preview/Draft) yaratish */
+async function createDraft({ buffer, label, mode, prompt }) {
+  const draftId = crypto.randomBytes(6).toString('hex');
+  const processed = await processImage(buffer, label, mode, prompt);
+
+  const avatarDir = path.join(config.root, 'avatar');
+  if (!fs.existsSync(avatarDir)) fs.mkdirSync(avatarDir, { recursive: true });
+
+  const previewFilename = `preview_${draftId}.webp`;
+  const previewPath = path.join(avatarDir, previewFilename);
+  fs.writeFileSync(previewPath, processed.full);
+
+  drafts.set(draftId, {
+    draftId,
+    buffer,
+    label: (label || '').trim(),
+    mode: mode || 'orig',
+    prompt: (prompt || '').trim(),
+    fullBuffer: processed.full,
+    thumbBuffer: processed.thumb,
+    previewFilename,
+    createdAt: Date.now()
+  });
+
+  cleanOldDrafts();
+
+  return {
+    draftId,
+    previewUrl: `${config.siteUrl}/avatar/${previewFilename}`,
+    label: (label || '').trim(),
+    mode: mode || 'orig',
+    prompt: (prompt || '').trim()
+  };
+}
+
+function getDraft(draftId) {
+  return drafts.get(draftId) || null;
+}
+
+/** Mavjud qoralamani yangilash (ism yoki promt o'zgarganda) */
+async function updateDraft({ draftId, label, mode, prompt }) {
+  const draft = drafts.get(draftId);
+  if (!draft) throw new Error('draft_not_found');
+
+  const newLabel = label !== undefined ? label : draft.label;
+  const newMode = mode !== undefined ? mode : draft.mode;
+  const newPrompt = prompt !== undefined ? prompt : draft.prompt;
+
+  const processed = await processImage(draft.buffer, newLabel, newMode, newPrompt);
+  const avatarDir = path.join(config.root, 'avatar');
+  const previewPath = path.join(avatarDir, draft.previewFilename);
+  fs.writeFileSync(previewPath, processed.full);
+
+  draft.label = (newLabel || '').trim();
+  draft.mode = newMode;
+  draft.prompt = (newPrompt || '').trim();
+  draft.fullBuffer = processed.full;
+  draft.thumbBuffer = processed.thumb;
+
+  return {
+    draftId,
+    previewUrl: `${config.siteUrl}/avatar/${draft.previewFilename}?v=${Date.now()}`,
+    label: draft.label,
+    mode: draft.mode,
+    prompt: draft.prompt
+  };
+}
+
+/** Tasdiqlangan qoralamani rasmiy saytga chiqarish */
+async function publishDraft(draftId) {
+  const draft = drafts.get(draftId);
+  if (!draft) throw new Error('draft_not_found');
+
+  const filename = getNextAvatarFilename();
+  const avatarDir = path.join(config.root, 'avatar');
+  const thumbDir = path.join(avatarDir, 'thumb');
+
+  if (!fs.existsSync(avatarDir)) fs.mkdirSync(avatarDir, { recursive: true });
+  if (!fs.existsSync(thumbDir)) fs.mkdirSync(thumbDir, { recursive: true });
+
+  const fullPath = path.join(avatarDir, filename);
+  const thumbPath = path.join(thumbDir, filename);
+
+  fs.writeFileSync(fullPath, draft.fullBuffer);
+  fs.writeFileSync(thumbPath, draft.thumbBuffer);
+
+  // Preview faylini tozalash
+  const previewPath = path.join(avatarDir, draft.previewFilename);
+  if (fs.existsSync(previewPath)) {
+    try { fs.unlinkSync(previewPath); } catch (e) {}
+  }
+
+  // Nomlar ro'yxatiga yozish
+  const labels = avatarFiles.getLabels();
+  labels[filename] = draft.label || filename;
+  avatarFiles.saveLabels(labels);
+  avatarFiles.clearCache();
+
+  // Orqa fonda GitHub'ga ham yuklash
+  syncFileToGitHub(`avatar/${filename}`, draft.fullBuffer, `feat: add avatar ${filename} (${draft.label})`);
+  syncFileToGitHub(`avatar/thumb/${filename}`, draft.thumbBuffer, `feat: add avatar thumb ${filename}`);
+  syncFileToGitHub('avatar/labels.json', Buffer.from(JSON.stringify(labels, null, 2)), `chore: update avatar labels for ${filename}`);
+
+  drafts.delete(draftId);
+
+  return {
+    filename,
+    label: labels[filename],
+    fullUrl: `/avatar/${filename}`,
+    thumbUrl: `/avatar/thumb/${filename}`
+  };
+}
+
+function discardDraft(draftId) {
+  const draft = drafts.get(draftId);
+  if (draft) {
+    const previewPath = path.join(config.root, 'avatar', draft.previewFilename);
+    if (fs.existsSync(previewPath)) {
+      try { fs.unlinkSync(previewPath); } catch (e) {}
+    }
+    drafts.delete(draftId);
+  }
+}
+
+function cleanOldDrafts() {
+  const cutoff = Date.now() - 2 * 3600 * 1000;
+  for (const [id, d] of drafts.entries()) {
+    if (d.createdAt < cutoff) {
+      discardDraft(id);
+    }
+  }
 }
 
 /** GitHub'ga yangi faylni orqa fonda yuklash */
@@ -181,40 +338,10 @@ async function syncFileToGitHub(filePath, contentBuffer, message) {
   }
 }
 
-/** Yangi avatar qo'shish */
-async function addAvatar({ buffer, label, mode }) {
-  const filename = getNextAvatarFilename();
-  const avatarDir = path.join(config.root, 'avatar');
-  const thumbDir = path.join(avatarDir, 'thumb');
-
-  if (!fs.existsSync(avatarDir)) fs.mkdirSync(avatarDir, { recursive: true });
-  if (!fs.existsSync(thumbDir)) fs.mkdirSync(thumbDir, { recursive: true });
-
-  const processed = await processImage(buffer, label, mode);
-
-  const fullPath = path.join(avatarDir, filename);
-  const thumbPath = path.join(thumbDir, filename);
-
-  fs.writeFileSync(fullPath, processed.full);
-  fs.writeFileSync(thumbPath, processed.thumb);
-
-  // Nomlar ro'yxatiga yozish
-  const labels = avatarFiles.getLabels();
-  labels[filename] = (label || '').trim() || filename;
-  avatarFiles.saveLabels(labels);
-  avatarFiles.clearCache();
-
-  // Orqa fonda GitHub'ga ham yuklash (server qayta ishga tushsa ham o'chib ketmasligi uchun)
-  syncFileToGitHub(`avatar/${filename}`, processed.full, `feat: add avatar ${filename} (${label})`);
-  syncFileToGitHub(`avatar/thumb/${filename}`, processed.thumb, `feat: add avatar thumb ${filename}`);
-  syncFileToGitHub('avatar/labels.json', Buffer.from(JSON.stringify(labels, null, 2)), `chore: update avatar labels for ${filename}`);
-
-  return {
-    filename,
-    label: labels[filename],
-    fullUrl: `/avatar/${filename}`,
-    thumbUrl: `/avatar/thumb/${filename}`
-  };
+/** To'g'ridan-to'g'ri (Admin panel uchun) avatar qo'shish */
+async function addAvatar({ buffer, label, mode, prompt }) {
+  const draft = await createDraft({ buffer, label, mode, prompt });
+  return await publishDraft(draft.draftId);
 }
 
 /** Avatarni o'chirish */
@@ -232,7 +359,6 @@ async function deleteAvatar(filename) {
   avatarFiles.saveLabels(labels);
   avatarFiles.clearCache();
 
-  // GitHub'dagi fayllarni ham o'chirish
   const token = process.env.GITHUB_TOKEN;
   if (token) {
     for (const p of [`avatar/${safeName}`, `avatar/thumb/${safeName}`]) {
@@ -271,6 +397,11 @@ async function editAvatarLabel(filename, newLabel) {
 module.exports = {
   getNextAvatarFilename,
   processImage,
+  createDraft,
+  getDraft,
+  updateDraft,
+  publishDraft,
+  discardDraft,
   addAvatar,
   deleteAvatar,
   editAvatarLabel

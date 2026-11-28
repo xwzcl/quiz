@@ -355,29 +355,77 @@ function esc(s) {
 }
 
 /* ---------------------------------------------------- avatarlar boshqaruvi */
-const pendingAvatars = new Map(); // token -> { fileId, label, chatId }
 
-function avatarModeKeyboard(token) {
+async function downloadTelegramFile(fileId) {
+  const fileInfo = await call('getFile', { file_id: fileId });
+  if (!fileInfo || !fileInfo.ok || !fileInfo.result || !fileInfo.result.file_path) {
+    throw new Error('Telegramdan rasmni yuklab bo‘lmadi');
+  }
+  const fileUrl = `https://api.telegram.org/file/bot${config.telegram.botToken}/${fileInfo.result.file_path}`;
+  const res = await fetch(fileUrl);
+  if (!res.ok) throw new Error('Telegram fayl serveri javob bermadi');
+  const arrayBuf = await res.arrayBuffer();
+  return Buffer.from(arrayBuf);
+}
+
+function avatarModeKeyboard() {
   return {
     inline_keyboard: [
-      [{ text: '🖼 O‘z holatida chiqarish', callback_data: 'av_orig_' + token }],
-      [{ text: '🤖 AI orqali bezatish', callback_data: 'av_ai_' + token }],
-      [{ text: '❌ Bekor qilish', callback_data: 'av_cancel_' + token }]
+      [{ text: '🖼 Oddiy (Asl holatida)', callback_data: 'av_m_orig' }],
+      [{ text: '🤖 AI uslubida (Maxsus istak bilan)', callback_data: 'av_m_ai' }],
+      [{ text: '❌ Bekor qilish', callback_data: 'av_m_cancel' }]
     ]
   };
+}
+
+function avatarPreviewKeyboard(draftId, mode) {
+  if (mode === 'ai') {
+    return {
+      inline_keyboard: [
+        [{ text: '✅ Saytga chiqarish (Tasdiqlash)', callback_data: 'av_pub_' + draftId }],
+        [{ text: '🔄 Promtni o‘zgartirish', callback_data: 'av_reprompt_' + draftId }],
+        [{ text: '🖼 Oddiy rejimga o‘tkazish', callback_data: 'av_toorig_' + draftId }],
+        [{ text: '❌ Bekor qilish', callback_data: 'av_can_' + draftId }]
+      ]
+    };
+  }
+  return {
+    inline_keyboard: [
+      [{ text: '✅ Saytga chiqarish (Tasdiqlash)', callback_data: 'av_pub_' + draftId }],
+      [{ text: '✏️ Ismini o‘zgartirish', callback_data: 'av_ren_' + draftId }],
+      [{ text: '🤖 AI uslubiga o‘tkazish', callback_data: 'av_toai_' + draftId }],
+      [{ text: '❌ Bekor qilish', callback_data: 'av_can_' + draftId }]
+    ]
+  };
+}
+
+async function sendAvatarPreview(chatId, draft, captionHeader) {
+  const caption =
+    `${captionHeader}\n\n` +
+    `👤 Ismi: <b>${esc(draft.label)}</b>\n` +
+    (draft.prompt ? `✨ Istak (promt): <i>${esc(draft.prompt)}</i>\n` : '') +
+    `⚡️ Hajmi: <b>2 KB</b>\n\n` +
+    `<i>Yoqdimi? Saytga chiqarilsinmi?</i>`;
+
+  await call('sendPhoto', {
+    chat_id: chatId,
+    photo: draft.previewUrl,
+    caption: caption,
+    parse_mode: 'HTML',
+    reply_markup: avatarPreviewKeyboard(draft.draftId, draft.mode)
+  });
 }
 
 async function handleAdminAvatarPhoto(chatId, profile, fileId, caption) {
   const label = String(caption || '').trim();
   if (label) {
-    const token = crypto.randomBytes(6).toString('hex');
-    pendingAvatars.set(token, { fileId, label, chatId });
+    chatState.set(chatId, { step: 'await_mode', fileId, label });
     await sendMessage(
       chatId,
       `📸 <b>Yangi avatar uchun rasm qabul qilindi!</b>\n\n` +
       `👤 Ismi: <b>${esc(label)}</b>\n\n` +
-      `Qaysi usulda chiqarishni xohlaysiz?`,
-      { reply_markup: avatarModeKeyboard(token) }
+      `Qaysi rejimda tayyorlaymiz?`,
+      { reply_markup: avatarModeKeyboard() }
     );
   } else {
     chatState.set(chatId, { step: 'await_avatar_name', fileId });
@@ -401,66 +449,135 @@ async function handleAdminAvatarNameText(chatId, text) {
     return sendMessage(chatId, 'Ism juda qisqa. Qaytadan yozib yuboring:', { reply_markup: backKeyboard() });
   }
 
-  const token = crypto.randomBytes(6).toString('hex');
-  pendingAvatars.set(token, { fileId: st.fileId, label, chatId });
+  chatState.set(chatId, { step: 'await_mode', fileId: st.fileId, label });
   await sendMessage(
     chatId,
     `📸 <b>Avatar tayyorlash</b>\n\n` +
     `👤 Ismi: <b>${esc(label)}</b>\n\n` +
-    `Qaysi usulda chiqarishni xohlaysiz?`,
-    { reply_markup: avatarModeKeyboard(token) }
+    `Qaysi rejimda tayyorlaymiz?`,
+    { reply_markup: avatarModeKeyboard() }
   );
 }
 
 async function handleAvatarCallback(callbackFrom, callbackId, data, chatId) {
-  if (data.startsWith('av_cancel_')) {
-    const token = data.slice('av_cancel_'.length);
-    pendingAvatars.delete(token);
+  // Bekor qilish
+  if (data === 'av_m_cancel' || data.startsWith('av_can_')) {
+    const draftId = data.startsWith('av_can_') ? data.slice('av_can_'.length) : null;
+    if (draftId) avatarManager.discardDraft(draftId);
+    chatState.delete(chatId);
     await answerCallbackQuery(callbackId, 'Bekor qilindi.');
     return sendMessage(chatId, '❌ Avatar qo‘shish bekor qilindi.', { reply_markup: menuKeyboard(true) });
   }
 
-  const isAi = data.startsWith('av_ai_');
-  const token = data.slice(isAi ? 'av_ai_'.length : 'av_orig_'.length);
-  const pending = pendingAvatars.get(token);
-  if (!pending) {
-    return answerCallbackQuery(callbackId, 'Ushbu so‘rov eskirgan.');
+  // Oddiy rejim tanlandi
+  if (data === 'av_m_orig') {
+    const st = chatState.get(chatId);
+    if (!st || !st.fileId) {
+      return answerCallbackQuery(callbackId, 'Ushbu so‘rov eskirgan.');
+    }
+    await answerCallbackQuery(callbackId, 'Oddiy rejimda tayyorlanmoqda... ⏳');
+    await sendMessage(chatId, '⏳ Rasm tayyorlanmoqda, biroz kuting...');
+
+    try {
+      const buffer = await downloadTelegramFile(st.fileId);
+      const draft = await avatarManager.createDraft({
+        buffer,
+        label: st.label,
+        mode: 'orig'
+      });
+      chatState.delete(chatId);
+      await sendAvatarPreview(chatId, draft, '🖼 <b>Oddiy rejim — Tayyor avatar ko‘rinishi</b>');
+    } catch (e) {
+      console.error('[av_m_orig]', e);
+      await sendMessage(chatId, '❌ Xatolik: ' + esc(e.message), { reply_markup: menuKeyboard(true) });
+    }
+    return;
   }
-  pendingAvatars.delete(token);
 
-  await answerCallbackQuery(callbackId, 'Tayyorlanmoqda... ⏳');
-  await sendMessage(chatId, '⏳ Rasm qayta ishlanmoqda va saytga joylanmoqda, biroz kuting...');
+  // AI rejim tanlandi (promt so'rash)
+  if (data === 'av_m_ai' || data.startsWith('av_toai_')) {
+    let draftId = null;
+    let fileId = null;
+    let label = '';
 
-  try {
-    const fileInfo = await call('getFile', { file_id: pending.fileId });
-    if (!fileInfo || !fileInfo.ok || !fileInfo.result || !fileInfo.result.file_path) {
-      throw new Error('Telegramdan rasmni yuklab bo‘lmadi');
+    if (data.startsWith('av_toai_')) {
+      draftId = data.slice('av_toai_'.length);
+      const d = avatarManager.getDraft(draftId);
+      if (d) {
+        label = d.label;
+      }
+    } else {
+      const st = chatState.get(chatId);
+      if (st) {
+        fileId = st.fileId;
+        label = st.label;
+      }
     }
 
-    const fileUrl = `https://api.telegram.org/file/bot${config.telegram.botToken}/${fileInfo.result.file_path}`;
-    const res = await fetch(fileUrl);
-    if (!res.ok) throw new Error('Telegram fayl serveri javob bermadi');
-    const arrayBuf = await res.arrayBuffer();
-    const buffer = Buffer.from(arrayBuf);
-
-    const created = await avatarManager.addAvatar({
-      buffer,
-      label: pending.label,
-      mode: isAi ? 'ai' : 'orig'
-    });
-
-    await sendMessage(
+    chatState.set(chatId, { step: 'await_avatar_prompt', draftId, fileId, label });
+    await answerCallbackQuery(callbackId, 'Promt kiriting.');
+    return sendMessage(
       chatId,
-      `🎉 <b>Yangi avatar muvaffaqiyatli qo‘shildi!</b>\n\n` +
-      `🆔 Fayl: <code>${esc(created.filename)}</code>\n` +
-      `👤 Ism: <b>${esc(created.label)}</b>\n` +
-      `⚡️ Hajmi: <b>2 KB</b> (har qanday kompyuterda qotmasdan ishlaydi)\n` +
-      `🌐 Sayt: <a href="${config.siteUrl}">quizai.uz</a> da barcha o‘quvchilarga ko‘rinadi!`,
-      { reply_markup: menuKeyboard(true) }
+      `🤖 <b>AI uslubi — istaklaringizni (promt) yozing:</b>\n\n` +
+      `Avatar qanday ko‘rinishda bo‘lsin? Qanday fon, yorug‘lik yoki tagiga nimalar yozilsin?\n\n` +
+      `<i>Masalan:</i>\n` +
+      `• <i>"Orqa foni kosmos bo‘lsin, tagiga BILIMDON deb yozilsin"</i>\n` +
+      `• <i>"Kiberpank neon yashil nur bo‘lsin"</i>\n` +
+      `• <i>"Oltin neon studiya nuri"</i>\n` +
+      `• <i>Yoki shunchaki "Standart" deb yozib yuboring:</i>`,
+      { reply_markup: backKeyboard() }
     );
-  } catch (e) {
-    console.error('[telegramBot.handleAvatarCallback]', e);
-    await sendMessage(chatId, `❌ Xatolik: ${esc(e.message)}`, { reply_markup: menuKeyboard(true) });
+  }
+
+  // Promtni qaytadan o'zgartirish
+  if (data.startsWith('av_reprompt_')) {
+    const draftId = data.slice('av_reprompt_'.length);
+    chatState.set(chatId, { step: 'await_avatar_prompt', draftId });
+    await answerCallbackQuery(callbackId, 'Yangi promt kiriting.');
+    return sendMessage(chatId, '🤖 <b>Yangi istagingizni (promt) yozib yuboring:</b>', { reply_markup: backKeyboard() });
+  }
+
+  // Ismini o'zgartirish
+  if (data.startsWith('av_ren_')) {
+    const draftId = data.slice('av_ren_'.length);
+    chatState.set(chatId, { step: 'await_avatar_rename', draftId });
+    await answerCallbackQuery(callbackId, 'Yangi ism kiriting.');
+    return sendMessage(chatId, '✏️ <b>Yangi ism/familiyani yozib yuboring:</b>', { reply_markup: backKeyboard() });
+  }
+
+  // Oddiy rejimga qaytarish
+  if (data.startsWith('av_toorig_')) {
+    const draftId = data.slice('av_toorig_'.length);
+    await answerCallbackQuery(callbackId, 'Oddiy rejimga o‘tkazilmoqda... ⏳');
+    try {
+      const draft = await avatarManager.updateDraft({ draftId, mode: 'orig', prompt: '' });
+      await sendAvatarPreview(chatId, draft, '🖼 <b>Oddiy rejim — Tayyor avatar ko‘rinishi</b>');
+    } catch (e) {
+      await sendMessage(chatId, '❌ Xatolik: ' + esc(e.message));
+    }
+    return;
+  }
+
+  // Saytga chiqarish (Tasdiqlash!)
+  if (data.startsWith('av_pub_')) {
+    const draftId = data.slice('av_pub_'.length);
+    await answerCallbackQuery(callbackId, 'Saytga chiqarilmoqda... ⏳');
+    try {
+      const created = await avatarManager.publishDraft(draftId);
+      await sendMessage(
+        chatId,
+        `🎉 <b>Avatar muvaffaqiyatli saytga joylandi!</b>\n\n` +
+        `🆔 Fayl: <code>${esc(created.filename)}</code>\n` +
+        `👤 Ism: <b>${esc(created.label)}</b>\n` +
+        `⚡️ Hajmi: <b>2 KB</b> (qotmaydi)\n` +
+        `🌐 Sayt: <a href="${config.siteUrl}">quizai.uz</a> da barcha o‘quvchilarga ko‘rinadi!`,
+        { reply_markup: menuKeyboard(true) }
+      );
+    } catch (e) {
+      console.error('[av_pub]', e);
+      await sendMessage(chatId, '❌ Xatolik: ' + esc(e.message), { reply_markup: menuKeyboard(true) });
+    }
+    return;
   }
 }
 
@@ -516,6 +633,41 @@ async function handleUpdate(update) {
       if (m.text) {
         const st = chatState.get(chatId);
         if (st && st.step === 'await_avatar_name' && admin) return handleAdminAvatarNameText(chatId, m.text);
+
+        // Promt kelganda
+        if (st && st.step === 'await_avatar_prompt' && admin) {
+          chatState.delete(chatId);
+          await sendMessage(chatId, '⏳ AI avatar tayyorlanmoqda, biroz kuting...');
+          try {
+            let draft;
+            if (st.draftId) {
+              draft = await avatarManager.updateDraft({ draftId: st.draftId, mode: 'ai', prompt: m.text });
+            } else if (st.fileId) {
+              const buffer = await downloadTelegramFile(st.fileId);
+              draft = await avatarManager.createDraft({ buffer, label: st.label, mode: 'ai', prompt: m.text });
+            }
+            if (draft) {
+              await sendAvatarPreview(chatId, draft, '🤖 <b>AI uslubi — Tayyor avatar ko‘rinishi</b>');
+            }
+          } catch (e) {
+            console.error('[await_avatar_prompt]', e);
+            await sendMessage(chatId, '❌ Xatolik: ' + esc(e.message), { reply_markup: menuKeyboard(true) });
+          }
+          return;
+        }
+
+        // Qayta nomlash kelganda
+        if (st && st.step === 'await_avatar_rename' && admin) {
+          chatState.delete(chatId);
+          try {
+            const draft = await avatarManager.updateDraft({ draftId: st.draftId, label: m.text.trim() });
+            await sendAvatarPreview(chatId, draft, '✏️ <b>Yangi ism bilan — Avatar ko‘rinishi</b>');
+          } catch (e) {
+            await sendMessage(chatId, '❌ Xatolik: ' + esc(e.message), { reply_markup: menuKeyboard(true) });
+          }
+          return;
+        }
+
         if (st && st.step === 'await_topic') return handleTopicText(chatId, profile, m.text);
         if (st && st.step === 'await_amount') return handleAmountText(chatId, m.text);
         return handleStart(chatId, profile);
@@ -535,7 +687,7 @@ async function handleUpdate(update) {
         await handleAvatarDeleteCallback(cq.from || {}, cq.id, data, chatId);
         return;
       }
-      if (data.startsWith('av_orig_') || data.startsWith('av_ai_') || data.startsWith('av_cancel_')) {
+      if (data.startsWith('av_')) {
         await handleAvatarCallback(cq.from || {}, cq.id, data, chatId);
         return;
       }
