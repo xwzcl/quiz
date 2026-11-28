@@ -601,6 +601,68 @@
     }
   }
 
+  /* ------------------------------------------------- Katta avatar preview */
+  function showAdminAvatarPreview(imgWrap, avId, label) {
+    let card = document.getElementById('av7xCard');
+    if (!card) {
+      card = document.createElement('div');
+      card.id = 'av7xCard';
+      card.className = 'av-hover-card';
+      card.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(card);
+    }
+
+    const src = '/avatar/' + encodeURIComponent(avId) + '?v=' + Date.now();
+    card.innerHTML =
+      '<div class="av-hover-card-img-wrap"><img class="av-hover-card-img" src="' + src + '" alt="' + esc(label) + '" width="310" height="310" decoding="async"></div>' +
+      '<div class="av-hover-card-meta"><div class="av-hover-card-name" style="font-size:16px; font-weight:800; color:#ffd700;">' + esc(label || avId) + '</div><div style="font-size:11px; color:#8b949e; margin-top:2px; font-family:monospace;">' + esc(avId) + '</div></div>';
+    card.hidden = false;
+
+    const rect = imgWrap.getBoundingClientRect();
+    const cardWidth = 334;
+    const cardHeight = 380;
+    const pad = 16;
+
+    let left, top;
+    if (rect.right + pad + cardWidth <= window.innerWidth) {
+      left = rect.right + pad;
+      top = Math.max(pad, Math.min(window.innerHeight - cardHeight - pad, rect.top + rect.height / 2 - cardHeight / 2));
+    } else if (rect.left - pad - cardWidth >= 0) {
+      left = rect.left - pad - cardWidth;
+      top = Math.max(pad, Math.min(window.innerHeight - cardHeight - pad, rect.top + rect.height / 2 - cardHeight / 2));
+    } else {
+      left = Math.max(pad, (window.innerWidth - cardWidth) / 2);
+      top = Math.max(pad, Math.min(window.innerHeight - cardHeight - pad, rect.bottom + 10));
+      if (top + cardHeight > window.innerHeight) top = Math.max(pad, rect.top - cardHeight - 10);
+    }
+
+    card.style.left = Math.round(left) + 'px';
+    card.style.top = Math.round(top) + 'px';
+  }
+
+  function hideAdminAvatarPreview() {
+    const card = document.getElementById('av7xCard');
+    if (card) card.hidden = true;
+  }
+
+  function openAvatarModal(avId, label) {
+    hideAdminAvatarPreview();
+    const modal = $('#avatarPreviewModal');
+    const img = $('#avModalImg');
+    const title = $('#avModalTitle');
+    const sub = $('#avModalSub');
+    if (!modal) return;
+    if (img) img.src = '/avatar/' + encodeURIComponent(avId) + '?v=' + Date.now();
+    if (title) title.textContent = label || avId;
+    if (sub) sub.textContent = avId;
+    modal.hidden = false;
+  }
+
+  function closeAvatarModal() {
+    const modal = $('#avatarPreviewModal');
+    if (modal) modal.hidden = true;
+  }
+
   function renderAvatars() {
     const grid = $('#adminAvatarGrid');
     if (!grid) return;
@@ -628,8 +690,8 @@
       const fullUrl = '/avatar/' + encodeURIComponent(av.id) + '?v=' + Date.now();
       const thumbUrl = '/avatar/thumb/' + encodeURIComponent(av.id) + '?v=' + Date.now();
       return (
-        '<div style="background:var(--bg-card,#1e2026); border:1px solid var(--border,#2d3139); border-radius:12px; padding:12px; display:flex; flex-direction:column; align-items:center; text-align:center; position:relative; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.15);">' +
-          '<div style="position:relative; width:84px; height:84px; margin-bottom:8px;">' +
+        '<div style="background:var(--bg-card,#1e2026); border:1px solid var(--border,#2d3139); border-radius:12px; padding:12px; display:flex; flex-direction:column; align-items:center; text-align:center; position:relative; overflow:visible; box-shadow:0 4px 12px rgba(0,0,0,0.15);">' +
+          '<div class="av-zoom-card-img" data-av-zoom="' + esc(av.id) + '" data-av-label="' + esc(av.label) + '" style="position:relative; width:84px; height:84px; margin-bottom:8px; cursor:zoom-in;" title="Kattalashtirish (ustiga borsangiz yoki bossangiz katta bo‘ladi)">' +
             '<img src="' + esc(fullUrl) + '" alt="' + esc(av.label) + '" style="width:100%; height:100%; border-radius:50%; object-fit:cover; border:2.5px solid #f5c518; background:#111; box-shadow:0 0 10px rgba(245,197,24,0.25);" loading="lazy" onerror="this.src=\'' + esc(thumbUrl) + '\'"/>' +
           '</div>' +
           '<div style="font-size:13px; font-weight:700; line-height:1.2; height:30px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; margin-bottom:4px; color:#fff;" title="' + esc(av.label) + '">' + esc(av.label) + '</div>' +
@@ -844,7 +906,44 @@
       });
 
     if ($('#avUploadBtn')) $('#avUploadBtn').addEventListener('click', handleAvatarUpload);
-    if ($('#adminAvatarGrid')) $('#adminAvatarGrid').addEventListener('click', handleAvatarClick);
+    if ($('#adminAvatarGrid')) {
+      $('#adminAvatarGrid').addEventListener('click', handleAvatarClick);
+
+      // Sichqoncha rasm ustiga borganda katta 7x HD ko'rinish chiqadi
+      let previewAv = null;
+      $('#adminAvatarGrid').addEventListener('pointerover', (e) => {
+        const wrap = e.target.closest('[data-av-zoom]');
+        if (!wrap) return;
+        const avId = wrap.dataset.avZoom;
+        const label = wrap.dataset.avLabel;
+        if (avId && avId !== previewAv) {
+          previewAv = avId;
+          showAdminAvatarPreview(wrap, avId, label);
+        }
+      });
+      $('#adminAvatarGrid').addEventListener('pointerleave', () => {
+        previewAv = null;
+        hideAdminAvatarPreview();
+      });
+      $('#adminAvatarGrid').addEventListener('scroll', () => {
+        previewAv = null;
+        hideAdminAvatarPreview();
+      }, { passive: true });
+      $('#adminAvatarGrid').addEventListener('click', (e) => {
+        const wrap = e.target.closest('[data-av-zoom]');
+        if (wrap) {
+          openAvatarModal(wrap.dataset.avZoom, wrap.dataset.avLabel);
+        }
+      });
+    }
+
+    if ($('#avModalClose')) $('#avModalClose').addEventListener('click', closeAvatarModal);
+    if ($('#avatarPreviewModal')) {
+      $('#avatarPreviewModal').addEventListener('click', (e) => {
+        if (e.target === $('#avatarPreviewModal')) closeAvatarModal();
+      });
+    }
+
     if ($('#avSearch')) $('#avSearch').addEventListener('input', renderAvatars);
     if ($('#avSort')) $('#avSort').addEventListener('change', renderAvatars);
 

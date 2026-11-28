@@ -2228,6 +2228,16 @@ input[type='range']::-moz-range-thumb {
     height: min(82vw, 280px);
   }
 }
+
+.av-zoom-card-img {
+  cursor: zoom-in;
+  transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.22s ease;
+}
+.av-zoom-card-img:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 22px rgba(245, 197, 24, 0.8) !important;
+  z-index: 5;
+}
 .av-badge {
   display: grid;
   place-items: center;
