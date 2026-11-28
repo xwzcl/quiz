@@ -436,25 +436,20 @@ async function api(req, res, url) {
 
   // Admin: Avatarlar ro'yxatini boshqarish
   if (url === '/api/admin/avatars' && req.method === 'GET') {
-    const session = auth.getSession(req);
-    if (!session || !auth.isAdmin(session.email)) {
-      return json(res, 403, { ok: false, error: 'not_allowed' });
-    }
+    const token = new URL(req.url, 'http://x').searchParams.get('token');
+    if (!requireAdmin(res, token)) return;
     return json(res, 200, { ok: true, avatars: avatarFiles.list() });
   }
 
   // Admin: Avatarni o'chirish
   if (url === '/api/admin/avatars/delete' && req.method === 'POST') {
-    const session = auth.getSession(req);
-    if (!session || !auth.isAdmin(session.email)) {
-      return json(res, 403, { ok: false, error: 'not_allowed' });
-    }
     let body;
     try {
       body = await readBody(req, 1e5);
     } catch (e) {
       return json(res, 400, { ok: false, error: 'bad_request' });
     }
+    if (!requireAdmin(res, body && body.token)) return;
     const filename = body && body.filename;
     if (!filename) return json(res, 400, { ok: false, error: 'bad_filename' });
     try {
@@ -467,16 +462,13 @@ async function api(req, res, url) {
 
   // Admin: Avatarni tahrirlash (nomini o'zgartirish)
   if (url === '/api/admin/avatars/edit' && req.method === 'POST') {
-    const session = auth.getSession(req);
-    if (!session || !auth.isAdmin(session.email)) {
-      return json(res, 403, { ok: false, error: 'not_allowed' });
-    }
     let body;
     try {
       body = await readBody(req, 1e5);
     } catch (e) {
       return json(res, 400, { ok: false, error: 'bad_request' });
     }
+    if (!requireAdmin(res, body && body.token)) return;
     const { filename, label } = body || {};
     if (!filename || !label) return json(res, 400, { ok: false, error: 'missing_params' });
     try {
@@ -489,16 +481,13 @@ async function api(req, res, url) {
 
   // Admin: Saytdan to'g'ridan-to'g'ri avatar yuklash
   if (url === '/api/admin/avatars/upload' && req.method === 'POST') {
-    const session = auth.getSession(req);
-    if (!session || !auth.isAdmin(session.email)) {
-      return json(res, 403, { ok: false, error: 'not_allowed' });
-    }
     let body;
     try {
       body = await readBody(req, 1e7); // 10MB
     } catch (e) {
       return json(res, 400, { ok: false, error: 'bad_request' });
     }
+    if (!requireAdmin(res, body && body.token)) return;
     const { dataBase64, label, mode } = body || {};
     if (!dataBase64 || !label) return json(res, 400, { ok: false, error: 'missing_params' });
     try {
