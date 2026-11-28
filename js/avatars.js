@@ -172,7 +172,9 @@
   let IMAGES = [];
   const imgById = {};
 
+  let avatarVersion = Date.now();
   function setImages(list) {
+    avatarVersion = Date.now();
     IMAGES = (list || [])
       .map((it) => {
         const id = String((it && it.id) || it || '').trim();
@@ -181,8 +183,8 @@
           id: id,
           label: (it && it.label) || id.replace(/\.[a-z0-9]+$/i, ''),
           tint: 'var(--brand)',
-          src: 'avatar/' + encodeURIComponent(id),
-          thumb: 'avatar/thumb/' + encodeURIComponent(id)
+          src: 'avatar/' + encodeURIComponent(id) + '?v=' + avatarVersion,
+          thumb: 'avatar/thumb/' + encodeURIComponent(id) + '?v=' + avatarVersion
         };
       })
       .filter(Boolean);

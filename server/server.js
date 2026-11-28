@@ -72,16 +72,15 @@ function serveStatic(req, res, urlPath) {
       return serveStatic(req, res, '/index.html');
     }
     const type = MIME[path.extname(full).toLowerCase()] || 'application/octet-stream';
-    // Rasm/musiqa fayllari o'zgarmaydi — uzoq keshlanadi (sinfda 20-30
-    // kompyuter avatarlarni har 5 daqiqada qaytadan yuklab olmasin).
-    const isAsset = /^(avatar|mp3)([\\/])/i.test(relNorm);
+    const isAvatar = /^(avatar)([\\/])/i.test(relNorm);
+    const isMp3 = /^(mp3)([\\/])/i.test(relNorm);
     res.writeHead(200, {
       'Content-Type': type,
       'Content-Length': st.size,
       'Cache-Control':
-        rel === 'index.html' || rel.endsWith('.js')
+        rel === 'index.html' || rel.endsWith('.js') || isAvatar
           ? 'no-cache, must-revalidate'
-          : isAsset
+          : isMp3
           ? 'public, max-age=604800'
           : 'public, max-age=300'
     });
