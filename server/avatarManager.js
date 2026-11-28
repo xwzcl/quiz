@@ -58,8 +58,24 @@ async function processImage(inputBuffer, label, mode, prompt) {
     return { full: inputBuffer, thumb: inputBuffer };
   }
 
-  // 1. Asosiy 1024x1024 kvadrat rasmni markazdan kesib tayyorlash
-  let pipeline = sharp(inputBuffer).resize(1024, 1024, { fit: 'cover', position: 'center' });
+  // 1. Asosiy 1024x1024 kvadrat rasmni kalla va yuz kesilmasdan tayyorlash
+  let cropPosition = 'center';
+  try {
+    const meta = await sharp(inputBuffer).metadata();
+    const w = meta.width || 1024;
+    const h = meta.height || 1024;
+    if (sharp.strategy && sharp.strategy.attention) {
+      // Yuz va muhim ob'yektlarni avtomatik aniqlab markazga oladi
+      cropPosition = sharp.strategy.attention;
+    } else if (h > w) {
+      // Vertikal telefon/selfi rasmlarida bosh doim tepada bo'ladi — 'top' kallani to'liq saqlaydi
+      cropPosition = 'top';
+    }
+  } catch (e) {
+    cropPosition = 'center';
+  }
+
+  let pipeline = sharp(inputBuffer).resize(1024, 1024, { fit: 'cover', position: cropPosition });
 
   let svgOverlay = '';
 
