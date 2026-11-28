@@ -263,10 +263,14 @@ async function publishDraft(draftId) {
   avatarFiles.saveLabels(labels);
   avatarFiles.clearCache();
 
-  // Orqa fonda GitHub'ga ham yuklash
-  syncFileToGitHub(`avatar/${filename}`, draft.fullBuffer, `feat: add avatar ${filename} (${draft.label})`);
-  syncFileToGitHub(`avatar/thumb/${filename}`, draft.thumbBuffer, `feat: add avatar thumb ${filename}`);
-  syncFileToGitHub('avatar/labels.json', Buffer.from(JSON.stringify(labels, null, 2)), `chore: update avatar labels for ${filename}`);
+  // Orqa fonda GitHub'ga ham yuklash (ketma-ket, xatolarsiz)
+  try {
+    await syncFileToGitHub(`avatar/${filename}`, draft.fullBuffer, `feat: add avatar ${filename} (${draft.label})`);
+    await syncFileToGitHub(`avatar/thumb/${filename}`, draft.thumbBuffer, `feat: add avatar thumb ${filename}`);
+    await syncFileToGitHub('avatar/labels.json', Buffer.from(JSON.stringify(labels, null, 2)), `chore: update avatar labels for ${filename}`);
+  } catch (err) {
+    console.error('[publishDraft git sync error]', err);
+  }
 
   drafts.delete(draftId);
 

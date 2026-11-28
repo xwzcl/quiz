@@ -605,10 +605,18 @@
     const grid = $('#adminAvatarGrid');
     if (!grid) return;
     const q = ($('#avSearch') && $('#avSearch').value || '').trim().toLowerCase();
-    const list = avatarList.filter((av) => {
+    const sort = ($('#avSort') && $('#avSort').value) || 'newest';
+
+    let list = avatarList.filter((av) => {
       if (!q) return true;
       return (av.label || '').toLowerCase().indexOf(q) >= 0 || (av.id || '').toLowerCase().indexOf(q) >= 0;
     });
+
+    if (sort === 'newest') {
+      list = list.slice().reverse();
+    } else if (sort === 'az') {
+      list = list.slice().sort((a, b) => (a.label || '').localeCompare(b.label || '', 'uz'));
+    }
 
     if (!list.length) {
       grid.innerHTML = '<p class="hint" style="grid-column: 1 / -1; padding: 20px; text-align: center;">Avatarlar topilmadi.</p>';
@@ -616,12 +624,13 @@
     }
 
     grid.innerHTML = list.map((av) => {
-      const thumbUrl = '/avatar/thumb/' + encodeURIComponent(av.id) + '?v=' + Date.now();
+      // Admin panelida rasm hira bo'lmasligi uchun HD sifatli asosiy rasm ko'rsatiladi
       const fullUrl = '/avatar/' + encodeURIComponent(av.id) + '?v=' + Date.now();
+      const thumbUrl = '/avatar/thumb/' + encodeURIComponent(av.id) + '?v=' + Date.now();
       return (
         '<div style="background:var(--bg-card,#1e2026); border:1px solid var(--border,#2d3139); border-radius:12px; padding:12px; display:flex; flex-direction:column; align-items:center; text-align:center; position:relative; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.15);">' +
-          '<div style="position:relative; width:76px; height:76px; margin-bottom:8px;">' +
-            '<img src="' + esc(thumbUrl) + '" alt="' + esc(av.label) + '" style="width:100%; height:100%; border-radius:50%; object-fit:cover; border:2.5px solid #f5c518; background:#111;" loading="lazy" onerror="this.src=\'' + esc(fullUrl) + '\'"/>' +
+          '<div style="position:relative; width:84px; height:84px; margin-bottom:8px;">' +
+            '<img src="' + esc(fullUrl) + '" alt="' + esc(av.label) + '" style="width:100%; height:100%; border-radius:50%; object-fit:cover; border:2.5px solid #f5c518; background:#111; box-shadow:0 0 10px rgba(245,197,24,0.25);" loading="lazy" onerror="this.src=\'' + esc(thumbUrl) + '\'"/>' +
           '</div>' +
           '<div style="font-size:13px; font-weight:700; line-height:1.2; height:30px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; margin-bottom:4px; color:#fff;" title="' + esc(av.label) + '">' + esc(av.label) + '</div>' +
           '<div style="font-size:10px; color:var(--text-sub,#8b949e); margin-bottom:10px; font-family:monospace; background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px;">' + esc(av.id) + '</div>' +
@@ -837,6 +846,7 @@
     if ($('#avUploadBtn')) $('#avUploadBtn').addEventListener('click', handleAvatarUpload);
     if ($('#adminAvatarGrid')) $('#adminAvatarGrid').addEventListener('click', handleAvatarClick);
     if ($('#avSearch')) $('#avSearch').addEventListener('input', renderAvatars);
+    if ($('#avSort')) $('#avSort').addEventListener('change', renderAvatars);
 
     if ($('#adminTabAvatars')) $('#adminTabAvatars').addEventListener('click', () => switchTab('avatars'));
     if ($('#adminTabUsers')) $('#adminTabUsers').addEventListener('click', () => switchTab('users'));
