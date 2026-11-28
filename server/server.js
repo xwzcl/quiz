@@ -31,6 +31,7 @@ const quizzes = require('./quizzes');
 const users = require('./users');
 const tts = require('./tts');
 const avatarFiles = require('./avatars');
+const avatarManager = require('./avatarManager');
 const telegramBot = require('./telegramBot');
 const QB = require('../js/qbank');
 
@@ -432,6 +433,82 @@ async function api(req, res, url) {
   // bo'sh bo'lsa bo'sh ro'yxat qaytadi va mijoz ichki SVG avatarlarga qaytadi.
   if (url === '/api/avatars' && req.method === 'GET') {
     return json(res, 200, { ok: true, avatars: avatarFiles.list() });
+  }
+
+  // Admin: Avatarlar ro'yxatini boshqarish
+  if (url === '/api/admin/avatars' && req.method === 'GET') {
+    const session = auth.getSession(req);
+    if (!session || !auth.isAdmin(session.email)) {
+      return json(res, 403, { ok: false, error: 'not_allowed' });
+    }
+    return json(res, 200, { ok: true, avatars: avatarFiles.list() });
+  }
+
+  // Admin: Avatarni o'chirish
+  if (url === '/api/admin/avatars/delete' && req.method === 'POST') {
+    const session = auth.getSession(req);
+    if (!session || !auth.isAdmin(session.email)) {
+      return json(res, 403, { ok: false, error: 'not_allowed' });
+    }
+    let body;
+    try {
+      body = await readBody(req, 1e5);
+    } catch (e) {
+      return json(res, 400, { ok: false, error: 'bad_request' });
+    }
+    const filename = body && body.filename;
+    if (!filename) return json(res, 400, { ok: false, error: 'bad_filename' });
+    try {
+      await avatarManager.deleteAvatar(filename);
+      return json(res, 200, { ok: true, deleted: filename });
+    } catch (e) {
+      return json(res, 500, { ok: false, error: e.message });
+    }
+  }
+
+  // Admin: Avatarni tahrirlash (nomini o'zgartirish)
+  if (url === '/api/admin/avatars/edit' && req.method === 'POST') {
+    const session = auth.getSession(req);
+    if (!session || !auth.isAdmin(session.email)) {
+      return json(res, 403, { ok: false, error: 'not_allowed' });
+    }
+    let body;
+    try {
+      body = await readBody(req, 1e5);
+    } catch (e) {
+      return json(res, 400, { ok: false, error: 'bad_request' });
+    }
+    const { filename, label } = body || {};
+    if (!filename || !label) return json(res, 400, { ok: false, error: 'missing_params' });
+    try {
+      await avatarManager.editAvatarLabel(filename, label);
+      return json(res, 200, { ok: true, filename, label });
+    } catch (e) {
+      return json(res, 500, { ok: false, error: e.message });
+    }
+  }
+
+  // Admin: Saytdan to'g'ridan-to'g'ri avatar yuklash
+  if (url === '/api/admin/avatars/upload' && req.method === 'POST') {
+    const session = auth.getSession(req);
+    if (!session || !auth.isAdmin(session.email)) {
+      return json(res, 403, { ok: false, error: 'not_allowed' });
+    }
+    let body;
+    try {
+      body = await readBody(req, 1e7); // 10MB
+    } catch (e) {
+      return json(res, 400, { ok: false, error: 'bad_request' });
+    }
+    const { dataBase64, label, mode } = body || {};
+    if (!dataBase64 || !label) return json(res, 400, { ok: false, error: 'missing_params' });
+    try {
+      const buffer = Buffer.from(dataBase64.replace(/^data:image\/[a-z0-9+]+;base64,/, ''), 'base64');
+      const created = await avatarManager.addAvatar({ buffer, label, mode: mode || 'orig' });
+      return json(res, 200, { ok: true, avatar: created });
+    } catch (e) {
+      return json(res, 500, { ok: false, error: e.message });
+    }
   }
 
   if (url.indexOf('/api/quizzes/') === 0 && req.method === 'GET') {

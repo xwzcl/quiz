@@ -520,6 +520,134 @@
       .catch(() => {});
   }
 
+  /* ------------------------------------------------- avatarlar boshqaruvi */
+  let avatarList = [];
+  let avatarsLoaded = false;
+
+  async function loadAvatars() {
+    const errEl = $('#avErr');
+    const statusEl = $('#avStatus');
+    if (errEl) errEl.textContent = '';
+    if (statusEl) statusEl.textContent = 'Yuklanmoqda…';
+    try {
+      const r = await fetch('/api/admin/avatars?token=' + encodeURIComponent(token()));
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'Yuklab bo‘lmadi');
+      avatarList = d.avatars || [];
+      avatarsLoaded = true;
+      if (statusEl) statusEl.textContent = 'Jami: ' + avatarList.length + ' ta avatar';
+      renderAvatars();
+    } catch (e) {
+      if (statusEl) statusEl.textContent = '';
+      if (errEl) errEl.textContent = e.message;
+    }
+  }
+
+  function renderAvatars() {
+    const grid = $('#adminAvatarGrid');
+    if (!grid) return;
+    if (!avatarList.length) {
+      grid.innerHTML = '<p class="hint">Avatarlar topilmadi.</p>';
+      return;
+    }
+
+    grid.innerHTML = avatarList.map((av) => {
+      const thumbUrl = '/avatar/thumb/' + encodeURIComponent(av.id);
+      return (
+        '<div style="background:var(--bg-card,#1e2026); border:1px solid var(--border,#2d3139); border-radius:10px; padding:8px; display:flex; flex-direction:column; align-items:center; text-align:center; position:relative; overflow:hidden;">' +
+          '<img src="' + esc(thumbUrl) + '" alt="' + esc(av.label) + '" style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid #f5c518; margin-bottom:6px;" loading="lazy" onerror="this.src=\'/avatar/' + esc(av.id) + '\'"/>' +
+          '<div style="font-size:12px; font-weight:700; line-height:1.2; height:28px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; margin-bottom:4px;" title="' + esc(av.label) + '">' + esc(av.label) + '</div>' +
+          '<div style="font-size:10px; color:var(--text-sub,#8b949e); margin-bottom:8px;">' + esc(av.id) + '</div>' +
+          '<div style="display:flex; gap:6px; width:100%; justify-content:center;">' +
+            '<button class="btn btn-quiet btn-sm" type="button" data-av-edit="' + esc(av.id) + '" data-av-label="' + esc(av.label) + '" title="Ismini o‘zgartirish" style="padding:2px 8px; font-size:11px;">✏️</button>' +
+            '<button class="btn btn-danger btn-sm" type="button" data-av-del="' + esc(av.id) + '" title="O‘chirish" style="padding:2px 8px; font-size:11px;">🗑</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  async function handleAvatarUpload() {
+    const fileInp = $('#avNewFile');
+    const nameInp = $('#avNewName');
+    const modeInp = $('#avNewMode');
+    const btn = $('#avUploadBtn');
+    const errEl = $('#avErr');
+
+    if (!fileInp || !fileInp.files || !fileInp.files[0]) {
+      if (errEl) errEl.textContent = 'Iltimos, rasm faylini tanlang.';
+      return;
+    }
+    const label = (nameInp && nameInp.value || '').trim();
+    if (!label) {
+      if (errEl) errEl.textContent = 'Iltimos, avatar egasining ismini yozing.';
+      return;
+    }
+
+    if (errEl) errEl.textContent = '';
+    btn.disabled = true;
+    const origText = btn.textContent;
+    btn.textContent = 'Yuklanmoqda…';
+
+    try {
+      const file = fileInp.files[0];
+      const reader = new FileReader();
+      const base64 = await new Promise((resolve, reject) => {
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+
+      const d = await post('/api/admin/avatars/upload', {
+        dataBase64: base64,
+        label: label,
+        mode: modeInp ? modeInp.value : 'orig'
+      });
+
+      QZ.toast('Yangi avatar qo‘shildi: ' + d.avatar.label, 'ok');
+      fileInp.value = '';
+      nameInp.value = '';
+      await loadAvatars();
+    } catch (e) {
+      if (errEl) errEl.textContent = 'Xato: ' + e.message;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = origText;
+    }
+  }
+
+  async function handleAvatarClick(e) {
+    const editBtn = e.target.closest('[data-av-edit]');
+    if (editBtn) {
+      const filename = editBtn.dataset.avEdit;
+      const oldLabel = editBtn.dataset.avLabel;
+      const newLabel = prompt('Avatarning yangi ismini kiriting:', oldLabel);
+      if (!newLabel || !newLabel.trim() || newLabel.trim() === oldLabel) return;
+      try {
+        await post('/api/admin/avatars/edit', { filename, label: newLabel.trim() });
+        QZ.toast('Nomi yangilandi', 'ok');
+        await loadAvatars();
+      } catch (err) {
+        alert('Xato: ' + err.message);
+      }
+      return;
+    }
+
+    const delBtn = e.target.closest('[data-av-del]');
+    if (delBtn) {
+      const filename = delBtn.dataset.avDel;
+      if (!confirm(filename + ' avatarini rostdan ham o‘chirmoqchimisiz?')) return;
+      try {
+        await post('/api/admin/avatars/delete', { filename });
+        QZ.toast('O‘chirildi', 'ok');
+        await loadAvatars();
+      } catch (err) {
+        alert('Xato: ' + err.message);
+      }
+      return;
+    }
+  }
+
   function open() {
     QZ.show('admin');
     if (!loaded) load();
@@ -530,6 +658,7 @@
     if (!quizLoaded) loadQuizzes();
     else renderQuizzes();
     autoFixSubjectCase();
+    loadAvatars();
   }
 
   function wire() {
@@ -636,6 +765,9 @@
       $('#quizEditTitle').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') saveQuizEdit();
       });
+
+    if ($('#avUploadBtn')) $('#avUploadBtn').addEventListener('click', handleAvatarUpload);
+    if ($('#adminAvatarGrid')) $('#adminAvatarGrid').addEventListener('click', handleAvatarClick);
   }
 
   QZ.admin = {
@@ -645,6 +777,7 @@
     invalidate: () => {
       loaded = false;
       quizLoaded = false;
+      avatarsLoaded = false;
       picked.clear();
     }
   };

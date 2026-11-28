@@ -83,11 +83,36 @@ const LABELS = {
   '47.webp': 'Soniya Safarova'
 };
 
+function clearCache() {
+  at = 0;
+  cache = [];
+}
+
+function getLabels() {
+  try {
+    const p = path.join(config.root, 'avatar', 'labels.json');
+    if (fs.existsSync(p)) {
+      return Object.assign({}, LABELS, JSON.parse(fs.readFileSync(p, 'utf8')));
+    }
+  } catch (e) {}
+  return Object.assign({}, LABELS);
+}
+
+function saveLabels(map) {
+  try {
+    const p = path.join(config.root, 'avatar', 'labels.json');
+    fs.writeFileSync(p, JSON.stringify(map, null, 2), 'utf8');
+  } catch (e) {
+    console.error('[avatars.saveLabels]', e.message);
+  }
+}
+
 /** Mijozga yuboriladigan ko'rinish: [{ id, label }]. */
 function list() {
+  const labels = getLabels();
   return files().map((name) => ({
     id: name,
-    label: LABELS[name] || name.replace(/\.[a-z0-9]+$/i, '')
+    label: labels[name] || name.replace(/\.[a-z0-9]+$/i, '')
   }));
 }
 
@@ -98,4 +123,4 @@ function random() {
   return f[(Math.random() * f.length) | 0];
 }
 
-module.exports = { files, list, random };
+module.exports = { files, list, random, clearCache, getLabels, saveLabels };

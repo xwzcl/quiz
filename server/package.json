@@ -13,6 +13,7 @@
   "dependencies": {
     "@google/genai": "*",
     "msedge-tts": "^2.1.1",
+    "sharp": "^0.33.5",
     "ws": "^8.18.0"
   }
 }

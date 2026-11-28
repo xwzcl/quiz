@@ -526,6 +526,35 @@
               </table>
             </div>
           </div>
+
+          <!-- Avatarlar boshqaruvi: yangi rasm yuklash, nomini tahrirlash va o'chirish -->
+          <div class="admin-sub" id="adminAvatarsSub">
+            <h3 class="admin-sub-title">🎭 Avatarlarni boshqarish</h3>
+            
+            <div class="admin-bar" style="flex-wrap:wrap; gap:12px; align-items:flex-end;">
+              <label class="field grow">
+                <span>Rasm tanlash (JPG / PNG / WebP)</span>
+                <input id="avNewFile" type="file" accept="image/*" />
+              </label>
+              <label class="field grow">
+                <span>Avatar egasining ismi / unvoni</span>
+                <input id="avNewName" type="text" placeholder="Masalan: Jasur Rahimov" />
+              </label>
+              <label class="field">
+                <span>Rejim</span>
+                <select id="avNewMode">
+                  <option value="orig">🖼 Asl holatida</option>
+                  <option value="ai">🤖 AI uslubida</option>
+                </select>
+              </label>
+              <button class="btn btn-primary" id="avUploadBtn" type="button">➕ Qo‘shish</button>
+            </div>
+            
+            <p class="err-line" id="avErr" role="alert"></p>
+            <p class="hint" id="avStatus" aria-live="polite"></p>
+
+            <div id="adminAvatarGrid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-top: 16px;"></div>
+          </div>
         </div>
       </section>
 
