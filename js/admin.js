@@ -520,6 +520,64 @@
       .catch(() => {});
   }
 
+  /* ------------------------------------------------- Tab almashish */
+  let activeAdminTab = 'avatars';
+
+  function switchTab(tab) {
+    activeAdminTab = tab || 'avatars';
+
+    const tabAvatars = $('#adminTabAvatars');
+    const tabUsers = $('#adminTabUsers');
+    const tabQuizzes = $('#adminTabQuizzes');
+
+    const secAvatars = $('#adminSecAvatars');
+    const secUsers = $('#adminSecUsers');
+    const secQuizzes = $('#adminSecQuizzes');
+
+    const mainTitle = $('#adminMainTitle');
+    const subTitle = $('#adminSub');
+
+    if (tabAvatars) {
+      tabAvatars.className = activeAdminTab === 'avatars' ? 'btn btn-primary' : 'btn btn-quiet';
+      tabAvatars.style.fontWeight = activeAdminTab === 'avatars' ? '700' : '600';
+    }
+    if (tabUsers) {
+      tabUsers.className = activeAdminTab === 'users' ? 'btn btn-primary' : 'btn btn-quiet';
+      tabUsers.style.fontWeight = activeAdminTab === 'users' ? '700' : '600';
+    }
+    if (tabQuizzes) {
+      tabQuizzes.className = activeAdminTab === 'quizzes' ? 'btn btn-primary' : 'btn btn-quiet';
+      tabQuizzes.style.fontWeight = activeAdminTab === 'quizzes' ? '700' : '600';
+    }
+
+    if (secAvatars) secAvatars.style.display = activeAdminTab === 'avatars' ? 'block' : 'none';
+    if (secUsers) secUsers.style.display = activeAdminTab === 'users' ? 'block' : 'none';
+    if (secQuizzes) secQuizzes.style.display = activeAdminTab === 'quizzes' ? 'block' : 'none';
+
+    if (mainTitle && subTitle) {
+      if (activeAdminTab === 'avatars') {
+        mainTitle.textContent = 'Avatarlarni boshqarish';
+        subTitle.textContent = 'Saytga yangi rasmlar qo‘yish, ismini tahrirlash va o‘chirish.';
+      } else if (activeAdminTab === 'users') {
+        mainTitle.textContent = 'Foydalanuvchilarni boshqarish';
+        subTitle.textContent = 'Ruhsat berish, muddat belgilash va o‘chirish.';
+      } else if (activeAdminTab === 'quizzes') {
+        mainTitle.textContent = 'Saqlangan testlar';
+        subTitle.textContent = 'Testlarni tahrirlash, savollarni o‘zgartirish va o‘chirish.';
+      }
+    }
+
+    if (activeAdminTab === 'avatars') {
+      loadAvatars();
+    } else if (activeAdminTab === 'users') {
+      if (!loaded) load();
+      else render();
+    } else if (activeAdminTab === 'quizzes') {
+      if (!quizLoaded) loadQuizzes();
+      else renderQuizzes();
+    }
+  }
+
   /* ------------------------------------------------- avatarlar boshqaruvi */
   let avatarList = [];
   let avatarsLoaded = false;
@@ -530,7 +588,7 @@
     if (errEl) errEl.textContent = '';
     if (statusEl) statusEl.textContent = 'Yuklanmoqda…';
     try {
-      const r = await fetch('/api/admin/avatars?token=' + encodeURIComponent(token()));
+      const r = await fetch('/api/admin/avatars?token=' + encodeURIComponent(token()) + '&t=' + Date.now());
       const d = await r.json();
       if (!d.ok) throw new Error(d.error || 'Yuklab bo‘lmadi');
       avatarList = d.avatars || [];
@@ -546,21 +604,30 @@
   function renderAvatars() {
     const grid = $('#adminAvatarGrid');
     if (!grid) return;
-    if (!avatarList.length) {
-      grid.innerHTML = '<p class="hint">Avatarlar topilmadi.</p>';
+    const q = ($('#avSearch') && $('#avSearch').value || '').trim().toLowerCase();
+    const list = avatarList.filter((av) => {
+      if (!q) return true;
+      return (av.label || '').toLowerCase().indexOf(q) >= 0 || (av.id || '').toLowerCase().indexOf(q) >= 0;
+    });
+
+    if (!list.length) {
+      grid.innerHTML = '<p class="hint" style="grid-column: 1 / -1; padding: 20px; text-align: center;">Avatarlar topilmadi.</p>';
       return;
     }
 
-    grid.innerHTML = avatarList.map((av) => {
-      const thumbUrl = '/avatar/thumb/' + encodeURIComponent(av.id);
+    grid.innerHTML = list.map((av) => {
+      const thumbUrl = '/avatar/thumb/' + encodeURIComponent(av.id) + '?v=' + Date.now();
+      const fullUrl = '/avatar/' + encodeURIComponent(av.id) + '?v=' + Date.now();
       return (
-        '<div style="background:var(--bg-card,#1e2026); border:1px solid var(--border,#2d3139); border-radius:10px; padding:8px; display:flex; flex-direction:column; align-items:center; text-align:center; position:relative; overflow:hidden;">' +
-          '<img src="' + esc(thumbUrl) + '" alt="' + esc(av.label) + '" style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid #f5c518; margin-bottom:6px;" loading="lazy" onerror="this.src=\'/avatar/' + esc(av.id) + '\'"/>' +
-          '<div style="font-size:12px; font-weight:700; line-height:1.2; height:28px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; margin-bottom:4px;" title="' + esc(av.label) + '">' + esc(av.label) + '</div>' +
-          '<div style="font-size:10px; color:var(--text-sub,#8b949e); margin-bottom:8px;">' + esc(av.id) + '</div>' +
-          '<div style="display:flex; gap:6px; width:100%; justify-content:center;">' +
-            '<button class="btn btn-quiet btn-sm" type="button" data-av-edit="' + esc(av.id) + '" data-av-label="' + esc(av.label) + '" title="Ismini o‘zgartirish" style="padding:2px 8px; font-size:11px;">✏️</button>' +
-            '<button class="btn btn-danger btn-sm" type="button" data-av-del="' + esc(av.id) + '" title="O‘chirish" style="padding:2px 8px; font-size:11px;">🗑</button>' +
+        '<div style="background:var(--bg-card,#1e2026); border:1px solid var(--border,#2d3139); border-radius:12px; padding:12px; display:flex; flex-direction:column; align-items:center; text-align:center; position:relative; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.15);">' +
+          '<div style="position:relative; width:76px; height:76px; margin-bottom:8px;">' +
+            '<img src="' + esc(thumbUrl) + '" alt="' + esc(av.label) + '" style="width:100%; height:100%; border-radius:50%; object-fit:cover; border:2.5px solid #f5c518; background:#111;" loading="lazy" onerror="this.src=\'' + esc(fullUrl) + '\'"/>' +
+          '</div>' +
+          '<div style="font-size:13px; font-weight:700; line-height:1.2; height:30px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; margin-bottom:4px; color:#fff;" title="' + esc(av.label) + '">' + esc(av.label) + '</div>' +
+          '<div style="font-size:10px; color:var(--text-sub,#8b949e); margin-bottom:10px; font-family:monospace; background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px;">' + esc(av.id) + '</div>' +
+          '<div style="display:flex; gap:6px; width:100%; justify-content:center; margin-top:auto;">' +
+            '<button class="btn btn-quiet btn-sm" type="button" data-av-edit="' + esc(av.id) + '" data-av-label="' + esc(av.label) + '" title="Ismini o‘zgartirish" style="flex:1; padding:4px 6px; font-size:11px; font-weight:600;">✏️ Tahrirlash</button>' +
+            '<button class="btn btn-danger btn-sm" type="button" data-av-del="' + esc(av.id) + '" title="O‘chirish" style="padding:4px 8px; font-size:11px;">🗑</button>' +
           '</div>' +
         '</div>'
       );
@@ -608,6 +675,7 @@
       fileInp.value = '';
       nameInp.value = '';
       await loadAvatars();
+      if (QZ.loadAvatarImages) QZ.loadAvatarImages();
     } catch (e) {
       if (errEl) errEl.textContent = 'Xato: ' + e.message;
     } finally {
@@ -627,6 +695,7 @@
         await post('/api/admin/avatars/edit', { filename, label: newLabel.trim() });
         QZ.toast('Nomi yangilandi', 'ok');
         await loadAvatars();
+        if (QZ.loadAvatarImages) QZ.loadAvatarImages();
       } catch (err) {
         alert('Xato: ' + err.message);
       }
@@ -641,6 +710,7 @@
         await post('/api/admin/avatars/delete', { filename });
         QZ.toast('O‘chirildi', 'ok');
         await loadAvatars();
+        if (QZ.loadAvatarImages) QZ.loadAvatarImages();
       } catch (err) {
         alert('Xato: ' + err.message);
       }
@@ -648,17 +718,15 @@
     }
   }
 
-  function open() {
+  function open(tab) {
     QZ.show('admin');
-    if (!loaded) load();
-    else render();
+    switchTab(tab || 'avatars');
     // Panel qayta ochilganda eski belgilar qolib qolmasin.
     picked.clear();
     closeQuizEdit();
-    if (!quizLoaded) loadQuizzes();
-    else renderQuizzes();
     autoFixSubjectCase();
-    loadAvatars();
+    if (!loaded) load();
+    if (!quizLoaded) loadQuizzes();
   }
 
   function wire() {
@@ -768,6 +836,11 @@
 
     if ($('#avUploadBtn')) $('#avUploadBtn').addEventListener('click', handleAvatarUpload);
     if ($('#adminAvatarGrid')) $('#adminAvatarGrid').addEventListener('click', handleAvatarClick);
+    if ($('#avSearch')) $('#avSearch').addEventListener('input', renderAvatars);
+
+    if ($('#adminTabAvatars')) $('#adminTabAvatars').addEventListener('click', () => switchTab('avatars'));
+    if ($('#adminTabUsers')) $('#adminTabUsers').addEventListener('click', () => switchTab('users'));
+    if ($('#adminTabQuizzes')) $('#adminTabQuizzes').addEventListener('click', () => switchTab('quizzes'));
   }
 
   QZ.admin = {

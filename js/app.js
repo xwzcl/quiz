@@ -457,6 +457,8 @@
     const me = state.me;
     const btn = $('#adminBtn');
     if (btn) btn.hidden = !(me && me.isAdmin);
+    const avBtn = $('#topAvatarsBtn');
+    if (avBtn) avBtn.hidden = !(me && me.isAdmin);
 
     const note = $('#accessNote');
     if (!note) return;
@@ -895,6 +897,12 @@
       if (!state.session) return openLogin();
       if (QZ.admin) QZ.admin.open();
     });
+    if ($('#topAvatarsBtn')) {
+      $('#topAvatarsBtn').addEventListener('click', () => {
+        if (!state.session) return openLogin();
+        if (QZ.admin) QZ.admin.open('avatars');
+      });
+    }
     $('#loginCancel').addEventListener('click', closeLogin);
     $('#devLoginBtn').addEventListener('click', devLogin);
     loginModal.addEventListener('click', (e) => {
@@ -958,6 +966,7 @@
     openLogin: openLogin,
     refreshMe: refreshMe,
     avatars: AVATARS,
+    loadAvatarImages: loadAvatarImages,
     lang: () => lang,
     now: () => Date.now() + state.clockOffset,
     applyLang: applyLang

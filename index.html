@@ -64,6 +64,7 @@
         <span class="host-chip" id="hostChip" hidden>
           <span class="host-av" id="hostAvatar" aria-hidden="true"></span>
           <button type="button" id="hostChipName" class="chip-name"></button>
+          <button type="button" id="topAvatarsBtn" class="btn btn-quiet btn-sm" hidden style="color:#ffd700; font-weight:700; border:1px solid rgba(255,215,0,0.4); background:rgba(255,215,0,0.1); border-radius:8px; padding:4px 12px; margin:0 4px;" title="Avatarlarni boshqarish">🎭 Avatarlar</button>
           <button type="button" id="adminBtn" class="chip-admin" hidden title="Admin panel">Admin</button>
           <button type="button" id="signOutBtn" class="chip-out" data-i18n="signOut">Chiqish</button>
         </span>
@@ -432,128 +433,141 @@
       <!-- ==================== ADMIN PANEL ==================== -->
       <section class="screen" id="screen-admin">
         <div class="screen-head">
-          <h2 class="screen-title">Foydalanuvchilarni boshqarish</h2>
-          <p class="screen-sub" id="adminSub">Ruhsat berish, muddat belgilash va o‘chirish.</p>
+          <h2 class="screen-title" id="adminMainTitle">Admin panel</h2>
+          <p class="screen-sub" id="adminSub">Avatarlar, foydalanuvchilar va saqlangan testlarni boshqarish.</p>
+        </div>
+
+        <div class="admin-tab-bar" style="display:flex; gap:10px; margin: 0 0 20px; border-bottom:2px solid var(--border,#2d3139); padding-bottom:12px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="adminTabAvatars" style="font-weight:700; font-size:15px; padding:10px 20px; display:flex; align-items:center; gap:6px;">🎭 Avatarlarni boshqarish</button>
+          <button type="button" class="btn btn-quiet" id="adminTabUsers" style="font-weight:600; font-size:15px; padding:10px 20px; display:flex; align-items:center; gap:6px;">👥 Foydalanuvchilar</button>
+          <button type="button" class="btn btn-quiet" id="adminTabQuizzes" style="font-weight:600; font-size:15px; padding:10px 20px; display:flex; align-items:center; gap:6px;">📝 Saqlangan testlar</button>
         </div>
 
         <div class="admin-wrap">
-          <div class="admin-bar">
-            <label class="field grow">
-              <span>Qidirish</span>
-              <input id="adminSearch" type="search" placeholder="email yoki ism…" />
-            </label>
-            <label class="field">
-              <span>Holat</span>
-              <select id="adminFilter">
-                <option value="">— barchasi —</option>
-                <option value="trial">Sinov</option>
-                <option value="day">Kunlik</option>
-                <option value="unlimited">Cheksiz</option>
-                <option value="blocked">Bloklangan</option>
-                <option value="expired">Muddati tugagan</option>
-              </select>
-            </label>
-            <button class="btn btn-quiet" id="adminReload" type="button">Yangilash</button>
+          <!-- 1. AVATARLAR BO'LIMI (Birinchi bo'lib turadi!) -->
+          <div class="admin-tab-pane" id="adminSecAvatars">
+            <!-- Yangi avatar yuklash kartochkasi -->
+            <div style="background:var(--bg-card,#181b22); border:2px dashed #f5c518; border-radius:14px; padding:20px; margin-bottom:24px;">
+              <h4 style="margin:0 0 14px; font-size:17px; color:#ffd700; display:flex; align-items:center; gap:8px;">
+                <span>➕ Yangi avatar yuklash (Saytga rasm qo‘yish)</span>
+              </h4>
+              <div class="admin-bar" style="flex-wrap:wrap; gap:14px; align-items:flex-end;">
+                <label class="field grow" style="min-width:240px;">
+                  <span style="font-weight:600;">1. Rasm tanlang (JPG / PNG / WebP)</span>
+                  <input id="avNewFile" type="file" accept="image/*" style="cursor:pointer;" />
+                </label>
+                <label class="field grow" style="min-width:220px;">
+                  <span style="font-weight:600;">2. Avatar egasining ismi / unvoni</span>
+                  <input id="avNewName" type="text" placeholder="Masalan: Jasur Rahimov" />
+                </label>
+                <label class="field" style="min-width:180px;">
+                  <span style="font-weight:600;">3. Rejim</span>
+                  <select id="avNewMode">
+                    <option value="orig">🖼 Asl holatida (Oddiy)</option>
+                    <option value="ai">🤖 AI uslubida (Zebu-ziynatli)</option>
+                  </select>
+                </label>
+                <button class="btn btn-primary" id="avUploadBtn" type="button" style="padding:10px 22px; font-weight:700; font-size:15px;">➕ Saytga qo‘shish</button>
+              </div>
+              <p class="err-line" id="avErr" role="alert" style="margin-top:8px;"></p>
+            </div>
+
+            <!-- Avatarlar ro'yxati -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+              <h4 style="margin:0; font-size:17px;">Mavjud avatarlar <span class="hint" id="avStatus" style="display:inline; margin-left:8px;"></span></h4>
+              <input id="avSearch" type="search" placeholder="Ism bo‘yicha qidirish…" style="max-width:260px; padding:8px 14px; border-radius:8px;" />
+            </div>
+            <div id="adminAvatarGrid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px;"></div>
           </div>
 
-          <div class="admin-stats" id="adminStats"></div>
-          <p class="err-line" id="adminErr" role="alert"></p>
-          <p class="hint" id="adminStatus" aria-live="polite">Yuklanmoqda…</p>
-
-          <div class="admin-table-scroll">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Foydalanuvchi</th>
-                  <th>Ruhsat</th>
-                  <th>Kirishlar</th>
-                  <th>Oxirgi kirish</th>
-                  <th>Amallar</th>
-                </tr>
-              </thead>
-              <tbody id="adminRows"></tbody>
-            </table>
-          </div>
-
-          <!-- Saqlangan testlar: admin har qanday testni tahrirlaydi/o'chiradi.
-               Filtrlar (fan / sinf / mavzu) mavjud ro'yxatdan yasaladi, belgilab
-               ko'p testni birdan o'chirish mumkin. -->
-          <div class="admin-sub">
-            <h3 class="admin-sub-title">Saqlangan testlar</h3>
+          <!-- 2. FOYDALANUVCHILAR BO'LIMI -->
+          <div class="admin-tab-pane" id="adminSecUsers" style="display:none;">
             <div class="admin-bar">
               <label class="field grow">
                 <span>Qidirish</span>
-                <input id="quizSearch" type="search" placeholder="nomi, mavzu yoki email…" />
+                <input id="adminSearch" type="search" placeholder="email yoki ism…" />
               </label>
               <label class="field">
-                <span>Fan</span>
-                <select id="quizSubject"><option value="">— barchasi —</option></select>
+                <span>Holat</span>
+                <select id="adminFilter">
+                  <option value="">— barchasi —</option>
+                  <option value="trial">Sinov</option>
+                  <option value="day">Kunlik</option>
+                  <option value="unlimited">Cheksiz</option>
+                  <option value="blocked">Bloklangan</option>
+                  <option value="expired">Muddati tugagan</option>
+                </select>
               </label>
-              <label class="field">
-                <span>Sinf</span>
-                <select id="quizGrade"><option value="">— barchasi —</option></select>
-              </label>
-              <label class="field grow">
-                <span>Mavzu</span>
-                <select id="quizTopic"><option value="">— barchasi —</option></select>
-              </label>
-              <button class="btn btn-quiet" id="quizReload" type="button">Yangilash</button>
-              <!-- Bir martalik texnik xizmat: fan nomidagi katta-kichik
-                   harf farqini (masalan "Informatika" va "informatika"
-                   ikkita alohida fan bo'lib ko'rinishi) tuzatadi. -->
-              <button class="btn btn-quiet btn-sm" id="quizFixSubjectCase" type="button" title="Fan nomlaridagi katta-kichik harf dublikatlarini birlashtiradi">🔧 Fan nomlarini tekislash</button>
+              <button class="btn btn-quiet" id="adminReload" type="button">Yangilash</button>
             </div>
-            <div class="admin-bar admin-bulk" id="quizBulkBar" hidden>
-              <span class="hint" id="quizPickedInfo">0 ta belgilandi</span>
-              <button class="btn btn-danger btn-sm" id="quizBulkDelete" type="button">Belgilanganlarni o‘chirish</button>
-              <button class="btn btn-quiet btn-sm" id="quizPickClear" type="button">Belgini olish</button>
-            </div>
-            <p class="err-line" id="quizErr" role="alert"></p>
-            <p class="hint" id="quizStatus" aria-live="polite"></p>
+
+            <div class="admin-stats" id="adminStats"></div>
+            <p class="err-line" id="adminErr" role="alert"></p>
+            <p class="hint" id="adminStatus" aria-live="polite">Yuklanmoqda…</p>
+
             <div class="admin-table-scroll">
               <table class="admin-table">
                 <thead>
                   <tr>
-                    <th class="admin-pick-col"><input type="checkbox" id="quizPickAll" aria-label="Hammasini belgilash" /></th>
-                    <th>Test</th>
-                    <th>Sinf / fan</th>
-                    <th>Muallif</th>
-                    <th>Sana</th>
+                    <th>Foydalanuvchi</th>
+                    <th>Ruhsat</th>
+                    <th>Kirishlar</th>
+                    <th>Oxirgi kirish</th>
                     <th>Amallar</th>
                   </tr>
                 </thead>
-                <tbody id="quizRows"></tbody>
+                <tbody id="adminRows"></tbody>
               </table>
             </div>
           </div>
 
-          <!-- Avatarlar boshqaruvi: yangi rasm yuklash, nomini tahrirlash va o'chirish -->
-          <div class="admin-sub" id="adminAvatarsSub">
-            <h3 class="admin-sub-title">🎭 Avatarlarni boshqarish</h3>
-            
-            <div class="admin-bar" style="flex-wrap:wrap; gap:12px; align-items:flex-end;">
-              <label class="field grow">
-                <span>Rasm tanlash (JPG / PNG / WebP)</span>
-                <input id="avNewFile" type="file" accept="image/*" />
-              </label>
-              <label class="field grow">
-                <span>Avatar egasining ismi / unvoni</span>
-                <input id="avNewName" type="text" placeholder="Masalan: Jasur Rahimov" />
-              </label>
-              <label class="field">
-                <span>Rejim</span>
-                <select id="avNewMode">
-                  <option value="orig">🖼 Asl holatida</option>
-                  <option value="ai">🤖 AI uslubida</option>
-                </select>
-              </label>
-              <button class="btn btn-primary" id="avUploadBtn" type="button">➕ Qo‘shish</button>
+          <!-- 3. SAQLANGAN TESTLAR BO'LIMI -->
+          <div class="admin-tab-pane" id="adminSecQuizzes" style="display:none;">
+            <div class="admin-sub">
+              <h3 class="admin-sub-title">Saqlangan testlar</h3>
+              <div class="admin-bar">
+                <label class="field grow">
+                  <span>Qidirish</span>
+                  <input id="quizSearch" type="search" placeholder="nomi, mavzu yoki email…" />
+                </label>
+                <label class="field">
+                  <span>Fan</span>
+                  <select id="quizSubject"><option value="">— barchasi —</option></select>
+                </label>
+                <label class="field">
+                  <span>Sinf</span>
+                  <select id="quizGrade"><option value="">— barchasi —</option></select>
+                </label>
+                <label class="field grow">
+                  <span>Mavzu</span>
+                  <select id="quizTopic"><option value="">— barchasi —</option></select>
+                </label>
+                <button class="btn btn-quiet" id="quizReload" type="button">Yangilash</button>
+                <button class="btn btn-quiet btn-sm" id="quizFixSubjectCase" type="button" title="Fan nomlaridagi katta-kichik harf dublikatlarini birlashtiradi">🔧 Fan nomlarini tekislash</button>
+              </div>
+              <div class="admin-bar admin-bulk" id="quizBulkBar" hidden>
+                <span class="hint" id="quizPickedInfo">0 ta belgilandi</span>
+                <button class="btn btn-danger btn-sm" id="quizBulkDelete" type="button">Belgilanganlarni o‘chirish</button>
+                <button class="btn btn-quiet btn-sm" id="quizPickClear" type="button">Belgini olish</button>
+              </div>
+              <p class="err-line" id="quizErr" role="alert"></p>
+              <p class="hint" id="quizStatus" aria-live="polite"></p>
+              <div class="admin-table-scroll">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th class="admin-pick-col"><input type="checkbox" id="quizPickAll" aria-label="Hammasini belgilash" /></th>
+                      <th>Test</th>
+                      <th>Sinf / fan</th>
+                      <th>Muallif</th>
+                      <th>Sana</th>
+                      <th>Amallar</th>
+                    </tr>
+                  </thead>
+                  <tbody id="quizRows"></tbody>
+                </table>
+              </div>
             </div>
-            
-            <p class="err-line" id="avErr" role="alert"></p>
-            <p class="hint" id="avStatus" aria-live="polite"></p>
-
-            <div id="adminAvatarGrid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-top: 16px;"></div>
           </div>
         </div>
       </section>
