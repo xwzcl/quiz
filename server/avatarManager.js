@@ -56,28 +56,79 @@ async function processImage(inputBuffer, label, mode) {
   // 1. Asosiy 1024x1024 kvadrat rasmni markazdan kesib tayyorlash
   let pipeline = sharp(inputBuffer).resize(1024, 1024, { fit: 'cover', position: 'center' });
 
+  let svgOverlay = '';
+
   if (mode === 'ai') {
-    // "AI uslubi" — yuzni buzmagan holda kontrast, to'yinganlik va tiniqlikni oshirish
-    pipeline = pipeline.modulate({ saturation: 1.18, brightness: 1.04 }).sharpen();
+    // "AI uslubi" — Yuzi 100% aniq saqlanadi, rasm tiniqlashtiriladi (sharpen),
+    // ranglar boyitiladi va orqa fonga zamonaviy studiya yorug'ligi, vinetka hamda
+    // hashamatli oltin VIP ramka qo'shiladi.
+    pipeline = pipeline.modulate({ saturation: 1.15, brightness: 1.05 }).sharpen({ sigma: 1.2 });
+
+    svgOverlay = `
+      <svg width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Markaziy studiya nuri va chetki zamonaviy fon vinetkasi -->
+          <radialGradient id="studio" cx="50%" cy="38%" r="68%">
+            <stop offset="30%" stop-color="#ffffff" stop-opacity="0.06"/>
+            <stop offset="60%" stop-color="#0f172a" stop-opacity="0.3"/>
+            <stop offset="85%" stop-color="#020617" stop-opacity="0.75"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0.94"/>
+          </radialGradient>
+
+          <!-- Yuqori orqa neon studiya nuri (zamonaviy binafsha/safir aura) -->
+          <radialGradient id="topGlow" cx="50%" cy="0%" r="55%">
+            <stop offset="0%" stop-color="#6366f1" stop-opacity="0.4"/>
+            <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+          </radialGradient>
+
+          <!-- Oltin metallik gradient -->
+          <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ffd700"/>
+            <stop offset="50%" stop-color="#fff3b0"/>
+            <stop offset="100%" stop-color="#f59e0b"/>
+          </linearGradient>
+
+          <!-- Pastki VIP karta foni -->
+          <linearGradient id="badgeBg" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0f172a" stop-opacity="0.82"/>
+            <stop offset="100%" stop-color="#020617" stop-opacity="0.98"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Studiya foni va nurlari -->
+        <rect width="1024" height="1024" fill="url(#studio)"/>
+        <rect width="1024" height="550" fill="url(#topGlow)"/>
+
+        <!-- Hashamatli oltin ramka -->
+        <rect x="14" y="14" width="996" height="996" rx="28" fill="none" stroke="url(#gold)" stroke-width="4" stroke-opacity="0.9"/>
+        <rect x="22" y="22" width="980" height="980" rx="22" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-opacity="0.45"/>
+
+        <!-- Pastki zamonaviy VIP ism kartasi -->
+        <rect x="64" y="855" width="896" height="118" rx="24" fill="url(#badgeBg)" stroke="url(#gold)" stroke-width="2.5"/>
+        <text x="512" y="915" text-anchor="middle" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="38" fill="url(#gold)" letter-spacing="2">${cleanLabel}</text>
+        <text x="512" y="948" text-anchor="middle" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="700" font-size="16" fill="#38bdf8" letter-spacing="4">★ QUIZAI YULDUZI ★</text>
+      </svg>
+    `;
+  } else {
+    // "O'z holatida" — asl rasmga mutlaqo tegilmaydi, faqat pastki qismiga toza oltin yozuvli gradient banner qo'yiladi
+    svgOverlay = `
+      <svg width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+            <stop offset="55%" stop-color="#000000" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0.95"/>
+          </linearGradient>
+        </defs>
+        <rect y="820" width="1024" height="204" fill="url(#g)"/>
+        <text x="512" y="942" text-anchor="middle" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="44" fill="#ffd700" letter-spacing="2">${cleanLabel}</text>
+      </svg>
+    `;
   }
 
-  // 2. Pastki qismga oltin yozuvli zamonaviy qora gradient banner
-  const svgBanner = Buffer.from(
-    `<svg width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
-          <stop offset="55%" stop-color="#000000" stop-opacity="0.8"/>
-          <stop offset="100%" stop-color="#000000" stop-opacity="0.95"/>
-        </linearGradient>
-      </defs>
-      <rect y="820" width="1024" height="204" fill="url(#g)"/>
-      <text x="512" y="942" text-anchor="middle" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="44" fill="#ffd700" letter-spacing="2">${cleanLabel}</text>
-    </svg>`
-  );
-
   const fullWebp = await pipeline
-    .composite([{ input: svgBanner, top: 0, left: 0 }])
+    .composite([{ input: Buffer.from(svgOverlay), top: 0, left: 0 }])
     .webp({ quality: 85 })
     .toBuffer();
 
