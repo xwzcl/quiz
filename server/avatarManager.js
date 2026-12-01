@@ -25,19 +25,48 @@ const GITHUB_REPO = 'xwzcl/quiz';
 // Qoralama (Draft) avatarlar xotirasi: draftId -> { draftId, buffer, label, mode, prompt, fullBuffer, thumbBuffer, previewFilename, createdAt }
 const drafts = new Map();
 
-function getNextAvatarFilename() {
+// Bir vaqtda avatar qo'shish/o'chirish/tahrirlash operatsiyalari ustma-ust tushmasligi uchun navbat
+let avatarOpQueue = Promise.resolve();
+function withAvatarLock(fn) {
+  const next = avatarOpQueue.then(fn, fn);
+  avatarOpQueue = next.catch(() => {});
+  return next;
+}
+
+function getGitHubToken() {
+  return ((config.github && config.github.token) || process.env.GITHUB_TOKEN || '').trim();
+}
+
+function githubHeaders(token, hasBody) {
+  const h = {
+    Authorization: `token ${token}`,
+    'User-Agent': 'QuizaiServer',
+    Accept: 'application/vnd.github.v3+json'
+  };
+  if (hasBody) h['Content-Type'] = 'application/json';
+  return h;
+}
+
+function extractMaxAvatarNum(names, currentMax) {
+  let maxNum = currentMax || 0;
+  if (!Array.isArray(names)) return maxNum;
+  for (const f of names) {
+    const m = String(f).match(/^(\d+)\.(webp|jpe?g|png)$/i);
+    if (m) {
+      const n = parseInt(m[1], 10);
+      if (n > maxNum) maxNum = n;
+    }
+  }
+  return maxNum;
+}
+
+function getNextAvatarFilename(extraNames) {
   const dir = path.join(config.root, 'avatar');
   let maxNum = 0;
   try {
-    const list = fs.readdirSync(dir);
-    list.forEach((f) => {
-      const m = f.match(/^(\d+)\.(webp|jpe?g|png)$/i);
-      if (m) {
-        const n = parseInt(m[1], 10);
-        if (n > maxNum) maxNum = n;
-      }
-    });
+    maxNum = extractMaxAvatarNum(fs.readdirSync(dir), maxNum);
   } catch (e) {}
+  maxNum = extractMaxAvatarNum(extraNames, maxNum);
   const nextNum = (maxNum + 1).toString().padStart(2, '0');
   return nextNum + '.webp';
 }
@@ -249,53 +278,208 @@ async function updateDraft({ draftId, label, mode, prompt }) {
   };
 }
 
-/** Tasdiqlangan qoralamani rasmiy saytga chiqarish */
-async function publishDraft(draftId) {
-  const draft = drafts.get(draftId);
-  if (!draft) throw new Error('draft_not_found');
-
-  const filename = getNextAvatarFilename();
-  const avatarDir = path.join(config.root, 'avatar');
-  const thumbDir = path.join(avatarDir, 'thumb');
-
-  if (!fs.existsSync(avatarDir)) fs.mkdirSync(avatarDir, { recursive: true });
-  if (!fs.existsSync(thumbDir)) fs.mkdirSync(thumbDir, { recursive: true });
-
-  const fullPath = path.join(avatarDir, filename);
-  const thumbPath = path.join(thumbDir, filename);
-
-  fs.writeFileSync(fullPath, draft.fullBuffer);
-  fs.writeFileSync(thumbPath, draft.thumbBuffer);
-
-  // Preview faylini tozalash
-  const previewPath = path.join(avatarDir, draft.previewFilename);
-  if (fs.existsSync(previewPath)) {
-    try { fs.unlinkSync(previewPath); } catch (e) {}
-  }
-
-  // Nomlar ro'yxatiga yozish
-  const labels = avatarFiles.getLabels();
-  labels[filename] = draft.label || filename;
-  avatarFiles.saveLabels(labels);
-  avatarFiles.clearCache();
-
-  // Orqa fonda GitHub'ga ham yuklash (ketma-ket, xatolarsiz)
+/** GitHub'dan hozirgi avatar fayllari va labels.json ni olish (ustiga yozmaslik uchun) */
+async function fetchRemoteAvatarState(token) {
+  if (!token) return { files: [], labels: null };
+  const headers = githubHeaders(token, false);
+  const out = { files: [], labels: null };
   try {
-    await syncFileToGitHub(`avatar/${filename}`, draft.fullBuffer, `feat: add avatar ${filename} (${draft.label})`);
-    await syncFileToGitHub(`avatar/thumb/${filename}`, draft.thumbBuffer, `feat: add avatar thumb ${filename}`);
-    await syncFileToGitHub('avatar/labels.json', Buffer.from(JSON.stringify(labels, null, 2)), `chore: update avatar labels for ${filename}`);
-  } catch (err) {
-    console.error('[publishDraft git sync error]', err);
+    const dirRes = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/avatar?ref=main`, { headers });
+    if (dirRes.ok) {
+      const items = await dirRes.json();
+      if (Array.isArray(items)) {
+        out.files = items.map((i) => i && i.name).filter(Boolean);
+      }
+    }
+  } catch (e) {
+    console.error('[avatarManager.fetchRemoteAvatarState dir]', e.message);
+  }
+  try {
+    const lblRes = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/avatar/labels.json?ref=main`, { headers });
+    if (lblRes.ok) {
+      const data = await lblRes.json();
+      if (data && data.content) {
+        out.labels = JSON.parse(Buffer.from(data.content, 'base64').toString('utf8'));
+      }
+    }
+  } catch (e) {
+    console.error('[avatarManager.fetchRemoteAvatarState labels]', e.message);
+  }
+  return out;
+}
+
+/**
+ * GitHub Git Data API orqali barcha o'zgarishlarni BITTA atomik commitda yuklash.
+ * Xabarga [skip ci] qo'shiladi — shunda Render avatar qo'shilganda serverni qayta yuklamaydi.
+ */
+async function commitChangesToGitHub({ files = [], deletions = [], message }) {
+  const token = getGitHubToken();
+  if (!token) {
+    return { ok: false, error: 'GITHUB_TOKEN sozlanmagan' };
   }
 
-  drafts.delete(draftId);
+  const base = `https://api.github.com/repos/${GITHUB_REPO}`;
+  const commitMsg = /\[skip ci\]/i.test(message || '') ? message : `${message || 'chore: update avatars'} [skip ci]`;
 
-  return {
-    filename,
-    label: labels[filename],
-    fullUrl: `/avatar/${filename}`,
-    thumbUrl: `/avatar/thumb/${filename}`
-  };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const refRes = await fetch(`${base}/git/ref/heads/main`, { headers: githubHeaders(token, false) });
+      if (!refRes.ok) {
+        const txt = await refRes.text().catch(() => '');
+        return { ok: false, error: `GitHub ref xatosi (${refRes.status}): ${txt.slice(0, 120)}` };
+      }
+      const refData = await refRes.json();
+      const headSha = refData && refData.object && refData.object.sha;
+      if (!headSha) return { ok: false, error: 'GitHub HEAD SHA topilmadi' };
+
+      const commitRes = await fetch(`${base}/git/commits/${headSha}`, { headers: githubHeaders(token, false) });
+      if (!commitRes.ok) {
+        return { ok: false, error: `GitHub commit o'qish xatosi (${commitRes.status})` };
+      }
+      const commitData = await commitRes.json();
+      const baseTreeSha = commitData && commitData.tree && commitData.tree.sha;
+      if (!baseTreeSha) return { ok: false, error: 'GitHub base tree topilmadi' };
+
+      const treeEntries = [];
+
+      for (const f of files) {
+        const blobRes = await fetch(`${base}/git/blobs`, {
+          method: 'POST',
+          headers: githubHeaders(token, true),
+          body: JSON.stringify({
+            content: Buffer.isBuffer(f.content) ? f.content.toString('base64') : Buffer.from(f.content).toString('base64'),
+            encoding: 'base64'
+          })
+        });
+        if (!blobRes.ok) {
+          const txt = await blobRes.text().catch(() => '');
+          return { ok: false, error: `GitHub blob xatosi (${blobRes.status}): ${txt.slice(0, 120)}` };
+        }
+        const blobData = await blobRes.json();
+        treeEntries.push({
+          path: f.path,
+          mode: '100644',
+          type: 'blob',
+          sha: blobData.sha
+        });
+      }
+
+      for (const delPath of deletions) {
+        treeEntries.push({
+          path: delPath,
+          mode: '100644',
+          type: 'blob',
+          sha: null
+        });
+      }
+
+      const treeRes = await fetch(`${base}/git/trees`, {
+        method: 'POST',
+        headers: githubHeaders(token, true),
+        body: JSON.stringify({ base_tree: baseTreeSha, tree: treeEntries })
+      });
+      if (!treeRes.ok) {
+        const txt = await treeRes.text().catch(() => '');
+        return { ok: false, error: `GitHub tree xatosi (${treeRes.status}): ${txt.slice(0, 120)}` };
+      }
+      const treeData = await treeRes.json();
+
+      const newCommitRes = await fetch(`${base}/git/commits`, {
+        method: 'POST',
+        headers: githubHeaders(token, true),
+        body: JSON.stringify({
+          message: commitMsg,
+          tree: treeData.sha,
+          parents: [headSha]
+        })
+      });
+      if (!newCommitRes.ok) {
+        const txt = await newCommitRes.text().catch(() => '');
+        return { ok: false, error: `GitHub commit yaratish xatosi (${newCommitRes.status}): ${txt.slice(0, 120)}` };
+      }
+      const newCommitData = await newCommitRes.json();
+
+      const patchRes = await fetch(`${base}/git/refs/heads/main`, {
+        method: 'PATCH',
+        headers: githubHeaders(token, true),
+        body: JSON.stringify({ sha: newCommitData.sha, force: false })
+      });
+      if (patchRes.ok) {
+        return { ok: true, commit: newCommitData.sha };
+      }
+      // 422 (fast-forward conflict) bo'lsa 1 marta qayta urinamiz
+      if (patchRes.status === 422 && attempt === 0) {
+        continue;
+      }
+      const txt = await patchRes.text().catch(() => '');
+      return { ok: false, error: `GitHub push xatosi (${patchRes.status}): ${txt.slice(0, 120)}` };
+    } catch (e) {
+      console.error('[avatarManager.commitChangesToGitHub]', e.message);
+      if (attempt === 1) return { ok: false, error: e.message };
+    }
+  }
+  return { ok: false, error: 'GitHub sinxronizatsiya amalga oshmadi' };
+}
+
+/** Tasdiqlangan qoralamani rasmiy saytga chiqarish */
+function publishDraft(draftId) {
+  return withAvatarLock(async () => {
+    const draft = drafts.get(draftId);
+    if (!draft) throw new Error('draft_not_found');
+
+    const token = getGitHubToken();
+    const remote = await fetchRemoteAvatarState(token);
+    const filename = getNextAvatarFilename(remote.files);
+
+    const avatarDir = path.join(config.root, 'avatar');
+    const thumbDir = path.join(avatarDir, 'thumb');
+
+    if (!fs.existsSync(avatarDir)) fs.mkdirSync(avatarDir, { recursive: true });
+    if (!fs.existsSync(thumbDir)) fs.mkdirSync(thumbDir, { recursive: true });
+
+    const fullPath = path.join(avatarDir, filename);
+    const thumbPath = path.join(thumbDir, filename);
+
+    fs.writeFileSync(fullPath, draft.fullBuffer);
+    fs.writeFileSync(thumbPath, draft.thumbBuffer);
+
+    // Preview faylini tozalash
+    const previewPath = path.join(avatarDir, draft.previewFilename);
+    if (fs.existsSync(previewPath)) {
+      try { fs.unlinkSync(previewPath); } catch (e) {}
+    }
+
+    // Nomlar ro'yxatini GitHub'dagi eng so'nggi ro'yxat bilan birlashtirib yozish
+    const labels = Object.assign({}, remote.labels || {}, avatarFiles.getLabels());
+    labels[filename] = draft.label || filename;
+    avatarFiles.saveLabels(labels);
+    avatarFiles.clearCache();
+
+    // Bitta atomik commitda GitHub'ga yuklash
+    const syncRes = await commitChangesToGitHub({
+      files: [
+        { path: `avatar/${filename}`, content: draft.fullBuffer },
+        { path: `avatar/thumb/${filename}`, content: draft.thumbBuffer },
+        { path: 'avatar/labels.json', content: Buffer.from(JSON.stringify(labels, null, 2)) }
+      ],
+      message: `feat: add avatar ${filename} (${draft.label || filename})`
+    });
+
+    if (!syncRes.ok) {
+      console.error('[publishDraft git sync error]', syncRes.error);
+    }
+
+    drafts.delete(draftId);
+
+    return {
+      filename,
+      label: labels[filename],
+      fullUrl: `/avatar/${filename}`,
+      thumbUrl: `/avatar/thumb/${filename}`,
+      gitSynced: !!syncRes.ok,
+      gitError: syncRes.ok ? null : syncRes.error
+    };
+  });
 }
 
 function discardDraft(draftId) {
@@ -318,46 +502,6 @@ function cleanOldDrafts() {
   }
 }
 
-/** GitHub'ga yangi faylni orqa fonda yuklash */
-async function syncFileToGitHub(filePath, contentBuffer, message) {
-  const token = process.env.GITHUB_TOKEN;
-  if (!token) return;
-
-  try {
-    const url = `https://api.github.com/repos/${GITHUB_REPO}/contents/${filePath}`;
-    const headers = {
-      Authorization: `token ${token}`,
-      'User-Agent': 'QuizaiServer',
-      Accept: 'application/vnd.github.v3+json',
-      'Content-Type': 'application/json'
-    };
-
-    let sha = null;
-    try {
-      const getRes = await fetch(url, { headers });
-      if (getRes.ok) {
-        const data = await getRes.json();
-        sha = data.sha;
-      }
-    } catch (e) {}
-
-    const payload = {
-      message: message || `chore: update ${filePath}`,
-      content: contentBuffer.toString('base64'),
-      branch: 'main'
-    };
-    if (sha) payload.sha = sha;
-
-    await fetch(url, {
-      method: 'PUT',
-      headers,
-      body: JSON.stringify(payload)
-    });
-  } catch (e) {
-    console.error('[avatarManager.syncFileToGitHub]', filePath, e.message);
-  }
-}
-
 /** To'g'ridan-to'g'ri (Admin panel uchun) avatar qo'shish */
 async function addAvatar({ buffer, label, mode, prompt }) {
   const draft = await createDraft({ buffer, label, mode, prompt });
@@ -365,53 +509,69 @@ async function addAvatar({ buffer, label, mode, prompt }) {
 }
 
 /** Avatarni o'chirish */
-async function deleteAvatar(filename) {
-  const safeName = path.basename(filename);
-  const avatarDir = path.join(config.root, 'avatar');
-  const fullPath = path.join(avatarDir, safeName);
-  const thumbPath = path.join(avatarDir, 'thumb', safeName);
+function deleteAvatar(filename) {
+  return withAvatarLock(async () => {
+    const safeName = path.basename(filename);
+    const avatarDir = path.join(config.root, 'avatar');
+    const fullPath = path.join(avatarDir, safeName);
+    const thumbPath = path.join(avatarDir, 'thumb', safeName);
 
-  if (fs.existsSync(fullPath)) fs.unlinkSync(fullPath);
-  if (fs.existsSync(thumbPath)) fs.unlinkSync(thumbPath);
+    if (fs.existsSync(fullPath)) fs.unlinkSync(fullPath);
+    if (fs.existsSync(thumbPath)) fs.unlinkSync(thumbPath);
 
-  const labels = avatarFiles.getLabels();
-  delete labels[safeName];
-  avatarFiles.saveLabels(labels);
-  avatarFiles.clearCache();
+    const token = getGitHubToken();
+    const remote = await fetchRemoteAvatarState(token);
+    const labels = Object.assign({}, remote.labels || {}, avatarFiles.getLabels());
+    delete labels[safeName];
+    avatarFiles.saveLabels(labels);
+    avatarFiles.clearCache();
 
-  const token = process.env.GITHUB_TOKEN;
-  if (token) {
-    for (const p of [`avatar/${safeName}`, `avatar/thumb/${safeName}`]) {
-      try {
-        const url = `https://api.github.com/repos/${GITHUB_REPO}/contents/${p}`;
-        const headers = { Authorization: `token ${token}`, 'User-Agent': 'QuizaiServer' };
-        const res = await fetch(url, { headers });
-        if (res.ok) {
-          const data = await res.json();
-          await fetch(url, {
-            method: 'DELETE',
-            headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
-            body: JSON.stringify({ message: `chore: delete avatar ${safeName}`, sha: data.sha, branch: 'main' })
-          });
-        }
-      } catch (e) {}
+    const deletions = [];
+    if (!remote.files.length || remote.files.includes(safeName)) {
+      deletions.push(`avatar/${safeName}`);
+      deletions.push(`avatar/thumb/${safeName}`);
     }
-    syncFileToGitHub('avatar/labels.json', Buffer.from(JSON.stringify(labels, null, 2)), `chore: remove ${safeName} from labels`);
-  }
 
-  return true;
+    const syncRes = await commitChangesToGitHub({
+      files: [
+        { path: 'avatar/labels.json', content: Buffer.from(JSON.stringify(labels, null, 2)) }
+      ],
+      deletions,
+      message: `chore: delete avatar ${safeName}`
+    });
+
+    if (!syncRes.ok) {
+      console.error('[deleteAvatar git sync error]', syncRes.error);
+    }
+
+    return true;
+  });
 }
 
 /** Avatarning ismini tahrirlash */
-async function editAvatarLabel(filename, newLabel) {
-  const safeName = path.basename(filename);
-  const labels = avatarFiles.getLabels();
-  labels[safeName] = (newLabel || '').trim();
-  avatarFiles.saveLabels(labels);
-  avatarFiles.clearCache();
+function editAvatarLabel(filename, newLabel) {
+  return withAvatarLock(async () => {
+    const safeName = path.basename(filename);
+    const token = getGitHubToken();
+    const remote = await fetchRemoteAvatarState(token);
+    const labels = Object.assign({}, remote.labels || {}, avatarFiles.getLabels());
+    labels[safeName] = (newLabel || '').trim();
+    avatarFiles.saveLabels(labels);
+    avatarFiles.clearCache();
 
-  syncFileToGitHub('avatar/labels.json', Buffer.from(JSON.stringify(labels, null, 2)), `chore: rename ${safeName} to ${newLabel}`);
-  return true;
+    const syncRes = await commitChangesToGitHub({
+      files: [
+        { path: 'avatar/labels.json', content: Buffer.from(JSON.stringify(labels, null, 2)) }
+      ],
+      message: `chore: rename ${safeName} to ${newLabel}`
+    });
+
+    if (!syncRes.ok) {
+      console.error('[editAvatarLabel git sync error]', syncRes.error);
+    }
+
+    return true;
+  });
 }
 
 module.exports = {

@@ -742,7 +742,12 @@
         mode: modeInp ? modeInp.value : 'orig'
       });
 
-      QZ.toast('Yangi avatar qo‘shildi: ' + d.avatar.label, 'ok');
+      if (d.avatar && d.avatar.gitSynced === false) {
+        if (errEl) errEl.textContent = 'Ogohlantirish: Avatar saytga qo‘shildi, lekin GitHub’ga saqlanmadi (' + (d.avatar.gitError || 'xato') + ')';
+        QZ.toast('Avatar qo‘shildi, lekin GitHub’ga saqlanmadi!', 'err');
+      } else {
+        QZ.toast('Yangi avatar qo‘shildi va saqlandi: ' + d.avatar.label, 'ok');
+      }
       fileInp.value = '';
       nameInp.value = '';
       await loadAvatars();

@@ -564,13 +564,16 @@ async function handleAvatarCallback(callbackFrom, callbackId, data, chatId) {
     await answerCallbackQuery(callbackId, 'Saytga chiqarilmoqda... ⏳');
     try {
       const created = await avatarManager.publishDraft(draftId);
+      const syncWarn = created.gitSynced === false
+        ? `\n\n⚠️ <b>Diqqat:</b> GitHub’ga saqlanmadi (${esc(created.gitError || 'noma’lum xato')}). Server qayta yonsa o‘chib ketishi mumkin.`
+        : `\n☁️ GitHub’ga doimiy saqlandi.`;
       await sendMessage(
         chatId,
         `🎉 <b>Avatar muvaffaqiyatli saytga joylandi!</b>\n\n` +
         `🆔 Fayl: <code>${esc(created.filename)}</code>\n` +
         `👤 Ism: <b>${esc(created.label)}</b>\n` +
         `⚡️ Hajmi: <b>2 KB</b> (qotmaydi)\n` +
-        `🌐 Sayt: <a href="${config.siteUrl}">quizai.uz</a> da barcha o‘quvchilarga ko‘rinadi!`,
+        `🌐 Sayt: <a href="${config.siteUrl}">quizai.uz</a> da barcha o‘quvchilarga ko‘rinadi!${syncWarn}`,
         { reply_markup: menuKeyboard(true) }
       );
     } catch (e) {
