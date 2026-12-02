@@ -460,20 +460,25 @@ async function api(req, res, url) {
     }
   }
 
-  // Admin: Avatarni tahrirlash (nomini o'zgartirish)
+  // Admin: Avatarni tahrirlash (nomini va/yoki rasmini o'zgartirish)
   if (url === '/api/admin/avatars/edit' && req.method === 'POST') {
     let body;
     try {
-      body = await readBody(req, 1e5);
+      body = await readBody(req, 1e7); // 10MB (rasm ham bo'lishi mumkin)
     } catch (e) {
       return json(res, 400, { ok: false, error: 'bad_request' });
     }
     if (!requireAdmin(res, body && body.token)) return;
-    const { filename, label } = body || {};
-    if (!filename || !label) return json(res, 400, { ok: false, error: 'missing_params' });
+    const { filename, label, dataBase64, mode } = body || {};
+    if (!filename || (!label && !dataBase64)) return json(res, 400, { ok: false, error: 'missing_params' });
     try {
-      await avatarManager.editAvatarLabel(filename, label);
-      return json(res, 200, { ok: true, filename, label });
+      if (dataBase64) {
+        const buffer = Buffer.from(dataBase64.replace(/^data:image\/[a-z0-9+]+;base64,/, ''), 'base64');
+        const updated = await avatarManager.replaceAvatar({ filename, buffer, label, mode: mode || 'orig' });
+        return json(res, 200, { ok: true, filename, label: updated.label, avatar: updated });
+      }
+      const resEdit = await avatarManager.editAvatarLabel(filename, label);
+      return json(res, 200, { ok: true, filename, label, gitSynced: resEdit && resEdit.gitSynced, gitError: resEdit && resEdit.gitError });
     } catch (e) {
       return json(res, 500, { ok: false, error: e.message });
     }
@@ -1296,8 +1301,59 @@ function handle(ctx, sock, m) {
       ctx.session = s;
       ctx.room = room;
       room.hostSockets.add(sock);
+      const hp = R.findHostPlayer(room);
+      if (hp) {
+        R.cancelDrop(hp);
+        hp.sock = sock;
+        hp.connected = true;
+        ctx.player = hp;
+      }
       R.send(sock, { t: 'room_created', code: room.code, resumed: true, phase: room.phase });
+      if (hp) {
+        R.send(sock, {
+          t: 'host_play_state',
+          playing: true,
+          pid: hp.pid,
+          nick: hp.nick,
+          avatar: hp.avatar,
+          team: hp.team || null,
+          score: hp.score || 0
+        });
+      }
       R.send(sock, R.lobbyMsg(room));
+      return;
+    }
+
+    case 'host_join_play': {
+      if (ctx.role !== 'host' || !ctx.room) return err(sock, 'no_room');
+      const defNick = (ctx.session && ctx.session.user && ctx.session.user.name) || 'Host';
+      const p = R.addHostPlayer(ctx.room, sock, {
+        nick: m.nick || defNick,
+        avatar: m.avatar,
+        team: m.team
+      });
+      if (!p) return err(sock, 'room_full');
+      ctx.player = p;
+      R.send(sock, {
+        t: 'host_play_state',
+        playing: true,
+        pid: p.pid,
+        nick: p.nick,
+        avatar: p.avatar,
+        team: p.team || null,
+        score: p.score || 0
+      });
+      R.pushLobby(ctx.room);
+      if (ctx.room.phase !== 'lobby') sendCurrentState(ctx.room, p, sock);
+      return;
+    }
+
+    case 'host_leave_play': {
+      if (ctx.role !== 'host' || !ctx.room) return;
+      R.removeHostPlayer(ctx.room);
+      ctx.player = null;
+      R.send(sock, { t: 'host_play_state', playing: false });
+      R.pushLobby(ctx.room);
       return;
     }
 
@@ -1629,7 +1685,7 @@ function handle(ctx, sock, m) {
     }
 
     case 'profile': {
-      if (ctx.role !== 'player' || !ctx.player) return;
+      if (!ctx.player || (ctx.role !== 'player' && ctx.role !== 'host')) return;
       // Guruhli jang xonasida guruh tanlanmasa kirish rad etiladi (nik/avatar
       // ham saqlanmaydi) — o'quvchi avval guruhini tanlashi shart.
       if (ctx.room && ctx.room.teamCount) {
@@ -1650,7 +1706,7 @@ function handle(ctx, sock, m) {
     }
 
     case 'answer':
-      if (ctx.role !== 'player' || !ctx.room || !ctx.player) return;
+      if (!ctx.room || !ctx.player || (ctx.role !== 'player' && ctx.role !== 'host')) return;
       return R.submitAnswer(ctx.room, ctx.player, m.a || {});
 
     case 'leave':

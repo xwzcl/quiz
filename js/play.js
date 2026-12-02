@@ -588,6 +588,17 @@
 
   /* ================================================================= PAUZA */
   let isPaused = false;
+  function renderHostPlayBtn() {
+    const btn = $('#hostJoinPlayBtn');
+    const editBtn = $('#hostEditPlayBtn');
+    if (!btn) return;
+    const on = !!state.hostPlaying;
+    btn.textContent = on ? '✓ O‘yindaman (chiqish)' : '🎮 O‘zim ham o‘ynayman';
+    btn.classList.toggle('btn-primary', on);
+    btn.classList.toggle('btn-ghost', !on);
+    if (editBtn) editBtn.hidden = !on;
+  }
+
   function onPaused() {
     isPaused = true;
     stopTicker();
@@ -595,22 +606,24 @@
     // uni ham to'xtatamiz, aks holda pauzada ovoz gapirib turardi.
     if (QZ.music) QZ.music.pause();
     if (QZ.tts) QZ.tts.stop();
-    const btn = $('#hPauseBtn');
-    if (btn) {
-      btn.textContent = '▶ Davom ettirish';
-      btn.classList.add('is-active');
-    }
+    [$('#hPauseBtn'), $('#pHostPauseBtn')].forEach((btn) => {
+      if (btn) {
+        btn.textContent = '▶ Davom ettirish';
+        btn.classList.add('is-active');
+      }
+    });
   }
   function onResumed(m) {
     isPaused = false;
     g.endsAt = m.endsAt;
     startTicker();
     if (QZ.music) QZ.music.resume();
-    const btn = $('#hPauseBtn');
-    if (btn) {
-      btn.textContent = '⏸ Pauza';
-      btn.classList.remove('is-active');
-    }
+    [$('#hPauseBtn'), $('#pHostPauseBtn')].forEach((btn) => {
+      if (btn) {
+        btn.textContent = '⏸ Pauza';
+        btn.classList.remove('is-active');
+      }
+    });
   }
 
   /* =============================================================== QUESTION */
@@ -729,7 +742,7 @@
     g.frozen = QT.TYPES[q.type].scored ? null : 0;
     g.draft = null;
     g.sentText = null;
-    g.isHost = state.role === 'host';
+    g.isHost = state.role === 'host' && !state.hostPlaying;
     if (g.map) {
       try {
         g.map.remove();
@@ -755,6 +768,20 @@
       if (q.type === 'location') mountMap($('#hStage [data-map]'), null, false);
     } else {
       QZ.show('play');
+      const pHostBar = $('#pHostBar');
+      const isHostPlay = state.role === 'host' && !!state.hostPlaying;
+      if (pHostBar) {
+        pHostBar.hidden = !isHostPlay;
+        pHostBar.style.display = isHostPlay ? 'flex' : 'none';
+        if (isHostPlay) {
+          const skipB = $('#pHostSkipBtn');
+          const nextB = $('#pHostNextBtn');
+          const ansEl = $('#pHostAnswered');
+          if (skipB) skipB.hidden = false;
+          if (nextB) nextB.hidden = true;
+          if (ansEl) ansEl.textContent = '0 / 0';
+        }
+      }
       if (m.rank) {
         if (!state.you) state.you = {};
         state.you.rank = m.rank;
@@ -1140,7 +1167,11 @@
   let lastAnsweredN = 0;
   function onAnsweredCount(m) {
     if (state.role !== 'host') return;
-    $('#hAnswered').textContent = m.n + ' / ' + m.total + ' ' + t('answered');
+    const txt = m.n + ' / ' + m.total + ' ' + t('answered');
+    const hEl = $('#hAnswered');
+    if (hEl) hEl.textContent = txt;
+    const pEl = $('#pHostAnswered');
+    if (pEl) pEl.textContent = txt;
     if (window.SFX && m.n > lastAnsweredN) SFX.select();
     lastAnsweredN = m.n;
   }
@@ -1196,12 +1227,25 @@
     stopTicker();
     drain();
     renderTeamCols(m.teams);
-    if (state.role === 'host') revealHost(m);
-    else revealPlayer(m);
+    if (state.role === 'host' && !state.hostPlaying) {
+      revealHost(m);
+    } else {
+      revealPlayer(m);
+      if (state.role === 'host' && state.hostPlaying) {
+        const skipB = $('#pHostSkipBtn');
+        const nextB = $('#pHostNextBtn');
+        if (skipB) skipB.hidden = true;
+        if (nextB) {
+          nextB.hidden = false;
+          nextB.textContent = m.isLast ? t('showResults') : t('nextQ');
+        }
+        startAutoNext(m);
+      }
+    }
   }
 
   function drain() {
-    const pre = state.role === 'host' ? 'h' : 'p';
+    const pre = state.role === 'host' && !state.hostPlaying ? 'h' : 'p';
     const ring = $('#' + pre + 'Ring');
     const num = $('#' + pre + 'Timer');
     if (num) num.textContent = '0';
@@ -1210,7 +1254,7 @@
       ring.classList.remove('is-low');
     }
     const live = $('#' + pre + 'Live');
-    if (live && state.role === 'host') live.textContent = '0';
+    if (live && state.role === 'host' && !state.hostPlaying) live.textContent = '0';
   }
 
   function correctHtml(q, a) {
@@ -1333,22 +1377,22 @@
   }
   function startAutoNext(m) {
     stopAutoNext();
-    const btn = $('#hNextBtn');
+    const btns = [$('#hNextBtn'), $('#pHostNextBtn')].filter(Boolean);
     const base = m.isLast ? t('showResults') : t('nextQ');
-    if (!btn) return;
+    if (!btns.length) return;
     if (!m.autoNextMs) {
-      btn.textContent = base;
+      btns.forEach((b) => { b.textContent = base; });
       return;
     }
     const until = Date.now() + m.autoNextMs;
     const paint = () => {
       const left = Math.ceil((until - Date.now()) / 1000);
       if (left <= 0) {
-        btn.textContent = base;
+        btns.forEach((b) => { b.textContent = base; });
         stopAutoNext();
         return;
       }
-      btn.textContent = base + ' (' + left + ')';
+      btns.forEach((b) => { b.textContent = base + ' (' + left + ')'; });
     };
     paint();
     autoTimer = setInterval(paint, 250);
@@ -2275,7 +2319,7 @@
       }
       state.you.nick = nick;
       QZ.send({ t: 'profile', nick: nick, avatar: state.you.avatar, team: myTeam || undefined });
-      QZ.show('plobby');
+      QZ.show(state.role === 'host' ? 'hostlobby' : 'plobby');
     });
     $('#pEditBtn').addEventListener('click', () => {
       renderAvatarGrid();
@@ -2286,6 +2330,58 @@
     });
 
     /* host boshqaruvi */
+    const hostJoinBtn = $('#hostJoinPlayBtn');
+    if (hostJoinBtn) {
+      hostJoinBtn.addEventListener('click', () => {
+        if (state.role !== 'host') return;
+        if (state.hostPlaying) {
+          QZ.send({ t: 'host_leave_play' });
+          return;
+        }
+        const defNick = ((state.session && state.session.user && state.session.user.name) || 'Host').trim().slice(0, 28);
+        const list = window.avatarList ? window.avatarList() : QZ.avatars;
+        const defAv = list && list.length ? list[0].id : undefined;
+        QZ.send({ t: 'host_join_play', nick: defNick, avatar: defAv });
+        if (state.lastLobby && state.lastLobby.teamCount) {
+          setTimeout(() => {
+            if (!state.you) return;
+            renderAvatarGrid();
+            renderNickPreview();
+            renderTeamPick(state.lastLobby);
+            $('#nickInput').value = state.you.nick || defNick;
+            QZ.show('nick');
+          }, 80);
+        }
+      });
+    }
+    const hostEditBtn = $('#hostEditPlayBtn');
+    if (hostEditBtn) {
+      hostEditBtn.addEventListener('click', () => {
+        if (!state.you) return;
+        renderAvatarGrid();
+        renderNickPreview();
+        renderTeamPick(state.lastLobby);
+        $('#nickInput').value = state.you.nick || '';
+        QZ.show('nick');
+      });
+    }
+    const pHostPauseBtn = $('#pHostPauseBtn');
+    if (pHostPauseBtn) {
+      pHostPauseBtn.addEventListener('click', () => {
+        QZ.send({ t: isPaused ? 'host_resume' : 'host_pause' });
+      });
+    }
+    const pHostSkipBtn = $('#pHostSkipBtn');
+    if (pHostSkipBtn) {
+      pHostSkipBtn.addEventListener('click', () => QZ.send({ t: 'host_skip' }));
+    }
+    const pHostNextBtn = $('#pHostNextBtn');
+    if (pHostNextBtn) {
+      pHostNextBtn.addEventListener('click', () => {
+        stopAutoNext();
+        QZ.send({ t: 'host_next' });
+      });
+    }
     $('#startNowBtn').addEventListener('click', () => {
       if (!state.lastLobby || !state.lastLobby.players.length) {
         $('#waitNote').textContent = t('needPlayers');
@@ -2431,6 +2527,7 @@
     handleMoreBankErr: handleMoreBankErr,
     renderSavePanel: renderSavePanel,
     renderAvatarGrid: renderAvatarGrid,
+    renderHostPlayBtn: renderHostPlayBtn,
     renderNickPreview: renderNickPreview,
     renderYouCard: renderYouCard,
     onQuestion: onQuestion,

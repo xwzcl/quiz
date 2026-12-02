@@ -403,8 +403,19 @@ setInterval(() => {
 }, 10 * 60e3).unref();
 
 /* ------------------------------------------------------------- broadcast */
+function isHostPlayingSock(room, sock) {
+  let found = false;
+  room.players.forEach((p) => {
+    if (p.isHostPlayer && p.sock === sock) found = true;
+  });
+  return found;
+}
 function toHost(room, msg) {
-  room.hostSockets.forEach((s) => send(s, msg));
+  const playerGetsOwn = msg && (msg.t === 'question' || msg.t === 'reveal' || msg.t === 'final');
+  room.hostSockets.forEach((s) => {
+    if (playerGetsOwn && isHostPlayingSock(room, s)) return;
+    send(s, msg);
+  });
 }
 function toPlayers(room, msg) {
   room.players.forEach((p) => send(p.sock, msg));
@@ -566,6 +577,44 @@ function addPlayer(room, sock) {
   // unga ham darhol o'z savollar to'plami tayinlanadi.
   if (room.phase !== 'lobby') p.questions = buildPlayerQuestions(room, p);
   room.players.set(pid, p);
+  return p;
+}
+
+function findHostPlayer(room) {
+  let found = null;
+  room.players.forEach((p) => {
+    if (p.isHostPlayer) found = p;
+  });
+  return found;
+}
+
+function addHostPlayer(room, sock, opts) {
+  const o = opts || {};
+  let p = findHostPlayer(room);
+  if (!p) {
+    p = addPlayer(room, sock);
+    if (!p) return null;
+    p.isHostPlayer = true;
+  } else {
+    cancelDrop(p);
+    p.sock = sock;
+    p.connected = true;
+  }
+  const nick = String(o.nick || '').trim().slice(0, 28);
+  if (nick) p.nick = nick;
+  else if (!p.nick) p.nick = 'Host';
+  if (typeof o.avatar === 'string' && o.avatar.length < 24) p.avatar = o.avatar;
+  if (room.teamCount) {
+    const team = parseInt(o.team, 10);
+    if (Number.isInteger(team) && team >= 1 && team <= room.teamCount) p.team = team;
+    else if (!p.team) p.team = 1;
+  }
+  return p;
+}
+
+function removeHostPlayer(room) {
+  const p = findHostPlayer(room);
+  if (p) room.players.delete(p.pid);
   return p;
 }
 
@@ -1143,6 +1192,9 @@ module.exports = {
   getRoom,
   closeRoom,
   addPlayer,
+  addHostPlayer,
+  removeHostPlayer,
+  findHostPlayer,
   scheduleDrop,
   cancelDrop,
   pushLobby,

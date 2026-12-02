@@ -570,7 +570,55 @@ function editAvatarLabel(filename, newLabel) {
       console.error('[editAvatarLabel git sync error]', syncRes.error);
     }
 
-    return true;
+    return { ok: true, gitSynced: !!syncRes.ok, gitError: syncRes.ok ? null : syncRes.error };
+  });
+}
+
+/** Avatarning rasmini (va ixtiyoriy ravishda ismini) almashtirish */
+function replaceAvatar({ filename, buffer, label, mode, prompt }) {
+  return withAvatarLock(async () => {
+    const safeName = path.basename(filename);
+    const avatarDir = path.join(config.root, 'avatar');
+    const thumbDir = path.join(avatarDir, 'thumb');
+
+    if (!fs.existsSync(avatarDir)) fs.mkdirSync(avatarDir, { recursive: true });
+    if (!fs.existsSync(thumbDir)) fs.mkdirSync(thumbDir, { recursive: true });
+
+    const token = getGitHubToken();
+    const remote = await fetchRemoteAvatarState(token);
+    const labels = Object.assign({}, remote.labels || {}, avatarFiles.getLabels());
+    const finalLabel = (label || '').trim() || labels[safeName] || safeName;
+
+    const processed = await processImage(buffer, finalLabel, mode || 'orig', prompt);
+
+    fs.writeFileSync(path.join(avatarDir, safeName), processed.full);
+    fs.writeFileSync(path.join(thumbDir, safeName), processed.thumb);
+
+    labels[safeName] = finalLabel;
+    avatarFiles.saveLabels(labels);
+    avatarFiles.clearCache();
+
+    const syncRes = await commitChangesToGitHub({
+      files: [
+        { path: `avatar/${safeName}`, content: processed.full },
+        { path: `avatar/thumb/${safeName}`, content: processed.thumb },
+        { path: 'avatar/labels.json', content: Buffer.from(JSON.stringify(labels, null, 2)) }
+      ],
+      message: `chore: replace avatar ${safeName} (${finalLabel})`
+    });
+
+    if (!syncRes.ok) {
+      console.error('[replaceAvatar git sync error]', syncRes.error);
+    }
+
+    return {
+      filename: safeName,
+      label: finalLabel,
+      fullUrl: `/avatar/${safeName}`,
+      thumbUrl: `/avatar/thumb/${safeName}`,
+      gitSynced: !!syncRes.ok,
+      gitError: syncRes.ok ? null : syncRes.error
+    };
   });
 }
 
@@ -583,6 +631,7 @@ module.exports = {
   publishDraft,
   discardDraft,
   addAvatar,
+  replaceAvatar,
   deleteAvatar,
   editAvatarLabel
 };

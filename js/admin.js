@@ -760,21 +760,124 @@
     }
   }
 
-  async function handleAvatarClick(e) {
-    const editBtn = e.target.closest('[data-av-edit]');
-    if (editBtn) {
-      const filename = editBtn.dataset.avEdit;
-      const oldLabel = editBtn.dataset.avLabel;
-      const newLabel = prompt('Avatarning yangi ismini kiriting:', oldLabel);
-      if (!newLabel || !newLabel.trim() || newLabel.trim() === oldLabel) return;
+  function openEditAvatarModal(filename, oldLabel) {
+    let modal = document.getElementById('avEditModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'avEditModal';
+      modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.72);display:flex;align-items:center;justify-content:center;padding:16px;';
+      modal.innerHTML =
+        '<div style="background:var(--bg-card,#1e2026);border:1px solid var(--border,#2d3139);border-radius:16px;padding:20px;max-width:380px;width:100%;color:#fff;box-shadow:0 18px 50px rgba(0,0,0,0.5);">' +
+          '<h3 style="margin:0 0 12px;font-size:17px;">Avatarni tahrirlash</h3>' +
+          '<div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">' +
+            '<img id="avEditPreview" src="" alt="" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:2.5px solid #f5c518;background:#111;flex-shrink:0;" />' +
+            '<div style="flex:1;min-width:0;">' +
+              '<div id="avEditFileId" style="font-size:11px;color:#8b949e;font-family:monospace;margin-bottom:6px;"></div>' +
+              '<label class="btn btn-quiet btn-sm" style="cursor:pointer;display:inline-block;">' +
+                '🖼 Boshqa rasm tanlash' +
+                '<input id="avEditFileInput" type="file" accept="image/*" style="display:none;" />' +
+              '</label>' +
+            '</div>' +
+          '</div>' +
+          '<label style="display:block;font-size:12px;color:#9ca3af;margin-bottom:4px;">Avatar nomi (ism/familiya)</label>' +
+          '<input id="avEditLabelInput" type="text" class="inp" style="width:100%;margin-bottom:10px;box-sizing:border-box;" />' +
+          '<div id="avEditModeWrap" style="display:none;margin-bottom:12px;">' +
+            '<label style="display:block;font-size:12px;color:#9ca3af;margin-bottom:4px;">Yangi rasm uslubi</label>' +
+            '<select id="avEditModeSelect" class="inp" style="width:100%;box-sizing:border-box;">' +
+              '<option value="orig">Oddiy (Asl rasm)</option>' +
+              '<option value="ai">AI Chizilgan (VIP)</option>' +
+            '</select>' +
+          '</div>' +
+          '<div id="avEditErr" style="color:#f87171;font-size:12px;min-height:16px;margin-bottom:8px;"></div>' +
+          '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
+            '<button id="avEditCancelBtn" type="button" class="btn btn-quiet">Bekor</button>' +
+            '<button id="avEditSaveBtn" type="button" class="btn btn-primary">Saqlash</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modal);
+      modal.addEventListener('click', (ev) => {
+        if (ev.target === modal) modal.style.display = 'none';
+      });
+      document.getElementById('avEditCancelBtn').addEventListener('click', () => {
+        modal.style.display = 'none';
+      });
+    }
+
+    const preview = document.getElementById('avEditPreview');
+    const fileIdEl = document.getElementById('avEditFileId');
+    const labelInp = document.getElementById('avEditLabelInput');
+    const fileInp = document.getElementById('avEditFileInput');
+    const modeWrap = document.getElementById('avEditModeWrap');
+    const modeSel = document.getElementById('avEditModeSelect');
+    const errEl = document.getElementById('avEditErr');
+    const saveBtn = document.getElementById('avEditSaveBtn');
+
+    preview.src = '/avatar/' + encodeURIComponent(filename) + '?v=' + Date.now();
+    fileIdEl.textContent = filename;
+    labelInp.value = oldLabel || '';
+    fileInp.value = '';
+    modeWrap.style.display = 'none';
+    modeSel.value = 'orig';
+    errEl.textContent = '';
+    saveBtn.disabled = false;
+    saveBtn.textContent = 'Saqlash';
+    modal.style.display = 'flex';
+
+    fileInp.onchange = () => {
+      const f = fileInp.files && fileInp.files[0];
+      if (!f) {
+        modeWrap.style.display = 'none';
+        return;
+      }
+      modeWrap.style.display = 'block';
+      const r = new FileReader();
+      r.onload = () => { preview.src = r.result; };
+      r.readAsDataURL(f);
+    };
+
+    saveBtn.onclick = async () => {
+      const newLabel = (labelInp.value || '').trim();
+      const newFile = fileInp.files && fileInp.files[0];
+      if (!newLabel && !newFile) {
+        errEl.textContent = 'Ism yoki yangi rasm kiriting.';
+        return;
+      }
+      errEl.textContent = '';
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saqlanmoqda…';
       try {
-        await post('/api/admin/avatars/edit', { filename, label: newLabel.trim() });
-        QZ.toast('Nomi yangilandi', 'ok');
+        const payload = { filename, label: newLabel || oldLabel };
+        if (newFile) {
+          payload.dataBase64 = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(newFile);
+          });
+          payload.mode = modeSel.value || 'orig';
+        }
+        const res = await post('/api/admin/avatars/edit', payload);
+        if ((res.avatar && res.avatar.gitSynced === false) || res.gitSynced === false) {
+          QZ.toast('Yangilandi, lekin GitHub’ga saqlanmadi!', 'err');
+        } else {
+          QZ.toast(newFile ? 'Avatar rasmi va nomi yangilandi!' : 'Nomi yangilandi', 'ok');
+        }
+        modal.style.display = 'none';
         await loadAvatars();
         if (QZ.loadAvatarImages) QZ.loadAvatarImages();
       } catch (err) {
-        alert('Xato: ' + err.message);
+        errEl.textContent = 'Xato: ' + err.message;
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Saqlash';
       }
+    };
+  }
+
+  async function handleAvatarClick(e) {
+    const editBtn = e.target.closest('[data-av-edit]');
+    if (editBtn) {
+      openEditAvatarModal(editBtn.dataset.avEdit, editBtn.dataset.avLabel);
       return;
     }
 

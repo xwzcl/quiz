@@ -578,12 +578,30 @@
       case 'room_created':
         state.code = m.code;
         state.role = 'host';
+        if (!m.resumed) state.hostPlaying = false;
+        if (QZ.play && QZ.play.renderHostPlayBtn) QZ.play.renderHostPlayBtn();
         if (QZ.play && QZ.play.setSavedSlug) QZ.play.setSavedSlug(m.savedSlug || null);
         if (QZ.play && QZ.play.setBookMeta) QZ.play.setBookMeta(m);
         if (QZ.play && QZ.play.setCanAddMore) QZ.play.setCanAddMore(m.canAddMore);
         if (QZ.play) QZ.play.renderReview(m.bank || null);
         if (QZ.play) QZ.play.renderSavePanel(m.bank ? m : null);
         if (!m.resumed) show('hostlobby');
+        break;
+
+      case 'host_play_state':
+        state.hostPlaying = !!m.playing;
+        if (m.playing) {
+          state.you = {
+            pid: m.pid,
+            nick: m.nick || '',
+            avatar: m.avatar,
+            team: m.team || null,
+            score: m.score || 0
+          };
+        } else {
+          state.you = null;
+        }
+        if (QZ.play && QZ.play.renderHostPlayBtn) QZ.play.renderHostPlayBtn();
         break;
 
       case 'lobby':
@@ -686,6 +704,7 @@
         } else {
           state.code = null;
           state.lastLobby = null;
+          state.hostPlaying = false;
           if (QZ.tts) QZ.tts.stop();
           if (QZ.music) {
             if (QZ.music.cancelStopAfter) QZ.music.cancelStopAfter();

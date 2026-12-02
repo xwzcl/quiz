@@ -645,6 +645,8 @@
 
           <div class="lobby-actions">
             <div class="music-controls" id="musicControls" data-music hidden><button class="icon-btn" data-music-toggle type="button" aria-label="Musiqa">🔊</button><input data-music-volume type="range" min="0" max="100" value="45" aria-label="Musiqa ovozi" /></div>
+            <button class="btn btn-ghost" id="hostJoinPlayBtn" type="button">🎮 O‘zim ham o‘ynayman</button>
+            <button class="btn btn-quiet btn-sm" id="hostEditPlayBtn" type="button" hidden>✏️ Ism/Avatar</button>
             <button class="btn btn-primary btn-lg" id="startNowBtn" type="button" data-i18n="startNow">Boshlash</button>
             <button class="btn btn-quiet" id="closeRoomBtn" type="button" data-i18n="closeRoom">Xonani yopish</button>
           </div>
@@ -757,6 +759,14 @@
       <!-- ==================== PLAYER GAME ==================== -->
       <section class="screen" id="screen-play">
         <div class="game-wrap">
+          <div class="host-play-bar" id="pHostBar" hidden style="display:none;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;margin-bottom:10px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">
+            <span class="pill" id="pHostAnswered">0 / 0</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-quiet btn-sm" id="pHostPauseBtn" type="button">⏸ Pauza</button>
+              <button class="btn btn-quiet btn-sm" id="pHostSkipBtn" type="button">⏭ O‘tkazish</button>
+              <button class="btn btn-primary btn-sm" id="pHostNextBtn" type="button" hidden>Keyingi savol →</button>
+            </div>
+          </div>
           <div class="game-top">
             <div class="game-top-left">
               <span class="pill" id="pQCounter">1 / 5</span>
