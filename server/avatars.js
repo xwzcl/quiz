@@ -80,7 +80,9 @@ const LABELS = {
   '44.webp': 'Isaak Nyuton',
   '45.webp': 'Mariya Kyuri',
   '46.webp': 'Konfutsiy',
-  '47.webp': 'Soniya Safarova'
+  '47.webp': 'Soniya Safarova',
+  '49.webp': 'MADINA LOVE(A)',
+  '50.webp': 'Qobilov Obidjon (AI Innovator)'
 };
 
 function clearCache() {
