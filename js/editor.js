@@ -2060,7 +2060,13 @@
           state.quiz.questions = rawList.map((q) => QT.normalize(q));
           openId = null;
           saveDraft();
-          if (typeof setTab === 'function') setTab('manual');
+          if ($('#panel-manual')) {
+            $('#panel-manual').hidden = false;
+            $('#panel-manual').classList.add('is-on');
+          }
+          if ($('#panel-ai')) $('#panel-ai').classList.remove('is-on');
+          if ($('#qCountPill')) $('#qCountPill').hidden = false;
+          $$('#dashTabs button').forEach((b) => b.classList.remove('is-on'));
           render();
           if (typeof updateHostStart === 'function') updateHostStart();
           modal.style.display = 'none';
