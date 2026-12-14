@@ -343,8 +343,11 @@
             </div>
 
             <div class="ai-src" id="aiTextWrap" hidden>
-              <label class="field grow">
-                <span data-i18n="aiText">Matn</span>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;width:100%;">
+                <span data-i18n="aiText" style="font-size:13px;font-weight:600;">Matn</span>
+                <button class="btn btn-quiet btn-sm" id="importJsonBtn" type="button">📋 JSON bilan yuklash</button>
+              </div>
+              <label class="field grow" style="width:100%;">
                 <textarea id="aiText" rows="8" data-i18n-ph="aiTextPh"></textarea>
               </label>
             </div>
@@ -423,7 +426,6 @@
             <!-- Saqlangan testni tahrirlashga ochganda ko'rinadi (admin panelidagi
                  "Savollar" tugmasi). O'zgarishlar shu havolaning ustiga yoziladi. -->
             <button class="btn btn-ghost" id="updateQuizBtn" type="button" hidden>O‘zgarishlarni saqlash</button>
-            <button class="btn btn-quiet" id="importJsonBtn" type="button">📋 Tayyor test yuklash</button>
             <button class="btn btn-ghost" id="saveLinkBtn" type="button">Havola bilan saqlash</button>
             <button class="btn btn-primary btn-lg" id="startGameBtn" type="button" data-i18n="startGame">O‘yinni boshlash</button>
           </div>
