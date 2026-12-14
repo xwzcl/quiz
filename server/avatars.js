@@ -82,7 +82,8 @@ const LABELS = {
   '46.webp': 'Konfutsiy',
   '47.webp': 'Soniya Safarova',
   '49.webp': 'MADINA LOVE(A)',
-  '50.webp': 'Qobilov Obidjon (AI Innovator)'
+  '50.webp': 'Qobilov Obidjon (AI Innovator)',
+  '51.webp': "SINO (O'zbekiston roboti)"
 };
 
 function clearCache() {

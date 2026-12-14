@@ -2019,9 +2019,67 @@
       if (b) switchTab(b.dataset.tab);
     });
 
+  function openImportModal() {
+    let modal = document.getElementById('importJsonModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'importJsonModal';
+      modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.72);display:flex;align-items:center;justify-content:center;padding:16px;';
+      modal.innerHTML =
+        '<div style="background:var(--bg-card,#1e2026);border:1px solid var(--border,#2d3139);border-radius:16px;padding:20px;max-width:540px;width:100%;color:#fff;box-shadow:0 18px 50px rgba(0,0,0,0.5);">' +
+          '<h3 style="margin:0 0 8px;font-size:17px;">Tayyor testni yuklash (JSON)</h3>' +
+          '<p style="margin:0 0 10px;font-size:13px;color:#9ca3af;">Tayyor test JSON kodini shu yerga tashlang — barcha savollar avtomatik to‘ladi.</p>' +
+          '<textarea id="importJsonInput" class="inp" rows="9" placeholder="{&quot;title&quot;: &quot;...&quot;, &quot;questions&quot;: [...]}" style="width:100%;box-sizing:border-box;font-family:monospace;font-size:12px;margin-bottom:8px;"></textarea>' +
+          '<div id="importJsonErr" style="color:#f87171;font-size:12px;min-height:16px;margin-bottom:8px;"></div>' +
+          '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
+            '<button id="importJsonCancel" type="button" class="btn btn-quiet">Bekor</button>' +
+            '<button id="importJsonApply" type="button" class="btn btn-primary">Yuklash</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modal);
+      modal.addEventListener('click', (ev) => {
+        if (ev.target === modal) modal.style.display = 'none';
+      });
+      document.getElementById('importJsonCancel').addEventListener('click', () => {
+        modal.style.display = 'none';
+      });
+      document.getElementById('importJsonApply').addEventListener('click', () => {
+        const inp = document.getElementById('importJsonInput');
+        const errEl = document.getElementById('importJsonErr');
+        errEl.textContent = '';
+        try {
+          const parsed = JSON.parse((inp.value || '').trim());
+          const rawList = Array.isArray(parsed) ? parsed : parsed && Array.isArray(parsed.questions) ? parsed.questions : null;
+          if (!rawList || !rawList.length) {
+            errEl.textContent = 'Savollar ro‘yxati topilmadi (questions massivi kerak).';
+            return;
+          }
+          if (parsed && !Array.isArray(parsed) && parsed.title && $('#quizTitle')) {
+            $('#quizTitle').value = String(parsed.title);
+          }
+          state.quiz.questions = rawList.map((q) => QT.normalize(q));
+          openId = null;
+          saveDraft();
+          render();
+          if (typeof updateHostStart === 'function') updateHostStart();
+          modal.style.display = 'none';
+          QZ.toast(state.quiz.questions.length + ' ta savol yuklandi!', 'ok');
+        } catch (e) {
+          errEl.textContent = 'JSON formati noto‘g‘ri: ' + e.message;
+        }
+      });
+    }
+    const inp = document.getElementById('importJsonInput');
+    const errEl = document.getElementById('importJsonErr');
+    if (inp) inp.value = '';
+    if (errEl) errEl.textContent = '';
+    modal.style.display = 'flex';
+  }
+
     $('#addQBtn').addEventListener('click', openPicker);
     $('#addFinalBtn').addEventListener('click', () => addType('match'));
     $('#demoBtn').addEventListener('click', demo);
+    if ($('#importJsonBtn')) $('#importJsonBtn').addEventListener('click', openImportModal);
     $('#clearBtn').addEventListener('click', () => {
       if (!qs().length) return;
       if (!confirm(t('confirmClear'))) return;
