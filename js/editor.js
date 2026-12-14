@@ -2080,6 +2080,12 @@
     $('#addQBtn').addEventListener('click', openPicker);
     $('#addFinalBtn').addEventListener('click', () => addType('match'));
     $('#demoBtn').addEventListener('click', demo);
+    if (!$('#importJsonBtn') && $('#aiTextWrap')) {
+      const bar = document.createElement('div');
+      bar.style.cssText = 'display:flex;justify-content:flex-end;width:100%;margin-bottom:6px;';
+      bar.innerHTML = '<button class="btn btn-quiet btn-sm" id="importJsonBtn" type="button">📋 JSON bilan yuklash</button>';
+      $('#aiTextWrap').insertBefore(bar, $('#aiTextWrap').firstChild);
+    }
     if ($('#importJsonBtn')) $('#importJsonBtn').addEventListener('click', openImportModal);
     $('#clearBtn').addEventListener('click', () => {
       if (!qs().length) return;
