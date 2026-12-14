@@ -2060,6 +2060,7 @@
           state.quiz.questions = rawList.map((q) => QT.normalize(q));
           openId = null;
           saveDraft();
+          if (typeof setTab === 'function') setTab('manual');
           render();
           if (typeof updateHostStart === 'function') updateHostStart();
           modal.style.display = 'none';
