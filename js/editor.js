@@ -2030,6 +2030,10 @@
           '<h3 style="margin:0 0 8px;font-size:17px;">Tayyor testni yuklash (JSON)</h3>' +
           '<p style="margin:0 0 10px;font-size:13px;color:#9ca3af;">Tayyor test JSON kodini shu yerga tashlang — barcha savollar avtomatik to‘ladi.</p>' +
           '<textarea id="importJsonInput" class="inp" rows="9" placeholder="{&quot;title&quot;: &quot;...&quot;, &quot;questions&quot;: [...]}" style="width:100%;box-sizing:border-box;font-family:monospace;font-size:12px;margin-bottom:8px;"></textarea>' +
+          '<label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px;cursor:pointer;flex-wrap:wrap;">' +
+            '<input id="importJsonIndiv" type="checkbox" checked />' +
+            '<span>Individual rejim (har o‘quvchiga <input id="importJsonCount" type="number" min="3" max="20" value="10" style="width:46px;text-align:center;background:#111;color:#fff;border:1px solid #374151;border-radius:6px;padding:2px;" /> tadan har xil savol — A/B/C variant)</span>' +
+          '</label>' +
           '<div id="importJsonErr" style="color:#f87171;font-size:12px;min-height:16px;margin-bottom:8px;"></div>' +
           '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
             '<button id="importJsonCancel" type="button" class="btn btn-quiet">Bekor</button>' +
@@ -2046,6 +2050,8 @@
       document.getElementById('importJsonApply').addEventListener('click', () => {
         const inp = document.getElementById('importJsonInput');
         const errEl = document.getElementById('importJsonErr');
+        const indivChk = document.getElementById('importJsonIndiv');
+        const countInp = document.getElementById('importJsonCount');
         errEl.textContent = '';
         try {
           const parsed = JSON.parse((inp.value || '').trim());
@@ -2057,7 +2063,37 @@
           if (parsed && !Array.isArray(parsed) && parsed.title && $('#quizTitle')) {
             $('#quizTitle').value = String(parsed.title);
           }
-          state.quiz.questions = rawList.map((q) => QT.normalize(q));
+          const normList = rawList.map((q) => QT.normalize(q)).filter((q) => QT.isComplete(q));
+          if (!normList.length) {
+            errEl.textContent = 'Yaroqli savollar topilmadi.';
+            return;
+          }
+          const perPlayer = Math.max(3, Math.min(20, parseInt(countInp && countInp.value, 10) || 10));
+          const useIndiv = !!(indivChk && indivChk.checked && window.QBANK && normList.length > perPlayer);
+
+          if (useIndiv) {
+            const bank = { buttons: [], checkboxes: [], type: [], match: [] };
+            normList.forEach((q) => {
+              if (bank[q.type]) bank[q.type].push(q);
+            });
+            const tmpl = [];
+            const hasType = bank.type.length > 0;
+            const hasMatch = bank.match.length > 0;
+            const headCount = Math.max(1, perPlayer - (hasType ? 1 : 0) - (hasMatch ? 1 : 0));
+            for (let i = 0; i < headCount; i++) tmpl.push('buttons');
+            if (hasType) tmpl.push('type');
+            if (hasMatch) tmpl.push('match');
+            const normTmpl = window.QBANK.normalizeTemplateForBank(bank, tmpl);
+            state.quiz.bank = bank;
+            state.quiz.slotTemplate = normTmpl;
+            state.quiz.questions = window.QBANK.previewSetFromBank(bank, normTmpl);
+            QZ.toast('Individual bank (' + normList.length + ' savol → har o‘quvchiga ' + normTmpl.length + ' tadan) yuklandi!', 'ok');
+          } else {
+            state.quiz.bank = null;
+            state.quiz.slotTemplate = null;
+            state.quiz.questions = normList;
+            QZ.toast(normList.length + ' ta savol yuklandi!', 'ok');
+          }
           openId = null;
           saveDraft();
           if ($('#panel-manual')) {
@@ -2070,7 +2106,6 @@
           render();
           if (typeof updateHostStart === 'function') updateHostStart();
           modal.style.display = 'none';
-          QZ.toast(state.quiz.questions.length + ' ta savol yuklandi!', 'ok');
         } catch (e) {
           errEl.textContent = 'JSON formati noto‘g‘ri: ' + e.message;
         }
@@ -2232,6 +2267,12 @@
         source: sourceTab,
         questions: list
       };
+      if (state.quiz.bank && state.quiz.slotTemplate) {
+        body.mode = 'individual';
+        body.bank = state.quiz.bank;
+        body.slotTemplate = state.quiz.slotTemplate;
+        delete body.questions;
+      }
       if (auto && fixedAutoSlug) body.slug = fixedAutoSlug;
 
       if (auto) {
