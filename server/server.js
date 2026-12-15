@@ -280,6 +280,10 @@ async function api(req, res, url) {
         bank = room.deck.bank;
         slotTemplate = room.slotTemplate;
       }
+    } else if (body.mode === 'individual' && body.bank && typeof body.bank === 'object') {
+      // JSON orqali Individual bank yuklanganda (xona ochilmasdan oldin ham)
+      // ruxsatli host testini bevosita saqlay oladi.
+      bank = body.bank;
     }
 
     const saveMode = body.mode === 'individual' ? 'individual' : 'fixed';
