@@ -1817,6 +1817,14 @@
     return rank + '-' + t('place');
   }
 
+  function bsbGradeInfo(p) {
+    if (!p || !p.bsbMax || p.bsbScore == null) return '';
+    const g = p.bsbGrade || 2;
+    const lbl = g === 5 ? "A'lo" : g === 4 ? 'Yaxshi' : g === 3 ? 'Qoniqarli' : 'Qoniqarsiz';
+    const col = g === 5 ? '#22c55e' : g === 4 ? '#38bdf8' : g === 3 ? '#f59e0b' : '#ef4444';
+    return ' · <span style="color:' + col + ';font-weight:700;">' + p.bsbScore + '/' + p.bsbMax + ' ball (' + g + ' baho — ' + lbl + ')</span>';
+  }
+
   function renderFinal(m) {
     // Guruhli jang bo'lsa — podium va reyting O'YINCHI emas, GURUH bo'yicha
     // chiqadi (o'rtacha ball, qarang teamBoard). Guruhlar odatda 2-4 ta —
@@ -1843,7 +1851,7 @@
           crown +
           av +
           '<b class="pod-nick">' + esc(teams ? p.name : p.nick) + '</b>' +
-          '<span class="pod-score">' + scoreVal + ' ' + esc(t('points')) + '</span>' +
+          '<span class="pod-score">' + scoreVal + ' ' + esc(t('points')) + (!teams ? bsbGradeInfo(p) : '') + '</span>' +
           '<div class="pod-block"><span>' + esc(ordinalPlace(p.rank)) + '</span></div></div>'
         );
       })
@@ -1912,7 +1920,7 @@
               '<span class="rank-num">' + p.rank + '</span>' +
               window.avatarBadge(p.avatar, 32) +
               '<span class="rank-nick">' + esc(p.nick) + (isYou ? ' <span class="you-badge">Siz</span>' : '') + '</span>' +
-              '<b>' + p.score + ' ' + esc(t('points')) + '</b></li>'
+              '<b>' + p.score + ' ' + esc(t('points')) + bsbGradeInfo(p) + '</b></li>'
             );
           }
         )
@@ -1932,7 +1940,7 @@
           '<div class="pfh-icon">' + icon + '</div>' +
           '<div class="pfh-body">' +
             '<div class="pfh-title">Siz <b>' + me.rank + '-o‘rin</b>ni egalladingiz!</div>' +
-            '<div class="pfh-sub">' + (m.ranking ? m.ranking.length : 1) + ' ta o‘quvchi orasida · ' + me.score + ' ' + esc(t('points')) + '</div>' +
+            '<div class="pfh-sub">' + (m.ranking ? m.ranking.length : 1) + ' ta o‘quvchi orasida · ' + me.score + ' ' + esc(t('points')) + bsbGradeInfo(me) + '</div>' +
           '</div>';
       } else {
         pCard.hidden = true;

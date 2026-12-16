@@ -2539,7 +2539,9 @@
         } catch (e) {}
         const teamSel = $('#teamCountSel');
         const teamCount = teamSel ? parseInt(teamSel.value, 10) || 0 : 0;
-        QZ.send({ t: 'host_create', token: state.session.token, quiz: { savedSlug: slug, teamCount: teamCount || undefined } });
+        const bsbSel = $('#bsbMaxSel');
+        const bsbMax = bsbSel ? parseInt(bsbSel.value, 10) || 0 : 0;
+        QZ.send({ t: 'host_create', token: state.session.token, quiz: { savedSlug: slug, teamCount: teamCount || undefined, bsbMax: bsbMax || undefined } });
       }
 
       // Tugma bosilgandan to natija tayyor bo'lguncha (mavzu matni yuklanishi
@@ -2681,10 +2683,13 @@
       state.role = 'host';
       const teamSel = $('#teamCountSel');
       const teamCount = teamSel ? parseInt(teamSel.value, 10) || 0 : 0;
+      const bsbSel = $('#bsbMaxSel');
+      const bsbMax = bsbSel ? parseInt(bsbSel.value, 10) || 0 : 0;
       const quizPayload = {
         title: ($('#quizTitle').value || '').trim(),
         questions: list,
-        teamCount: teamCount || undefined
+        teamCount: teamCount || undefined,
+        bsbMax: bsbMax || undefined
       };
       if (state.quiz.bank && state.quiz.slotTemplate) {
         quizPayload.bank = state.quiz.bank;

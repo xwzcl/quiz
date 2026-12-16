@@ -122,25 +122,67 @@ function send(sock, msg) {
   } catch (e) {}
 }
 
+/* ------------------------------------------------------------- BSB/CHSB ballari */
+const BSB_SCALES = {
+  100: [86, 66, 30],
+  50: [43, 33, 15],
+  40: [35, 27, 13],
+  25: [22, 17, 8],
+  15: [13, 10, 5],
+  10: [9, 7, 3]
+};
+
+function parseBsbMax(quizRaw, fallbackTitle) {
+  const n = quizRaw && Number(quizRaw.bsbMax);
+  if (BSB_SCALES[n]) return n;
+  const txt = String((quizRaw && quizRaw.title) || fallbackTitle || '');
+  const m = txt.match(/\[?\b(10|15|25|40|50|100)\s*ball\b\]?/i);
+  if (m) {
+    const val = parseInt(m[1], 10);
+    if (BSB_SCALES[val]) return val;
+  }
+  return 0;
+}
+
+function bsbWeight(type) {
+  if (type === 'type') return 2;
+  if (type === 'match') return 2.5;
+  return 1;
+}
+
+function calcBsbGrade(score, maxBall) {
+  const t = BSB_SCALES[maxBall];
+  if (!t) return null;
+  if (score >= t[0]) return 5;
+  if (score >= t[1]) return 4;
+  if (score >= t[2]) return 3;
+  return 2;
+}
+
 /* ------------------------------------------------------------------ xona */
 async function createRoom(session, quizRaw) {
   const q = quizRaw || {};
-  // Saqlangan test (ulashish havolasi) вЂ” AI qaytadan chaqirilmaydi.
-  if (q.savedSlug) return createRoomFromSaved(session, q);
-  if (q.topicId) return createIndividualRoom(session, q);
-  if (q.bookTopic) return createIndividualRoomFromBook(session, q);
-  if (q.bank) {
+  let room = null;
+  if (q.savedSlug) room = await createRoomFromSaved(session, q);
+  else if (q.topicId) room = createIndividualRoom(session, q);
+  else if (q.bookTopic) room = await createIndividualRoomFromBook(session, q);
+  else if (q.bank) {
     const deck = QB.createDeckFromBank(q.bank, q.slotTemplate);
     if (deck) {
       const aiSrc = q.aiSource || (q.title ? { mode: 'topic', topic: q.title } : null);
-      const room = registerIndividualRoom(session, deck, q.title, 'Oraliq test', q.savedSlug || null, q.slotTimes, aiSrc, q.lang || 'uz');
+      room = registerIndividualRoom(session, deck, q.title, 'Oraliq test', q.savedSlug || null, q.slotTimes, aiSrc, q.lang || 'uz');
       if (q.bookFile) room.bookFile = q.bookFile;
       if (q.pageFrom != null) room.pageFrom = q.pageFrom;
       if (q.pageTo != null) room.pageTo = q.pageTo;
-      return room;
     }
+  } else {
+    room = createFixedRoom(session, q);
   }
-  return createFixedRoom(session, q);
+  if (room) {
+    const bm = parseBsbMax(q, room.title);
+    if (bm) room.bsbMax = bm;
+  }
+  return room;
 }
 
 function baseRoom(session, title, fallbackTitle) {
@@ -346,6 +388,8 @@ function restartRoom(oldRoom, newRoom) {
   oldRoom.pausedAt = 0;
   oldRoom.players.forEach((p) => {
     p.score = 0;
+    p.bsbEarned = 0;
+    p.bsbTotal = 0;
     p.streak = 0;
     p.ans = null;
     p.last = null;
@@ -624,6 +668,8 @@ function startGame(room) {
   if (room.mode === 'individual') room.variantSeq = 0;
   room.players.forEach((p) => {
     p.score = 0;
+    p.bsbEarned = 0;
+    p.bsbTotal = 0;
     p.streak = 0;
     p.ans = null;
     p.last = null;
@@ -895,11 +941,14 @@ function revealInner(room) {
     p.last = { answered: false, correct: false, gain: 0, ratio: 0, frozen: 0, detail: {} };
     if (!scored) return;
     const q = questionFor(room, p) || sampleQ;
+    const w = bsbWeight(q.type);
+    p.bsbTotal = (p.bsbTotal || 0) + w;
     if (!p.ans) {
       p.streak = 0;
       return;
     }
     const g = QT.grade(q, p.ans.payload);
+    p.bsbEarned = (p.bsbEarned || 0) + w * g.ratio;
     const maxPts = Number.isFinite(q.points) ? q.points : QT.MAX_POINTS;
     const gain = Math.max(0, Math.min(maxPts, Math.round(p.ans.frozen * g.ratio)));
     p.score += gain;
@@ -1070,14 +1119,24 @@ function ranking(room) {
   const list = Array.from(room.players.values())
     // Nom kiritmagan (hali o'yinga kirmagan) o'yinchi jadvalda ko'rinmaydi.
     .filter((p) => !!p.nick)
-    .map((p) => ({
-      pid: p.pid,
-      nick: p.nick,
-      avatar: p.avatar,
-      score: p.score,
-      streak: p.streak,
-      gain: p.last ? p.last.gain : 0
-    }))
+    .map((p) => {
+      const row = {
+        pid: p.pid,
+        nick: p.nick,
+        avatar: p.avatar,
+        score: p.score,
+        streak: p.streak,
+        gain: p.last ? p.last.gain : 0
+      };
+      if (room.bsbMax) {
+        const totalW = p.bsbTotal || totalQuestions(room) || 1;
+        const raw = ((p.bsbEarned || 0) / totalW) * room.bsbMax;
+        row.bsbScore = Math.round(raw * 10) / 10;
+        row.bsbMax = room.bsbMax;
+        row.bsbGrade = calcBsbGrade(Math.round(row.bsbScore), room.bsbMax);
+      }
+      return row;
+    })
     .sort((a, b) => b.score - a.score || a.nick.localeCompare(b.nick));
   list.forEach((p, i) => (p.rank = i + 1));
   return list;
@@ -1094,7 +1153,7 @@ function finish(room, lastReveal) {
   room.phase = 'final';
   const board = ranking(room);
   const teams = room.teamCount ? teamBoard(room) : null;
-  const msg = { t: 'final', ranking: board, teams: teams, title: room.title, total: totalQuestions(room), giftVideo: pickGiftVideo() };
+  const msg = { t: 'final', ranking: board, teams: teams, title: room.title, total: totalQuestions(room), bsbMax: room.bsbMax || 0, giftVideo: pickGiftVideo() };
   toHost(room, lastReveal && lastReveal.host ? Object.assign({ last: lastReveal.host }, msg) : msg);
   if (!lastReveal || typeof lastReveal.player !== 'function') {
     toPlayers(room, msg);
