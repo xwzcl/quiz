@@ -1,0 +1,209 @@
+{
+  "created_at": "2026-12-17T10:28:13.068192+00:00",
+  "id": 80,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-92-dars-ou0dr",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 92-dars. HTML Tarixi (Tim",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 92-dars. HTML Tarixi (Tim Berners-Li, 1991) va Ro'yxatlar (<ul>, <ol>, <li>): 4 ta yangi bilim va AI bilan sayt yaratish",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qi3tjqva",
+          "text": "AI yordamida veb-sayt yaratishda beriladigan ko'rsatma nima deb ataladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "prompt",
+            "PROMPT",
+            "Prompt"
+          ],
+          "answer": "Prompt",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qbkjg7f2",
+          "text": "Mavzuga oid tushunchalarni moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Tim Berners-Li",
+              "right": "HTML asoschisi"
+            },
+            {
+              "left": "1991-yil",
+              "right": "HTML yaratilgan sana"
+            },
+            {
+              "left": "<ol> tegi",
+              "right": "Tartiblangan ro'yxat"
+            },
+            {
+              "left": "<ul> tegi",
+              "right": "Tartiblanmagan ro'yxat"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qnvewiyu",
+          "text": "HTML tili qaysi yilda yaratilgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "1985-yil",
+            "1991-yil",
+            "2000-yil",
+            "1995-yil"
+          ]
+        },
+        {
+          "id": "qo17gyje",
+          "text": "HTML tarixiga asos solgan olim kim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Stiv Jobs",
+            "Mark Zukerberg",
+            "Bill Geyts",
+            "Tim Berners-Li"
+          ]
+        },
+        {
+          "id": "qn9e4nkz",
+          "text": "Tartiblangan ro'yxatni yaratish uchun qaysi teg ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "ul tegi",
+            "li tegi",
+            "list tegi",
+            "ol tegi"
+          ]
+        },
+        {
+          "id": "q9lk187s",
+          "text": "Tartiblanmagan ro'yxatni yaratish uchun qaysi teg ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "ol tegi",
+            "menu tegi",
+            "li tegi",
+            "ul tegi"
+          ]
+        },
+        {
+          "id": "q75z56ec",
+          "text": "Ro'yxat elementlarini belgilash uchun qaysi teg qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "list tegi",
+            "el tegi",
+            "item tegi",
+            "li tegi"
+          ]
+        },
+        {
+          "id": "qyqwfvm8",
+          "text": "AI yordamida veb-sayt yaratishda beriladigan ko'rsatma nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Layer",
+            "Dataset",
+            "Prompt",
+            "Render"
+          ]
+        },
+        {
+          "id": "qt4iguiy",
+          "text": "HTML qanday turdagi til hisoblanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Tarmoq tili",
+            "Dasturlash tili",
+            "Grafik til",
+            "Belgilash tili"
+          ]
+        },
+        {
+          "id": "qv9a1nfu",
+          "text": "Ro'yxat ichida yana boshqa ro'yxat ochish qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Asosiy ro'yxat",
+            "Matnli ro'yxat",
+            "Yashirin ro'yxat",
+            "Ichma-ich ro'yxat"
+          ]
+        }
+      ]
+    }
+  }
+}
