@@ -1,0 +1,268 @@
+{
+  "created_at": "2026-11-30T04:00:05.095962+00:00",
+  "id": 47,
+  "slug": "7-sinf-informatika-7-sinf-animatsiya-effektini-qoshish-45-ckwts",
+  "mode": "individual",
+  "title": "informatika · 7-sinf · 7-sinf: Animatsiya effektini qo‘shish (45-bet)",
+  "grade": 7,
+  "subject": "informatika",
+  "topic": "7-sinf: Animatsiya effektini qo‘shish (45-bet)",
+  "book_title": "7-sinf-informatika-cambridge.json",
+  "book_file": "7-sinf-informatika-cambridge.json",
+  "page_from": 45,
+  "page_to": 48,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qs0weawa",
+          "text": "Animatsiyalar ro'yxatini ochish uchun qaysi tugmani bosish mumkin? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "animation",
+            "ANIMATION",
+            "Animation"
+          ],
+          "answer": "Animation",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qkq8ojgl",
+          "text": "Atamalar va ularning vazifalarini to'g'ri juftlang",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Kirish animatsiyalari",
+              "right": "Kontentni slaydda paydo qilish"
+            },
+            {
+              "left": "Chiqish animatsiyalari",
+              "right": "Slayddan kontentni g‘oyib qilish"
+            },
+            {
+              "left": "Add Animation",
+              "right": "Animatsiyalar ro‘yxatini ochish"
+            },
+            {
+              "left": "Ajratib ko‘rsatish",
+              "right": "Auditoriya e’tiborini jalb qilish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qwe3s2vx",
+          "text": "Atamalar va ularning vazifalarini to'g'ri moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Keyframe",
+              "right": "Asosiy kadr"
+            },
+            {
+              "left": "Timeline",
+              "right": "Vaqt jadvali"
+            },
+            {
+              "left": "Entrance",
+              "right": "Kirish effekti"
+            },
+            {
+              "left": "Exit",
+              "right": "Chiqish effekti"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qc5l7n63",
+          "text": "Animatsiya effektini slaydning qaysi qismlariga qoʻshish mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Matn yoki tasvirga",
+            "Taqdimot sarlavhasiga",
+            "Faqat ovozli fayllarga",
+            "Faqat fon rangiga"
+          ]
+        },
+        {
+          "id": "qyg8jfjv",
+          "text": "Slaydda animatsiyalardan foydalanishning sabablaridan biri nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Slaydni tezlashtirish",
+            "Matn hajmini kattalashtirish",
+            "Ranglarni o'zgartirish",
+            "Kontentni yashirib turish"
+          ]
+        },
+        {
+          "id": "qlw9fqcx",
+          "text": "Animatsiyalar nechta turga ajratilgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Ikkita turga",
+            "Uchta turga",
+            "Beshga turga",
+            "To'rtta turga"
+          ]
+        },
+        {
+          "id": "qd6vnjpx",
+          "text": "Kirish animatsiyalari qanday maqsadda ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Kontentni yashirish",
+            "Slaydni o'chirish",
+            "Kontentni paydo qilish",
+            "Tovush qo'shish"
+          ]
+        },
+        {
+          "id": "qabhmim2",
+          "text": "Slayddan kontentni g'oyib qilish uchun qanday animatsiyalar ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Kirish animatsiyalari",
+            "Chiqish animatsiyalari",
+            "Ajratib ko'rsatish",
+            "Fon animatsiyalari"
+          ]
+        },
+        {
+          "id": "qmc46txa",
+          "text": "Animatsiyalar ro'yxatini ochish uchun qaysi tugmani bosish mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Play Animation",
+            "Start Animation",
+            "Add Animation",
+            "New Animation"
+          ]
+        },
+        {
+          "id": "q3wi04dg",
+          "text": "Slayd elementlariga harakat berishda qo'llaniladigan asosiy xalqaro atama nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Dataset",
+            "Storage",
+            "Clustering",
+            "Keyframe"
+          ]
+        },
+        {
+          "id": "qguelynm",
+          "text": "Animatsiyalarni tanlash va sozlash jarayonida qaysi vosita qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Timeline",
+            "Storage",
+            "Mining",
+            "Dataset"
+          ]
+        },
+        {
+          "id": "qdin1u5h",
+          "text": "Slayd obyekti ekranda paydo bo'lishini ta'minlovchi effekti qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Motion",
+            "Emphasis",
+            "Entrance",
+            "Exit"
+          ]
+        },
+        {
+          "id": "q7fkdyay",
+          "text": "Obyektni slayddan olib tashlash yoki yashirish qaysi effekt orqali bajariladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Render",
+            "Exit",
+            "Entrance",
+            "Filter"
+          ]
+        }
+      ]
+    }
+  }
+}
