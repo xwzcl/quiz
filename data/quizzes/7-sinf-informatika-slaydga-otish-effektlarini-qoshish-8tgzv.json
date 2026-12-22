@@ -1,0 +1,205 @@
+{
+  "created_at": "2026-12-14T03:59:46.902247+00:00",
+  "id": 71,
+  "slug": "7-sinf-informatika-slaydga-otish-effektlarini-qoshish-8tgzv",
+  "mode": "individual",
+  "title": "informatika (7-sinf): 3 ta mavzudan individual oraliq test",
+  "grade": 7,
+  "subject": "informatika",
+  "topic": "Slaydga o‘tish effektlarini qo‘shish. Slaydlarga vaqt va audio qo‘shish, Animatsiya effektini qo‘shish, Animatsiya va vaqtni moslash",
+  "book_title": null,
+  "book_file": null,
+  "page_from": 40,
+  "page_to": 50,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qs8iqgxx",
+          "text": "Kadrlar ketma-ketligini va vaqt oralig'ini boshqarish uchun xizmat qiluvchi panel qanday nomlanadi?",
+          "time": 25,
+          "type": "type",
+          "image": "",
+          "accept": [],
+          "answer": "Timeline",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qepz0got",
+          "text": "Savollarni to'g'ri javoblari bilan moslang",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Animatsiyada harakat boshlanadigan va tugaydigan asosiy nuqtalar qaysi atama bilan belgilanadi",
+              "right": "Keyframe"
+            },
+            {
+              "left": "Kompyuter grafikasida obektlarni bir-birining ustiga joylashtirish imkonini beruvchi qatlam qanday ataladi",
+              "right": "Layer"
+            },
+            {
+              "left": "Tayyor animatsiya loyihasini yakuniy video formatiga o'tkazish jarayoni nima deb ataladi",
+              "right": "Render"
+            },
+            {
+              "left": "Obyektning o'lchamini o'zgartirish effekti qaysi atama bilan ifodalanadi",
+              "right": "Scale"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "ql7uif75",
+          "text": "Animatsiyada harakat boshlanadigan va tugaydigan asosiy nuqtalar qaysi atama bilan belgilanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Layer",
+            "Storyboard",
+            "Keyframe",
+            "Timeline"
+          ]
+        },
+        {
+          "id": "q193epfu",
+          "text": "Kompyuter grafikasida obektlarni bir-birining ustiga joylashtirish imkonini beruvchi qatlam qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Filter",
+            "Canvas",
+            "Layer",
+            "Brush"
+          ]
+        },
+        {
+          "id": "qyanjg81",
+          "text": "Tayyor animatsiya loyihasini yakuniy video formatiga o'tkazish jarayoni nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Crop",
+            "Slice",
+            "Merge",
+            "Render"
+          ]
+        },
+        {
+          "id": "qc49x5m2",
+          "text": "Obyektning o'lchamini o'zgartirish effekti qaysi atama bilan ifodalanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Scale",
+            "Fade",
+            "Move",
+            "Rotate"
+          ]
+        },
+        {
+          "id": "qnluw80c",
+          "text": "Animatsiyada vaqtni boshqarish uchun asosiy tushuncha qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Filter",
+            "Layer",
+            "Render",
+            "Keyframe"
+          ]
+        },
+        {
+          "id": "qfick763",
+          "text": "Timeline oynasi qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Vaqtni boshqarish",
+            "Rangni o'zgartirish",
+            "Matn yozish",
+            "Ovozni o'chirish"
+          ]
+        },
+        {
+          "id": "qie3cs5a",
+          "text": "Kadrlar chastotasi birligi qanday belgilanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "FPS",
+            "DPI",
+            "RGB",
+            "MB"
+          ]
+        },
+        {
+          "id": "qr2wz6k5",
+          "text": "Animatsiyada harakatni silliqlash uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Crop",
+            "Slice",
+            "Easing",
+            "Zoom"
+          ]
+        }
+      ]
+    }
+  }
+}
