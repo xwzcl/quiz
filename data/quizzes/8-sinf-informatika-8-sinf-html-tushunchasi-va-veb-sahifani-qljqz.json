@@ -1,0 +1,266 @@
+{
+  "created_at": "2026-11-10T07:13:49.342675+00:00",
+  "id": 5,
+  "slug": "8-sinf-informatika-8-sinf-html-tushunchasi-va-veb-sahifani-qljqz",
+  "mode": "individual",
+  "title": "informatika · 8-sinf · 8-sinf: HTML tushunchasi va veb-sahifani sozlash (55-bet)",
+  "grade": 8,
+  "subject": "informatika",
+  "topic": "8-sinf: HTML tushunchasi va veb-sahifani sozlash (55-bet)",
+  "book_title": "8-sinf-informatika-cambridge.json",
+  "book_file": "8-sinf-informatika-cambridge.json",
+  "page_from": 55,
+  "page_to": 62,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "q9fgxqiw",
+          "text": "Veb-sahifani yaratish uchun ishlatiladigan boshqa tillar qatoriga qaysi biri kiradi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "javascript"
+          ],
+          "answer": "JavaScript",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qygh8wrp",
+          "text": "Atamalar va ularning ta'riflarini to'g'ri juftlang.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Veb-sayt",
+              "right": "veb-sahifalar majmui"
+            },
+            {
+              "left": "Auditoriya",
+              "right": "veb-sahifaga tashrif buyuruvchi kishilar"
+            },
+            {
+              "left": "Maqsad",
+              "right": "veb-sahifani yaratish sababi"
+            },
+            {
+              "left": "Veb-sahifa",
+              "right": "veb-saytdagi bir sahifa"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qavle3je",
+          "text": "HTML teglarini ularning vazifalariga moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "<html> ... </html>",
+              "right": "Hujjatning asosiy konteyneri"
+            },
+            {
+              "left": "<head> ... </head>",
+              "right": "Sarlavha va meta ma'lumotlar"
+            },
+            {
+              "left": "<body> ... </body>",
+              "right": "Sahifaning ko'rinadigan qismi"
+            },
+            {
+              "left": "<br>",
+              "right": "Matnni yangi qatorga ko'chirish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qqiw9oib",
+          "text": "HTML qaysi iboraning qisqartmasi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Hypertext Markup Language",
+            "Hypertext Machine Language",
+            "Hyperlink Markup Language",
+            "Hyperlink Modern Language"
+          ]
+        },
+        {
+          "id": "quyf48wh",
+          "text": "Veb-sahifani yaratish uchun ishlatiladigan boshqa tillar qatoriga qaysi biri kiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "C++",
+            "JavaScript",
+            "Python",
+            "Java"
+          ]
+        },
+        {
+          "id": "qbepwhzj",
+          "text": "<!DOCTYPE html> dasturiy taʼminotga nimani bildiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Fayl oʻchirilishini",
+            "Hujjat HTML hujjat ekanini",
+            "Hujjat faqat matndan iborat ekanini",
+            "Fayl shifrlanganini"
+          ]
+        },
+        {
+          "id": "qqu94ccr",
+          "text": "Sarlavha bo‘limini yopish tegi nima bilan boshlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Tegishli harf bilan",
+            "Oʻngga egilgan tikka chiziq (/) bilan",
+            "Undov belgisi (!)",
+            "Nuqta bilan"
+          ]
+        },
+        {
+          "id": "q3jcveac",
+          "text": "Veb-sahifaga sarlavha kiritish uchun qaysi tegdan foydalaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "<head>",
+            "<p>",
+            "<h1>",
+            "<body>"
+          ]
+        },
+        {
+          "id": "qvsshol0",
+          "text": "Veb-sahifaga paragraf kiritish uchun qaysi tegdan foydalaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "<title>",
+            "<h2>",
+            "<p>",
+            "<h1>"
+          ]
+        },
+        {
+          "id": "qunq8csb",
+          "text": "HTML hujjati asosiy qismlarini to'liq o'rab turuvchi asosiy juft teg qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "<title> ... </title>",
+            "<body> ... <body>",
+            "<head> ... </head>",
+            "<html> ... </html>"
+          ]
+        },
+        {
+          "id": "q4ziuxoq",
+          "text": "Veb-sahifaning asosiy, foydalanuvchiga ko'rinadigan qismi qaysi teglar orasiga joylashtiriladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "<title> va </title>",
+            "<html> va </html>",
+            "<body> va </body>",
+            "<head> va </head>"
+          ]
+        },
+        {
+          "id": "qlqyjwkx",
+          "text": "Veb-sahifaning xizmatkor ma'lumotlari va sarlavhasi qaysi bo'limda saqlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "<text> va </text>",
+            "<meta> va </meta>",
+            "<body> va </body>",
+            "<head> va </head>"
+          ]
+        },
+        {
+          "id": "qjbus1zh",
+          "text": "Matnni yangi qatorga ko'chirish uchun ishlatiladigan toq teg qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "<b> tegi",
+            "<p> tegi",
+            "<br> tegi",
+            "<hr> tegi"
+          ]
+        }
+      ]
+    }
+  }
+}
