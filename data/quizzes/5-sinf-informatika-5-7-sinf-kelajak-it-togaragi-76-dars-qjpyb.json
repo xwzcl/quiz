@@ -1,0 +1,209 @@
+{
+  "created_at": "2026-11-28T09:36:15.176827+00:00",
+  "id": 46,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-76-dars-qjpyb",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 76-dars. Neyrotarmoqlar: ",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 76-dars. Neyrotarmoqlar: Shaxsiy A4 Faxriy Yorliq (Sertifikat), Kelajak Kasblari va Oltin Mukofotlar",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qof7w0te",
+          "text": "Kelajak kasblari qatoriga kiruvchi va sun'iy intellekt bilan ishlovchi mutaxassis kim? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "prompt",
+            "PROMPT",
+            "Prompt"
+          ],
+          "answer": "Prompt",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q19rb02i",
+          "text": "Mavzu bo'yicha asosiy tushunchalarni o'z juftliklariga moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Dataset",
+              "right": "Ma'lumotlar to'plami"
+            },
+            {
+              "left": "Prompt",
+              "right": "Matnli buyruq"
+            },
+            {
+              "left": "Generatsiya",
+              "right": "Yangi kontent yaratish"
+            },
+            {
+              "left": "Sertifikat",
+              "right": "Yutuqni tasdiqlovchi hujjat"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qqb7ih4a",
+          "text": "Neyrotarmoqlar yordamida yaratilgan shaxsiy A4 sertifikat nimani bildiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Dastur kodi",
+            "O'quvchi yutug'i",
+            "Oddiy rasm",
+            "Tarmoq xatosi"
+          ]
+        },
+        {
+          "id": "qdy6u8kb",
+          "text": "Kelajak kasblari qatoriga kiruvchi va sun'iy intellekt bilan ishlovchi mutaxassis kim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Matn teruvchi",
+            "Qo'riqchi",
+            "Arxivchi",
+            "Prompt muhandisi"
+          ]
+        },
+        {
+          "id": "qjnt1uqr",
+          "text": "Sun'iy intellekt modellarini o'qitish uchun ishlatiladigan ma'lumotlar to'plami nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Folder",
+            "Driver",
+            "Dataset",
+            "Shortcut"
+          ]
+        },
+        {
+          "id": "qyiqa4l9",
+          "text": "Oltin mukofotlar va sertifikatlarni avtomatik yaratishda qanday texnologiya qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Mexanik stanok",
+            "Qog'oz kesgich",
+            "Neyrotarmoq",
+            "Oddiy printer"
+          ]
+        },
+        {
+          "id": "qn4shyn2",
+          "text": "Kelajak IT to'garagida o'quvchilar asosan nimani o'rganishadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Sport turlari",
+            "Sun'iy intellekt",
+            "Pishiriq pishirish",
+            "Kitob muqovalash"
+          ]
+        },
+        {
+          "id": "qmzll373",
+          "text": "Neyrotarmoqlar orqali yangi rasm yoki matn hosil qilish jarayoni qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Arxivlash",
+            "Generatsiya",
+            "Sinxronlash",
+            "Formatlash"
+          ]
+        },
+        {
+          "id": "qo1th2tw",
+          "text": "Faxriy yorliqlarga tantanali ko'rinish berish uchun ko'pincha qanday bezak ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Kulrang fon",
+            "Oddiy nuqta",
+            "Qora chiziq",
+            "Oltin ramka"
+          ]
+        },
+        {
+          "id": "q7bjy1lt",
+          "text": "Neyrotarmoqdan kerakli natijani olish uchun beriladigan matnli buyruq qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Link",
+            "Code",
+            "Prompt",
+            "Script"
+          ]
+        }
+      ]
+    }
+  }
+}
