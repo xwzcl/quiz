@@ -1,0 +1,259 @@
+{
+  "created_at": "2026-11-13T10:44:28.599264+00:00",
+  "id": 15,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-photopea-urt5q",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: Photopea: SI rasmlarining",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: Photopea: SI rasmlarining fonini tozalash va piksellar bilan ishlash",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qj1vjqzy",
+          "text": "Photopea dasturida rastrli rasmlar qaysi birliklardan iborat bo'ladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "pixels",
+            "piksellar"
+          ],
+          "answer": "Pixels",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qanu4vgb",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Piksel",
+              "right": "Rastrli tasvirning eng kichik nuqtasi"
+            },
+            {
+              "left": "Fotopea",
+              "right": "Onlayn ravishda ishlaydigan grafik muharrir"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "q6tohefe",
+          "text": "Mavzu bo'yicha asosiy tushunchalarni moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Piksellar (Pixels)",
+              "right": "Rastrli tasvirning asosiy birligi"
+            },
+            {
+              "left": "Fonni tozalash (Remove BG)",
+              "right": "SI yordamida orqa fonni olib tashlash"
+            },
+            {
+              "left": "Kesish (Crop)",
+              "right": "Tasvir chegaralarini qisqartirish vositasi"
+            },
+            {
+              "left": "PNG formati",
+              "right": "Shaffof fonni qo'llab-quvvatlovchi format"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qkt7i5pk",
+          "text": "Photopea dasturida rastrli rasmlar qaysi birliklardan iborat bo'ladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Konturlar (Paths)",
+            "Vektorlar (Vectors)",
+            "Poligonlar (Polygons)",
+            "Piksellar (Pixels)"
+          ]
+        },
+        {
+          "id": "q4lgmmhk",
+          "text": "Sun'iy intellekt (SI) yordamida rasmlarning fonini tozalash qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Tasvirni kesish (Image cropping)",
+            "Rangni o'zgartirish (Color replacement)",
+            "Orqa fonni olib tashlash (Background removal)",
+            "Hajmni kichraytirish (Resize image)"
+          ]
+        },
+        {
+          "id": "qnnqcki0",
+          "text": "Photopea dasturida rastrli tasvirlar qaysi asosiy elementlardan tashkil topgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Konturlar (Contours)",
+            "Vektorlar (Vectors)",
+            "Chiziqlar (Lines)",
+            "Piksellar (Pixels)"
+          ]
+        },
+        {
+          "id": "qp5vj8im",
+          "text": "Sun'iy intellekt (SI) yordamida rasmlarning fonini avtomatik olib tashlash vositasi qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Rangni o'zgartirish (Recolor)",
+            "Kesib olish (Crop)",
+            "Fonni tozalash (Remove BG)",
+            "O'lchamni kichraytirish (Resize)"
+          ]
+        },
+        {
+          "id": "q7otq5m1",
+          "text": "Tasvirning kerakmas qismlarini olib tashlash va uning chegaralarini qisqartirish uchun qaysi vosita ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Matn (Text)",
+            "Bo'yash (Brush)",
+            "Kesish (Crop)",
+            "Shakl (Shape)"
+          ]
+        },
+        {
+          "id": "q3ii61mr",
+          "text": "Photopea qanday turdagi grafika bilan ishlashga mo'ljallangan asosiy muharrir hisoblanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Ovozli fayllar (Audio)",
+            "3D modellar (3D)",
+            "Rastrli grafika (Raster)",
+            "Faqat matnli (Text)"
+          ]
+        },
+        {
+          "id": "qyvfpli7",
+          "text": "Tasvirning yorqinligi va qorong'iligini boshqarish uchun qaysi menyu bandidan foydalaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Ko'rinish (View)",
+            "Fayl (File)",
+            "Tanlash (Select)",
+            "Tuzatish (Adjustments)"
+          ]
+        },
+        {
+          "id": "qgl908gu",
+          "text": "Rasmda biror rangni tezda tanlab olish uchun qaysi vosita ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "O'chirgich (Eraser)",
+            "Qalam (Pencil)",
+            "Pirotka (Eyedropper)",
+            "Chelak (Bucket)"
+          ]
+        },
+        {
+          "id": "qujk014a",
+          "text": "Tasvirlarni saqlashda ularning sifatini yo'qotmaydigan eng mashhur format qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "PNG formati (PNG)",
+            "Audio formati (MP3)",
+            "Arxiv formati (ZIP)",
+            "Matn formati (TXT)"
+          ]
+        },
+        {
+          "id": "qlb5im0d",
+          "text": "Tasvir o'lchamini piksellarda o'zgartirish uchun qaysi buyruq tanlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Matn hajmi (Font Size)",
+            "Rasm hajmi (Image Size)",
+            "Fayl hajmi (File Size)",
+            "Sahifa hajmi (Page Size)"
+          ]
+        }
+      ]
+    }
+  }
+}
