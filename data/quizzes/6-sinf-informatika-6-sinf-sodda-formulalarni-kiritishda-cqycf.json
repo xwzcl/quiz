@@ -1,0 +1,266 @@
+{
+  "created_at": "2026-11-17T03:54:07.486685+00:00",
+  "id": 22,
+  "slug": "6-sinf-informatika-6-sinf-sodda-formulalarni-kiritishda-cqycf",
+  "mode": "individual",
+  "title": "informatika · 6-sinf · 6-sinf: Sodda formulalarni kiritishda katak manzilidan fo",
+  "grade": 6,
+  "subject": "informatika",
+  "topic": "6-sinf: Sodda formulalarni kiritishda katak manzilidan foydalanish. Formulalarni nusxalash (58-bet)",
+  "book_title": "6-sinf-informatika-cambridge.json",
+  "book_file": "6-sinf-informatika-cambridge.json",
+  "page_from": 58,
+  "page_to": 66,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qlziglqk",
+          "text": "Kalit so'z orqali bajariladigan ko'rsatmalar to'plami nima deb ataladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "funksiya"
+          ],
+          "answer": "Funksiya",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q3xnkdq2",
+          "text": "Atamalarni ularning to'g'ri ta'riflari yoki vazifalari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Funksiya",
+              "right": "Kalit so'z orqali bajariladigan ko'rsatmalar to'plami"
+            },
+            {
+              "left": "Ma'lumot",
+              "right": "Bir o'zi biror ma'no bermaydigan oddiy raqam yoki so'z"
+            },
+            {
+              "left": "Nusxalash",
+              "right": "Biror narsadan, masalan formuladan nusxa olish"
+            },
+            {
+              "left": "SUM",
+              "right": "Elektron jadvallardagi bir nechta qiymatlarni bir-biriga qo'shuvchi funksiya"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qcctf4nh",
+          "text": "Atamalarni ularning ta'riflari va vazifalari bilan to'g'ri juftlang.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Teng (=) belgisi",
+              "right": "Formulaning boshlanishini bildiradi"
+            },
+            {
+              "left": "Katak manzili",
+              "right": "Ustun harfi va satr raqamidan iborat"
+            },
+            {
+              "left": "Formulani nusxalash",
+              "right": "Hisob-kitoblarni tezlashtirish imkonini beradi"
+            },
+            {
+              "left": "To'ldirish markeri",
+              "right": "Katakni tezkor nusxalash uchun kichik kvadrat"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qaw9rx0k",
+          "text": "Elektron jadvalda C1 katakka A1 va B1 kataklardagi raqamlarni qo'shish uchun qanday formula yozish mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "=SUM(A1:B1)",
+            "=2+5",
+            "=A1+B1",
+            "=A1*B1"
+          ]
+        },
+        {
+          "id": "q1l8g5bd",
+          "text": "Kalit so'z orqali bajariladigan ko'rsatmalar to'plami nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Funksiya",
+            "Ma'lumot",
+            "To'ldirish nuqtasi",
+            "Nusxalash"
+          ]
+        },
+        {
+          "id": "q5b4096c",
+          "text": "Elektron jadvaldagi bir nechta yonma-yon qiymatlarni bir-biriga qo'shuvchi funksiya qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "SUM",
+            "PLUS",
+            "COPY",
+            "AUTO"
+          ]
+        },
+        {
+          "id": "qlkea9fd",
+          "text": "Formuladan nusxa olganda dastur nima qiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Faqat raqamlarni o'zgarmasdan qoldiradi",
+            "Faqat harflarni o'zgartiradi",
+            "Foydalanuvchi katak havolalarini o'zgartiradi",
+            "Formulani o'chirib yuboradi"
+          ]
+        },
+        {
+          "id": "qi7oei20",
+          "text": "Katakni tanlaganda, uning pastki o'ng burchagida joylashgan kichik kvadrat nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Katak havolasi",
+            "Asosiy nuqta",
+            "Nusxa belgisi",
+            "To'ldirish nuqtasi"
+          ]
+        },
+        {
+          "id": "qkpdf5lj",
+          "text": "Formulani yozish o'rnida qaysi tugmani bosish mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "AutoSum",
+            "AutoCopy",
+            "AutoFill",
+            "AutoPaste"
+          ]
+        },
+        {
+          "id": "qm77qhh9",
+          "text": "Formuladan nusxa ko'chirilganda katak manzillari qanday o'zgaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Hech qanday o'zgarishsiz qat'iy saqlanib qoladi",
+            "Faqat ustun harfi o'zgarishsiz qat'iy qoladi",
+            "Faqat satr raqami o'zgarmasdan o'zgarmay qoladi",
+            "Avtomatik ravishda mos ravishda o'zgaradi (Relative reference)"
+          ]
+        },
+        {
+          "id": "qv3b60i9",
+          "text": "Elektron jadvalda har qanday formulani yozish qaysi belgi bilan boshlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Ikki nuqta (:) belgisi",
+            "Kvadrat qavs ([)",
+            "Nuqta ( . ) belgisi",
+            "Teng belgisi (=)"
+          ]
+        },
+        {
+          "id": "qwpm8ta3",
+          "text": "Formulalarda sonlar o'rniga katak manzilidan foydalanishning asosiy afzalligi nimada?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Faqat matnlarni osonroq formatlash uchun xizmat qiladi",
+            "Faqat jadvalning hajmini kichikroq qilish imkonini beradi",
+            "Faqat ranglarni bir xil ko'rinishda saqlab turadi",
+            "Qiymat o'zgarganda formuladagi natija ham avtomatik yangilanadi"
+          ]
+        },
+        {
+          "id": "qfnjiks5",
+          "text": "Formulani qo'shni kataklarga tezkor nusxalash uchun nima qilinadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Faqat klaviaturadagi Delete tugmasi ishlatiladi",
+            "Katak burchagidagi marker tortiladi (AutoFill)",
+            "Jadval oynasi yangidan ochilib yopiladi",
+            "Katak ustiga sichqoncha o'ng tugmasi bosiladi"
+          ]
+        }
+      ]
+    }
+  }
+}
