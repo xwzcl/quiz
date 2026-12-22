@@ -1,0 +1,208 @@
+{
+  "created_at": "2026-11-10T11:12:36.452664+00:00",
+  "id": 7,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-x9ztn",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: Pollinations.ai va Craiyo",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: Pollinations.ai va Craiyon: Ro'yxatdan o'tmasdan SI orqali rasm yaratish",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qk6267r6",
+          "text": "Sun'iy intellekt (Artificial Intelligence) orqali rasm hosil qilish jarayoni qanday ataladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "generation",
+            "generatsiya"
+          ],
+          "answer": "Generation",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q41hyub7",
+          "text": "Atamalarni ularning to'g'ri ta'riflari bilan moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Pollinations.ai",
+              "right": "Ro'yxatdan o'tmasdan ishlaydigan SI rasm generatori"
+            },
+            {
+              "left": "Prompt (Prompt)",
+              "right": "Sun'iy intellektga beriladigan matnli buyruq"
+            },
+            {
+              "left": "Generatsiya (Generation)",
+              "right": "SI orqali yangi vizual kontent yaratish jarayoni"
+            },
+            {
+              "left": "Craiyon",
+              "right": "Dastlab Dalle Mini deb nomlangan SI platformasi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qbrkfk9v",
+          "text": "Pollinations.ai platformasi asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Musiqa va ovoz yozib olish",
+            "Veb-saytlar kodini yozish",
+            "Video montaj qilish va tahrirlash",
+            "Matnli buyruqdan rasm yaratish"
+          ]
+        },
+        {
+          "id": "qjab6orv",
+          "text": "Craiyon xizmatidan foydalanish uchun nima talab etiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Maxsus dastur o'rnatish",
+            "Majburiy ro'yxatdan o'tish",
+            "Faqat matnli buyruq kiritish",
+            "Pullik obuna sotib olish"
+          ]
+        },
+        {
+          "id": "qu6oys81",
+          "text": "Prompt (Prompt) tushunchasi nimani anglatadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Kompyuter sichqonchasi",
+            "Rasmning o'lchamlari",
+            "Matnli buyruq yoki so'rov",
+            "Dasturiy ta'minot xatosi"
+          ]
+        },
+        {
+          "id": "qot15oyl",
+          "text": "Sun'iy intellekt (Artificial Intelligence) orqali rasm hosil qilish jarayoni qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Generatsiya (Generation)",
+            "Animatsiya (Animation)",
+            "Arxivlash (Archiving)",
+            "Kompilyatsiya (Compilation)"
+          ]
+        },
+        {
+          "id": "q488bdu9",
+          "text": "Craiyon xizmati ilgari qanday nom bilan mashhur bo'lgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Stable Diffusion",
+            "Dalle Mini (DALL-E mini)",
+            "Midjourney Lite",
+            "Photoshop AI"
+          ]
+        },
+        {
+          "id": "q9j82tj6",
+          "text": "SI generatorlaridan sifatli natija olish uchun nima muhim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "To'g'ri va aniq yozilgan prompt",
+            "Faqat internet tezligi",
+            "Monitorning ranglar soni",
+            "Printer modeli va markasi"
+          ]
+        },
+        {
+          "id": "q6smxfso",
+          "text": "Pollinations.ai xizmatining qulay jihati qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Bepul va tez ishlashi",
+            "Faqat qora-oq rasm berishi",
+            "Ro'yxatdan o'tishni talab qilishi",
+            "Faqat smartfonlar uchunligi"
+          ]
+        },
+        {
+          "id": "qpwu9w2o",
+          "text": "Sun'iy intellekt yaratgan tasvirlar ko'proq qaysi sohaga yordam beradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Mexanika va avtomobilsozlikka",
+            "Og'ir sanoatga",
+            "Dizayn va ijodkorlikka",
+            "Faqat tibbiyot va kimyoga"
+          ]
+        }
+      ]
+    }
+  }
+}
