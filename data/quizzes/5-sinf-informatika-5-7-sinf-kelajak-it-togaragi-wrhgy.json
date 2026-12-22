@@ -1,0 +1,208 @@
+{
+  "created_at": "2026-11-11T11:04:29.51389+00:00",
+  "id": 11,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-wrhgy",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: Pollinations.ai va Craiyo",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: Pollinations.ai va Craiyon: Ro'yxatdan o'tmasdan SI orqali rasm yaratish",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qyxq7qr0",
+          "text": "Sun'iy intellekt rasm yaratishda asosan nimaga tayanadi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "prompt",
+            "foydalanuvchi kiritgan matnli tavsifga"
+          ],
+          "answer": "Prompt",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qvpq1qx4",
+          "text": "Atamalarni ularning to'g'ri ta'riflari bilan moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Pollinations.ai",
+              "right": "Ro'yxatdan o'tmasdan rasm yaratuvchi SI"
+            },
+            {
+              "left": "Craiyon",
+              "right": "Matnli buyruqdan tasvir yasovchi xizmat"
+            },
+            {
+              "left": "Prompt",
+              "right": "Sun'iy intellektga beriladigan buyruq"
+            },
+            {
+              "left": "Generativ AI",
+              "right": "Yangi kontent yaratuvchi intellekt"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qlln4wys",
+          "text": "Pollinations.ai xizmati nima uchun ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Matnli tavsifdan rasm (Image Generation) yaratish uchun",
+            "Internet sahifalarini yasash va ularni bezash uchun",
+            "Kompyuter viruslarini tekshirish va tozalash uchun",
+            "Video montaj qilish va uni internetga yuklash uchun"
+          ]
+        },
+        {
+          "id": "qact0ez2",
+          "text": "Craiyon xizmatining asosiy qulayligi nimada?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Faqat professional animatorlar uchun mo'ljallangani",
+            "Kompyuterga o'rnatiladigan og'ir o'yin dasturligi",
+            "Ro'yxatdan o'tmasdan bepul rasm yaratish imkoni",
+            "Faqat pullik obuna orqali to'liq ishlashi"
+          ]
+        },
+        {
+          "id": "q7kx0lrb",
+          "text": "Sun'iy intellekt rasm yaratishda asosan nimaga tayanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Foydalanuvchi kiritgan matnli tavsifga (Prompt)",
+            "Internet tezligi va provayder ma'lumotiga",
+            "Faqat kompyuterning tezkor xotirasi hajmiga",
+            "Monitorning ekran o'lchami va rangiga"
+          ]
+        },
+        {
+          "id": "qwn0deyu",
+          "text": "Prompt so'zining ma'nosi qaysi javobda to'g'ri ko'rsatilgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Kompyuter ekranini yozib oluvchi maxsus dastur",
+            "Sun'iy intellektga beriladigan ko'rsatma yoki buyruq",
+            "Internet sahifasining xavfsizlik maxsus manzili",
+            "Rasm hajmini kichraytiruvchi oddiy vosita"
+          ]
+        },
+        {
+          "id": "q90whe9b",
+          "text": "Pollinations.ai va Craiyon ishlatish uchun nima talab qilinmaydi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Maxsus murakkab dasturlarni o'rnatish",
+            "Matnli tavsif yozish qobiliyati",
+            "Maxsus ro'yxatdan o'tish jarayoni",
+            "Internet tarmog'i ulanishining mavjudligi"
+          ]
+        },
+        {
+          "id": "qi9kebrm",
+          "text": "SI orqali yaxshi rasm olish uchun nima muhim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Xonadagi yorug'lik darajasi va harorati",
+            "Matnli tavsifning aniq va to'liq yozilishi",
+            "Kompyuter klaviaturasining mexanik turi",
+            "Ishlatilayotgan sichqonchaning tezligi"
+          ]
+        },
+        {
+          "id": "qby6zahl",
+          "text": "Tasvir yaratuvchi intellekt vositalari qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Generativ sun'iy intellekt (Generative AI)",
+            "Matn muharrirlari va jadvalli ilovalar",
+            "Operatsion tizimni boshqarish pultlari",
+            "Tarmoq xavfsizligini ta'minlovchi filtrlar"
+          ]
+        },
+        {
+          "id": "qok73kmp",
+          "text": "Yaratilgan rasmlardan qanday foydalanish mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Ularni faqat internetga sotish va daromad topish",
+            "Ularni faqat boshqa foydalanuvchilarga yuborish",
+            "Ularni qog'ozga chop etish qat'iyan taqiqlanadi",
+            "Saqlab olib darslarda yoki loyihalarda ishlatish"
+          ]
+        }
+      ]
+    }
+  }
+}
