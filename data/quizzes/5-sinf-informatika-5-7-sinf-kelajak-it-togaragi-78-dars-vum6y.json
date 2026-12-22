@@ -1,0 +1,209 @@
+{
+  "created_at": "2026-12-01T10:59:55.572983+00:00",
+  "id": 51,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-78-dars-vum6y",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 78-dars. Neyrotarmoqlarda",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 78-dars. Neyrotarmoqlarda Video Yaratish (Flow AI): Rasm va matndan jonli video hosil qilish, kamera harakatlari va 5 ta kinematik video promt",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qe4nvgdc",
+          "text": "Kinematik video yaratishda sun'iy intellektga beriladigan ko'rsatma nima deyiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "prompt",
+            "PROMPT",
+            "Prompt"
+          ],
+          "answer": "Prompt",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q5vc543n",
+          "text": "Atamalarni ularning ta'riflari bilan to'g'ri moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Prompt",
+              "right": "Sun'iy intellektga beriladigan buyruq"
+            },
+            {
+              "left": "Timeline",
+              "right": "Vaqt o'qi va kadrlar ketma-ketligi"
+            },
+            {
+              "left": "Render",
+              "right": "Tayyor videoni hosil qilish jarayoni"
+            },
+            {
+              "left": "Frame",
+              "right": "Videodagi alohida bitta kadr"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qdkyxaes",
+          "text": "Flow AI yordamida matndan video yaratish jarayoni nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Audio-to-Video",
+            "Text-to-Video",
+            "Text-to-Image",
+            "Image-to-Video"
+          ]
+        },
+        {
+          "id": "qz6a9p0w",
+          "text": "Videoni hosil qilish va yakuniy faylni tayyorlash jarayoni qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Editing",
+            "Cropping",
+            "Exporting",
+            "Rendering"
+          ]
+        },
+        {
+          "id": "qii9g3eu",
+          "text": "Kamera harakatlaridan biri bo'lgan Zoom qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Kamerani yonma-yon surish",
+            "Tasvirni qoraytirish",
+            "Kamerani aylantirish",
+            "Obyektga yaqinlashish"
+          ]
+        },
+        {
+          "id": "q9ll7v4d",
+          "text": "Kinematik video yaratishda sun'iy intellektga beriladigan ko'rsatma nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Script",
+            "Filter",
+            "Layer",
+            "Prompt"
+          ]
+        },
+        {
+          "id": "qptwu6ih",
+          "text": "Rasm asosida jonli video hosil qilish jarayoni qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Text-to-Audio",
+            "Image-to-Video",
+            "Pixel-Art",
+            "Frame-by-Frame"
+          ]
+        },
+        {
+          "id": "q7i7v0mu",
+          "text": "Video kadrlarining ketma-ketligi vaqt o'qi bo'ylab qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Brush",
+            "Palette",
+            "Timeline",
+            "Canvas"
+          ]
+        },
+        {
+          "id": "q7wipt9w",
+          "text": "Kinematik video yaratishda asosiy e'tibor nimaga qaratiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Vizual go'zallik va harakatga",
+            "Internet tezligiga",
+            "Faqat matnga",
+            "Tovush balandligiga"
+          ]
+        },
+        {
+          "id": "qq7rthbb",
+          "text": "Videodagi har bir alohida tasvir parchasi yoki birligi nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Frame",
+            "Byte",
+            "Vector",
+            "Pixel"
+          ]
+        }
+      ]
+    }
+  }
+}
