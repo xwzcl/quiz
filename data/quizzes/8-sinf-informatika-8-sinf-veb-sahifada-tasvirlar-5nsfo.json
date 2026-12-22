@@ -1,0 +1,266 @@
+{
+  "created_at": "2026-11-24T07:12:42.655997+00:00",
+  "id": 37,
+  "slug": "8-sinf-informatika-8-sinf-veb-sahifada-tasvirlar-5nsfo",
+  "mode": "individual",
+  "title": "informatika · 8-sinf · 8-sinf: Veb-sahifada tasvirlar joylashtirish va ularni bo",
+  "grade": 8,
+  "subject": "informatika",
+  "topic": "8-sinf: Veb-sahifada tasvirlar joylashtirish va ularni boshqarish. (55-bet)",
+  "book_title": "8-sinf-informatika-cambridge.json",
+  "book_file": "8-sinf-informatika-cambridge.json",
+  "page_from": 55,
+  "page_to": 65,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qv1985j5",
+          "text": "HTML qisqartmasi qaysi so'zlarni anglatadi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "hypertext"
+          ],
+          "answer": "Hypertext",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qnqjiupy",
+          "text": "Atamalarni moslashtiring",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "HTML",
+              "right": "Veb-sahifa yaratish uchun ishlatilgan til"
+            },
+            {
+              "left": "Auditoriya",
+              "right": "Veb-sahifaga tashrif buyuruvchi kishilar"
+            },
+            {
+              "left": "Ankor",
+              "right": "Giperhavolani o'rniga qo'yilgan qulay matn"
+            },
+            {
+              "left": "Xususiyat",
+              "right": "Veb-sahifaga qo‘shiladigan biror elementning o‘ziga xos xususiyati"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qoy24jde",
+          "text": "Atamalarni ularning vazifalariga to'g'ri moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "src",
+              "right": "Rasm manzili"
+            },
+            {
+              "left": "alt",
+              "right": "Muqobil matn"
+            },
+            {
+              "left": "width",
+              "right": "Rasm kengligi"
+            },
+            {
+              "left": "height",
+              "right": "Rasm balandligi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q1gqaiwy",
+          "text": "HTML qisqartmasi qaysi so'zlarni anglatadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "HyperText Machine Language",
+            "Hyperlink Modern Language",
+            "Hypertext Markup Language",
+            "Hypertext Managing Language"
+          ]
+        },
+        {
+          "id": "qit16upo",
+          "text": "Veb-sahifaga rasm qo'shish uchun qaysi HTML tegi ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "<img>",
+            "<src>",
+            "<image>",
+            "<pic>"
+          ]
+        },
+        {
+          "id": "qce2kplq",
+          "text": "Veb-sahifaga joylashtiriladigan rasmlarning manzilini ko'rsatuvchi atribut qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "alt",
+            "title",
+            "href",
+            "src"
+          ]
+        },
+        {
+          "id": "q0r9xs9o",
+          "text": "Rasm yuklanmaganda uning o'rnida ko'rinadigan matnni qaysi atribut beradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "src",
+            "link",
+            "text",
+            "alt"
+          ]
+        },
+        {
+          "id": "qplo8xoo",
+          "text": "Veb-sahifadagi tasvirning kengligini belgilash uchun qaysi atribut ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "size",
+            "height",
+            "width",
+            "scale"
+          ]
+        },
+        {
+          "id": "qkh6d40i",
+          "text": "Animatsiyali tasvirlarni saqlash imkonini beruvchi keng tarqalgan grafik format qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "JPEG",
+            "PNG",
+            "SVG",
+            "GIF"
+          ]
+        },
+        {
+          "id": "qahyw25o",
+          "text": "Vebda ko'p rangli fotosuratlar uchun eng ko'p qo'llaniladigan rastrli format qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "BMP",
+            "ICO",
+            "JPEG",
+            "SVG"
+          ]
+        },
+        {
+          "id": "qhkvqi7l",
+          "text": "Rasmlar sifatini yo'qotmasdan kattalashtirish imkonini beruvchi format turi qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Raster",
+            "Vector",
+            "Pixel",
+            "Bitmap"
+          ]
+        },
+        {
+          "id": "qizxk5xm",
+          "text": "Veb-sahifada tasvir balandligini belgilash uchun qaysi atribut qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "height",
+            "width",
+            "size",
+            "length"
+          ]
+        },
+        {
+          "id": "qd3fgepm",
+          "text": "Shaffof fonli rastrli tasvirlarni saqlash uchun qulay format qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "BMP",
+            "JPG",
+            "JPEG",
+            "PNG"
+          ]
+        }
+      ]
+    }
+  }
+}
