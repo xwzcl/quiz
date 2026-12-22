@@ -1,0 +1,209 @@
+{
+  "created_at": "2026-11-26T10:37:23.290399+00:00",
+  "id": 42,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-74-dars-gnafp",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 74-dars. Neyrotarmoqlar: ",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 74-dars. Neyrotarmoqlar: Shaxsiy A4 Daftar Betligi, Multi-Face Reference (2 va 4 ta odamni birlashtirish) va 3D Pixar",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qhlwfr6f",
+          "text": "Neyrotarmoqlarga beriladigan matnli buyruq qanday nomlanadi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "prompt",
+            "PROMPT",
+            "Prompt"
+          ],
+          "answer": "Prompt",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qkgfnnk5",
+          "text": "Atamalarni ularning to'g'ri ta'riflari bilan moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Prompt",
+              "right": "Matnli buyruq"
+            },
+            {
+              "left": "Dataset",
+              "right": "Ma'lumotlar to'plami"
+            },
+            {
+              "left": "Render",
+              "right": "Yakuniy tasvirni hosil qilish"
+            },
+            {
+              "left": "Multi-Face Reference",
+              "right": "Bir nechta odam yuzini birlashtirish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qcibzc64",
+          "text": "Multi-Face Reference texnologiyasi qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Bir nechta odam yuzini birlashtirish",
+            "Faqat fonni o'zgartirish",
+            "Ovozli xabar yozish",
+            "Matnni tarjima qilish"
+          ]
+        },
+        {
+          "id": "qg387bhe",
+          "text": "3D Pixar uslubidagi tasvirlar qanday xususiyatga ega?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Multfilm qahramonlari dizayni",
+            "Faqat matnli fayl",
+            "Qora-oq hujjat ko'rinishi",
+            "Oddiy chizilgan chizma"
+          ]
+        },
+        {
+          "id": "qe4fsnmq",
+          "text": "Shaxsiy A4 daftar betligi neyrotarmoqda nima uchun ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Dizayn uchun asosiy fon",
+            "Faqat printer sozlamasi",
+            "Internet tezligini o'lchash",
+            "Matn muharriri"
+          ]
+        },
+        {
+          "id": "qfs4n4dc",
+          "text": "Neyrotarmoqlarga beriladigan matnli buyruq qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Prompt",
+            "Pixel",
+            "Buffer",
+            "Script"
+          ]
+        },
+        {
+          "id": "qmrbry3s",
+          "text": "Multi-Face Reference yordamida asosan nechta odam birlashtiriladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "10 tadan ortiq",
+            "Faqat 1 ta odam",
+            "Faqat hayvonlar",
+            "2 va 4 ta odam"
+          ]
+        },
+        {
+          "id": "qaxmdz2g",
+          "text": "Neyrotarmoq yaratgan tasvirni yakuniy ko'rinishga keltirish nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Coding",
+            "Printing",
+            "Saving",
+            "Render"
+          ]
+        },
+        {
+          "id": "q3so5vy5",
+          "text": "Sun'iy intellektni o'qitish uchun ma'lumotlar bazasi qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Document",
+            "Folder",
+            "Archive",
+            "Dataset"
+          ]
+        },
+        {
+          "id": "qz52n5f8",
+          "text": "5-7-sinf o'quvchilari uchun mo'ljallangan to'garak qaysi yo'nalishda?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Tibbiyot asoslari",
+            "Kelajak IT texnologiyalari",
+            "Professional qurilish",
+            "Avtomobilsozlik"
+          ]
+        }
+      ]
+    }
+  }
+}
