@@ -1,0 +1,267 @@
+{
+  "created_at": "2026-11-16T04:28:52.333911+00:00",
+  "id": 19,
+  "slug": "7-sinf-informatika-7-sinf-loyiha-xususiyatini-ishlab-7ltav",
+  "mode": "individual",
+  "title": "informatika · 7-sinf · 7-sinf: Loyiha xususiyatini ishlab chiqish (37-bet)",
+  "grade": 7,
+  "subject": "informatika",
+  "topic": "7-sinf: Loyiha xususiyatini ishlab chiqish (37-bet)",
+  "book_title": "7-sinf-informatika-cambridge.json",
+  "book_file": "7-sinf-informatika-cambridge.json",
+  "page_from": 37,
+  "page_to": 40,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "q56mryyd",
+          "text": "Loyiha ishi jarayonida bajariladigan asosiy vazifalar ketma-ketligi nima deb ataladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "schedule",
+            "ish grafigi"
+          ],
+          "answer": "Schedule",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qdwsplgm",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Maqsad (Goal)",
+              "right": "Loyihadan erishilishi ko'zlangan yakuniy natija"
+            },
+            {
+              "left": "Vazifa (Task)",
+              "right": "Maqsadga erishish uchun bajariladigan qadamlar"
+            },
+            {
+              "left": "Resurs (Resource)",
+              "right": "Loyiha uchun kerakli vaqt, mablag' va vositalar"
+            },
+            {
+              "left": "Auditoriya (Audience)",
+              "right": "Loyiha mo'ljallangan foydalanuvchilar guruhi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "q46dj3ok",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Prototip (Prototype)",
+              "right": "Dastlabki sinov nusxasi"
+            },
+            {
+              "left": "Muddati (Deadline)",
+              "right": "Tugatish uchun oxirgi vaqt"
+            },
+            {
+              "left": "Byudjet (Budget)",
+              "right": "Moliyaviy xarajatlar rejasi"
+            },
+            {
+              "left": "Annotatsiya (Annotation)",
+              "right": "G'oyaning qisqacha mazmuni"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qey5yuoc",
+          "text": "Loyiha xususiyatini ishlab chiqishda birinchi navbatda nima aniqlab olinadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Faqat dizayn ranglari (Design colors only)",
+            "Faqat moliyaviy xarajat (Financial cost only)",
+            "Dasturiy tili (Programming language)",
+            "Asosiy maqsad va vazifalar (Goals and tasks)"
+          ]
+        },
+        {
+          "id": "qz2h21os",
+          "text": "Loyiha ishtirokchilariga qo'yiladigan shartlar nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Vazifalar taqsimoti (Task distribution)",
+            "Resurslar taqsimoti (Resource allocation)",
+            "Natijalar tahlili (Results analysis)",
+            "Loyiha talablari (Project requirements)"
+          ]
+        },
+        {
+          "id": "qcyqbvpa",
+          "text": "Loyiha ishi jarayonida bajariladigan asosiy vazifalar ketma-ketligi nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Maqsadlar (Goals)",
+            "Natijalar (Results)",
+            "Talablar (Requirements)",
+            "Ish grafigi (Schedule)"
+          ]
+        },
+        {
+          "id": "qn60v0wj",
+          "text": "Loyihaning dastlabki qoralovchi taxminiy nusxasi qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Maket (Makette)",
+            "Nusxa (Copy)",
+            "Prototip (Prototype)",
+            "Shablon (Template)"
+          ]
+        },
+        {
+          "id": "qljn1t8f",
+          "text": "Loyiha uchun belgilangan vaqt chegarasi qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Chegarasi (Border)",
+            "Oralig'i (Interval)",
+            "Davomiyligi (Duration)",
+            "Muddati (Deadline)"
+          ]
+        },
+        {
+          "id": "qau7nsj4",
+          "text": "Loyihaning xususiyatlarini aniqlashda savol-javob usuli nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Tahlil (Analysis)",
+            "Intervyu (Interview)",
+            "Test (Test)",
+            "So'rovnoma (Survey)"
+          ]
+        },
+        {
+          "id": "qswhc1h4",
+          "text": "Loyiha natijalarining sifatini tekshirish uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Yakuniy xulosa (Summary)",
+            "O'lchov birligi (Unit)",
+            "Tekshiruv bosqichi (Step)",
+            "Baholash mezoni (Criteria)"
+          ]
+        },
+        {
+          "id": "qjle6081",
+          "text": "Loyiha uchun sarflanadigan mablag'lar to'plami nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Mablag' (Fund)",
+            "Xarajat (Expense)",
+            "Daromad (Income)",
+            "Byudjet (Budget)"
+          ]
+        },
+        {
+          "id": "q5wepylq",
+          "text": "Loyihdagi ehtimoliy xavf-xatarlarni o'rganish jarayoni nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Nazorat qilish (Control)",
+            "Muammoni hal etish (Solving)",
+            "Xatarlarni tahlil qilish (Risk analysis)",
+            "Xavfsizlikni ta'minlash (Safety)"
+          ]
+        },
+        {
+          "id": "qo19j70b",
+          "text": "Loyiha g'oyasini qisqacha va tushunarli bayon qilish qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Reja (Plan)",
+            "Xulosa (Conclusion)",
+            "Annotatsiya (Annotation)",
+            "Tavsif (Description)"
+          ]
+        }
+      ]
+    }
+  }
+}
