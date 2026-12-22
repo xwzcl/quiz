@@ -1,0 +1,209 @@
+{
+  "created_at": "2026-11-25T10:07:50.594573+00:00",
+  "id": 41,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-73-dars-2kfoj",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 73-dars. Neyrotarmoqlar: ",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 73-dars. Neyrotarmoqlar: 'Anti-AI' smartfon realizmi, plyonka estetikasi va 3D Glassmorphism UI promtlari",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qsd84leo",
+          "text": "Neyrotarmoqlarda tayyor dizayn olish uchun ishlatiladigan matnli ko'rsatma nima deyiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "prompt",
+            "PROMPT",
+            "Prompt"
+          ],
+          "answer": "Prompt",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qvju25tx",
+          "text": "Atamalarni ularning ta'riflari bilan to'g'ri moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Prompt",
+              "right": "Matnli ko'rsatma"
+            },
+            {
+              "left": "Glassmorphism",
+              "right": "Shisha effekti"
+            },
+            {
+              "left": "Blur",
+              "right": "Xiralashtirish"
+            },
+            {
+              "left": "Render",
+              "right": "Tayyorlash jarayoni"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qtdqg74r",
+          "text": "Anti-AI smartfon realizmi deganda asosan nima tushuniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Sun'iy intellekt belgilari",
+            "Faqat qora oq rang",
+            "Raqamli shovqin effekti",
+            "Tabiiy va hayotiy kadr"
+          ]
+        },
+        {
+          "id": "qorra8ps",
+          "text": "Plyonka estetikasi qaysi xususiyati bilan ajralib turadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Neon tusli ranglar",
+            "Yuqori sun'iy yorug'lik",
+            "Mukammal silliq yuzalar",
+            "O'ziga xos donadorlik"
+          ]
+        },
+        {
+          "id": "qxl74hr2",
+          "text": "3D Glassmorphism UI dizaynida asosiy element nima hisoblanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Qattiq qora fonlar",
+            "Oddiy 2D chiziqlar",
+            "Harakatlanuvchi matnlar",
+            "Muzlashgan shisha effekti"
+          ]
+        },
+        {
+          "id": "qmq26olb",
+          "text": "Neyrotarmoqlarda tayyor dizayn olish uchun ishlatiladigan matnli ko'rsatma nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Filter",
+            "Render",
+            "Layer",
+            "Prompt"
+          ]
+        },
+        {
+          "id": "qk62nisx",
+          "text": "UI dizaynda chuqurlik va qatlamlarni ko'rsatish uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Blur va soya",
+            "Oddiy ramkalar",
+            "Matn hajmi",
+            "Faqat qizil rang"
+          ]
+        },
+        {
+          "id": "qc0jg7ra",
+          "text": "Plyonka estetikasida kadrlarga qanday muhit beriladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Ultra zamonaviy",
+            "Futuristik va sovuq",
+            "Retro va nostaljik",
+            "Rasmiy va qattiq"
+          ]
+        },
+        {
+          "id": "qiyjp5r6",
+          "text": "Glassmorphism uslubidagi interfeys elementlari nimaga o'xshaydi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Temir qoplamaga",
+            "Plastik idishga",
+            "Qog'oz varag'iga",
+            "Mat shishaga"
+          ]
+        },
+        {
+          "id": "qh5id6gk",
+          "text": "Anti-AI yondashuvi fotografiyada nimani kamaytirishga qaratilgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Batareya sarfini",
+            "Haddan tashqari ishlovni",
+            "Kamera o'lchamini",
+            "Xotira hajmini"
+          ]
+        }
+      ]
+    }
+  }
+}
