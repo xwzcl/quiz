@@ -1,0 +1,294 @@
+{
+  "created_at": "2026-11-17T04:52:08.908787+00:00",
+  "id": 23,
+  "slug": "9-sinf-informatika-9-sinf-modellashtirish-dasturlari-cqcno",
+  "mode": "individual",
+  "title": "informatika · 9-sinf · 9-sinf: Modellashtirish dasturlari. Boshqaruv, taʼlim, so",
+  "grade": 9,
+  "subject": "informatika",
+  "topic": "9-sinf: Modellashtirish dasturlari. Boshqaruv, taʼlim, sog‘liqni saqlash, savdo va autentifikatsiyada kompyuter tizimlari (77-bet)",
+  "book_title": "9-sinf-informatika-cambridge.json",
+  "book_file": "9-sinf-informatika-cambridge.json",
+  "page_from": 77,
+  "page_to": 79,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qft3cmm8",
+          "text": "Modellashtirish dasturlarida ob'ektning hajmini va shaklini o'zgartirish qanday ataladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "transformation",
+            "transformatsiya"
+          ],
+          "answer": "Transformation",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qs6a4391",
+          "text": "Mavzu boʻyicha tushunchalar va ularning taʼriflarini moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Matematik formulalar",
+              "right": "Kompyuter modellashtirshda nimanidir ifodalash uchun ishlatiladi"
+            },
+            {
+              "left": "Kechiktirish vaqti",
+              "right": "Oʻlchash paytida besh daqiqa atrofida boʻlishi kerak"
+            },
+            {
+              "left": "Passiv infraqizil sensorlar",
+              "right": "Diapazon ichida harakatni aniqlash uchun infraqizil nurdan foydalanadi"
+            },
+            {
+              "left": "Maktab registratsiya tizimlari",
+              "right": "OMR tizim texnologiyalariga asoslanadi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qr59aef5",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Model",
+              "right": "Asl obyektning xossalarini aks ettiruvchi nusxasi"
+            },
+            {
+              "left": "Autentifikatsiya",
+              "right": "Foydalanuvchi shaxsini tasdiqlash jarayoni"
+            },
+            {
+              "left": "Simulyatsiya",
+              "right": "Jarayon yoki tizim ishini taqlid qilish"
+            },
+            {
+              "left": "Terminal",
+              "right": "Axborotni kiritish va chiqarish qurilmasi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "q5y2kgfo",
+          "text": "Kompyuter tizimlarining qo'llanish sohalarini ularning vazifalariga moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Sog'liqni saqlash",
+              "right": "Bemorlarni kuzatish va tashxis qo'yish"
+            },
+            {
+              "left": "Savdo",
+              "right": "Shtrix-kod va kassa tizimlari"
+            },
+            {
+              "left": "Autentifikatsiya",
+              "right": "Shaxsni parol yoki biometriya orqali tasdiqlash"
+            },
+            {
+              "left": "Ta'lim",
+              "right": "Simulyatorlar va elektron darsliklar"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q97lrt6c",
+          "text": "Isitish qozoni yoki konditsionerni nazorat qilishda oʻlchash paytida kechiktirish vaqti necha daqiqa atrofida boʻlishi kerak?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "oʻn daqiqa",
+            "oʻttiz daqiqa",
+            "besh daqiqa",
+            "bir soat"
+          ]
+        },
+        {
+          "id": "ql4vha35",
+          "text": "Kompyuter modellashtirshda nimanidir ifodalash uchun nima yordamidan foydalaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "matematik formulalar",
+            "audio yozuvlar",
+            "matnli fayllar",
+            "raqamli rasmlar"
+          ]
+        },
+        {
+          "id": "qg9mencb",
+          "text": "Passiv infraqizil sensorlar diapazon ichida harakatni aniqlash uchun nima yordamidan foydalanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "magnit maydon",
+            "ultrabinafsha nur",
+            "ovoz toʻlqini",
+            "infraqizil nur"
+          ]
+        },
+        {
+          "id": "q9ffnc79",
+          "text": "Elektron jadvallar oddiy kompyuter modellashtirish ishlari uchun nima sababdan foydali?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "internetga ulanishni taʼminlagani uchun",
+            "faqat matn muharriri vazifasini bajargani uchun",
+            "“what if . . . ?” mantiqiy savollarini berish imkoni mavjudligi uchun",
+            "faqat chiroyli grafiklar chizish mumkinligi uchun"
+          ]
+        },
+        {
+          "id": "qq9nwbzt",
+          "text": "Maktab registratsiya tizimlari qaysi texnologiyalarga asoslanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "OMR tizim texnologiyalariga",
+            "PIR tizim texnologiyalariga",
+            "OCR tizim texnologiyalariga",
+            "GPS tizim texnologiyalariga"
+          ]
+        },
+        {
+          "id": "qn9b6sgu",
+          "text": "Oynavand issiqxonalarda harorat xuddi qaysi qurilma kabi boshqariladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "markaziy isitish kontrolleri",
+            "elektron soat",
+            "magnitafon",
+            "konditsioner pulti"
+          ]
+        },
+        {
+          "id": "q7d0lr06",
+          "text": "Modellashtirish dasturlarida ob'ektning hajmini va shaklini o'zgartirish qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Animatsiya (Animation)",
+            "Kommutatsiya (Switching)",
+            "Autentifikatsiya (Authentication)",
+            "Transformatsiya (Transformation)"
+          ]
+        },
+        {
+          "id": "qadmos82",
+          "text": "Tibbiyotda bemorlarning hayotiy muhim ko'rsatkichlarini uzluksiz kuzatib boruvchi tizim qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Boshqaruv tizimi (Management system)",
+            "Autentifikatsiya (Authentication)",
+            "Monitoring tizimi (Monitoring system)",
+            "Ta'lim simulyatori (Educational simulator)"
+          ]
+        },
+        {
+          "id": "qg8fii8k",
+          "text": "Savdo sohasida tovarlar narxi va ma'lumotini tezkor aniqlash uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Parol kodi (Password code)",
+            "Shtrix-kod (Barcode)",
+            "Biometrik kod (Biometric code)",
+            "IP-manzil (IP address)"
+          ]
+        },
+        {
+          "id": "qsftp3jw",
+          "text": "Foydalanuvchining shaxsini barmoq izi yoki yuz tuzilishi orqali aniqlash nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Biometrik autentifikatsiya (Biometric authentication)",
+            "Elektron savdo (Electronic trade)",
+            "Avtomatik ta'lim (Automated learning)",
+            "Parolli boshqaruv (Password management)"
+          ]
+        }
+      ]
+    }
+  }
+}
