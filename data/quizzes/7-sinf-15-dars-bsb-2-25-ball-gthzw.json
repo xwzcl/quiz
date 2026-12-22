@@ -1,0 +1,196 @@
+{
+  "created_at": "2026-12-14T06:12:28.634569+00:00",
+  "id": 72,
+  "slug": "7-sinf-15-dars-bsb-2-25-ball-gthzw",
+  "mode": "fixed",
+  "title": "7-sinf 15-dars: BSB-2 [25 ball]",
+  "grade": null,
+  "subject": null,
+  "topic": null,
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "text",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": null,
+  "questions": [
+    {
+      "id": "q7g071hi",
+      "text": "Bitta bosh sahifa va uchta mavzuli sahifadan tashkil topgan taqdimot jami nechta slayddan iborat bo‘ladi?",
+      "time": 20,
+      "type": "buttons",
+      "image": "",
+      "points": 1000,
+      "correct": 1,
+      "explain": "",
+      "options": [
+        "3 ta",
+        "4 ta",
+        "5 ta",
+        "6 ta"
+      ]
+    },
+    {
+      "id": "q89147sd",
+      "text": "Taqdimotda bosh sahifadan kerakli bo‘limga bir bosishda o‘tish va undan yana bosh sahifaga qaytish uchun qaysi vositadan foydalaniladi?",
+      "time": 20,
+      "type": "buttons",
+      "image": "",
+      "points": 1000,
+      "correct": 2,
+      "explain": "",
+      "options": [
+        "Animatsiya",
+        "O‘tish ovozi",
+        "Giperhavola",
+        "Audio fayl"
+      ]
+    },
+    {
+      "id": "qja5bk6e",
+      "text": "Mavzuli slaydlarning o‘tish effektlari (Wipe, Push) uchun Duration (davomiylik) qiymatlari qaysi javobda to‘g‘ri ko‘rsatilgan?",
+      "time": 20,
+      "type": "buttons",
+      "image": "",
+      "points": 1000,
+      "correct": 1,
+      "explain": "",
+      "options": [
+        "1; 1,5; 2 soniya",
+        "1,5; 2; 1 soniya",
+        "2; 1,5; 1 soniya",
+        "0,5; 1; 1,5 soniya"
+      ]
+    },
+    {
+      "id": "q00ollcj",
+      "text": "Bosh sahifa eng uzoq, yakuniy slayd esa eng qisqa vaqtda avtomatik almashadigan sozlama qaysi javobda to‘g‘ri berilgan?",
+      "time": 20,
+      "type": "buttons",
+      "image": "",
+      "points": 1000,
+      "correct": 1,
+      "explain": "",
+      "options": [
+        "5; 6; 7; 8 soniya",
+        "8; 6; 7; 5 soniya",
+        "6; 7; 8; 5 soniya",
+        "8; 7; 6; 5 soniya"
+      ]
+    },
+    {
+      "id": "qxtbswxm",
+      "text": "Sound orqali qo‘shiladigan o‘tish ovozlari (qo‘ng‘iroqcha → shamol → qarsak) ketma-ketligi qaysi javobda to‘g‘ri berilgan?",
+      "time": 20,
+      "type": "buttons",
+      "image": "",
+      "points": 1000,
+      "correct": 2,
+      "explain": "",
+      "options": [
+        "Applause, Chime, Wind",
+        "Wind, Chime, Applause",
+        "Chime, Wind, Applause",
+        "Bell, Laser, Click"
+      ]
+    },
+    {
+      "id": "q37rzk9a",
+      "text": "Slaydga joylashtirilgan audio fayl sichqoncha bosilishini kutmasdan, slayd ochilishi bilan o‘zi ijro etilishi uchun Start parametri qanday belgilanadi?",
+      "time": 20,
+      "type": "buttons",
+      "image": "",
+      "points": 1000,
+      "correct": 1,
+      "explain": "",
+      "options": [
+        "On Click",
+        "Automatically",
+        "With Previous",
+        "After Previous"
+      ]
+    },
+    {
+      "id": "ql7rof7w",
+      "text": "Taqdimot namoyishida karnay belgisi ko‘rinmasligi va fon musiqasi to‘xtamay qayta ijro etilishi uchun qaysi parametrlar yoqiladi?",
+      "time": 20,
+      "type": "buttons",
+      "image": "",
+      "points": 1000,
+      "correct": 1,
+      "explain": "",
+      "options": [
+        "Faqat ovozni pasaytirish",
+        "Audioni yashirish va takroriy ijroni yoqish",
+        "Audioni qisqartirish va kesish",
+        "Faqat boshidan ijro etish"
+      ]
+    },
+    {
+      "id": "q3r9j5y5",
+      "text": "Sarlavha tezroq paydo bo‘lib, rasm undan keyinroq kattalashib chiqishi uchun Duration / Delay vaqtlari qaysi javobda to‘g‘ri sozlangan?",
+      "time": 20,
+      "type": "buttons",
+      "image": "",
+      "points": 1000,
+      "correct": 1,
+      "explain": "",
+      "options": [
+        "Sarlavha: 1,5 s / 0,5 s; Rasm: 1 s / 1,5 s",
+        "Sarlavha: 1 s / 1,5 s; Rasm: 1,5 s / 0,5 s",
+        "Sarlavha: 2 s / 1 s; Rasm: 1 s / 2 s",
+        "Sarlavha: 0,5 s / 1 s; Rasm: 1,5 s / 1,5 s"
+      ]
+    },
+    {
+      "id": "qiirw17w",
+      "text": "PowerPoint’da slayd almashayotganda yangi slaydni chetdan itarib chiqaradigan o‘tish effektining inglizcha nomini yozing.",
+      "time": 20,
+      "type": "type",
+      "image": "",
+      "accept": [
+        "push"
+      ],
+      "answer": "Push",
+      "points": 1000,
+      "explain": ""
+    },
+    {
+      "id": "q4dv5j8i",
+      "text": "PowerPoint elementlari va ularning parametrlarini moslashtiring",
+      "time": 20,
+      "type": "match",
+      "image": "",
+      "pairs": [
+        {
+          "left": "Artib o‘tish effekti",
+          "right": "Wipe"
+        },
+        {
+          "left": "Qo‘ng‘iroqcha ovozi (Sound)",
+          "right": "Chime"
+        },
+        {
+          "left": "Shamol ovozi (Sound)",
+          "right": "Wind"
+        },
+        {
+          "left": "Qarsak ovozi (Sound)",
+          "right": "Applause"
+        },
+        {
+          "left": "Sarlavha animatsiyasi",
+          "right": "Fade (With Previous)"
+        },
+        {
+          "left": "Rasm animatsiyasi",
+          "right": "Zoom (After Previous)"
+        }
+      ],
+      "points": 1000,
+      "explain": ""
+    }
+  ]
+}
