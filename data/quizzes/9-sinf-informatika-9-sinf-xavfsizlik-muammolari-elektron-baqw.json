@@ -1,0 +1,236 @@
+{
+  "created_at": "2026-12-01T05:14:28.691136+00:00",
+  "id": 49,
+  "slug": "9-sinf-informatika-9-sinf-xavfsizlik-muammolari-elektron-baqw",
+  "mode": "individual",
+  "title": "informatika · 9-sinf · 9-sinf: Xavfsizlik muammolari. Elektron xavfsizlik. Maʼlu",
+  "grade": 9,
+  "subject": "informatika",
+  "topic": "9-sinf: Xavfsizlik muammolari. Elektron xavfsizlik. Maʼlumotlar xavfsizligi (106-bet)",
+  "book_title": "9-sinf-informatika-cambridge.json",
+  "book_file": "9-sinf-informatika-cambridge.json",
+  "page_from": 106,
+  "page_to": 111,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qzcxfisv",
+          "text": "Kompyuter tarmoqlariga kiruvchi va chiquvchi trafigini nazorat qiluvchi xavfsizlik tizimi nima deyiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "firewall",
+            "FIREWALL",
+            "Firewall"
+          ],
+          "answer": "Firewall",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qtv55djr",
+          "text": "Atamalarni ularning ta'riflari bilan to'g'ri moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Elektron xavfsizlik",
+              "right": "Foydalanuvchilarni zarardan himoya qilish"
+            },
+            {
+              "left": "Qidirish tizimi",
+              "right": "Kalit so'zlarga mos elementlarni qidiradigan dastur"
+            },
+            {
+              "left": "Shaxsiy ma'lumotlar",
+              "right": "Tirik odamga tegishli identifikatsiya qiluvchi ma'lumotlar"
+            },
+            {
+              "left": "Tarmoqning haddan ortiq yuklanishi",
+              "right": "Zanjirning haddan ortiq zo'riqishi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qfcmjvgr",
+          "text": "Atamalarni to'g'ri ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Encryption",
+              "right": "Ma'lumotlarni shifrlab kodlash"
+            },
+            {
+              "left": "Firewall",
+              "right": "Tarmoq trafigini nazorat qilish"
+            },
+            {
+              "left": "Backup",
+              "right": "Zaxira nusxasini yaratish"
+            },
+            {
+              "left": "Malware",
+              "right": "Zararli dasturiy ta'minot"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qwst8n9i",
+          "text": "Osilib turgan kabellar xavfsizlik muammosini keltirib chiqarsa, nima yordamida mahkamlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "skochdan",
+            "arqondan",
+            "sim bog'ichlardan",
+            "yelimdan"
+          ]
+        },
+        {
+          "id": "q2n4fvo9",
+          "text": "Klaviaturangiz ustiga ichimlik toʻkilib ketsa, birinchi navbatda nima qilish kerak?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Stolni arting",
+            "Vahimaga tushmang",
+            "Klaviatovani yuving",
+            "Kabellarni ulang"
+          ]
+        },
+        {
+          "id": "q27eg8nd",
+          "text": "Elektr energiyasi tarmogʻining haddan ortiq yuklanishi nima sababdan sodir boʻladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "kompyuter o'chirilmagani sababli",
+            "printer ishlamagani sababli",
+            "kabellar qisqaligidan",
+            "bitta rozetkaga juda koʻp elektr jihozlari ulangani sababli"
+          ]
+        },
+        {
+          "id": "qv3yyss9",
+          "text": "Elektron xavfsizlik deganda nima tushuniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "internet tezligini oshirish",
+            "antivirus o'rnatish",
+            "foydalanuvchilarni zarardan himoya qilish",
+            "kompyuterni tozalash"
+          ]
+        },
+        {
+          "id": "q4s1tcmf",
+          "text": "Maʼlumotlar bazasida kalit soʻzlarga mos elementlarni qidiradigan dastur nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Brauzer",
+            "Qidirish tizimi",
+            "Antivirus",
+            "Redaktor"
+          ]
+        },
+        {
+          "id": "qs8rb3en",
+          "text": "Tirik odamga tegishli va uni identifikatsiya qilishi mumkin boʻlgan maʼlumotlar nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "IP manzil",
+            "Parol",
+            "Shaxsiy maʼlumotlar",
+            "Maxfiy kod"
+          ]
+        },
+        {
+          "id": "q1b95sh9",
+          "text": "Ma'lumotlarni ruxsatsiz kirishdan himoya qilish uchun qo'llaniladigan maxfiy kodlash jarayoni qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Malware",
+            "Firewall",
+            "Backup",
+            "Encryption"
+          ]
+        },
+        {
+          "id": "qlrvbsip",
+          "text": "Kompyuter tarmoqlariga kiruvchi va chiquvchi trafigini nazorat qiluvchi xavfsizlik tizimi nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Firewall",
+            "Phishing",
+            "Spam",
+            "Antivirus"
+          ]
+        }
+      ]
+    }
+  }
+}
