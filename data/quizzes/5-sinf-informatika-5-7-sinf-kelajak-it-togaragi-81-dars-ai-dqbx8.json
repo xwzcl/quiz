@@ -1,0 +1,268 @@
+{
+  "created_at": "2026-12-04T09:44:30.78009+00:00",
+  "id": 59,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-81-dars-ai-dqbx8",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 81-dars. AI da Qisqa 3D M",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 81-dars. AI da Qisqa 3D Multfilm (Ertak Loyihasi) Yaratish (Flow AI & Arena AI): Qahramon izchilligi, ssenariy va 5 ta 3D multfilm promti",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "jaloldinovaominaxon3@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qglh6w5f",
+          "text": "Flow AI va Arena AI dasturlarida matnli tavsif asosida tasvir hosil qilish uchun nima ishlatiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "prompt",
+            "PROMPT",
+            "Prompt"
+          ],
+          "answer": "Prompt",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q4hyezes",
+          "text": "Atamalarni moslashtiring",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Prompt",
+              "right": "Matnli tavsif"
+            },
+            {
+              "left": "Render",
+              "right": "Yakuniy tasvir"
+            },
+            {
+              "left": "Ssenariy",
+              "right": "Voqealar rejasi"
+            },
+            {
+              "left": "Keyframe",
+              "right": "Asosiy kadr"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qvtpbogc",
+          "text": "Atamalarni ularning vazifalariga moslashtiring",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Prompt",
+              "right": "Matnli ko'rsatma"
+            },
+            {
+              "left": "Render",
+              "right": "Yakuniy video"
+            },
+            {
+              "left": "Timeline",
+              "right": "Kadrlar jadvali"
+            },
+            {
+              "left": "Layer",
+              "right": "Qatlamlar tizimi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qqtx88sb",
+          "text": "3D multfilmda qahramonning turli kadrda bir xil ko'rinishini ta'minlash nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Render Processing",
+            "Scene Layout",
+            "Character Consistency",
+            "Prompt Engineering"
+          ]
+        },
+        {
+          "id": "qx1r6b8i",
+          "text": "Flow AI va Arena AI dasturlarida matnli tavsif asosida tasvir hosil qilish uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Prompt",
+            "Layer",
+            "Timeline",
+            "Filter"
+          ]
+        },
+        {
+          "id": "qvoe5qvi",
+          "text": "3D multfilmda qahramonning kiyim va yuz tuzilishini har bir kadrda saqlash jarayoni nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Render",
+            "Layer",
+            "Consistency",
+            "Timeline"
+          ]
+        },
+        {
+          "id": "q3mffvtc",
+          "text": "Flow AI va Arena AI dasturlarida tayyor tayanch kadr nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Volume",
+            "Storage",
+            "Keyframe",
+            "Dataset"
+          ]
+        },
+        {
+          "id": "qteuszyw",
+          "text": "Ssenariy asosida kadrlar ketma-ketligini joylashtirish maydoni nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Sharpen",
+            "Clustering",
+            "Mining",
+            "Timeline"
+          ]
+        },
+        {
+          "id": "qw7qfs91",
+          "text": "Tayyor 3D sahnani yakuniy video formatiga o'tkazish jarayoni qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Keyframe",
+            "Render",
+            "Consistency",
+            "Dataset"
+          ]
+        },
+        {
+          "id": "q7cllp01",
+          "text": "Sun'iy intellektda tasvir hosil qilish uchun beriladigan matnli ko'rsatma nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Timeline",
+            "Layer",
+            "Prompt",
+            "Render"
+          ]
+        },
+        {
+          "id": "qjgphyp4",
+          "text": "Grafik muharrirlarda tasvirlarni qatlamlarga bo'lib ishlash imkonini beruvchi tushuncha qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Layer",
+            "Clustering",
+            "Keyframe",
+            "Storage"
+          ]
+        },
+        {
+          "id": "qtlkwxet",
+          "text": "Ertak qahramonining tashqi ko'rinish parametrlarini saqlab qoluvchi maxsus usul qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Timeline",
+            "Consistency",
+            "Render",
+            "Dataset"
+          ]
+        },
+        {
+          "id": "qjs0wrvc",
+          "text": "3D animatsiyada harakat tezligini boshqarish vaqt jadvali qaysi atama bilan belgilanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Layer",
+            "Prompt",
+            "Timeline",
+            "Render"
+          ]
+        }
+      ]
+    }
+  }
+}
