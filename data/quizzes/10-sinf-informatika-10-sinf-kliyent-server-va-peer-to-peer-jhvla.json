@@ -1,0 +1,267 @@
+{
+  "created_at": "2026-11-11T04:33:05.407504+00:00",
+  "id": 9,
+  "slug": "10-sinf-informatika-10-sinf-kliyent-server-va-peer-to-peer-jhvla",
+  "mode": "individual",
+  "title": "informatika · 10-sinf · 10-sinf: Kliyent-server va peer-to-peer tarmoqlari. (81-",
+  "grade": 10,
+  "subject": "informatika",
+  "topic": "10-sinf: Kliyent-server va peer-to-peer tarmoqlari. (81-bet)",
+  "book_title": "10-11-sinf-informatika-cambridge.json",
+  "book_file": "10-11-sinf-informatika-cambridge.json",
+  "page_from": 81,
+  "page_to": 83,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qqp23vrw",
+          "text": "Kliyent-server tarmoqlarida markaziy kompyuter qanday ataladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "server",
+            "fayl-server"
+          ],
+          "answer": "Server",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qne8brq1",
+          "text": "Tarmoq turlari va ularning asosiy xususiyatlarini toʻgʻri juftlang.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Mijoz-server tarmogʻi",
+              "right": "Kamida bitta server va koʻplab mijozlardan tarkib topadi"
+            },
+            {
+              "left": "Piring tarmoq",
+              "right": "Tarmoqni boshqaradigan hech qanday markaziy server boʻlmaydi"
+            },
+            {
+              "left": "Pir",
+              "right": "Piring tarmoqdagi har bitta kompyuter shunday yuritiladi"
+            },
+            {
+              "left": "Markazlashgan maʼlumotlar bazasi",
+              "right": "Mijoz-server tarmogʻida foydalanuvchi nomi va parollarni saqlaydi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "q4850vq6",
+          "text": "Atamalar va ularning ta'riflarini moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Kliyent-server",
+              "right": "Markazlashgan tarmoq turi"
+            },
+            {
+              "left": "Peer-to-peer",
+              "right": "Teng huquqli piring tarmoq"
+            },
+            {
+              "left": "Server",
+              "right": "Resurslarni taqsimlovchi kompyuter"
+            },
+            {
+              "left": "Kliyent",
+              "right": "Serverdan xizmat oluvchi qurilma"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q9ydmucw",
+          "text": "Mijoz-server tarmogʻi odatda nimadan tarkib topadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Faqat bitta umumiy kompyuter va pirlardan",
+            "Kamida bitta server va koʻplab mijozlardan",
+            "Faqat bitta kuchli tarmoq printeridan",
+            "Faqat markazlashmagan teng huquqli pirlardan"
+          ]
+        },
+        {
+          "id": "qta4ppd5",
+          "text": "Piring tarmoqlarda tarmoqni boshqaradigan nima boʻlmaydi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Hech qanday markaziy server boʻlmaydi",
+            "Hech qanday tarmoq kabeli boʻlmaydi",
+            "Hech qanday maʼlumotlar bazasi ishlatilmaydi",
+            "Hech qanday tezkor xotira boʻlmaydi"
+          ]
+        },
+        {
+          "id": "qhlehopp",
+          "text": "Piring tarmoqda tarmoqdagi har bitta kompyuter qanday yuritiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Har bitta kompyuter xost deb yuritiladi",
+            "Har bitta kompyuter pir deb yuritiladi",
+            "Har bitta kompyuter router deb yuritiladi",
+            "Har bitta kompyuter mijoz deb yuritiladi"
+          ]
+        },
+        {
+          "id": "qifi89ky",
+          "text": "Mijoz-server tarmogʻida nima tizimga kirish xavfsizligini taʼminlaydi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Har bir foydalanuvchining oʻz kompyuterida saqlanadigan kaliti",
+            "Faqatgina lokal radiotoʻlqinlar orqali shifrlash usuli",
+            "Foydalanuvchi nomi va parolga oid markazlashgan maʼlumotlar bazasi",
+            "Faqatgina tarmoq printerlarining xavfsizlik protokollari"
+          ]
+        },
+        {
+          "id": "qdjrqlld",
+          "text": "Piring tarmoqlarning asosiy kamchiliklaridan biri nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Faqatgina qimmatbaho va kuchli serverlar yordamida ishlaydi",
+            "Oʻrnatish va faoliyatini taʼminlash uchun juda koʻp mablagʻ talab etiladi",
+            "Kompyuterlar soni qancha koʻp boʻlsa, u shunchalik sekin ishlaydi",
+            "Maʼlumotlarni markazlashgan holda zaxiralash imkoniyati mavjud"
+          ]
+        },
+        {
+          "id": "qqsmbzi0",
+          "text": "Piring tarmoqlarni oʻrnatish va faoliyatini taʼminlash odatda nimaga qaraganda arzonroq?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Faqat optik tolali kabellarga qaraganda arzonroq",
+            "Mijoz-server tarmoqlariga qaraganda arzonroq",
+            "Faqat umumiy telefon tarmoqlariga qaraganda arzonroq",
+            "Faqat sunʼiy yoʻldosh aloqasiga qaraganda arzonroq"
+          ]
+        },
+        {
+          "id": "qhq8wtk0",
+          "text": "Kliyent-server tarmoqlarida markaziy kompyuter qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Piring tugun",
+            "Terminal",
+            "Fayl-server (Server)",
+            "Ishchi stansiya"
+          ]
+        },
+        {
+          "id": "qbiqr8g4",
+          "text": "Peer-to-peer tarmoqlarining yana qanday nomi mavjud?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Domen tarmoqlari",
+            "Markazlashgan tarmoqlar",
+            "Ierarxik tarmoqlar",
+            "Piring tarmoqlar"
+          ]
+        },
+        {
+          "id": "qtskv5i3",
+          "text": "Kliyent-server tarmog'ida resurslarni boshqaruvchi asosiy qurilma nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Maxsus server",
+            "Oddiy kompyuter",
+            "Tarmoq printeri",
+            "Alohida modellar"
+          ]
+        },
+        {
+          "id": "q5van9wf",
+          "text": "Peer-to-peer tarmoqlarining asosiy xususiyati nimadan iborat?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Faqat bitta foydalanuvchi bo'ladi",
+            "Internetga ulanish shart emas",
+            "Barcha kompyuterlar teng huquqli",
+            "Bitta asosiy server mavjud"
+          ]
+        }
+      ]
+    }
+  }
+}
