@@ -1,0 +1,207 @@
+{
+  "created_at": "2026-11-18T03:32:23.052527+00:00",
+  "id": 26,
+  "slug": "10-sinf-informatika-10-sinf-virtual-shaxsiy-tarmoq-vpn-83-zfbjq",
+  "mode": "individual",
+  "title": "informatika · 10-sinf · 10-sinf: Virtual shaxsiy tarmoq (VPN) (83-bet)",
+  "grade": 10,
+  "subject": "informatika",
+  "topic": "10-sinf: Virtual shaxsiy tarmoq (VPN) (83-bet)",
+  "book_title": "10-11-sinf-informatika-cambridge.json",
+  "book_file": "10-11-sinf-informatika-cambridge.json",
+  "page_from": 83,
+  "page_to": 84,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qz81qpej",
+          "text": "Kompaniyalar veb saytlarni joylashtirish uchun nima yordamida ish ko'radi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "serverlardan"
+          ],
+          "answer": "Server",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qhdp80up",
+          "text": "Savollarni to'g'ri javoblari bilan moslang",
+          "time": 20,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Banklar onlayn banking xizmatlarini taqdim etishda nimalardan foydalanadi?",
+              "right": "Mijoz-serverlardan"
+            },
+            {
+              "left": "Tunnellash protokoli nima?",
+              "right": "Muayyan qoidalar toʻplami asosidagi tarmoqdagi ikki nuqta oʻrtasidagi tunnel"
+            },
+            {
+              "left": "Shifrlash nima maqsadda amalga oshiriladi?",
+              "right": "Maʼlumotlar boshqalarning qoʻliga tushganda oʻqilishini cheklash uchun"
+            },
+            {
+              "left": "Matnda keltirilishicha, shifrlanmagan maʼlumot paketlarini himoyalanmagan tarmoq boʻylab uzatish uchun nima ishlatiladi?",
+              "right": "SHH tunnel protokoli"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qts9eqin",
+          "text": "Banklar onlayn banking xizmatlarini taqdim etishda nimalardan foydalanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Piring tarmoqlardan",
+            "Veb-saytlardan",
+            "Mijoz-serverlardan",
+            "Shifrlash protokollaridan"
+          ]
+        },
+        {
+          "id": "q9zl19q8",
+          "text": "Tunnellash protokoli nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Muayyan qoidalar toʻplami asosidagi tarmoqdagi ikki nuqta oʻrtasidagi tunnel",
+            "LAN tarmoqqa ulanishni taʼminlovchi tashqi manba",
+            "Veb sahifalarni internetda joylashtiruvchi server",
+            "Maʼlumotlarni shifrdan chiqarish uchun maxsus kalit"
+          ]
+        },
+        {
+          "id": "q4sia7ku",
+          "text": "Shifrlash nima maqsadda amalga oshiriladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Televideniye kontentini sifatli uzatish uchun",
+            "Mijoz kompyuterlari sonini ko'paytirish uchun",
+            "Maʼlumotlar boshqalarning qoʻliga tushganda oʻqilishini cheklash uchun",
+            "LAN tarmoqqa ulanish tezligini oshirish uchun"
+          ]
+        },
+        {
+          "id": "qdbnk0dn",
+          "text": "Matnda keltirilishicha, shifrlanmagan maʼlumot paketlarini himoyalanmagan tarmoq boʻylab uzatish uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Piring tarmoq protokoli",
+            "SHH tunnel protokoli",
+            "Onlayn banking tizimi",
+            "Mijoz-server texnologiyasi"
+          ]
+        },
+        {
+          "id": "q01xvdi2",
+          "text": "Kompaniyalar veb saytlarni joylashtirish uchun nima yordamida ish ko'radi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Serverlardan",
+            "Piring tarmoqlardan",
+            "Onlayn bankingdan",
+            "Tunnellash protokolidan"
+          ]
+        },
+        {
+          "id": "qyoir7ea",
+          "text": "LAN tarmoqdan foydalanish nima uchun u qadar xavfsiz hisoblanmaydi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Ular faqat televideniye kontentini uzatishga mo'ljallangan",
+            "Unda faqat bitta pir mavjud bo'ladi",
+            "LAN egasi tashqi manbalarga egalik qilmaydi va uning faoliyatini taʼminlamaydi",
+            "Ular shifrlashni umuman qo'llamaydi"
+          ]
+        },
+        {
+          "id": "qe8d7yly",
+          "text": "VPN texnologiyasining asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Kompyuter xotirasini kengaytirish",
+            "Operatsion tizimni yangilash",
+            "Ma'lumotlarni shifrlash va xavfsizlikni ta'minlash",
+            "Internet tezligini oshirish"
+          ]
+        },
+        {
+          "id": "qgfj565z",
+          "text": "VPN qisqartmasi qanday ma'noni anglatadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Verified Path Network",
+            "Virtual Private Network",
+            "Visual Public Network",
+            "Voice Protocol Node"
+          ]
+        }
+      ]
+    }
+  }
+}
