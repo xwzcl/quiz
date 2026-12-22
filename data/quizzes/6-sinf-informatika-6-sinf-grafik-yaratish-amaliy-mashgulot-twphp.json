@@ -1,0 +1,234 @@
+{
+  "created_at": "2026-11-24T04:23:53.643565+00:00",
+  "id": 35,
+  "slug": "6-sinf-informatika-6-sinf-grafik-yaratish-amaliy-mashgulot-twphp",
+  "mode": "individual",
+  "title": "informatika · 6-sinf · 6-sinf: Grafik yaratish. Amaliy mashg'ulot (66-bet)",
+  "grade": 6,
+  "subject": "informatika",
+  "topic": "6-sinf: Grafik yaratish. Amaliy mashg'ulot (66-bet)",
+  "book_title": "6-sinf-informatika-cambridge.json",
+  "book_file": "6-sinf-informatika-cambridge.json",
+  "page_from": 66,
+  "page_to": 87,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qmqkstxa",
+          "text": "Microsoft Excel dasturida ustunli diagramma qanday ataladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "gistogramma"
+          ],
+          "answer": "Gistogramma",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qad78q4l",
+          "text": "Atamalar va ularning tavsiflarini to'g'ri juftlang.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "x-o'qi",
+              "right": "Gorizontal"
+            },
+            {
+              "left": "y-o'qi",
+              "right": "Vertikal"
+            },
+            {
+              "left": "AVERAGE",
+              "right": "O'rtacha qiymatni aniqlash"
+            },
+            {
+              "left": "MAX",
+              "right": "Maksimum qiymatni aniqlash"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qgqw75in",
+          "text": "Grafik muharrir asosiy tushunchalarini o'z ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Pixel",
+              "right": "Eng kichik rangli nuqta"
+            },
+            {
+              "left": "Crop",
+              "right": "Tasvirni qirqib olish"
+            },
+            {
+              "left": "Layer",
+              "right": "Grafik qatlam"
+            },
+            {
+              "left": "Vector",
+              "right": "Matematik formula grafikasi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qlozddzv",
+          "text": "Microsoft Excel dasturida ustunli diagramma qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Gistogramma",
+            "Chiziqli diagramma",
+            "Doiraviy grafik",
+            "Ustunli jadval"
+          ]
+        },
+        {
+          "id": "qjslvrx7",
+          "text": "Elektron jadvalda x-o'qi qaysi yo'nalishda joylashgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Diagonal",
+            "Gorizontal",
+            "Markaziy",
+            "Vertikal"
+          ]
+        },
+        {
+          "id": "qju12gmk",
+          "text": "Birin-ketin bo'lmagan ikkita ustunni belgilash uchun qaysi tugma ushlab turiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Alt",
+            "Tab",
+            "Ctrl",
+            "Shift"
+          ]
+        },
+        {
+          "id": "q48267wi",
+          "text": "Elektron jadvalda foyda qanday aniqlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Daromad plyus xarajatlar",
+            "Xarajat minus daromad",
+            "Daromad minus xarajatlar",
+            "Daromad ko'paytirilgan xarajat"
+          ]
+        },
+        {
+          "id": "q7zzqlm9",
+          "text": "Ro'yxatdagi maksimum yoki eng katta qiymatni aniqlovchi funksiya qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "SUM",
+            "MAX",
+            "AVERAGE",
+            "MIN"
+          ]
+        },
+        {
+          "id": "qx6qzseq",
+          "text": "Grafik turini tanlash uchun qaysi menyudan foydalanish mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "View",
+            "Formula",
+            "Home",
+            "Insert"
+          ]
+        },
+        {
+          "id": "q3m5wzxa",
+          "text": "Kompyuter grafikasida eng kichik o'lchov birligi, ya'ni nuqta qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Brush",
+            "Pixel",
+            "Layer",
+            "Vector"
+          ]
+        },
+        {
+          "id": "qbeyl0sb",
+          "text": "Tasvirning kerakli qismini qirqib olish va chegaralarini o'zgartirish uchun qaysi vosita ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Crop",
+            "Eraser",
+            "Fill",
+            "Brush"
+          ]
+        }
+      ]
+    }
+  }
+}
