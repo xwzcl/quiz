@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-11-27T09:57:42.605439+00:00",
+  "id": 43,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-75-dars-dsvy4",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 75-dars. Neyrotarmoqlar: ",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 75-dars. Neyrotarmoqlar: Shaxsiy A4 Dars Jadvali, 1-sentyabr maktab fotosessiyasi va 2×2 Aesthetic Grid",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qxvaiwg9",
+          "text": "Neyrotarmoqni o'qitish uchun ishlatiladigan ma'lumotlar to'plami nima deyiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "dataset",
+            "DATASET",
+            "Dataset"
+          ],
+          "answer": "Dataset",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qo7tccos",
+          "text": "Atamalarni moslashtiring",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Prompt",
+              "right": "Matnli buyruq"
+            },
+            {
+              "left": "Dataset",
+              "right": "Ma'lumotlar to'plami"
+            },
+            {
+              "left": "Grid",
+              "right": "Panjara tuzilmasi"
+            },
+            {
+              "left": "Canva",
+              "right": "Dizayn dasturi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qyawxon3",
+          "text": "Neyrotarmoqlar yordamida tasvir hosil qiluvchi mashhur dastur qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Word",
+            "Paint",
+            "Midjourney",
+            "Excel"
+          ]
+        },
+        {
+          "id": "qxepfbj6",
+          "text": "2x2 Aesthetic Grid nima maqsadda ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Matn terish",
+            "Test ishlash",
+            "Kollaj yaratish",
+            "Kod yozish"
+          ]
+        },
+        {
+          "id": "qsulw77q",
+          "text": "Sun'iy intellekt tarmoqlarining asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Chop etish",
+            "O'rganish",
+            "O'chirish",
+            "Zaryadlash"
+          ]
+        },
+        {
+          "id": "q312ckmt",
+          "text": "A4 formatidagi dars jadvalini qaysi dasturda yaratish qulay?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Canva",
+            "Notepad",
+            "Excel",
+            "Paint"
+          ]
+        },
+        {
+          "id": "quf3az7j",
+          "text": "1-sentyabr maktab fotosessiyasida eng muhim omil nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Dasturlash",
+            "Tarmoq",
+            "Server",
+            "Yoritish"
+          ]
+        },
+        {
+          "id": "qv9u4idi",
+          "text": "Neyrotarmoqni o'qitish uchun ishlatiladigan ma'lumotlar to'plami nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Monitor",
+            "Driver",
+            "Dataset",
+            "Folder"
+          ]
+        },
+        {
+          "id": "qzl7wirg",
+          "text": "Neyrotarmoqqa beriladigan matnli buyruq qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Code",
+            "Prompt",
+            "Link",
+            "Script"
+          ]
+        },
+        {
+          "id": "qzvi5vew",
+          "text": "2x2 formatdagi panjara nechta qismdan iborat?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Sakkizta",
+            "Oltita",
+            "Ikkita",
+            "To'rtta"
+          ]
+        },
+        {
+          "id": "qtsjipgj",
+          "text": "Sun'iy intellekt yordamida rasm chizishda nima boshqaruvchi vazifasini bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Algoritm",
+            "Klaviatura",
+            "Printer",
+            "Kabel"
+          ]
+        },
+        {
+          "id": "q45gw91r",
+          "text": "Kelajak IT to'garagida o'quvchilar asosan nimani o'rganishadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Kimyo",
+            "Fizika",
+            "Biologiya",
+            "Neyrotarmoqlar"
+          ]
+        }
+      ]
+    }
+  }
+}
