@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-12-09T10:29:30.784885+00:00",
+  "id": 67,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-84-dars-ai-2ewbb",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 84-dars. AI da 'Ko'zga Ko",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 84-dars. AI da 'Ko'zga Ko'rinmas Dunyo' (Fan, Mikro-olam va Koinot) Videosini Yaratish (Flow AI & Arena AI): 4 ta yangi bilim va 5 ta ilmiy video promti",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "q4oqfjx7",
+          "text": "Koinot va mikro-olam jarayonlarini vizuallashtirishda promptlar qanday maqsadga xizmat qiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "video",
+            "VIDEO",
+            "Video"
+          ],
+          "answer": "Video",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qjbcz90p",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Flow AI",
+              "right": "Video yaratish tizimi"
+            },
+            {
+              "left": "Arena AI",
+              "right": "Ilmiy muhit generatori"
+            },
+            {
+              "left": "Prompt",
+              "right": "Ko'rsatma matni"
+            },
+            {
+              "left": "Mikro-olam",
+              "right": "Ko'zga ko'rinmas dunyo"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q03m3375",
+          "text": "Fan, Mikro-olam va Koinot mavzusidagi videolarni yaratishda qaysi vosita asosiy sun'iy intellekt tizimi sifatida ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Microsoft Word",
+            "Faqat Photoshop",
+            "Flow AI va Arena AI",
+            "Faqat Scratch"
+          ]
+        },
+        {
+          "id": "qj6tu86z",
+          "text": "Koinot va mikro-olam jarayonlarini vizuallashtirishda promptlar qanday maqsadga xizmat qiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Video yaratishni boshqarish",
+            "Internet tezligini oshirish",
+            "Matnni tahrirlash",
+            "Fayllarni o'chirish"
+          ]
+        },
+        {
+          "id": "qgpem17e",
+          "text": "Flow AI tizimida yaratilgan ilmiy videolarning asosiy afzalligi nimada?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Jadval tuzish",
+            "Matn tarjima qilish",
+            "Faqat ovoz yozish",
+            "Ko'rinmas olamni ochib berish"
+          ]
+        },
+        {
+          "id": "qwsz2squ",
+          "text": "Arena AI yordamida yaratiladigan videolarning asosiy mavzusi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Sport musobaqalari hisobi",
+            "Fan va koinot sirlari",
+            "Oddiy matnli hujjatlar",
+            "Elektron pochta xabarlari"
+          ]
+        },
+        {
+          "id": "qfazmnkh",
+          "text": "Ilmiy video promtlarini yozishda eng muhim talab nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Aniq va tushunarli bo'lishi",
+            "Ingliz tilida bo'lmasligi",
+            "Juda uzun bo'lishi",
+            "Faqat raqamlardan iborat bo'lishi"
+          ]
+        },
+        {
+          "id": "qkunu6ca",
+          "text": "Kelajak IT to'garagida o'rganiladigan bu texnologiya qaysi sohaga tegishli?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Sun'iy intellekt",
+            "Agronomiya",
+            "Tibbiyot tarixi",
+            "Qurilish"
+          ]
+        },
+        {
+          "id": "qjgqk6sw",
+          "text": "Mikro-olamni o'rganishda sun'iy intellekt videolari nima uchun qulay?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Internetni o'chiradi",
+            "Faqat rasm chizadi",
+            "Kichik obyektlarni kattalashtirib ko'rsatadi",
+            "Kompyuterni tezlashtiradi"
+          ]
+        },
+        {
+          "id": "qcirwojf",
+          "text": "Koinot kengliklarini tasvirlashda qanday videolardan foydalaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Matnli jadvallar",
+            "Ilmiy animatsion videolar",
+            "Oddiy ovozli xabarlar",
+            "Statik rasmlar"
+          ]
+        },
+        {
+          "id": "qh0p2bt4",
+          "text": "Dars davomida nechta ilmiy video promti ko'rib chiqiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "10 ta",
+            "20 ta",
+            "5 ta",
+            "2 ta"
+          ]
+        },
+        {
+          "id": "qr26o303",
+          "text": "Darsda nechta yangi bilim berilishi rejalashtirilgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "1 ta",
+            "12 ta",
+            "4 ta",
+            "8 ta"
+          ]
+        }
+      ]
+    }
+  }
+}
