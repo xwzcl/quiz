@@ -1,0 +1,267 @@
+{
+  "created_at": "2026-11-17T10:29:18.340408+00:00",
+  "id": 25,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-67-dars-a6vi5",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 67-dars. Photopea: 4 ta y",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 67-dars. Photopea: 4 ta yangi bilim (Klonlash — S, Qatlam niqobi, Aralashish rejimlari, Glitch) va Kiber-Avatar (2050) yaratish",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qdsq9jb0",
+          "text": "Qatlam niqobida (Layer Mask) qora rang qanday vazifani bajaradi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "yashiradi",
+            "qatlamning tegishli qismini ko'rsatmaydi"
+          ],
+          "answer": "yashiradi",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q2wt9sms",
+          "text": "Atamalar va ularning vazifalarini to'g'ri moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Klonlash (Clone Stamp)",
+              "right": "Tasvir qismini boshqa joyga ko'chirish"
+            },
+            {
+              "left": "Qatlam niqobi (Layer Mask)",
+              "right": "Qatlamni o'chirmasdan yashirish"
+            },
+            {
+              "left": "Aralashish rejimlari",
+              "right": "Qatlam ranglarini o'zaro qo'shish"
+            },
+            {
+              "left": "Glitch effekti",
+              "right": "Raqamli xatolik va buzilish berish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "q57fi1sh",
+          "text": "Atamalar va ularning vazifalarini to'g'ri moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Klonlash (Clone Stamp - S)",
+              "right": "Tasvir qismini nusxalab boshqa joyga ko'chirish"
+            },
+            {
+              "left": "Qatlam niqobi (Layer Mask)",
+              "right": "Pikselni o'chirmasdan ayrim qismlarni yashirish"
+            },
+            {
+              "left": "Aralashish rejimlari (Blending Modes)",
+              "right": "Qatlamlar rangining o'zaro qo'shilishini boshqarish"
+            },
+            {
+              "left": "Glitch effekti",
+              "right": "Raqamli xatolik va buzilishlar uslubi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qp1x4v1i",
+          "text": "Photopea dasturida boshqa joydagi tasvir qismini nusxalab ko'chirish uchun qaysi vosita ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Klonlash (Clone Stamp)",
+            "Cho'tka vositasi (Brush)",
+            "Qatlam niqobi (Mask Tool)",
+            "Sehrli tayoqcha (Magic W)"
+          ]
+        },
+        {
+          "id": "qz0ox7bi",
+          "text": "Photopea dasturida klonlash vositasi (Clone Stamp - S) qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Tasvirga turli xil matnli yozuvlarni qo'shadi",
+            "Tasvir o'lchamlarini kattalashtiradi va kichraytiradi",
+            "Tasvirning bir qismini nusxalab boshqa joyga ko'chiradi",
+            "Tasvir ranglarini butunlay oq-qora rangga o'zgartiradi"
+          ]
+        },
+        {
+          "id": "qjh5ch0w",
+          "text": "Photopea dasturida qatlam niqobi (Layer Mask) nima uchun kerak?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Qatlamga turli xil ramkalar va bezaklar qo'shish",
+            "Qatlamdagi obyektlarni boshqa oynaga o'tkazish",
+            "Qatlam faylini avtomatik ravishda saqlab qolish",
+            "Qatlamni butunlay o'chirmasdan uning ayrim qismlarini yashirish"
+          ]
+        },
+        {
+          "id": "qv2xmrpk",
+          "text": "Aralashish rejimlari (Blending Modes) Photopea dasturida nima vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Tasvirlarni internetga tezkor joylashtirishni ta'minlaydi",
+            "Fayl hajmini kichraytirib, kompyuterni tezlashtiradi",
+            "Tasvirga avtomatik ravishda chiroyli ramka qo'shadi",
+            "Qatlamlar rangini bir-biri bilan qanday qo'shilishini boshqaradi"
+          ]
+        },
+        {
+          "id": "q9z2qvtf",
+          "text": "Glitch effekti dizaynda odatda nimani bildiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Tasvirni mutlaqo tiniq va mukammal ko'rsatish usuli",
+            "Faqat qadimiy eski fotosuratlarni qayta tiklash jarayoni",
+            "Texnik xatolik yoki buzilish ko'rinishidagi zamonaviy uslub",
+            "Tasvir yorug'ligini avtomatik ravishda oshirish vositasi"
+          ]
+        },
+        {
+          "id": "ql4jtdiw",
+          "text": "\"Kiber-Avatar (2050)\" loyihasida qanday obraz yaratish ko'zda tutilgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Qadimiy ertak qahramonlarining qo'lda chizilgan rasmi",
+            "O'rta asrlardagi tarixiy shaxslarning oddiy portreti",
+            "Kelajak texnologiyalari va raqamli olamga moslashgan inson",
+            "Faqat tabiat manzaralarini o'z ichiga olgan surat"
+          ]
+        },
+        {
+          "id": "qh0oj8ob",
+          "text": "Photopea dasturida klonlash vositasini tezkor chaqirish tugmasi qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "B harfi (Brush vositasi)",
+            "M harfi (Marquee tanlash)",
+            "C harfi (Crop kesish)",
+            "S harfi (Clone Stamp)"
+          ]
+        },
+        {
+          "id": "q9zhz6i0",
+          "text": "Qatlam niqobida (Layer Mask) qora rang qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Qatlamning o'sha qismini yorqinroq ko'rsatadi",
+            "Qatlamni avtomatik ravishda aylantiradi",
+            "Qatlamga yangi qizil rang qo'shib beradi",
+            "Qatlamning tegishli qismini ko'rsatmaydi (yashiradi)"
+          ]
+        },
+        {
+          "id": "qy8zmt24",
+          "text": "Photopea dasturida qatlamlar panelida nima joylashgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Dasturning yangilanishini tekshiruvchi bo'lim",
+            "Aralashish rejimlari menyusi va shaffoflik sozlamalari",
+            "Faqat tayyor shablonlar va internet havolalari",
+            "Kompyuter xotirasini tozalash tugmalari"
+          ]
+        },
+        {
+          "id": "qv7ariyu",
+          "text": "Kelajak IT to'garagida raqamli avatarlarni yaratishdan asosiy maqsad nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Matnli hujjatlarni tezkor chop etishni o'zlashtirish",
+            "Internet tezligini oshirish usullarini tushunish",
+            "Faqat kompyuter o'yinlarini o'ynashni o'rganish",
+            "Raqamli dizayn ko'nikmalarini va ijodiy fikrlashni rivojlantirish"
+          ]
+        }
+      ]
+    }
+  }
+}
