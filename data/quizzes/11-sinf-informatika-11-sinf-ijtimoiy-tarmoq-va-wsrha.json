@@ -1,0 +1,266 @@
+{
+  "created_at": "2026-11-20T04:20:32.304099+00:00",
+  "id": 31,
+  "slug": "11-sinf-informatika-11-sinf-ijtimoiy-tarmoq-va-wsrha",
+  "mode": "individual",
+  "title": "informatika · 11-sinf · 11-sinf: Ijtimoiy tarmoq va videokonferensiyalar (214-be",
+  "grade": 11,
+  "subject": "informatika",
+  "topic": "11-sinf: Ijtimoiy tarmoq va videokonferensiyalar (214-bet)",
+  "book_title": "10-11-sinf-informatika-cambridge.json",
+  "book_file": "10-11-sinf-informatika-cambridge.json",
+  "page_from": 214,
+  "page_to": 218,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "q5k80l3q",
+          "text": "Videokonferensiyalarda o'z ekraningizni boshqalarga ko'rsatish qanday ataladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "demonstratsiya"
+          ],
+          "answer": "Demonstratsiya",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q5xj35wj",
+          "text": "Atamalarni ularning toʻgʻri ta’riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Video konferensiya",
+              "right": "Ikki yoki undan ortiq odam oʻrtasida video aloqani ta’minlash uchun kompyuterlardan foydalanish"
+            },
+            {
+              "left": "Veb-konferensiya",
+              "right": "Bir vaqtning oʻzida bir nechta odam kompyuter ekranida bir xil kontentni tomosha qiladigan real vaqtdagi muloqot"
+            },
+            {
+              "left": "Mikroblog yuritish",
+              "right": "Izdoshlarni nima qilishi haqida xabardor qilish uchun qisqa xabarlardan foydalanish"
+            },
+            {
+              "left": "Anomaliyani aniqlash",
+              "right": "Qoʻshimcha tekshirishni talab qilishi mumkin boʻlgan gʻayrioddiy ma’lumotlarni aniqlash"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qx65ltxu",
+          "text": "Atamalarni ularning vazifalariga moslang",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Zoom",
+              "right": "Videoaloqa vositasi"
+            },
+            {
+              "left": "Messenger",
+              "right": "Matnli muloqot"
+            },
+            {
+              "left": "Mikrofon",
+              "right": "Ovoz uzatish"
+            },
+            {
+              "left": "Kamera",
+              "right": "Tasvir uzatish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q7yjfu2o",
+          "text": "Internet orqali real vaqt rejimida ikki kishi yoki guruhlar oʻrtasida matnli muloqot qilish imkonini beruvchi ijtimoiy tarmoq shakli nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Tezkor xabar almashish",
+            "Elektron pochta",
+            "Ma'lumotlar bazasi",
+            "Statistik tahlil"
+          ]
+        },
+        {
+          "id": "qf0pjabc",
+          "text": "Odamlar oʻzlarining izdoshlarini nima qilishi haqida xabardor qilish uchun qisqa xabarlar joylashtiradigan blog yuritish formati qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Mikroblog yuritish",
+            "Tasniflash",
+            "Regressiya",
+            "Videokonferensiya"
+          ]
+        },
+        {
+          "id": "qfrcht9c",
+          "text": "Ikki yoki undan ortiq odam oʻrtasida video aloqani ta’minlash uchun kompyuterlardan foydalanish qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Elektron pochta",
+            "Forum",
+            "Tezkor xabar almashish",
+            "Video konferensiya"
+          ]
+        },
+        {
+          "id": "qx16gfix",
+          "text": "Bir vaqtning oʻzida bir nechta odam kompyuter ekranida bir xil kontentni tomosha qiladigan real vaqtdagi muloqot qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Elektron pochta",
+            "Matnli xabar",
+            "Shaxsiy blog",
+            "Veb-konferensiya"
+          ]
+        },
+        {
+          "id": "qhm030fq",
+          "text": "YouTube kabi saytlarda vizual va audio belgilar bilan fikrlarni izchilroq taqdim etuvchi mashhur video format qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Tezkor xabar",
+            "Video blog",
+            "Forum",
+            "Elektron pochta"
+          ]
+        },
+        {
+          "id": "qcc1hnkf",
+          "text": "Qoʻshimcha tekshirishni talab qilishi mumkin boʻlgan gʻayrioddiy ma’lumotlarni aniqlash jarayoni qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Anomaliyani aniqlash",
+            "Klasterni aniqlash",
+            "Tasniflash",
+            "Regressiya"
+          ]
+        },
+        {
+          "id": "q2peb75b",
+          "text": "Videokonferensiya chog'ida shovqinni oldini olish uchun nima qilinadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Ekran ulash",
+            "Ovozni pasaytirish",
+            "Mikrofonni o'chirish",
+            "Tarmoqni uzish"
+          ]
+        },
+        {
+          "id": "q6bvzdy5",
+          "text": "Videokonferensiyalarda o'z ekraningizni boshqalarga ko'rsatish qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Demonstratsiya",
+            "Matnli xabar",
+            "Fayl jo'natish",
+            "Ovozli chat"
+          ]
+        },
+        {
+          "id": "q7zljgke",
+          "text": "Ijtimoiy tarmoqlarda tezkor matnli xabar almashish dasturlari qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Messenger",
+            "Redaktor",
+            "Pleyer",
+            "Brauzer"
+          ]
+        },
+        {
+          "id": "qzggc8s7",
+          "text": "Masofaviy darslar va videoaloqa uchun keng qo'llaniladigan dastur qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Paint",
+            "Calculator",
+            "Notepad",
+            "Zoom"
+          ]
+        }
+      ]
+    }
+  }
+}
