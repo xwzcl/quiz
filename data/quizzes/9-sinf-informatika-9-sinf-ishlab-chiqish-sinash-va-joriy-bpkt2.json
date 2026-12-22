@@ -1,0 +1,226 @@
+{
+  "created_at": "2026-11-24T05:05:37.235651+00:00",
+  "id": 36,
+  "slug": "9-sinf-informatika-9-sinf-ishlab-chiqish-sinash-va-joriy-bpkt2",
+  "mode": "individual",
+  "title": "informatika · 9-sinf · 9-sinf: Ishlab chiqish, sinash va joriy qilish (91-bet)",
+  "grade": 9,
+  "subject": "informatika",
+  "topic": "9-sinf: Ishlab chiqish, sinash va joriy qilish (91-bet)",
+  "book_title": "9-sinf-informatika-cambridge.json",
+  "book_file": "9-sinf-informatika-cambridge.json",
+  "page_from": 91,
+  "page_to": 100,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qj2dnpvw",
+          "text": "Tizimlar xizmat qilish davrining zinapoya modelida oldingi bosqichga qaytish nima deyiladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "iteratsiya"
+          ],
+          "answer": "Iteratsiya",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q75x26le",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Iteratsiya",
+              "right": "Oldingi bosqichlarning istalgan biriga qaytish"
+            },
+            {
+              "left": "Talab etilgan parametrlar",
+              "right": "Tizim bajarishi kerak bo'lgan vazifalar ro'yxati"
+            },
+            {
+              "left": "Tizim tahlilchisi",
+              "right": "Xizmat qilish davri uchun mas'ul mutaxassis"
+            },
+            {
+              "left": "Dizayn bosqichi",
+              "right": "Natijaning qanday ko'rinishga ega bo'lishini hal qilish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "q7djzwiu",
+          "text": "Bosqichlarni ularning vazifalariga moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Ishlab chiqish",
+              "right": "Kod yozish va modullarni yaratish"
+            },
+            {
+              "left": "Sinash",
+              "right": "Xatolarni aniqlash va tuzatish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qibajd2l",
+          "text": "Tizimlar xizmat qilish davrining zinapoya modelida oldingi bosqichga qaytish nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Prototip",
+            "Tahlil",
+            "Iteratsiya",
+            "Protsedura"
+          ]
+        },
+        {
+          "id": "q866udqe",
+          "text": "Qaysi ma'lumot yig'ish usuli qisqa vaqt ichida ko'p sonli insonlarning fikrini bilish imkonini beradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "So'rovnomalar",
+            "Intervyu",
+            "Hujjat to'plash",
+            "Kuzatish"
+          ]
+        },
+        {
+          "id": "qzv59sbf",
+          "text": "Kuzatish usulining asosiy kamchiligi nimadan iborat?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Tushunishning qiyinligi",
+            "Vaqt ko'p olishi",
+            "Juda qimmat turishi",
+            "Odatdagidek ishlamasligi"
+          ]
+        },
+        {
+          "id": "qk6q119k",
+          "text": "Hujjat to'plash usulining asosiy kamchiligi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Hujjatlarni tushunish qiyinligi",
+            "Juda ko'p xodim kerakligi",
+            "Vaqtni tejay olmasligi",
+            "Fikrni bilib bo'lmasligi"
+          ]
+        },
+        {
+          "id": "qha310u5",
+          "text": "Barcha kompyuter tizimlari qaysi tarkibiy qismlardan tashkil topgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Kiritish, ishlov berish, chiqarish, saqlash",
+            "Faqat kiritish va saqlash",
+            "Faqat chiqarish va saqlash",
+            "Faqat ishlov va chiqarish"
+          ]
+        },
+        {
+          "id": "qqgah8ks",
+          "text": "Dizayn bosqichining asosiy maqsadi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Eski tizimni saqlash",
+            "Kod yozishni boshlash",
+            "Faqat xarajatni hisoblash",
+            "Natija ko'rinishini hal qilish"
+          ]
+        },
+        {
+          "id": "qlhgw12b",
+          "text": "Dasturiy ta'minotni ishlab chiqish jarayonida xatoliklarni aniqlash uchun o'tkaziladigan jarayon qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Sinash",
+            "Tahlil qilish",
+            "Loyihalash",
+            "Rejalashtirish"
+          ]
+        },
+        {
+          "id": "qil8qf64",
+          "text": "Tayyor dasturiy mahsulotni foydalanuvchilarga yetkazib berish va amalda qo'llash qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Sinovdan o'tkazish",
+            "Ishlab chiqish",
+            "Loyihalashtirish",
+            "Joriy qilish"
+          ]
+        }
+      ]
+    }
+  }
+}
