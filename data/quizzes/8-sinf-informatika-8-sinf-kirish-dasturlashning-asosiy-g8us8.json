@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-12-02T07:25:18.906041+00:00",
+  "id": 53,
+  "slug": "8-sinf-informatika-8-sinf-kirish-dasturlashning-asosiy-g8us8",
+  "mode": "individual",
+  "title": "informatika · 8-sinf · 8-sinf: Kirish. Dasturlashning asosiy tushunchalari (4-be",
+  "grade": 8,
+  "subject": "informatika",
+  "topic": "8-sinf: Kirish. Dasturlashning asosiy tushunchalari (4-bet)",
+  "book_title": "8-sinf-informatika-cambridge.json",
+  "book_file": "8-sinf-informatika-cambridge.json",
+  "page_from": 4,
+  "page_to": 8,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qhi2474i",
+          "text": "Dasturlashda ma'lumotlarni saqlash uchun ishlatiladigan nomlangan xotira qismi nima deb ataladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "variable",
+            "VARIABLE",
+            "Variable"
+          ],
+          "answer": "Variable",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qfreol51",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Algoritm",
+              "right": "Masalani yechish qadamlari"
+            },
+            {
+              "left": "Variable",
+              "right": "O'zgaruvchi"
+            },
+            {
+              "left": "Compiler",
+              "right": "Kodni to'liq o'giruvchi"
+            },
+            {
+              "left": "Debugging",
+              "right": "Xatolarni tuzatish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qrk9v8zb",
+          "text": "Dasturlash tilida bajariladigan amallarning ketma-ketligi nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Sintaksis",
+            "Algoritm",
+            "O'zgaruvchi",
+            "Translyator"
+          ]
+        },
+        {
+          "id": "qifu2eec",
+          "text": "Dasturlash tili alifbosi yordamida tuzilgan ko‘rsatmalar to‘plami nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Komanda",
+            "Dastur",
+            "O'zgaruvchi",
+            "Algoritm"
+          ]
+        },
+        {
+          "id": "q8actjff",
+          "text": "Dasturlashda ma'lumotlarni saqlash uchun ishlatiladigan nomlangan xotira qismi nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Array",
+            "Loop",
+            "Const",
+            "Variable"
+          ]
+        },
+        {
+          "id": "q6k2ygkq",
+          "text": "Muammolarni hal qilish uchun bajariladigan qadamlarning aniq ketma-ketligi nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Algoritm",
+            "Kod",
+            "Sintaksis",
+            "Translyator"
+          ]
+        },
+        {
+          "id": "qdazytee",
+          "text": "Dasturlash tilining qoidalariga rioya qilmaslik qanday xatoga olib keladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Arifmetik xato",
+            "Tarjima xatosi",
+            "Logik xato",
+            "Sintaktik xato"
+          ]
+        },
+        {
+          "id": "q4zxn5fd",
+          "text": "Yuqori darajadagi dasturlash tilidagi kodni mashina tiliga bir yo‘la o‘giruvchi dastur qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Browser",
+            "Editor",
+            "Interpreter",
+            "Compiler"
+          ]
+        },
+        {
+          "id": "q7sydb8h",
+          "text": "Dastur kodini qatorma-qator o‘qib, bajarib boruvchi dastur turi qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Debugger",
+            "Interpreter",
+            "Linker",
+            "Compiler"
+          ]
+        },
+        {
+          "id": "qeapi4j3",
+          "text": "Matnli ma'lumotlarni saqlash uchun qaysi ma'lumot turi ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Boolean",
+            "String",
+            "Float",
+            "Integer"
+          ]
+        },
+        {
+          "id": "qw63x3dq",
+          "text": "Dasturdagi xatolarni topish va tuzatish jarayoni nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Compiling",
+            "Coding",
+            "Formatting",
+            "Debugging"
+          ]
+        },
+        {
+          "id": "q41cmmbw",
+          "text": "Butun sonlarni ifodalash uchun ishlatiladigan asosiy atama qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Integer",
+            "String",
+            "Boolean",
+            "Char"
+          ]
+        }
+      ]
+    }
+  }
+}
