@@ -1,0 +1,290 @@
+{
+  "created_at": "2026-11-03T14:27:26.851832+00:00",
+  "id": 1,
+  "slug": "5-sinf-informatika-5-sinf-48-dars-control-klonlash-cloning-2fmen",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5-sinf: 48-DARS: CONTROL — KLONLASH (CLONING) VA \"KIBER-Y",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5-sinf: 48-DARS: CONTROL — KLONLASH (CLONING) VA \"KIBER-YULDUZLAR\" O'YINI (129-bet)",
+  "book_title": "5-sinf-informatika-cambridge.json",
+  "book_file": "5-sinf-informatika-cambridge.json",
+  "page_from": 129,
+  "page_to": 133,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "q93grljm",
+          "text": "O'yin yoki dasturlashda obyektning nusxasini yaratish jarayoni qanday ataladi?",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [],
+          "answer": "Klonlash",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qevdk6u5",
+          "text": "Savollarni to'g'ri javoblari bilan moslang",
+          "time": 20,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Nusxasi olingan matnni kerakli joyga qoʻyguncha vaqtincha saqlaydigan kompyuter xotirasi qanday ataladi?",
+              "right": "Xotira buferi (Clipboard)"
+            },
+            {
+              "left": "Tanlangan matn yoki rasmni xotiraga saqlab, sahifadan oʻchirib yuboradigan amal qanday nomlanadi?",
+              "right": "Qirqib olish (Cut)"
+            },
+            {
+              "left": "Ma’lumotlarni internetda saqlashga yordam beradigan zaxira va saqlash xizmati qanday ataladi?",
+              "right": "Bulutli xotira (Cloud storage)"
+            },
+            {
+              "left": "O'yin yoki dasturlashda obyektning nusxasini yaratish jarayoni qanday ataladi?",
+              "right": "Klonlash (Cloning)"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q9fyg922",
+          "text": "Nusxasi olingan matnni kerakli joyga qoʻyguncha vaqtincha saqlaydigan kompyuter xotirasi qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Papka (Folder)",
+            "Kompyuter xotirasi (Computer storage)",
+            "Bulutli xotira (Cloud storage)",
+            "Xotira buferi (Clipboard)"
+          ]
+        },
+        {
+          "id": "qej9xujy",
+          "text": "Tanlangan matn yoki rasmni xotiraga saqlab, sahifadan oʻchirib yuboradigan amal qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Nusxa olish (Copy)",
+            "Oʻchirish (Delete)",
+            "Tahrirlash (Edit)",
+            "Qirqib olish (Cut)"
+          ]
+        },
+        {
+          "id": "qmj83r9u",
+          "text": "Ma’lumotlarni internetda saqlashga yordam beradigan zaxira va saqlash xizmati qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Bulutli xotira (Cloud storage)",
+            "Kompyuter xotirasi (Computer storage)",
+            "Papka (Folder)",
+            "Xotira buferi (Clipboard)"
+          ]
+        },
+        {
+          "id": "qghi4bki",
+          "text": "O'yin yoki dasturlashda obyektning nusxasini yaratish jarayoni qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Renderlash (Render)",
+            "Trimming (Trim)",
+            "Guruhlash (Group)",
+            "Klonlash (Cloning)"
+          ]
+        },
+        {
+          "id": "qcc0bvha",
+          "text": "Yangi xatlar elektron pochta papkasida qanday ko'rsatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Yonida yulduzcha bilan",
+            "Yashil rangda",
+            "Kichik shriftda",
+            "Qalin shriftda"
+          ]
+        },
+        {
+          "id": "qwh8bhot",
+          "text": "O'yinlarda \"3 ta jon (Extra Lives)\" tizimining asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Personaj tezligini va sakrash balandligini oshirish",
+            "O'yinchiga xato uchun qayta urinish imkonini berish",
+            "O'yin darajasini avtomatik ravishda yakunlash",
+            "Maxolarni bir zarbada butunlay mag'lub etish"
+          ]
+        },
+        {
+          "id": "q05fvoro",
+          "text": "O'yin mexanikasida \"tezlashuv (Acceleration)\" parametri nimaga ta'sir qiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Personajning harakatlanish tezligi o'zgarishiga",
+            "Ekranda ko'rsatiladigan ballar miqdoriga",
+            "Fon musiqasining yangrayotgan ovoziga",
+            "O'yin davomida sarflanadigan umumiy vaqtga"
+          ]
+        },
+        {
+          "id": "qznwfyf5",
+          "text": "O'yinlarda \"3 ta jon\" tizimining tugashi qanday holatga olib keladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "O'yin darhol yakunlanadi (Game Over)",
+            "Keyingi bosqichga o'tiladi (Next Level)",
+            "Ballar nolga tushiriladi (Score Reset)",
+            "Tezlik ikki baravar oshadi (Speed Up)"
+          ]
+        },
+        {
+          "id": "q14hj3d1",
+          "text": "Clipboard (Xotira buferi) nima maqsadda ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Fayllarni internetda saqlashga yordam beradigan zaxira xizmati.",
+            "Kompyuterni tashkil etuvchi qismlar yig'indisi.",
+            "Nusxasi olingan matnni kerakli joyga qoʻyguncha vaqtincha saqlaydigan kompyuter xotirasi.",
+            "Ma’lumotlarni doimiy ravishda saqlash uchun ishlatiladigan saqlash qurilmasi."
+          ]
+        },
+        {
+          "id": "q9iz6zxt",
+          "text": "Bulutli xotira (Cloud storage) qanday xizmat?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Kompyuter dasturidagi xatolarni topish va ularni tuzatish vositasi.",
+            "Nusxasi olingan matnni vaqtincha saqlaydigan xotira buferi.",
+            "Ma’lumotlarni internetda saqlashga yordam beradigan zaxira va saqlash xizmati.",
+            "Ma’lumotlarni doimiy ravishda kompyuterga saqlash qurilmasi."
+          ]
+        },
+        {
+          "id": "qp1fqbln",
+          "text": "Oyinda ozgaruvchi (Variable) qanday asosiy vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Ballar va tezlikni saqlash (Variable)",
+            "Ovoz effektlarini boshqarish",
+            "Faqat fon rangini ozgartirish",
+            "Oyin oynasini yopish amali"
+          ]
+        },
+        {
+          "id": "qxkdavrt",
+          "text": "Kiber-Olma o'yinida tezlik o'zgaruvchisi (Speed Variable) nima uchun ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "O'yinchi ochkolarini hisoblash uchun",
+            "Olmaning tushish tezligini oshirish uchun",
+            "O'yin vaqtini to'xtatib turish uchun",
+            "Fon rangini o'zgartirib turish uchun"
+          ]
+        },
+        {
+          "id": "qr1lfw1v",
+          "text": "O'yinda olma tutilganda ball o'zgaruvchisi (Score Variable) qanday o'zgaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Uning qiymatiga bir qo'shiladi",
+            "Uning qiymatidan bir ayriladi",
+            "Uning qiymati ikki barobar ortadi",
+            "Uning qiymati nolga tenglanadi"
+          ]
+        }
+      ]
+    }
+  }
+}
