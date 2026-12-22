@@ -1,0 +1,268 @@
+{
+  "created_at": "2026-12-05T09:33:35.796765+00:00",
+  "id": 62,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-82-dars-ai-5u5rx",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 82-dars. AI Virtual Boshl",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 82-dars. AI Virtual Boshlovchi va Zamonaviy Shorts/Reels Yaratish (Flow AI & Arena AI): Shaxsiy blog, kitob treyleri va 5 ta trend video promti",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "q6yvaubf",
+          "text": "Shaxsiy blog uchun shorts yaratishda qanday format qulay? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "format",
+            "FORMAT",
+            "Format"
+          ],
+          "answer": "Format",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qn5957fn",
+          "text": "Atamalar va ularning ma'nolarini moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Prompt",
+              "right": "AI uchun buyruq"
+            },
+            {
+              "left": "Workflow",
+              "right": "Ish jarayoni"
+            },
+            {
+              "left": "Render",
+              "right": "Tayyorlash jarayoni"
+            },
+            {
+              "left": "Arena AI",
+              "right": "Virtual boshlovchi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qo3hin4u",
+          "text": "Mavzu bo'yicha asosiy tushunchalarni o'z juftliklariga moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Flow AI",
+              "right": "Virtual boshlovchi yaratish"
+            },
+            {
+              "left": "Arena AI",
+              "right": "Modellarni taqqoslash"
+            },
+            {
+              "left": "Kitob treyleri",
+              "right": "Asarni tanishtirish"
+            },
+            {
+              "left": "Shorts",
+              "right": "Qisqa video formati"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q84t4aka",
+          "text": "AI virtual boshlovchi yaratishda qaysi vosita ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Excel",
+            "Photoshop",
+            "Arena AI",
+            "Word"
+          ]
+        },
+        {
+          "id": "qjxtmq1l",
+          "text": "Shorts videolarida matnni ovozga aylantirish qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Kadr kesish",
+            "Ovoz sintezi",
+            "Fon musiqasi",
+            "Matn tahriri"
+          ]
+        },
+        {
+          "id": "q9ktcahz",
+          "text": "Kitob treyleri yaratishning asosiy maqsadi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Sahifani chop etish",
+            "Asarni qiziqarli tanishtirish",
+            "Matnni o'chirish",
+            "Muallifni yashirish"
+          ]
+        },
+        {
+          "id": "qdek4qxu",
+          "text": "AI video generatsiyasida prompt nima vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Ovozni pasaytiradi",
+            "Faylni arxivlaydi",
+            "Rangni o'zgartiradi",
+            "Aniq ko'rsatma beradi"
+          ]
+        },
+        {
+          "id": "qj10a8fg",
+          "text": "Shaxsiy blog uchun shorts yaratishda qanday format qulay?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Kvadrat format",
+            "Vertikal format",
+            "Gorizontal format",
+            "Matnli fayl"
+          ]
+        },
+        {
+          "id": "q8qm3q02",
+          "text": "Arena AI platformasining asosiy vazifasi nimadan iborat?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Virusni tozalash",
+            "Modellarni taqqoslash",
+            "Internet tezligi",
+            "Fayllarni arxivlash"
+          ]
+        },
+        {
+          "id": "qcd8svbo",
+          "text": "Flow AI vositasi yordamida asosan nima yaratiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Elektron pochta",
+            "Matnli jadval",
+            "Kompyuter o'yini",
+            "Virtual boshlovchi video"
+          ]
+        },
+        {
+          "id": "q3eexsy3",
+          "text": "Trend video promtini tuzishda nimaga e'tibor berish kerak?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Uzun hikoyaga",
+            "Tasodifiy so'zlarga",
+            "Aniq tavsif yozishga",
+            "Shifrlangan kodga"
+          ]
+        },
+        {
+          "id": "qg2iaqlm",
+          "text": "Shorts videolarning odatdagi davomiyligi qancha?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "24 soat",
+            "10 daqiqa",
+            "3 soatgacha",
+            "1 daqiqagacha"
+          ]
+        },
+        {
+          "id": "q9ws9dzq",
+          "text": "Videolarga vizual joziba qo'shish jarayoni nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Maxsus effekt",
+            "Qora ekran",
+            "Statik fon",
+            "Oddiy kesish"
+          ]
+        }
+      ]
+    }
+  }
+}
