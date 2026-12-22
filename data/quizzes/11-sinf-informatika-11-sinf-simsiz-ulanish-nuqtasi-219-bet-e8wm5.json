@@ -1,0 +1,236 @@
+{
+  "created_at": "2026-12-04T06:11:48.946275+00:00",
+  "id": 57,
+  "slug": "11-sinf-informatika-11-sinf-simsiz-ulanish-nuqtasi-219-bet-e8wm5",
+  "mode": "individual",
+  "title": "informatika · 11-sinf · 11-sinf: Simsiz ulanish nuqtasi (219-bet)",
+  "grade": 11,
+  "subject": "informatika",
+  "topic": "11-sinf: Simsiz ulanish nuqtasi (219-bet)",
+  "book_title": "10-11-sinf-informatika-cambridge.json",
+  "book_file": "10-11-sinf-informatika-cambridge.json",
+  "page_from": 219,
+  "page_to": 212,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "q1g1188r",
+          "text": "Simsiz tarmoqlarda Access Point qurilmasining asosiy vazifasi nima? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "internet",
+            "INTERNET",
+            "Internet"
+          ],
+          "answer": "Internet",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qapjno81",
+          "text": "Atamalar va ularning tavsiflarini moslashtiring",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Nanotexnologiyalar",
+              "right": "Alohida atomlar va molekulalarni boshqarish"
+            },
+            {
+              "left": "Codecademy",
+              "right": "Kompyuter kodlashni o'rganish uchun veb-sayt"
+            },
+            {
+              "left": "Interaktiv doskalar",
+              "right": "O'qitish va taqdimot jarayonlarini yaxshilash uchun vosita"
+            },
+            {
+              "left": "Robototexnika",
+              "right": "Ishlab chiqarishda og'ir qismlarni kerakli joyga olib boruvchi vosita"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qxfe554p",
+          "text": "Atamalar va ularning ta'riflarini moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Access Point",
+              "right": "Simsiz ulanish nuqtasi"
+            },
+            {
+              "left": "Router",
+              "right": "Tarmoqlararo bog'lovchi qurilma"
+            },
+            {
+              "left": "Wi-Fi",
+              "right": "Simsiz aloqa standarti"
+            },
+            {
+              "left": "Client",
+              "right": "Tarmoqqa ulanuvchi qurilma"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qfkpy35c",
+          "text": "Nanotexnologiyalar tibbiyotda asosan nima uchun ishlatilishi mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Masofaviy darslarni o'tish uchun",
+            "Faqat kompyuterlarni ta'mirlash uchun",
+            "Dori-darmonlarni yetkazib berishni aniq yo'naltirish uchun",
+            "Robotlarni yig'ish liniyasini yaratish uchun"
+          ]
+        },
+        {
+          "id": "qek7ctew",
+          "text": "Aqlli qurilmalar qaysi kasallikni to'liq rivojlanishidan oldin aniqlashi mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Parkinson kasalligini",
+            "Koronavirusni",
+            "Gripp kasalligini",
+            "Anginani"
+          ]
+        },
+        {
+          "id": "qus541vr",
+          "text": "Ishlab chiqarishda robotlardan foydalanishning asosiy afzalliklaridan biri nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Ularga dam olish va ta'til kerak",
+            "Odamlarni xavfli maydonlardan himoya qiladi",
+            "Inson kabi charchaydi",
+            "Faqat kunduzi ishlaydi"
+          ]
+        },
+        {
+          "id": "qm227neq",
+          "text": "Agar texnik qarov ta'minlansa, robotli ishlab chiqarish qancha vaqt ishlashga sozlanishi mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Faqat 8 soat",
+            "24 soat davomida",
+            "12 soat davomida",
+            "Faqat kunduzi"
+          ]
+        },
+        {
+          "id": "qd2nsi71",
+          "text": "O'qitish va taqdimot jarayonlarini yaxshilash uchun nimalardan foydalanish mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Televizordan",
+            "Faqat qog'oz kitoblardan",
+            "Interaktiv doskalardan",
+            "Faqat radiodan"
+          ]
+        },
+        {
+          "id": "qyda8tvq",
+          "text": "Kompyuter kodlashni o'rganish uchun mo'ljallangan veb-sayt qaysi matnda keltirilgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Codecademy",
+            "YouTube",
+            "Coursera",
+            "Udacity"
+          ]
+        },
+        {
+          "id": "qr72el1l",
+          "text": "Simsiz tarmoqlarda Access Point qurilmasining asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Kompyuter xotirasini kengaytirish",
+            "Faqat ma'lumotlarni shifrlash",
+            "Kabel tarmoqlarini simsiz tarmoqqa ulash",
+            "Internet tezligini oshirish"
+          ]
+        },
+        {
+          "id": "q57selr5",
+          "text": "Simsiz ulanish nuqtasi qaysi standart asosida ishlaydi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "USB",
+            "Wi-Fi",
+            "Ethernet",
+            "Bluetooth"
+          ]
+        }
+      ]
+    }
+  }
+}
