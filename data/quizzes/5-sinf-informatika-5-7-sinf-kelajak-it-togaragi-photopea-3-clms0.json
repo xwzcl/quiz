@@ -1,0 +1,96 @@
+{
+  "created_at": "2026-11-14T07:11:09.42003+00:00",
+  "id": 17,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-photopea-3-clms0",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: Photopea: 3 ta yangi asbo",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: Photopea: 3 ta yangi asbob (Sehrli tayoqcha — W, Lasso — L, Silliqlash — Feather) va AI dan Kiber-Stiker yaratish",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "match": [
+        {
+          "id": "q02kcyqg",
+          "text": "Atamalarni ularning vazifalari bilan moslashtiring",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Sehrli tayoqcha (Magic Wand)",
+              "right": "Bir xil rangdagi piksellarni tanlaydi"
+            },
+            {
+              "left": "Lasso (L)",
+              "right": "Erkin chiziqlar yordamida qismni belgilaydi"
+            },
+            {
+              "left": "Silliqlash (Feather)",
+              "right": "Chekkalarni yumshatadi va o'tish hosil qiladi"
+            },
+            {
+              "left": "Kiber-Stiker",
+              "right": "AI yordamida yaratilgan zamonaviy nishon"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "ql99kc8v",
+          "text": "Photopeatagi Sehrli tayoqcha (Magic Wand - W) asbobi qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Obyektlarni qo'lda chizib tanlaydi",
+            "Ranglarning yorqinligini o'zgartiradi",
+            "Tasvirni qirqib oladi",
+            "Bir xil rangli piksellarni tezda belgilaydi"
+          ]
+        },
+        {
+          "id": "q5imb0rk",
+          "text": "Photopeadagi Lasso (Lasso - L) asbobi qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "D) Faylni internetga yuklab berishga xizmat qiladi",
+            "A) Geometrik shakldagi ob'ektlarni belgilaydi",
+            "C) Tasvir ranglarini avtomatik almashtiradi",
+            "B) Erkin shakldagi qismlarni qo'lda belgilaydi"
+          ]
+        }
+      ]
+    }
+  }
+}
