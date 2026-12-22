@@ -1,0 +1,268 @@
+{
+  "created_at": "2026-12-12T09:53:36.768572+00:00",
+  "id": 70,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-88-dars-m91kc",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 88-dars. Yaxlit Syujetli ",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 88-dars. Yaxlit Syujetli 3D Multfilm Rejissyorligi (Flow AI & Arena AI): 5 ta ketma-ket bog'liq sahna va murakkab kino effektlari",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qqwee1pu",
+          "text": "Flow AI platformasida 3D multfilmning ketma-ket sahnalarini bog'lash uchun nima ishlatiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "timeline",
+            "TIMELINE",
+            "Timeline"
+          ],
+          "answer": "Timeline",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qd0bnw0z",
+          "text": "Atamalar va ularning vazifalarini moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Flow AI",
+              "right": "Syujetli 3D sahna"
+            },
+            {
+              "left": "Arena AI",
+              "right": "Kino effektlari"
+            },
+            {
+              "left": "Timeline",
+              "right": "Ketma-ketlik"
+            },
+            {
+              "left": "Render",
+              "right": "Yakuniy ishlov"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "q9ljsykl",
+          "text": "Atamalar va ularning vazifalarini to'g'ri juftlang",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Timeline",
+              "right": "Sahnalarni ketma-ket bog'lash"
+            },
+            {
+              "left": "Render",
+              "right": "Yakuniy tasvirni hosil qilish"
+            },
+            {
+              "left": "Keyframe",
+              "right": "Asosiy harakat kadri"
+            },
+            {
+              "left": "Layer",
+              "right": "Ob'ektlar qatlami"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q29ro79j",
+          "text": "Flow AI platformasida 3D multfilmning ketma-ket sahnalarini bog'lash uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Timeline",
+            "Brush",
+            "Canvas",
+            "Palette"
+          ]
+        },
+        {
+          "id": "qhq2kg18",
+          "text": "Flow AI platformasida 3D multfilm sahnalarini bog'lash uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Dataset",
+            "Render",
+            "Filter",
+            "Timeline"
+          ]
+        },
+        {
+          "id": "qiszmmbb",
+          "text": "Arena AI yordamida 3D kadrlar sifatini yaxshilash jarayoni qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Render",
+            "Cloning",
+            "Crop",
+            "Storage"
+          ]
+        },
+        {
+          "id": "qg4zpnx9",
+          "text": "Animatsiyada harakat boshlanadigan asosiy nuqtalar qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Mining",
+            "Volume",
+            "Keyframe",
+            "Layer"
+          ]
+        },
+        {
+          "id": "q7wnrh51",
+          "text": "3D multfilmda ob'ektlarni alohida qatlamlarga ajratish uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Layer",
+            "Switch",
+            "Cluster",
+            "Router"
+          ]
+        },
+        {
+          "id": "qm3v0pt1",
+          "text": "Sun'iy intellekt yordamida tasvir detallarini tiniqlashtirish nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Storage",
+            "Record",
+            "Sharpen",
+            "Field"
+          ]
+        },
+        {
+          "id": "qeizylu4",
+          "text": "Ketma-ket sahnali syujetda vizual o'tishlarni boyitish uchun nima qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Ovozli qatlamlar",
+            "Kino effektlar",
+            "Matnli filtrlar",
+            "Fayl formatlar"
+          ]
+        },
+        {
+          "id": "q9njt9x6",
+          "text": "Sun'iy intellekt generatorlari yaratgan 3D modellar to'plami qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Network",
+            "Database",
+            "Dataset",
+            "Script"
+          ]
+        },
+        {
+          "id": "ql13pz22",
+          "text": "Arena AI dasturida 3D muhit hajmini belgilovchi parametr qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Render",
+            "Timeline",
+            "Volume",
+            "Layer"
+          ]
+        },
+        {
+          "id": "qwjcot0s",
+          "text": "Flow AI yordamida 3D qahramon harakat yo'lini belgilash uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Rang",
+            "Shrift",
+            "Matn",
+            "Traektoriya"
+          ]
+        }
+      ]
+    }
+  }
+}
