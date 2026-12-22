@@ -1,0 +1,240 @@
+{
+  "created_at": "2026-11-04T08:26:55.063476+00:00",
+  "id": 2,
+  "slug": "8-sinf-informatika-scrtch-ooerators-kopaytirish-curent-5lpka",
+  "mode": "individual",
+  "title": "Scrtch ooerators kopaytirish, curent minute, abc of, go forward layers, backdrop",
+  "grade": 8,
+  "subject": "informatika",
+  "topic": "Scrtch ooerators kopaytirish, curent minute, abc of, go forward layers, backdrop name",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "topic",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qo0bgtt0",
+          "text": "'current minute' bloki qaysi asosiy bo'limga tegishli? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "datchiklar",
+            "sensing"
+          ],
+          "answer": "Datchiklar",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q1ekb7t4",
+          "text": "Atamalarni mos keladigan ta'riflari bilan to'g'ri ulang:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Operators",
+              "right": "Matematik amallar bloki"
+            },
+            {
+              "left": "current minute",
+              "right": "Joriy daqiqani aniqlash"
+            },
+            {
+              "left": "go forward layers",
+              "right": "Oldingi qatlamga o'tish"
+            },
+            {
+              "left": "backdrop name",
+              "right": "Fon nomini aniqlash"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q1xrt2h9",
+          "text": "Scratchda ko'paytirish amali qaysi operator blokida bajariladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "[ / ] operator bloki",
+            "[ * ] operator bloki",
+            "[ - ] operator bloki",
+            "[ + ] operator bloki"
+          ]
+        },
+        {
+          "id": "qvhowa92",
+          "text": "Scratchda ko'paytirish amali qaysi operator blokida bajariladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "(*) belgili blok",
+            "(+) belgili blok",
+            "(/) belgili blok",
+            "(-) belgili blok"
+          ]
+        },
+        {
+          "id": "qcmzcqfm",
+          "text": "Joriy daqiqani aniqlash uchun qaysi blok ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "current hour",
+            "current date",
+            "current second",
+            "current minute"
+          ]
+        },
+        {
+          "id": "qd16f8yc",
+          "text": "Scratchda 'abc of' operatori qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Matnni kichik harfga o'tkazish vazifasini bajaradi",
+            "Matnlarni bir-biriga qo'shish uchun ishlaydi",
+            "Matndagi belgilar soni yoki harfni aniqlaydi",
+            "Matndan kerakli so'zni qidirib topadi"
+          ]
+        },
+        {
+          "id": "qsm6ujy9",
+          "text": "Sahna fonining nomini aniqlash uchun qaysi blok ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "costume name",
+            "background size",
+            "backdrop name",
+            "sprite name"
+          ]
+        },
+        {
+          "id": "qxmcu9oj",
+          "text": "Obyektni oldingi qatlamga o'tkazish uchun qaysi buyruq ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "glide to position",
+            "goto x y position",
+            "go forward layers",
+            "go back layers"
+          ]
+        },
+        {
+          "id": "q1qwbovf",
+          "text": "Scratch muhitida operatorlar bloki qaysi rangda tasvirlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "O't-yashil rangda",
+            "To'q qizil rangda",
+            "Siyohrang rangda",
+            "Moviy rangda"
+          ]
+        },
+        {
+          "id": "qjw9irbk",
+          "text": "'current minute' bloki qaysi asosiy bo'limga tegishli?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Looks (Ko'rinish)",
+            "Operators (Operatorlar)",
+            "Sensing (Datchiklar)",
+            "Motion (Harakat)"
+          ]
+        },
+        {
+          "id": "qo2w46fj",
+          "text": "Qatlamlar (layers) tushunchasi Scratchda nimani bildiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Ovoz balandligining chastota qatlamlarini ko'rsatuvchi",
+            "Sprite va fonlarning ekrandagi ustma-ust joylashuv tartibi",
+            "Dasturning ishlash tezligi va darajasini aniqlovchi",
+            "Sprite harakat tezligini o'lchov birligining qiymati"
+          ]
+        },
+        {
+          "id": "q2snz87v",
+          "text": "Scratchda 'backdrop name' bloki qaysi bo'limda joylashgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Looks (Ko'rinish)",
+            "Control (Boshqaruv)",
+            "Sound (Ovoz)",
+            "Sensing (Datchiklar)"
+          ]
+        }
+      ]
+    }
+  }
+}
