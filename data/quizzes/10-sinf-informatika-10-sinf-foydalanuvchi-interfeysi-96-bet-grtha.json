@@ -1,0 +1,295 @@
+{
+  "created_at": "2026-12-09T03:37:12.285516+00:00",
+  "id": 66,
+  "slug": "10-sinf-informatika-10-sinf-foydalanuvchi-interfeysi-96-bet-grtha",
+  "mode": "individual",
+  "title": "informatika · 10-sinf · 10-sinf: Foydalanuvchi interfeysi (96-bet)",
+  "grade": 10,
+  "subject": "informatika",
+  "topic": "10-sinf: Foydalanuvchi interfeysi (96-bet)",
+  "book_title": "10-11-sinf-informatika-cambridge.json",
+  "book_file": "10-11-sinf-informatika-cambridge.json",
+  "page_from": 96,
+  "page_to": 95,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qh6n2jf7",
+          "text": "Sahifa yoki oynaning yashirin qismlarini ko'rish uchun qaysi element ishlatiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "element",
+            "ELEMENT",
+            "Element"
+          ],
+          "answer": "Element",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q7z6plsx",
+          "text": "Interfeys elementlarini ularning vazifalariga moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Button",
+              "right": "Buyruqni bajaruvchi element"
+            },
+            {
+              "left": "Menu",
+              "right": "Buyruqlar ro'yxati"
+            },
+            {
+              "left": "Checkbox",
+              "right": "Bir nechta variantni tanlash"
+            },
+            {
+              "left": "Window",
+              "right": "Dasturning asosiy qismi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qmkapkfc",
+          "text": "Atamalarni moslashtiring",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Layer",
+              "right": "Qatlam"
+            },
+            {
+              "left": "Render",
+              "right": "Hisoblash"
+            },
+            {
+              "left": "Dataset",
+              "right": "Ma'lumotlar"
+            },
+            {
+              "left": "Filter",
+              "right": "Filtr"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qabyu3q9",
+          "text": "Mavzu bo'yicha asosiy tushunchalarni o'zaro moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Interfeys",
+              "right": "Muloqot vositasi"
+            },
+            {
+              "left": "UX",
+              "right": "Foydalanuvchi tajribasi"
+            },
+            {
+              "left": "Menyu",
+              "right": "Buyruqlar ro'yxati"
+            },
+            {
+              "left": "Maket",
+              "right": "Joylashuv tartibi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qf3bmzsu",
+          "text": "Ekspert tizim konsepsiyasini 1970-yillarda qaysi universitetda ishlab chiqishgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Kembridj universiteti",
+            "Stenford universiteti",
+            "Oksford universiteti",
+            "Garvard universiteti"
+          ]
+        },
+        {
+          "id": "qwbx3om5",
+          "text": "Ekspert tizimni yaratish nima sifatida mashhur?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "axborot texnologiyasi",
+            "dasturiy injiniring",
+            "bilimlar muhandisligi",
+            "tizimli tahlil"
+          ]
+        },
+        {
+          "id": "qwruag3n",
+          "text": "Sahifa yoki oynaning yashirin qismlarini ko'rish uchun qaysi element ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Menu",
+            "Slayder",
+            "Skrollbar",
+            "Pereklyuchatel"
+          ]
+        },
+        {
+          "id": "qznavjg1",
+          "text": "Veb-sahifalarda foydalanuvchidan ma'lumot qabul qilish uchun mo'ljallangan qism nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Maydon",
+            "Tugma",
+            "Panel",
+            "Label"
+          ]
+        },
+        {
+          "id": "qd24rc4k",
+          "text": "Foydalanuvchi interfeysi dasturiy ta'minotda qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Internetni ulaydi",
+            "Xotirani tozalaydi",
+            "Muloqotni ta'minlaydi",
+            "Faqat kod yozadi"
+          ]
+        },
+        {
+          "id": "qwn6nd91",
+          "text": "Foydalanuvchi interfeysi qanday qisqartma bilan ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "RAM",
+            "UI",
+            "CPU",
+            "OS"
+          ]
+        },
+        {
+          "id": "q0okg1l0",
+          "text": "Foydalanuvchi va dastur o'rtasidagi muloqotni ta'minlovchi muhit nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Server",
+            "Brauzer",
+            "Interfeys",
+            "Protsessor"
+          ]
+        },
+        {
+          "id": "qzrj3nym",
+          "text": "Interfeys loyihalashda foydalanuvchi tajribasini bildiruvchi qisqartma qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "API",
+            "UX",
+            "CPU",
+            "UI"
+          ]
+        },
+        {
+          "id": "qawwl8lm",
+          "text": "Dastur oynasida buyruqlarni guruhlab ko'rsatish uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Ssilka",
+            "Fayl",
+            "Drayver",
+            "Menyu"
+          ]
+        },
+        {
+          "id": "q06djada",
+          "text": "Ekran elementlarini o'zaro joylashtirish tartibi qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Skript",
+            "Protokol",
+            "Maket",
+            "Kod"
+          ]
+        }
+      ]
+    }
+  }
+}
