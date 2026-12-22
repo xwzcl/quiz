@@ -1,0 +1,268 @@
+{
+  "created_at": "2026-11-25T03:39:29.248753+00:00",
+  "id": 39,
+  "slug": "10-sinf-informatika-10-sinf-internetda-muloqot-qilish-mobil-rac9s",
+  "mode": "individual",
+  "title": "informatika · 10-sinf · 10-sinf: Internetda muloqot qilish. Mobil tarmoqlar (88-",
+  "grade": 10,
+  "subject": "informatika",
+  "topic": "10-sinf: Internetda muloqot qilish. Mobil tarmoqlar (88-bet)",
+  "book_title": "10-11-sinf-informatika-cambridge.json",
+  "book_file": "10-11-sinf-informatika-cambridge.json",
+  "page_from": 88,
+  "page_to": 90,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qnrwq27x",
+          "text": "Internet orqali matnni real vaqt rejimida uzatish aloqa shakli nima deb ataladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "tezkor",
+            "TEZKOR",
+            "Tezkor"
+          ],
+          "answer": "Tezkor",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qn0ou8bj",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Uya",
+              "right": "Radio uzatgich qamrovidagi geografik hudud"
+            },
+            {
+              "left": "IM",
+              "right": "Tezkor xabarlarni ayirboshlash xizmati"
+            },
+            {
+              "left": "VOIP",
+              "right": "Ovozli xabar texnologiyasi"
+            },
+            {
+              "left": "Mobil tarmoq",
+              "right": "Radiodan foydalanadigan simsiz global tarmoq"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qm8t6cdd",
+          "text": "Atamalar va ularning tavsiflarini to'g'ri moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "2G",
+              "right": "Raqamli uzatish"
+            },
+            {
+              "left": "VoIP",
+              "right": "Internet orqali ovoz"
+            },
+            {
+              "left": "Pikoelement",
+              "right": "Kichik maydon"
+            },
+            {
+              "left": "4G",
+              "right": "Yuqori tezlik"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qdntxxx5",
+          "text": "Internet orqali matnni real vaqt rejimida uzatish aloqa shakli nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Paketli kommutatsiya",
+            "Ovozli IP",
+            "Analog signal",
+            "Tezkor xabarlar"
+          ]
+        },
+        {
+          "id": "qe64ppcn",
+          "text": "VOIP texnologiyasining asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Ovozli aloqa",
+            "Mobil tarmoqni yaratish",
+            "Yangiliklarni tarqatish",
+            "Fayllarni saqlash"
+          ]
+        },
+        {
+          "id": "q9cevnox",
+          "text": "Google News qaysi xizmat turiga misol boʻladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Tezkor xabarlar",
+            "Bazaviy stansiya",
+            "Yangiliklar xizmati",
+            "Ovozli IP"
+          ]
+        },
+        {
+          "id": "qld37sb7",
+          "text": "Pikoelementlar qancha maydonni egallaydi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "200 metrdan kam",
+            "10 kilometr",
+            "5 kilometr",
+            "2 kilometrgacha"
+          ]
+        },
+        {
+          "id": "qec2ka8z",
+          "text": "Qaysi avlod mobil tarmoqlari raqamli uzatishga oʻtgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "1G tarmoqlar",
+            "4G tarmoqlar",
+            "3G tarmoqlar",
+            "2G tarmoqlar"
+          ]
+        },
+        {
+          "id": "qv35yclw",
+          "text": "4G tarmoqlari nazariy jihatdan qanday tezlikni taʼminlaydi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "100 Mbit/s gacha",
+            "1 Gb/s gacha",
+            "2 Mbit/s gacha",
+            "500 Mbit/s gacha"
+          ]
+        },
+        {
+          "id": "qpi4x059",
+          "text": "Mobil aloqaning ikkinchi avlodi (2G) tarmoqlari qanday turga kiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Analog aloqa",
+            "Optik tarmoq",
+            "Satelit aloqa",
+            "Raqamli tarmoq"
+          ]
+        },
+        {
+          "id": "qtz52qdj",
+          "text": "VoIP texnologiyasining asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Faqat matnli xabarlar",
+            "Internet orqali ovozli aloqa",
+            "Televizion translyatsiya",
+            "Video arxivlash"
+          ]
+        },
+        {
+          "id": "q5qg0880",
+          "text": "Pikoelementlar mobil tarmoqlarda qancha maydonni qamrab oladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Juda kichik hududni",
+            "Butun mamlakatni",
+            "Katta hududni",
+            "Faqat okeanni"
+          ]
+        },
+        {
+          "id": "qnpmp8rn",
+          "text": "4G tarmoqlari nazariy jihatdan qanday tezlikni taʼminlaydi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Bir necha Kbit/s",
+            "Faqat 56 Kbit/s",
+            "10 Mbit/s",
+            "100 Mbit/s gacha va undan yuqori"
+          ]
+        }
+      ]
+    }
+  }
+}
