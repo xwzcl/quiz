@@ -1,0 +1,268 @@
+{
+  "created_at": "2026-12-02T03:36:18.12646+00:00",
+  "id": 52,
+  "slug": "10-sinf-informatika-10-sinf-ekspert-tizim-haqida-96-bet-mtdqa",
+  "mode": "individual",
+  "title": "informatika · 10-sinf · 10-sinf: Ekspert tizim haqida (96-bet)",
+  "grade": 10,
+  "subject": "informatika",
+  "topic": "10-sinf: Ekspert tizim haqida (96-bet)",
+  "book_title": "10-11-sinf-informatika-cambridge.json",
+  "book_file": "10-11-sinf-informatika-cambridge.json",
+  "page_from": 96,
+  "page_to": 96,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qlbedlg0",
+          "text": "Ilk mashhur ekspert tizimlaridan biri qaysi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "python",
+            "PYTHON",
+            "Python"
+          ],
+          "answer": "Python",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qir6zlne",
+          "text": "Ekspert tizim elementlarini moslashtiring",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Bilimlar bazasi",
+              "right": "Ma'lumotlar saqlash"
+            },
+            {
+              "left": "Inferensiya mexanizmi",
+              "right": "Xulosa chiqarish"
+            },
+            {
+              "left": "Interfeys",
+              "right": "Muloqot vositasi"
+            },
+            {
+              "left": "Foydalanuvchi",
+              "right": "Mutaxassis"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qvi5ha1g",
+          "text": "Ekspert tizim tushunchalarini moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Bilimlar bazasi",
+              "right": "Qoidalar va faktlar to'plami"
+            },
+            {
+              "left": "Xulosa chiqarish",
+              "right": "Yangi yechim topish"
+            },
+            {
+              "left": "Interfeys",
+              "right": "Muloqot vositasi"
+            },
+            {
+              "left": "Bilim muhandisi",
+              "right": "Tizim yaratuvchisi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qll22268",
+          "text": "Ekspert tizimlarining asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Inson mutaxassis o'rnini bosish",
+            "Grafik dizayn yaratish",
+            "Fayllarni arxivlash",
+            "Faqat matnli ma'lumot saqlash"
+          ]
+        },
+        {
+          "id": "qqp9b49p",
+          "text": "Bilimlar bazasida nimalar saqlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Tarmoq sozlamalari",
+            "Foydalanuvchi ma'lumotlari",
+            "Qoidalar va faktlar",
+            "Dastur kodlari"
+          ]
+        },
+        {
+          "id": "qaoi8nv0",
+          "text": "Xulosa chiqarish mexanizmi qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Fayllarni saqlash",
+            "Ekranni tozalash",
+            "Ma'lumotlarni o'chirish",
+            "Yangi yechim topish"
+          ]
+        },
+        {
+          "id": "qwsvl6zm",
+          "text": "Ilk mashhur ekspert tizimlaridan biri qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Photoshop",
+            "Python",
+            "Windows",
+            "MYCIN"
+          ]
+        },
+        {
+          "id": "qitc722a",
+          "text": "Ekspert tizimlarining an'anaviy dasturlardan farqi nimada?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Tez ishlashi",
+            "Bilimlarga asoslanishi",
+            "Faqat matn bilan ishlashi",
+            "Kichik hajmliligi"
+          ]
+        },
+        {
+          "id": "q9b87r4m",
+          "text": "Ekspert tizimda foydalanuvchi interfeysi nima uchun kerak?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Kod yozish",
+            "Tezlikni oshirish",
+            "Muloqotni ta'minlash",
+            "Xotirani kengaytirish"
+          ]
+        },
+        {
+          "id": "qxu1jhhg",
+          "text": "Ekspert tizimlar qaysi fan sohasiga tegishli?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Kompyuter tarmoqlari",
+            "Robototexnika",
+            "Sun'iy intellekt",
+            "Kriptografiya"
+          ]
+        },
+        {
+          "id": "qb8gqa2d",
+          "text": "Evristik qoidalar qanday xususiyatga ega?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Aniq matematik",
+            "Faqat raqamli",
+            "Taxminiy va mantiqiy",
+            "Tasodifiy"
+          ]
+        },
+        {
+          "id": "qonpk2b1",
+          "text": "Ekspert tizimda tushuntirish quyi tizimi nima qiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Javobni asoslab beradi",
+            "Xatolarni tuzatadi",
+            "Matnni tarjima qiladi",
+            "Dasturni yangilaydi"
+          ]
+        },
+        {
+          "id": "q4yyh2l5",
+          "text": "Ekspert tizim yaratuvchisi kim deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Web dasturchi",
+            "Bilim muhandisi",
+            "Tarmoq administratori",
+            "Grafik dizayner"
+          ]
+        }
+      ]
+    }
+  }
+}
