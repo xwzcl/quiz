@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-12-14T10:08:06.141641+00:00",
+  "id": 73,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-89-dars-sniww",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 89-dars. Teleportatsiya E",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 89-dars. Teleportatsiya Effekti: O'zbekiston Bo'ylab 5 ta Mo'jizaviy Sayohat (Flow AI & Arena AI): Portal o'tishlari va 5 ta bog'liq sahna",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qqnrxdeg",
+          "text": "Arena AI muhitida vizual qatlamlar bilan ishlashda qaysi atama qo'llaniladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "mining",
+            "MINING",
+            "Mining"
+          ],
+          "answer": "Mining",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qoon768g",
+          "text": "Atamalarni ularning vazifalariga moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Transition",
+              "right": "Sahnalararo o'tish"
+            },
+            {
+              "left": "Layer",
+              "right": "Grafik qatlam"
+            },
+            {
+              "left": "Prompt",
+              "right": "Matnli buyruq"
+            },
+            {
+              "left": "Render",
+              "right": "Yakuniy ishlov"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qz8lhrr1",
+          "text": "Flow AI platformasida teleportatsiya effektini yaratishda asosiy maqsad nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Ovozni yozish",
+            "Matnni tarjima",
+            "Portal o'tishlari",
+            "Kod yozish"
+          ]
+        },
+        {
+          "id": "qohdah6m",
+          "text": "Arena AI yordamida sayohat davomida nechta bog'liq sahna hosil qilinadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "10 ta sahna",
+            "5 ta sahna",
+            "7 ta sahna",
+            "3 ta sahna"
+          ]
+        },
+        {
+          "id": "qdp56ma1",
+          "text": "Flow AI tizimida kadrlar o'tishini boshqaruvchi asosiy atama qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Transition",
+            "Dataset",
+            "Storage",
+            "Filter"
+          ]
+        },
+        {
+          "id": "q2paure6",
+          "text": "Arena AI muhitida vizual qatlamlar bilan ishlashda qaysi atama qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Prompt",
+            "Mining",
+            "Layer",
+            "Volume"
+          ]
+        },
+        {
+          "id": "qggmwk49",
+          "text": "Sahnadagi harakat boshlanish nuqtasini belgilash uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Clustering",
+            "Dataset",
+            "Keyframe",
+            "Storage"
+          ]
+        },
+        {
+          "id": "qhzerklj",
+          "text": "Sun'iy intellektga beriladigan matnli buyruq qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Layer",
+            "Filter",
+            "Render",
+            "Prompt"
+          ]
+        },
+        {
+          "id": "qkmkcfk1",
+          "text": "Tasvir sifatini yaxshilash yoki o'zgartirish uchun nima qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Filter",
+            "Storage",
+            "Mining",
+            "Transition"
+          ]
+        },
+        {
+          "id": "qgnk5k51",
+          "text": "Tayyor tasvirni yakuniy formatga o'tkazish jarayoni qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Render",
+            "Keyframe",
+            "Layer",
+            "Prompt"
+          ]
+        },
+        {
+          "id": "qgxg5qkg",
+          "text": "O'zbekiston bo'ylab sayohat sahnalarini bog'lashda nima muhim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Dataset",
+            "Mining",
+            "Volume",
+            "Portal"
+          ]
+        },
+        {
+          "id": "q1zpk986",
+          "text": "Raqamli ma'lumotlarni saqlash joyi qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Storage",
+            "Render",
+            "Filter",
+            "Prompt"
+          ]
+        }
+      ]
+    }
+  }
+}
