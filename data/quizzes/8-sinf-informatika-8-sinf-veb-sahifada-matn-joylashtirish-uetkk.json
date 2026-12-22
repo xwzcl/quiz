@@ -1,0 +1,234 @@
+{
+  "created_at": "2026-11-17T07:02:52.434714+00:00",
+  "id": 24,
+  "slug": "8-sinf-informatika-8-sinf-veb-sahifada-matn-joylashtirish-uetkk",
+  "mode": "individual",
+  "title": "informatika · 8-sinf · 8-sinf: Veb-sahifada matn joylashtirish va ularni boshqar",
+  "grade": 8,
+  "subject": "informatika",
+  "topic": "8-sinf: Veb-sahifada matn joylashtirish va ularni boshqarish. Link joylashtirish. (62-bet)",
+  "book_title": "8-sinf-informatika-cambridge.json",
+  "book_file": "8-sinf-informatika-cambridge.json",
+  "page_from": 62,
+  "page_to": 55,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "q56v87es",
+          "text": "Veb-saytdagi turli xil veb-sahifalarga oʻtish uchun ishlatiladigan funksiya nima deb ataladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "navigatsiya"
+          ],
+          "answer": "Navigatsiya",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qyrfzpr7",
+          "text": "Atamalarni ularning to'g'ri ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Navigatsiya",
+              "right": "Veb-saytdagi turli xil veb-sahifalarga oʻtish uchun ishlatiladigan funksiya"
+            },
+            {
+              "left": "Giperhavola",
+              "right": "Veb-sayt sahifalariga oʻtish uchun ishlatiladigan havolalar"
+            },
+            {
+              "left": "Xususiyat",
+              "right": "Veb-sahifaga qo‘shiladigan biror elementning o‘ziga xos xususiyati"
+            },
+            {
+              "left": "Ankor",
+              "right": "Giperhavolani oʻrniga qoʻyilgan qulay matn"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qmx22g3d",
+          "text": "Teglar va ularning vazifalarini moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "<b>",
+              "right": "Matnni qalin qilish"
+            },
+            {
+              "left": "<i>",
+              "right": "Matnni kursiv qilish"
+            },
+            {
+              "left": "<p>",
+              "right": "Yangi xatboshi ochish"
+            },
+            {
+              "left": "<a>",
+              "right": "Giperhavola joylashtirish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qw11bzfx",
+          "text": "Veb-saytdagi turli xil veb-sahifalarga oʻtish uchun ishlatiladigan funksiya nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Navigatsiya",
+            "Ankor",
+            "Xususiyat",
+            "Giperhavola"
+          ]
+        },
+        {
+          "id": "qc5k8edt",
+          "text": "Veb-sayt sahifalariga oʻtish uchun ishlatiladigan havolalar nima deb yuritiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Navigatsiya",
+            "Giperhavola",
+            "Ankor",
+            "Xususiyat"
+          ]
+        },
+        {
+          "id": "q4l6el26",
+          "text": "Veb-sahifaga qo‘shiladigan biror elementning o‘ziga xos xususiyati nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Giperhavola",
+            "Navigatsiya",
+            "Ankor",
+            "Xususiyat"
+          ]
+        },
+        {
+          "id": "qca7debp",
+          "text": "Giperhavolani oʻrniga qoʻyilgan qulay matn qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Xususiyat",
+            "Giperhavola",
+            "Ankor",
+            "Navigatsiya"
+          ]
+        },
+        {
+          "id": "qbuylig3",
+          "text": "Dasturiy taʼminotga qayerga havola bermoqchi ekaningizni qaysi xususiyat bildiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "webpage",
+            "link",
+            "src",
+            "href"
+          ]
+        },
+        {
+          "id": "qex06pi2",
+          "text": "Havola uchun faylning nomini ishlatish uchun yaratilgan barcha veb-sahifalar qayerda saqlanishi kerak?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Turli papkalarda",
+            "Bitta papkada",
+            "Internetda",
+            "Maxsus arxivda"
+          ]
+        },
+        {
+          "id": "qjpaa9xb",
+          "text": "HTML da matnni qalin shaklda ko'rsatish uchun qaysi teg qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "<b> tegi",
+            "<i> tegi",
+            "<p> tegi",
+            "<br> tegi"
+          ]
+        },
+        {
+          "id": "q3poot55",
+          "text": "Veb-sahifada gipermatnli havola yaratish uchun qaysi teg qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "<link> tegi",
+            "<url> tegi",
+            "<a> tegi",
+            "<href> tegi"
+          ]
+        }
+      ]
+    }
+  }
+}
