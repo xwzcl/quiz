@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-12-06T15:24:11.264938+00:00",
+  "id": 63,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-82-dars-ai-c8ojg",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 82-dars. AI Virtual Boshl",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 82-dars. AI Virtual Boshlovchi va Zamonaviy Shorts/Reels Yaratish (Flow AI & Arena AI): Shaxsiy blog, kitob treyleri va 5 ta trend video promti",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "jaloldinovaominaxon3@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qv0c8hmg",
+          "text": "Arena AI vositasi asosan qanday maqsad uchun ishlatiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "video",
+            "VIDEO",
+            "Video"
+          ],
+          "answer": "Video",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qkub00nf",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Flow AI",
+              "right": "Virtual boshlovchi yaratish vositasi"
+            },
+            {
+              "left": "Prompt",
+              "right": "Sun'iy intellektga beriladigan buyruq"
+            },
+            {
+              "left": "Render",
+              "right": "Videoni yakuniy formatga keltirish"
+            },
+            {
+              "left": "Avatar",
+              "right": "Raqamli boshlovchi obrazi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q187sxlw",
+          "text": "AI Virtual Boshlovchi yaratish uchun qaysi platformadan foydalaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Flow AI",
+            "Microsoft Word",
+            "Paint",
+            "Calculator"
+          ]
+        },
+        {
+          "id": "q6ebchx4",
+          "text": "Arena AI vositasi asosan qanday maqsad uchun ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Matn yozish",
+            "Taqdimot tayyorlash",
+            "Video montaj",
+            "Jadval tuzish"
+          ]
+        },
+        {
+          "id": "qubvtc05",
+          "text": "Zamonaviy qisqa videolar qaysi formatda keng tarqalgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Faqat matn",
+            "Arxiv hujjati",
+            "Shorts Reels",
+            "Audio fayl"
+          ]
+        },
+        {
+          "id": "q0l412va",
+          "text": "Sun'iy intellektga beriladigan buyruq yoki so'rov nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Prompt",
+            "Render",
+            "Dataset",
+            "Layer"
+          ]
+        },
+        {
+          "id": "qj0wuxmt",
+          "text": "Kitob mazmunini qisqacha vizual tarzda ochib beruvchi video nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Kitob treyleri",
+            "Elektron pochta",
+            "Matnli sharh",
+            "Audio kitob"
+          ]
+        },
+        {
+          "id": "qtokltnf",
+          "text": "Shaxsiy fikr va tajribalarni ijtimoiy tarmoqlarda ulashish uchun nima yuritiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Server bazasi",
+            "Tarmoq protokoli",
+            "Shaxsiy blog",
+            "Dasturlash kodi"
+          ]
+        },
+        {
+          "id": "qmovtbde",
+          "text": "Tayyor video loyihani yakuniy fayl holatiga keltirish jarayoni nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Clustering",
+            "Render",
+            "Storage",
+            "Dataset"
+          ]
+        },
+        {
+          "id": "qrsj2uoi",
+          "text": "Ijtimoiy tarmoqlarda ommalashgan mavzulardagi video buyruqlari qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Trend promti",
+            "Arxiv fayli",
+            "Statik jadval",
+            "Matn formati"
+          ]
+        },
+        {
+          "id": "qncrlkd8",
+          "text": "Virtual boshlovchi vazifasini bajaruvchi raqamli qahramon qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Skript",
+            "Avatar",
+            "Drayver",
+            "Server"
+          ]
+        },
+        {
+          "id": "qmo9w6bv",
+          "text": "Sun'iy intellekt yordamida yangi kontent hosil qilish jarayoni nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Nusxalash",
+            "O'chirish",
+            "Generatsiya",
+            "Arxivlash"
+          ]
+        }
+      ]
+    }
+  }
+}
