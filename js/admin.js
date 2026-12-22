@@ -946,6 +946,29 @@
         btn.disabled = false;
         btn.textContent = orig;
       });
+    if ($('#quizSyncGithub'))
+      $('#quizSyncGithub').addEventListener('click', async () => {
+        const btn = $('#quizSyncGithub');
+        btn.disabled = true;
+        const orig = btn.textContent;
+        btn.textContent = 'Zaxiralanmoqda...';
+        try {
+          const r = await fetch('/api/admin/sync-github', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: token() })
+          });
+          const d = await r.json();
+          if (!d.ok) throw new Error(d.error || 'fail');
+          const qc = (d.quizzes && d.quizzes.count) || 0;
+          const uc = (d.users && d.users.count) || 0;
+          QZ.toast('GitHubga saqlandi: ' + qc + ' ta test, ' + uc + ' ta foydalanuvchi.', 'ok');
+        } catch (e) {
+          QZ.toast('Zaxiralab bo‘lmadi (Supabase o‘chgan bo‘lishi mumkin).', 'bad');
+        }
+        btn.disabled = false;
+        btn.textContent = orig;
+      });
     if ($('#quizSearch')) $('#quizSearch').addEventListener('input', renderQuizzes);
 
     // Filtrlar bir-biriga bog'liq: fan o'zgarsa sinf/mavzu qaytadan yig'iladi.

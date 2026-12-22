@@ -1,16 +1,15 @@
 'use strict';
 /* =========================================================================
-   Supabase sozlanmagan bo'lsa вЂ” testlarni serverning o'z diskiga saqlash.
-   server/data/quizzes/<slug>.json ko'rinishida.
-   Eslatma: Render/Heroku kabi bepul tariflarda disk vaqtinchalik bo'lishi
-   mumkin (qayta ishga tushganda tozalanadi) вЂ” uzoq muddatli saqlash uchun
-   Supabase sozlangani yaxshi.
+   Testlarni loyiha ildizidagi `data/quizzes/<slug>.json` ga saqlash va
+   orqa fonda GitHub repozitoriyasiga doimiy sinxronlash.
+   Supabase o'chib qolsa ham barcha testlar yo'qolmaydi va sayt ishlayveradi.
    ========================================================================= */
 
 const fs = require('fs');
 const path = require('path');
+const githubSync = require('./githubSync');
 
-const DIR = path.join(__dirname, 'data', 'quizzes');
+const DIR = path.join(__dirname, '..', 'data', 'quizzes');
 
 function ensureDir() {
   fs.mkdirSync(DIR, { recursive: true });
@@ -18,16 +17,28 @@ function ensureDir() {
 
 // Havolalar o'qiladigan bo'lgani uchun ("7-sinf-informatika-...") chiziqcha
 // ham ruxsat etiladi. Nuqta va "/" tashlab yuboriladi — fayl nomi xavfsiz bo'lsin.
-function fileFor(slug) {
+function safeName(slug) {
   const safe = String(slug || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 90);
   if (!safe) throw new Error('bad_slug');
-  return path.join(DIR, safe + '.json');
+  return safe;
 }
 
-function insert(row) {
+function fileFor(slug) {
+  return path.join(DIR, safeName(slug) + '.json');
+}
+
+function repoPathFor(slug) {
+  return 'data/quizzes/' + safeName(slug) + '.json';
+}
+
+function insert(row, opts) {
   ensureDir();
   const out = Object.assign({ created_at: new Date().toISOString() }, row);
-  fs.writeFileSync(fileFor(out.slug), JSON.stringify(out, null, 2), 'utf8');
+  const jsonStr = JSON.stringify(out, null, 2);
+  fs.writeFileSync(fileFor(out.slug), jsonStr, 'utf8');
+  if (!opts || opts.syncGithub !== false) {
+    githubSync.putFile(repoPathFor(out.slug), jsonStr, 'feat(quiz): save ' + safeName(out.slug));
+  }
   return out;
 }
 
@@ -75,31 +86,39 @@ function list(filter) {
     });
   });
   rows.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
-  return rows.slice(0, 100);
+  return rows.slice(0, 500);
 }
 
 /* Saqlangan testni tahrirlash: faqat berilgan maydonlar almashtiriladi.
    `slug` va `created_at` o'zgartirilmaydi — havola va sana o'z joyida qoladi. */
-function update(slug, patch) {
+function update(slug, patch, opts) {
   const row = getBySlug(slug);
   if (!row) throw new Error('not_found');
   const out = Object.assign({}, row, patch || {});
   out.slug = row.slug;
   out.created_at = row.created_at;
   out.updated_at = new Date().toISOString();
-  fs.writeFileSync(fileFor(out.slug), JSON.stringify(out, null, 2), 'utf8');
+  const jsonStr = JSON.stringify(out, null, 2);
+  fs.writeFileSync(fileFor(out.slug), jsonStr, 'utf8');
+  if (!opts || opts.syncGithub !== false) {
+    githubSync.putFile(repoPathFor(out.slug), jsonStr, 'chore(quiz): update ' + safeName(out.slug));
+  }
   return out;
 }
 
-function remove(slug) {
+function remove(slug, opts) {
   const file = fileFor(slug);
+  let existed = false;
   try {
     fs.unlinkSync(file);
-    return true;
+    existed = true;
   } catch (e) {
-    if (e && e.code === 'ENOENT') return false;
-    throw e;
+    if (!e || e.code !== 'ENOENT') throw e;
   }
+  if (!opts || opts.syncGithub !== false) {
+    githubSync.deleteFile(repoPathFor(slug), 'chore(quiz): delete ' + safeName(slug));
+  }
+  return existed;
 }
 
 // Tashqi API bir xil kitob bet/mavzudan qayta so'rov yuborsa — yangi
@@ -120,4 +139,3 @@ function find(predicate) {
 }
 
 module.exports = { insert, getBySlug, list, update, remove, find };
-

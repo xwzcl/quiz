@@ -100,7 +100,7 @@ function profileFromTelegramUser(from) {
 
 async function accessFor(email) {
   const admin = auth.isAdmin(email);
-  if (admin || !config.supabase.enabled) return users.accessState(null, admin);
+  if (admin) return users.accessState(null, true);
   const row = await users.getUser(email);
   return users.accessState(row, false);
 }

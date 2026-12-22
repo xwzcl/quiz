@@ -14,11 +14,57 @@
    sxemada hamma "unlimited" hisoblanadi (COLUMNS_READY = false).
    ========================================================================= */
 
+const fs = require('fs');
+const path = require('path');
 const config = require('./config');
+const githubSync = require('./githubSync');
 
 const TABLE = 'users';
 const TRIAL_QUOTA = 10;
 const LEVELS = ['trial', 'day', 'unlimited', 'blocked'];
+const USERS_FILE = path.join(__dirname, '..', 'data', 'users.json');
+const USERS_REPO_PATH = 'data/users.json';
+
+function readLocalUsers() {
+  try {
+    const raw = fs.readFileSync(USERS_FILE, 'utf8');
+    const obj = JSON.parse(raw);
+    return obj && typeof obj === 'object' ? obj : {};
+  } catch (_) {
+    return {};
+  }
+}
+
+function writeLocalUsers(map, sync) {
+  try {
+    fs.mkdirSync(path.dirname(USERS_FILE), { recursive: true });
+    const jsonStr = JSON.stringify(map || {}, null, 2);
+    fs.writeFileSync(USERS_FILE, jsonStr, 'utf8');
+    if (sync !== false) {
+      githubSync.putFile(USERS_REPO_PATH, jsonStr, 'chore(users): sync users');
+    }
+  } catch (e) {
+    console.error('[users.writeLocalUsers]', e.message);
+  }
+}
+
+function mirrorUser(row) {
+  if (!row || !row.email) return;
+  const email = String(row.email).toLowerCase();
+  const map = readLocalUsers();
+  map[email] = Object.assign({}, map[email] || {}, row, { email: email });
+  writeLocalUsers(map);
+}
+
+function removeLocalUser(email) {
+  const e = String(email || '').toLowerCase();
+  if (!e) return false;
+  const map = readLocalUsers();
+  if (!(e in map)) return false;
+  delete map[e];
+  writeLocalUsers(map);
+  return true;
+}
 
 // Ruhsat ustunlari mavjudligini birinchi so'rovdan keyin eslab qolamiz.
 let columnsReady = null; // null = hali bilmaymiz
@@ -113,10 +159,45 @@ function accessState(row, isAdmin) {
 
 /* --------------------------------------------------------- login upsert */
 
-async function upsertUser(profile) {
-  if (!config.supabase.enabled) return null;
+function upsertLocalUser(profile) {
   const email = String(profile.email || '').toLowerCase();
   if (!email) return null;
+  const map = readLocalUsers();
+  const now = new Date().toISOString();
+  const prev = map[email];
+  if (prev) {
+    const next = Object.assign({}, prev, {
+      email: email,
+      name: profile.name || prev.name || '',
+      picture: profile.picture || prev.picture || '',
+      last_login: now,
+      login_count: (prev.login_count || 0) + 1
+    });
+    map[email] = next;
+    writeLocalUsers(map);
+    return next;
+  }
+  const next = {
+    email: email,
+    name: profile.name || '',
+    picture: profile.picture || '',
+    first_login: now,
+    last_login: now,
+    login_count: 1,
+    access_level: 'trial',
+    quota_limit: TRIAL_QUOTA,
+    quota_used: 0,
+    updated_at: now
+  };
+  map[email] = next;
+  writeLocalUsers(map);
+  return next;
+}
+
+async function upsertUser(profile) {
+  const email = String(profile.email || '').toLowerCase();
+  if (!email) return null;
+  if (!config.supabase.enabled) return upsertLocalUser(profile);
 
   const select = columnsReady === false
     ? 'id,login_count'
@@ -151,7 +232,9 @@ async function upsertUser(profile) {
         headers: headers({ Prefer: 'return=minimal' }),
         body: JSON.stringify(patch)
       });
-      return Object.assign({ email: email }, rows[0]);
+      const out = Object.assign({ email: email }, rows[0], patch);
+      mirrorUser(out);
+      return out;
     }
 
     const insert = {
@@ -174,35 +257,52 @@ async function upsertUser(profile) {
       headers: headers({ Prefer: 'return=minimal' }),
       body: JSON.stringify(insert)
     });
+    mirrorUser(insert);
     return insert;
   } catch (e) {
-    console.error('[users.upsertUser]', e.message, e.detail || '');
-    return null;
+    console.error('[users.upsertUser]', e.message, e.detail || '', '-> fallback to local/github');
+    return upsertLocalUser(profile);
   }
 }
 
 /* ------------------------------------------------------------ o'qish */
 
 async function getUser(email) {
-  if (!config.supabase.enabled) return null;
   const e = String(email || '').toLowerCase();
   if (!e) return null;
+  if (!config.supabase.enabled) return readLocalUsers()[e] || null;
   try {
     const rows = await rq(TABLE + eqEmail(e) + '&select=*');
-    return (rows && rows[0]) || null;
+    if (rows && rows[0]) {
+      mirrorUser(rows[0]);
+      return rows[0];
+    }
+    return readLocalUsers()[e] || null;
   } catch (err) {
-    console.error('[users.getUser]', err.message);
-    return null;
+    console.error('[users.getUser]', err.message, '-> fallback to local');
+    return readLocalUsers()[e] || null;
   }
 }
 
+function listLocalUsers() {
+  const map = readLocalUsers();
+  const list = Object.values(map);
+  list.sort((a, b) => String(b.last_login || '').localeCompare(String(a.last_login || '')));
+  return list;
+}
+
 async function listUsers() {
-  if (!config.supabase.enabled) return [];
-  const rows = await rq(TABLE + '?select=*&order=last_login.desc.nullslast&limit=1000');
-  if (columnsReady === null && rows && rows[0]) {
-    columnsReady = Object.prototype.hasOwnProperty.call(rows[0], 'access_level');
+  if (!config.supabase.enabled) return listLocalUsers();
+  try {
+    const rows = await rq(TABLE + '?select=*&order=last_login.desc.nullslast&limit=1000');
+    if (columnsReady === null && rows && rows[0]) {
+      columnsReady = Object.prototype.hasOwnProperty.call(rows[0], 'access_level');
+    }
+    return rows || [];
+  } catch (e) {
+    console.error('[users.listUsers]', e.message, '-> fallback to local');
+    return listLocalUsers();
   }
-  return rows || [];
 }
 
 /* ------------------------------------------------------------ yozish */
@@ -213,7 +313,6 @@ async function listUsers() {
  * @param {{level:string, days?:number, quotaLimit?:number, note?:string}} opts
  */
 async function setAccess(email, opts) {
-  if (!config.supabase.enabled) throw new Error('supabase_disabled');
   const e = String(email || '').toLowerCase();
   if (!e) throw new Error('no_email');
 
@@ -237,30 +336,62 @@ async function setAccess(email, opts) {
 
   if (typeof opts.note === 'string') patch.note = opts.note.slice(0, 300);
 
-  await rq(TABLE + eqEmail(e), {
-    method: 'PATCH',
-    headers: headers({ Prefer: 'return=minimal' }),
-    body: JSON.stringify(patch)
-  });
-  return await getUser(e);
+  if (config.supabase.enabled) {
+    try {
+      await rq(TABLE + eqEmail(e), {
+        method: 'PATCH',
+        headers: headers({ Prefer: 'return=minimal' }),
+        body: JSON.stringify(patch)
+      });
+      const updated = await getUser(e);
+      if (updated) {
+        mirrorUser(updated);
+        return updated;
+      }
+    } catch (err) {
+      console.error('[users.setAccess]', err.message, '-> fallback to local');
+    }
+  }
+  mirrorUser(Object.assign({ email: e }, patch));
+  return readLocalUsers()[e] || null;
 }
 
 /** Sinov kvotasini nolga qaytaradi (darajani o'zgartirmaydi). */
 async function resetQuota(email) {
-  if (!config.supabase.enabled) throw new Error('supabase_disabled');
-  await rq(TABLE + eqEmail(email), {
-    method: 'PATCH',
-    headers: headers({ Prefer: 'return=minimal' }),
-    body: JSON.stringify({ quota_used: 0, updated_at: new Date().toISOString() })
-  });
-  return await getUser(email);
+  const e = String(email || '').toLowerCase();
+  if (!e) throw new Error('no_email');
+  const patch = { quota_used: 0, updated_at: new Date().toISOString() };
+  if (config.supabase.enabled) {
+    try {
+      await rq(TABLE + eqEmail(e), {
+        method: 'PATCH',
+        headers: headers({ Prefer: 'return=minimal' }),
+        body: JSON.stringify(patch)
+      });
+      const updated = await getUser(e);
+      if (updated) {
+        mirrorUser(updated);
+        return updated;
+      }
+    } catch (err) {
+      console.error('[users.resetQuota]', err.message, '-> fallback to local');
+    }
+  }
+  mirrorUser(Object.assign({ email: e }, patch));
+  return readLocalUsers()[e] || null;
 }
 
 async function deleteUser(email) {
-  if (!config.supabase.enabled) throw new Error('supabase_disabled');
   const e = String(email || '').toLowerCase();
   if (!e) throw new Error('no_email');
-  await rq(TABLE + eqEmail(e), { method: 'DELETE', headers: headers({ Prefer: 'return=minimal' }) });
+  if (config.supabase.enabled) {
+    try {
+      await rq(TABLE + eqEmail(e), { method: 'DELETE', headers: headers({ Prefer: 'return=minimal' }) });
+    } catch (err) {
+      console.error('[users.deleteUser]', err.message, '-> fallback to local');
+    }
+  }
+  removeLocalUser(e);
   return true;
 }
 
@@ -269,19 +400,41 @@ async function deleteUser(email) {
  * Faqat access_level='trial' bo'lganda ta'sir qiladi.
  */
 async function consumeQuota(email) {
-  if (!config.supabase.enabled || columnsReady === false) return;
-  const row = await getUser(email);
+  if (columnsReady === false) return;
+  const e = String(email || '').toLowerCase();
+  const row = await getUser(e);
   if (!row || row.access_level !== 'trial') return;
   const used = (Number.isFinite(row.quota_used) ? row.quota_used : 0) + 1;
-  try {
-    await rq(TABLE + eqEmail(email), {
-      method: 'PATCH',
-      headers: headers({ Prefer: 'return=minimal' }),
-      body: JSON.stringify({ quota_used: used, updated_at: new Date().toISOString() })
-    });
-  } catch (e) {
-    console.error('[users.consumeQuota]', e.message);
+  const patch = { quota_used: used, updated_at: new Date().toISOString() };
+  if (config.supabase.enabled) {
+    try {
+      await rq(TABLE + eqEmail(e), {
+        method: 'PATCH',
+        headers: headers({ Prefer: 'return=minimal' }),
+        body: JSON.stringify(patch)
+      });
+    } catch (err) {
+      console.error('[users.consumeQuota]', err.message);
+    }
   }
+  mirrorUser(Object.assign({}, row, patch, { email: e }));
+}
+
+/** Supabase'dagi barcha foydalanuvchilarni `data/users.json` va GitHub'ga saqlaydi. */
+async function syncAllToGithub() {
+  if (!config.supabase.enabled) return { ok: false, reason: 'supabase_disabled', count: 0 };
+  const rows = await rq(TABLE + '?select=*&order=last_login.desc.nullslast&limit=1000');
+  if (!Array.isArray(rows)) return { ok: false, reason: 'bad_response', count: 0 };
+  const map = readLocalUsers();
+  let count = 0;
+  for (const row of rows) {
+    if (!row || !row.email) continue;
+    const e = String(row.email).toLowerCase();
+    map[e] = Object.assign({}, map[e] || {}, row, { email: e });
+    count++;
+  }
+  writeLocalUsers(map);
+  return { ok: true, count };
 }
 
 module.exports = {
@@ -293,6 +446,7 @@ module.exports = {
   deleteUser,
   consumeQuota,
   accessState,
+  syncAllToGithub,
   TRIAL_QUOTA,
   LEVELS
 };

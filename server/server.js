@@ -128,7 +128,7 @@ function readBody(req, limit) {
  */
 async function checkAccess(session) {
   const admin = auth.isAdmin(session.email);
-  if (admin || !config.supabase.enabled) return users.accessState(null, admin);
+  if (admin) return users.accessState(null, true);
   const row = await users.getUser(session.email);
   return users.accessState(row, false);
 }
@@ -988,7 +988,6 @@ async function api(req, res, url) {
   if (url === '/api/admin/users' && req.method === 'GET') {
     const token = new URL(req.url, 'http://x').searchParams.get('token');
     if (!requireAdmin(res, token)) return;
-    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'supabase_not_configured' });
     try {
       const rows = await users.listUsers();
       const list = rows.map((row) => {
@@ -1019,7 +1018,6 @@ async function api(req, res, url) {
     try { body = await readBody(req, 20e3); } catch (e) { return json(res, 400, { ok: false, error: 'bad_request' }); }
     const session = requireAdmin(res, body.token);
     if (!session) return;
-    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'supabase_not_configured' });
 
     const email = String(body.email || '').trim().toLowerCase();
     if (!email) return json(res, 400, { ok: false, error: 'no_email' });
@@ -1048,7 +1046,6 @@ async function api(req, res, url) {
     let body;
     try { body = await readBody(req, 20e3); } catch (e) { return json(res, 400, { ok: false, error: 'bad_request' }); }
     if (!requireAdmin(res, body.token)) return;
-    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'supabase_not_configured' });
     try {
       const row = await users.resetQuota(body.email);
       if (!row) return json(res, 404, { ok: false, error: 'not_found' });
@@ -1064,7 +1061,6 @@ async function api(req, res, url) {
     try { body = await readBody(req, 20e3); } catch (e) { return json(res, 400, { ok: false, error: 'bad_request' }); }
     const session = requireAdmin(res, body.token);
     if (!session) return;
-    if (!config.supabase.enabled) return json(res, 503, { ok: false, error: 'supabase_not_configured' });
 
     const email = String(body.email || '').trim().toLowerCase();
     if (!email) return json(res, 400, { ok: false, error: 'no_email' });
@@ -1077,6 +1073,21 @@ async function api(req, res, url) {
     } catch (e) {
       console.error('[admin.delete]', e.message, e.detail || '');
       return json(res, 502, { ok: false, error: 'delete_failed' });
+    }
+  }
+
+  // Supabase'dagi barcha test va foydalanuvchilarni GitHub'ga zaxiralash
+  if (url === '/api/admin/sync-github' && req.method === 'POST') {
+    let body;
+    try { body = await readBody(req, 20e3); } catch (e) { return json(res, 400, { ok: false, error: 'bad_request' }); }
+    if (!requireAdmin(res, body.token)) return;
+    try {
+      const qRes = await quizzes.syncAllToGithub();
+      const uRes = await users.syncAllToGithub();
+      return json(res, 200, { ok: true, quizzes: qRes, users: uRes });
+    } catch (e) {
+      console.error('[admin.syncGithub]', e.message);
+      return json(res, 502, { ok: false, error: 'sync_failed', detail: e.message });
     }
   }
 

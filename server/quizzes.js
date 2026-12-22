@@ -194,7 +194,11 @@ async function saveQuiz(data) {
       });
       if (r.ok) {
         const out = await r.json();
-        return out[0];
+        const saved = out[0];
+        if (saved) {
+          try { local.insert(saved); } catch (_) {}
+        }
+        return saved;
       }
       if (r.status === 409 && attempt < 3) {
         row.slug = newSlug({ grade: row.grade, subject: row.subject, topic: row.topic, title: row.title });
@@ -241,13 +245,14 @@ async function findExisting(f) {
   // bo'yicha (matnli) qidiruvda esa faqat shu API o'zi saqlagan testlar
   // orasidan izlanadi — chunki mavzu nomi umumiyroq, o'qituvchining
   // aloqasiz shaxsiy testiga tasodifan bog'lanib qolmasin.
-  if (!config.supabase.enabled) {
+  function findLocal() {
     return local.find((r) => {
       if (r.mode !== mode) return false;
       if (f.bookFile) return r.book_file === f.bookFile && r.page_from === f.pageFrom && (r.page_to || null) === (f.pageTo || null);
       return r.teacher_email === f.teacherEmail && (r.subject || '') === (f.subject || '') && (r.topic || '') === (f.topic || '');
     });
   }
+  if (!config.supabase.enabled) return findLocal();
   const params = ['select=*', 'limit=1', 'mode=eq.' + mode];
   if (f.bookFile) {
     params.push('book_file=eq.' + encodeURIComponent(f.bookFile));
@@ -260,11 +265,11 @@ async function findExisting(f) {
   }
   try {
     const r = await fetch(restUrl(TABLE) + '?' + params.join('&'), { headers: headers() });
-    if (!r.ok) return null;
+    if (!r.ok) return findLocal();
     const rows = await r.json();
-    return rows[0] || null;
+    return (rows && rows[0]) || findLocal();
   } catch (e) {
-    return null;
+    return findLocal();
   }
 }
 
@@ -339,13 +344,15 @@ async function listQuizzes(filter) {
     if (!r.ok) {
       const errTxt = await r.text();
       console.warn('[quizzes.list] Supabase status:', r.status, errTxt, 'fallback to localdb');
-      return { list: local.list(filter), dbPaused: true, status: r.status };
+      const localRows = local.list(filter);
+      return localRows.length ? localRows : { list: localRows, dbPaused: true, status: r.status };
     }
     const data = await r.json();
     return Array.isArray(data) ? data : local.list(filter);
   } catch (err) {
     console.warn('[quizzes.list] Supabase error:', err.message, 'fallback to localdb');
-    return { list: local.list(filter), dbPaused: true, error: err.message };
+    const localRows = local.list(filter);
+    return localRows.length ? localRows : { list: localRows, dbPaused: true, error: err.message };
   }
 }
 
@@ -353,8 +360,17 @@ async function removeQuiz(slug) {
   const safe = safeSlug(slug);
   if (!safe) throw new Error('bad_slug');
   if (!config.supabase.enabled) return local.remove(safe);
-  const r = await fetch(restUrl(TABLE) + '?slug=eq.' + encodeURIComponent(safe), { method: 'DELETE', headers: headers({ Prefer: 'return=minimal' }) });
-  if (!r.ok) throw new Error('supabase_delete_failed_' + r.status);
+  try {
+    const r = await fetch(restUrl(TABLE) + '?slug=eq.' + encodeURIComponent(safe), { method: 'DELETE', headers: headers({ Prefer: 'return=minimal' }) });
+    if (!r.ok) {
+      console.warn('[quizzes.removeQuiz] Supabase status:', r.status, 'fallback to localdb');
+      return local.remove(safe);
+    }
+  } catch (e) {
+    console.warn('[quizzes.removeQuiz] Supabase error:', e.message, 'fallback to localdb');
+    return local.remove(safe);
+  }
+  try { local.remove(safe); } catch (_) {}
   return true;
 }
 
@@ -368,7 +384,7 @@ async function removeQuizzes(slugs, ownerEmail) {
   if (!list.length) return 0;
   const owner = ownerEmail ? String(ownerEmail).toLowerCase() : null;
 
-  if (!config.supabase.enabled) {
+  function removeLocalList() {
     let n = 0;
     list.forEach((slug) => {
       const row = local.getBySlug(slug);
@@ -379,17 +395,28 @@ async function removeQuizzes(slugs, ownerEmail) {
     return n;
   }
 
+  if (!config.supabase.enabled) return removeLocalList();
+
   // slug'lar safeSlug'dan o'tgani uchun faqat a-z0-9- dan iborat — `in.(...)`
   // ichida qo'shtirnoq/qavs muammosi bo'lmaydi.
   const q = ['slug=in.(' + list.join(',') + ')'];
   if (owner) q.push('teacher_email=eq.' + encodeURIComponent(owner));
-  const r = await fetch(restUrl(TABLE) + '?' + q.join('&'), {
-    method: 'DELETE',
-    headers: headers({ Prefer: 'return=representation' })
-  });
-  if (!r.ok) throw new Error('supabase_delete_failed_' + r.status);
-  const gone = await r.json();
-  return Array.isArray(gone) ? gone.length : 0;
+  try {
+    const r = await fetch(restUrl(TABLE) + '?' + q.join('&'), {
+      method: 'DELETE',
+      headers: headers({ Prefer: 'return=representation' })
+    });
+    if (!r.ok) {
+      console.warn('[quizzes.removeQuizzes] Supabase status:', r.status, 'fallback to localdb');
+      return removeLocalList();
+    }
+    const gone = await r.json();
+    try { removeLocalList(); } catch (_) {}
+    return Array.isArray(gone) ? gone.length : 0;
+  } catch (e) {
+    console.warn('[quizzes.removeQuizzes] Supabase error:', e.message, 'fallback to localdb');
+    return removeLocalList();
+  }
 }
 
 /* ------------------------------------------------------------- tahrirlash
@@ -452,14 +479,28 @@ async function updateQuiz(slug, data) {
 
   if (!config.supabase.enabled) return local.update(safe, patch);
 
-  const r = await fetch(restUrl(TABLE) + '?slug=eq.' + encodeURIComponent(safe), {
-    method: 'PATCH',
-    headers: headers({ Prefer: 'return=representation' }),
-    body: JSON.stringify(patch)
-  });
-  if (!r.ok) throw new Error('supabase_update_failed_' + r.status);
-  const out = await r.json();
-  return out[0] || null;
+  try {
+    const r = await fetch(restUrl(TABLE) + '?slug=eq.' + encodeURIComponent(safe), {
+      method: 'PATCH',
+      headers: headers({ Prefer: 'return=representation' }),
+      body: JSON.stringify(patch)
+    });
+    if (!r.ok) {
+      console.warn('[quizzes.updateQuiz] Supabase status:', r.status, 'fallback to localdb');
+      return local.update(safe, patch);
+    }
+    const out = await r.json();
+    const updated = out && out[0];
+    if (updated) {
+      try { local.insert(updated); } catch (_) {}
+      return updated;
+    }
+    // Supabase'da bo'lmasa lokalda yangilab ko'ramiz
+    return local.update(safe, patch);
+  } catch (e) {
+    console.warn('[quizzes.updateQuiz] Supabase error:', e.message, 'fallback to localdb');
+    return local.update(safe, patch);
+  }
 }
 
 // Bir martalik texnik xizmat: eski qatorlarda "subject" katta harf bilan
@@ -510,6 +551,34 @@ async function normalizeSubjectCase() {
   return { checked, fixed };
 }
 
+/**
+ * Supabase'dagi barcha saqlangan testlarni o'qib, `data/quizzes/<slug>.json` va
+ * GitHub repozitoriyasiga sinxronlaydi (zaxira nusxa).
+ */
+async function syncAllToGithub() {
+  if (!config.supabase.enabled) return { ok: false, reason: 'supabase_disabled', count: 0 };
+  const PAGE = 200;
+  let offset = 0;
+  let count = 0;
+  for (;;) {
+    const r = await fetch(
+      restUrl(TABLE) + '?select=*&order=created_at.asc&limit=' + PAGE + '&offset=' + offset,
+      { headers: headers() }
+    );
+    if (!r.ok) throw new Error('supabase_list_failed_' + r.status);
+    const rows = await r.json();
+    if (!Array.isArray(rows) || !rows.length) break;
+    for (const row of rows) {
+      if (!row || !row.slug) continue;
+      local.insert(row);
+      count++;
+    }
+    if (rows.length < PAGE) break;
+    offset += PAGE;
+  }
+  return { ok: true, count };
+}
+
 module.exports = {
   getListDebug,
   saveQuiz,
@@ -521,6 +590,7 @@ module.exports = {
   updateQuiz,
   sanitizeBank,
   bankOf,
-  normalizeSubjectCase
+  normalizeSubjectCase,
+  syncAllToGithub
 };
 
