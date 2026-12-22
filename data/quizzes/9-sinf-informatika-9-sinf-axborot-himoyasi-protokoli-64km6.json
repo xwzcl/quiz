@@ -1,0 +1,236 @@
+{
+  "created_at": "2026-12-05T04:14:34.142268+00:00",
+  "id": 61,
+  "slug": "9-sinf-informatika-9-sinf-axborot-himoyasi-protokoli-64km6",
+  "mode": "individual",
+  "title": "informatika · 9-sinf · 9-sinf: Axborot himoyasi protokoli. Antiviruslar va fayer",
+  "grade": 9,
+  "subject": "informatika",
+  "topic": "9-sinf: Axborot himoyasi protokoli. Antiviruslar va fayervol (108-bet)",
+  "book_title": "9-sinf-informatika-cambridge.json",
+  "book_file": "9-sinf-informatika-cambridge.json",
+  "page_from": 108,
+  "page_to": 124,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qtvdk4no",
+          "text": "Elektron xavfsizlik tushunchasi nimani anglatadi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "internet",
+            "INTERNET",
+            "Internet"
+          ],
+          "answer": "Internet",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qye2ucjp",
+          "text": "Atamalarni ularning taʼriflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Elektron xavfsizlik",
+              "right": "Internet va aloqa vositalaridan foydalanish xavfsizligi"
+            },
+            {
+              "left": "Qidirish tizimi",
+              "right": "Kalit soʻzlarga mos elementlarni qidiradigan dastur"
+            },
+            {
+              "left": "Ijtimoiy tarmoqlar",
+              "right": "Onlayn muloqotda boʻlish va qiziqishdoshlarni topish"
+            },
+            {
+              "left": "Pop-ap bloker",
+              "right": "Reklamalarning qalqib chiqishini toʻxtatuvchi vosita"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "q1h7nbkh",
+          "text": "Atamalar va ularning ta'riflarini o'zaro moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Firewall",
+              "right": "Tarmoq trafigini filtrlash"
+            },
+            {
+              "left": "Antivirus",
+              "right": "Zararli dasturlarni topish"
+            },
+            {
+              "left": "Protocol",
+              "right": "Ma'lumot almashish qoidalari"
+            },
+            {
+              "left": "Malware",
+              "right": "Zararli dasturiy ta'minot"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qwo6ccjd",
+          "text": "Elektron xavfsizlik tushunchasi nimani anglatadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Internet va aloqa vositalaridan xavfsiz foydalanish",
+            "Fayllarni arxivlash va nusxalash",
+            "Internet tezligini oshirish",
+            "Faqat kompyuter qismlarini tozalash"
+          ]
+        },
+        {
+          "id": "qgz5v6xf",
+          "text": "Xatarlarni nechta turga boʻlish mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Toʻrtta turga",
+            "Besh ta turga",
+            "Ikkita turga",
+            "Uchta turga"
+          ]
+        },
+        {
+          "id": "qdcgikap",
+          "text": "Qidirish tizimi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Faqat rasm saqlaydigan xotira qurilmasi",
+            "Kalit soʻzlarga mos elementlarni qidiradigan dastur",
+            "Kompyuter viruslarini yoʻq qiluvchi antivirus",
+            "Internet tezligini oʻlchovchi vosita"
+          ]
+        },
+        {
+          "id": "qbuebhwd",
+          "text": "Shaxsiy maʼlumotlar nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Tirik odamga tegishli va uni identifikatsiya qiluvchi maʼlumotlar",
+            "Internet sahifalarining manzillari",
+            "Faqat kompyuterning texnik xususiyatlari",
+            "Dasturiy taʼminot versiyalari"
+          ]
+        },
+        {
+          "id": "qvb6h5vs",
+          "text": "Ijtimoiy tarmoqlar nima maqsadda xizmat qiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Kompyuter qismlarini yangilash",
+            "Onlayn muloqotda boʻlish va qiziqishi bir xil odamlarni topish",
+            "Faqat matnli hujjatlarni tahrirlash",
+            "Antivirus bazasini yangilash"
+          ]
+        },
+        {
+          "id": "qg1dn8ty",
+          "text": "Pop-ap bloker qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Shaxsiy maʼlumotlarni shifrlaydi",
+            "Kompyuter parolini saqlaydi",
+            "Internet tezligini oshiradi",
+            "Reklamalarning qalqib chiqishini toʻxtatadi"
+          ]
+        },
+        {
+          "id": "q6lyqtl7",
+          "text": "Kompyuter tarmoqlarini tashqi xavflardan himoya qiluvchi vosita nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Firewall",
+            "Protocol",
+            "Antivirus",
+            "Malware"
+          ]
+        },
+        {
+          "id": "q2tsglpb",
+          "text": "Zararli kodlarni qidirish va zararsizlantirish uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Protocol",
+            "Antivirus",
+            "Firewall",
+            "Router"
+          ]
+        }
+      ]
+    }
+  }
+}
