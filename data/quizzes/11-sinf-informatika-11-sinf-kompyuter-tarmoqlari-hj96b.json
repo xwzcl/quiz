@@ -1,0 +1,295 @@
+{
+  "created_at": "2026-12-04T05:21:15.673599+00:00",
+  "id": 56,
+  "slug": "11-sinf-informatika-11-sinf-kompyuter-tarmoqlari-hj96b",
+  "mode": "individual",
+  "title": "informatika · 11-sinf · 11-sinf: Kompyuter tarmoqlari komponentlari (219-bet)",
+  "grade": 11,
+  "subject": "informatika",
+  "topic": "11-sinf: Kompyuter tarmoqlari komponentlari (219-bet)",
+  "book_title": "10-11-sinf-informatika-cambridge.json",
+  "book_file": "10-11-sinf-informatika-cambridge.json",
+  "page_from": 219,
+  "page_to": 219,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "q4ve08i6",
+          "text": "Turli xil tarmoqlarni o'zaro bog'lovchi asosiy qurilma qanday ataladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "router",
+            "ROUTER",
+            "Router"
+          ],
+          "answer": "Router",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qvhio00m",
+          "text": "Atamalar va ularning tavsiflarini to'g'ri juftlang.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Nanotexnologiyalar",
+              "right": "Atom va molekulalarni boshqarish"
+            },
+            {
+              "left": "Parkinson",
+              "right": "Oldindan aniqlanadigan kasallik"
+            },
+            {
+              "left": "Codecademy",
+              "right": "Kompyuter kodlashni oʻrganish"
+            },
+            {
+              "left": "Robotli ishlab chiqarish",
+              "right": "24 soat ishlash imkoniyati"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "q6xidtvq",
+          "text": "Tarmoq komponentlarini ularning vazifalariga moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Router",
+              "right": "Turli tarmoqlarni o'zaro bog'laydi"
+            },
+            {
+              "left": "Switch",
+              "right": "Lokal qurilmalarni ulaydi"
+            },
+            {
+              "left": "Hub",
+              "right": "Signallarni barchaga tarqatadi"
+            },
+            {
+              "left": "Modem",
+              "right": "Signallarni o'zgartiradi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "ql4j2ggd",
+          "text": "Komponentlar va ularning vazifalarini moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Marshrutizator",
+              "right": "Tarmoqlararo bog'lanish"
+            },
+            {
+              "left": "Kommutator",
+              "right": "Lokal tugun"
+            },
+            {
+              "left": "Kabel",
+              "right": "Aloqa liniyasi"
+            },
+            {
+              "left": "Server",
+              "right": "Xizmat ko'rsatish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qyz89gba",
+          "text": "Nanotexnologiyalar nimani boshqarish uchun ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Tarmoq ma'lumotlarini",
+            "Mashina qismlarini",
+            "Faqat dorilarni",
+            "Atom va molekulalarni"
+          ]
+        },
+        {
+          "id": "qr5x638n",
+          "text": "Ishlab chiqarishda ogʻir qismlarni kerakli joyga nima olib boradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Robot yordamida",
+            "Avtomatik tarmoq",
+            "Odamlar guruhi",
+            "Maxsus mashina"
+          ]
+        },
+        {
+          "id": "qc9jw2w7",
+          "text": "Texnik qarov taʼminlansa, robotli ishlab chiqarish qancha vaqt ishlashi mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "12 soat",
+            "8 soat",
+            "16 soat",
+            "24 soat"
+          ]
+        },
+        {
+          "id": "qomi3qvr",
+          "text": "YouTube va Lynda.com qanday turdagi vebsaytlarga kiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Koʻngilochar saytlar",
+            "Xarid qilish saytlari",
+            "Yangiliklar portallari",
+            "Taʼlimga yoʻnaltirilgan"
+          ]
+        },
+        {
+          "id": "qhesoxrw",
+          "text": "Kompyuter kodlashni oʻrganish uchun qaysi vebsayt keltirilgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Udacity",
+            "YouTube",
+            "Codecademy",
+            "Coursera"
+          ]
+        },
+        {
+          "id": "qqfkdke6",
+          "text": "Turli xil tarmoqlarni o'zaro bog'lovchi asosiy qurilma qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Repeater",
+            "Router",
+            "Hub",
+            "Switch"
+          ]
+        },
+        {
+          "id": "qyatp369",
+          "text": "Lokal tarmoqdagi qurilmalarni o'zaro ulovchi asosiy tarmoq tuguni nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Bridge",
+            "Gateway",
+            "Switch",
+            "Modem"
+          ]
+        },
+        {
+          "id": "qq3be9r2",
+          "text": "Tarmoqlararo ma'lumotlarni yo'naltiruvchi asosiy qurilma qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Repiter",
+            "Marshrutizator",
+            "Kommutator",
+            "Modem"
+          ]
+        },
+        {
+          "id": "qe5y5oot",
+          "text": "Lokal tarmoqda ma'lumotni faqat manzilga jo'natuvchi qurilma nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Kommutator",
+            "Server",
+            "Kabel",
+            "Kontsentrator"
+          ]
+        },
+        {
+          "id": "qory7wki",
+          "text": "Tarmoqdagi har bir qurilmaga beriladigan unikal raqamli manzil qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Port raqami",
+            "Domen nomi",
+            "IP manzil",
+            "MAC kod"
+          ]
+        }
+      ]
+    }
+  }
+}
