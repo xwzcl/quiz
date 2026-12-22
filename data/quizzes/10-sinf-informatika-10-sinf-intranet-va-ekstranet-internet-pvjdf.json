@@ -1,0 +1,224 @@
+{
+  "created_at": "2026-11-18T04:17:29.914943+00:00",
+  "id": 27,
+  "slug": "10-sinf-informatika-10-sinf-intranet-va-ekstranet-internet-pvjdf",
+  "mode": "individual",
+  "title": "informatika · 10-sinf · 10-sinf: Intranet va ekstranet. Internet va uning xususi",
+  "grade": 10,
+  "subject": "informatika",
+  "topic": "10-sinf: Intranet va ekstranet. Internet va uning xususiyatlari (84-bet)",
+  "book_title": "10-11-sinf-informatika-cambridge.json",
+  "book_file": "10-11-sinf-informatika-cambridge.json",
+  "page_from": 84,
+  "page_to": 88,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "match": [
+        {
+          "id": "q6f48unc",
+          "text": "Tarmoq turlarini ularning ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Intranet",
+              "right": "Tashkilot ichki tarmoq tizimi"
+            },
+            {
+              "left": "Ekstranet",
+              "right": "Tashqi hamkorlar uchun qism"
+            },
+            {
+              "left": "Internet",
+              "right": "Global o'zaro bog'langan tarmoq"
+            },
+            {
+              "left": "TCP/IP",
+              "right": "Tarmoq protokollari majmuasi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q4fco5pz",
+          "text": "Intranet o'zi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Ochiq turdagi ommaviy axborot tizimi",
+            "Faqat chetdagi hamkorlar uchun ochiq tarmoq",
+            "Butun dunyoni birlashtiruvchi global tarmoq",
+            "Faqat bitta tashkilot ichki tarmoq tizimi"
+          ]
+        },
+        {
+          "id": "q8ibmb6k",
+          "text": "Ekstranet tarmoqqa kimlar kira oladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Internet tarmog'idagi barcha foydalanuvchilar",
+            "Maxsus ruxsat berilgan tashqi hamkorlar",
+            "Faqat tashkilotning o'z ichki xodimlari",
+            "Faqat davlat idoralari xodimlari guruhi"
+          ]
+        },
+        {
+          "id": "qxga6gsn",
+          "text": "Internetning asosiy xususiyati nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Global miqyosda barcha tarmoqlarni bog'lashi",
+            "Faqat cheklangan xodimlar ulanish imkoni",
+            "Tashqi tarmoqlardan to'liq izolyatsiya qilingan",
+            "Faqat bitta korxona resurslarini saqlashi"
+          ]
+        },
+        {
+          "id": "qo6h4huh",
+          "text": "Intranet xavfsizligi qanday ta'minlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Tashqi dunyodan himoya devorlari yordamida",
+            "Faqat ochiq shifrlanmagan kanallar orqali",
+            "Faqat simsiz ulanish parollari vositasida",
+            "Cheklovlarsiz hammaga erkin ulanish bilan"
+          ]
+        },
+        {
+          "id": "qlumt5hx",
+          "text": "Ekstranet Intranetdan nimasi bilan farq qiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Internetdan umuman foydalanmasligi bilan",
+            "Tashqi hamkorlarga ham kirish imkonini berishi",
+            "Kabellar orqali emas, faqat havo orqali ishlashi",
+            "Faqat bitta xona ichida ishlay olishi bilan"
+          ]
+        },
+        {
+          "id": "q44djmx7",
+          "text": "Barcha tarmoqlarda ma'lumot uzatish asosi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Faqat televizor chastota diapazoni",
+            "TCP/IP tarmoq protokollari tizimi",
+            "Faqat analog telefon liniyalari",
+            "Faqat qog'ozli hujjatlar almashinuvi"
+          ]
+        },
+        {
+          "id": "q7kjqdkn",
+          "text": "Internet va Intranet o'xshash jihati qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Ularning ikkalasi ham bir xil texnologiyaga ega",
+            "Ularda xavfsizlik tizimi umuman ishlatilmaydi",
+            "Ikkalasi ham faqat bitta bino ichida ishlaydi",
+            "Ikkala tarmoq ham mutlaqo bepul va ochiqdir"
+          ]
+        },
+        {
+          "id": "qeus81j1",
+          "text": "Korporativ tarmoq (Intranet) asosiy maqsadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Korxona ichki axborotini xavfsiz almashish",
+            "Faqat chet elliklar bilan muloqot qilish",
+            "Dunyo yangiliklarini tarqatish va reklama",
+            "Jahon bo'ylab o'yinlar o'ynashni ta'minlash"
+          ]
+        },
+        {
+          "id": "qxhmojp1",
+          "text": "Ekstranet qaysi sohada ko'proq ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Faqat bolalar o'yinlarini tarqatish ishida",
+            "Biznes va ta'minot zanjirlarini boshqarishda",
+            "Faqat shaxsiy ijtimoiy tarmoqlar yaratishda",
+            "Faqat uy sharoitida musiqa tinglashda"
+          ]
+        },
+        {
+          "id": "q9dn7248",
+          "text": "Internet so'zining asl ma'nosi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Televizion uzatish stansiyalari tizimi",
+            "Faqat kabel tarmog'ining maxsus turi",
+            "Faqat bitta davlat ichidagi tarmoq",
+            "O'zaro bog'langan tarmoqlar majmuasi"
+          ]
+        }
+      ]
+    }
+  }
+}
