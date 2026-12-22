@@ -1,0 +1,268 @@
+{
+  "created_at": "2026-12-07T10:22:37.243059+00:00",
+  "id": 65,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-83-dars-ai-wdnkf",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 83-dars. AI da Vatan, Tar",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 83-dars. AI da Vatan, Tarix va Kelajak O'zbekiston Hujjatli Videosini Yaratish (Flow AI & Arena AI): 4 ta yangi bilim va 5 ta epik video promt",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qao1lgn1",
+          "text": "Flow AI va Arena AI vositalaridan foydalanishdagi asosiy maqsad nima? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "video",
+            "VIDEO",
+            "Video"
+          ],
+          "answer": "Video",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qff3zz3f",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Flow AI",
+              "right": "Video yaratish vositasi"
+            },
+            {
+              "left": "Arena AI",
+              "right": "Ssenariy va prompt tahlili"
+            },
+            {
+              "left": "Prompt",
+              "right": "Sun'iy intellektga buyruq"
+            },
+            {
+              "left": "Render",
+              "right": "Tayyor videoni chiqarish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qrra011i",
+          "text": "O'rganilgan vositalar va tushunchalarni moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Flow AI",
+              "right": "Video yaratish vositasi"
+            },
+            {
+              "left": "Arena AI",
+              "right": "Model taqqoslash platformasi"
+            },
+            {
+              "left": "Promt",
+              "right": "Videoga beriladigan buyruq"
+            },
+            {
+              "left": "Hujjatli video",
+              "right": "Tarix va kelajak formati"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q5h76sf7",
+          "text": "Flow AI va Arena AI vositalaridan foydalanishdagi asosiy maqsad nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Musiqiy trek yozish",
+            "Faqat matn yozish",
+            "Hujjatli video yaratish",
+            "3D o'yin loyihalash"
+          ]
+        },
+        {
+          "id": "q8nvqmfz",
+          "text": "Flow AI va Arena AI vositalaridan foydalanishdagi asosiy maqsad nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Kod yozish",
+            "Rasm chizish",
+            "Video yaratish",
+            "Matn tarjima"
+          ]
+        },
+        {
+          "id": "q3zeq90c",
+          "text": "Darsda nechta yangi bilim va tushunchalar o'rganildi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "4 ta",
+            "2 ta",
+            "6 ta",
+            "5 ta"
+          ]
+        },
+        {
+          "id": "q0vmuvy6",
+          "text": "Darsda nechta epik video promt taqdim etildi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "4 ta",
+            "5 ta",
+            "7 ta",
+            "3 ta"
+          ]
+        },
+        {
+          "id": "qdc85wem",
+          "text": "Bu to'garak darsi qaysi sinf o'quvchilariga mo'ljallangan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "5-7-sinf",
+            "1-3-sinf",
+            "8-9-sinf",
+            "10-11-sinf"
+          ]
+        },
+        {
+          "id": "q93nty9d",
+          "text": "Hujjatli videoda asosiy e'tibor nimaga qaratilgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Faqat tabiatga",
+            "Ilmiy fantastika",
+            "Sport va o'yin",
+            "Vatan va tarix"
+          ]
+        },
+        {
+          "id": "qiikq7pg",
+          "text": "Arena AI platformasi asosan nima uchun ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Model taqqoslash",
+            "Test ishlash",
+            "Matn tahrirlash",
+            "Musiqa bastalash"
+          ]
+        },
+        {
+          "id": "qy6c4mzc",
+          "text": "Flow AI vositasi qanday jarayonni avtomatlashtiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Video yaratish",
+            "Tarmoq sozlash",
+            "Dizayn chizish",
+            "Ma'lumot saqlash"
+          ]
+        },
+        {
+          "id": "qise61if",
+          "text": "Videoning kelajak qismida nima aks ettiriladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "O'zbekiston kelajagi",
+            "Dengiz osti olami",
+            "Kosmik stansiyalar",
+            "Eski shaharlar"
+          ]
+        },
+        {
+          "id": "qoe37d4s",
+          "text": "Dars qaysi to'garak doirasida o'tilmoqda?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Robototexnika",
+            "Kiberxavfsizlik",
+            "Kelajak IT",
+            "Grafik dizayn"
+          ]
+        }
+      ]
+    }
+  }
+}
