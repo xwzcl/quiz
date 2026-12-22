@@ -1,0 +1,208 @@
+{
+  "created_at": "2026-11-14T10:47:03.690704+00:00",
+  "id": 18,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-photopea-4-wxjmu",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: Photopea: 4 ta yangi bili",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: Photopea: 4 ta yangi bilim (Davolovchi mo'yqalam — J, Pipetka — I, Lasso — L, Stroke va Soya) va Fast-Food uchun Reklama Banneri yaratish",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qbxjldoo",
+          "text": "Rasmda kerakli rang namunasini tezda olish uchun qaysi vosita (Eyedropper) ishlatiladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "eyedropper",
+            "pipetka"
+          ],
+          "answer": "Eyedropper",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qwbwr9cm",
+          "text": "O'rganilgan vositalar va ularning vazifalarini to'g'ri moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Davolovchi mo'yqalam (Healing Brush)",
+              "right": "Kamchiliklarni to'g'rilash"
+            },
+            {
+              "left": "Pipetka (Eyedropper)",
+              "right": "Rang namunasini olish"
+            },
+            {
+              "left": "Lasso (Lasso)",
+              "right": "Erkin shaklda belgilash"
+            },
+            {
+              "left": "Stroke va Soya",
+              "right": "Obyektga hajm berish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q1kx6zrh",
+          "text": "Photopeada teri va tasvir kamchiliklarini yo'qotish uchun qaysi vosita ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Sehrli tayoqcha (Magic Wand)",
+            "Lasso (Lasso)",
+            "Davolovchi mo'yqalam (Healing Brush)",
+            "Pipetka (Eyedropper)"
+          ]
+        },
+        {
+          "id": "q3mdu4fz",
+          "text": "Rasmda kerakli rang namunasini tezda olish uchun qaysi vosita (Eyedropper) ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Chelak (Paint Bucket)",
+            "Pipetka (Eyedropper)",
+            "Qalam (Pencil)",
+            "Mo'yqalam (Brush)"
+          ]
+        },
+        {
+          "id": "q1o6ekme",
+          "text": "Tasvirning erkin shakldagi qismini qo'lda belgilash uchun qaysi vosita (Lasso) qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Sehrli tayoqcha (Magic Wand)",
+            "Lasso (Lasso)",
+            "To'rtburchak (Rectangle)",
+            "Doiraviy belgilash (Elliptical)"
+          ]
+        },
+        {
+          "id": "qebuu9vh",
+          "text": "Matn yoki obyektni ajratib ko'rsatish va hajm berish uchun qaysi effekt qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Faqat kesish (Trim)",
+            "Kontur va Soya (Stroke and Shadow)",
+            "Rangni o'zgartirish (Hue)",
+            "Faqat o'lchamlash (Scale)"
+          ]
+        },
+        {
+          "id": "qqx9ugpj",
+          "text": "Fast-food uchun reklama bannerida xaridor e'tiborini tortish uchun nima muhim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Faqat qora rang",
+            "Ortiqcha chiziqlar",
+            "Mazali taomning yorqin surati",
+            "Mayda harfli matnlar"
+          ]
+        },
+        {
+          "id": "q2va0hlj",
+          "text": "Photopeada Davolovchi mo'yqalamni (Healing Brush) tezkor chaqirish tugmasi qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "J harfi",
+            "I harfi",
+            "L harfi",
+            "B harfi"
+          ]
+        },
+        {
+          "id": "qo951ho3",
+          "text": "Pipetka (Eyedropper) vositasini tezkor tanlash uchun klaviaturadagi qaysi tugma ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "P harfi",
+            "E harfi",
+            "I harfi",
+            "C harfi"
+          ]
+        },
+        {
+          "id": "q4uquefw",
+          "text": "Lasso vositasini (Lasso) klaviaturadan qaysi tugma yordamida tezda tanlash mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "S harfi",
+            "M harfi",
+            "W harfi",
+            "L harfi"
+          ]
+        }
+      ]
+    }
+  }
+}
