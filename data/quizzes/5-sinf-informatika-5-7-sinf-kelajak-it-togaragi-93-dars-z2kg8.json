@@ -1,0 +1,209 @@
+{
+  "created_at": "2026-12-18T10:19:08.548598+00:00",
+  "id": 81,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-93-dars-z2kg8",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 93-dars. HTML Sahifani Ra",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 93-dars. HTML Sahifani Ranglash va Rasm Qo'yish: <img>, <u>, <mark>, style va AI Orqali Sayt Yaratish",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qowktuo6",
+          "text": "HTML elementlariga uslub berish uchun qaysi atribut ishlatiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "style",
+            "STYLE",
+            "Style"
+          ],
+          "answer": "Style",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qx1hq63o",
+          "text": "HTML teglar va ularning vazifalarini to'g'ri juftlang.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "img",
+              "right": "Rasm qo'yish"
+            },
+            {
+              "left": "u",
+              "right": "Tagiga chizish"
+            },
+            {
+              "left": "mark",
+              "right": "Ajratib ko'rsatish"
+            },
+            {
+              "left": "style",
+              "right": "Uslub berish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qkhmzme8",
+          "text": "HTML sahifaga rasm qo'shish uchun qaysi teg ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "picture tegi",
+            "img tegi",
+            "image tegi",
+            "src tegi"
+          ]
+        },
+        {
+          "id": "q5mamxgi",
+          "text": "Matn ostiga chiziq tortish uchun qaysi teg qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "line tegi",
+            "bottom tegi",
+            "u tegi",
+            "strike tegi"
+          ]
+        },
+        {
+          "id": "q5nbdle6",
+          "text": "Matnni markerlash yoki ajratib ko'rsatish uchun qaysi teg ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "highlight tegi",
+            "color tegi",
+            "mark tegi",
+            "select tegi"
+          ]
+        },
+        {
+          "id": "q0oswi1b",
+          "text": "HTML elementlariga uslub berish uchun qaysi atribut ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "css atributi",
+            "class atributi",
+            "style atributi",
+            "design atributi"
+          ]
+        },
+        {
+          "id": "qv138be2",
+          "text": "Sun'iy intellekt yordamida tezkor veb-sayt yaratish jarayoni qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Text Editing",
+            "AI Generation",
+            "Manual Coding",
+            "Static Design"
+          ]
+        },
+        {
+          "id": "qpllpj4p",
+          "text": "<img> tegi ichida rasm manzilini ko'rsatish uchun qaysi atribut yoziladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "src atributi",
+            "path atributi",
+            "link atributi",
+            "href atributi"
+          ]
+        },
+        {
+          "id": "q3vjwamk",
+          "text": "Sahifa foniga rang berish uchun style atributida qaysi xususiyat ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "color",
+            "backgroundcolor",
+            "textcolor",
+            "fontcolor"
+          ]
+        },
+        {
+          "id": "q3qai1o5",
+          "text": "Rasmning o'lchamlarini HTML da boshqarish uchun qaysi atributlar ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "size va length",
+            "scale va zoom",
+            "top va bottom",
+            "width va height"
+          ]
+        }
+      ]
+    }
+  }
+}
