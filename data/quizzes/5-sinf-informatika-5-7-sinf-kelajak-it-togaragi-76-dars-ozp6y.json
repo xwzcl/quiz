@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-11-28T09:30:54.483599+00:00",
+  "id": 45,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-76-dars-ozp6y",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 76-dars. Neyrotarmoqlar: ",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 76-dars. Neyrotarmoqlar: Shaxsiy A4 Faxriy Yorliq (Sertifikat), Kelajak Kasblari va Oltin Mukofotlar",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qo8361rt",
+          "text": "Neyrotarmoqga beriladigan matnli buyruq qanday ataladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "prompt",
+            "PROMPT",
+            "Prompt"
+          ],
+          "answer": "Prompt",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qu2fjrir",
+          "text": "Atamalarni ularning to'g'ri ta'riflari bilan moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Prompt",
+              "right": "Matnli buyruq"
+            },
+            {
+              "left": "Dataset",
+              "right": "Ma'lumotlar to'plami"
+            },
+            {
+              "left": "A4",
+              "right": "Hujjat formati"
+            },
+            {
+              "left": "Generativ AI",
+              "right": "Kontent yaratuvchi tizim"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qsrvhvi6",
+          "text": "Neyrotarmoqlar yordamida yaratilgan shaxsiy taqdirlash hujjati nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Fayl",
+            "Arxiv",
+            "Skaner",
+            "Sertifikat"
+          ]
+        },
+        {
+          "id": "qgeglxpo",
+          "text": "Bu dars qaysi o'quvchilar guruhiga mo'ljallangan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "10-11-sinf",
+            "Bog'cha",
+            "1-2-sinf",
+            "5-7-sinf"
+          ]
+        },
+        {
+          "id": "qzga10u7",
+          "text": "Neyrotarmoqga beriladigan matnli buyruq qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Script",
+            "Link",
+            "Prompt",
+            "Code"
+          ]
+        },
+        {
+          "id": "qvhqgzdq",
+          "text": "A4 formati odatda qanday maqsadlarda ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Ovoz yozish",
+            "Kod yozish",
+            "Tarmoq ulash",
+            "Chop etish"
+          ]
+        },
+        {
+          "id": "q1en2fe2",
+          "text": "Sun'iy intellekt yo'nalishidagi mutaxassis qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Tarjimon",
+            "Bog'bon",
+            "AI muhandisi",
+            "Arxitektor"
+          ]
+        },
+        {
+          "id": "qkgl8iky",
+          "text": "Darsdagi eng yuqori darajadagi mukofot qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Oltin Mukofot",
+            "Bronza",
+            "Temir",
+            "Kumush"
+          ]
+        },
+        {
+          "id": "qau62xov",
+          "text": "Ma'lumotlarni qayta ishlash uchun ishlatiladigan to'plam nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Dataset",
+            "Pixel",
+            "Folder",
+            "Driver"
+          ]
+        },
+        {
+          "id": "qtwplyqm",
+          "text": "Sun'iy intellekt tizimlarining asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Faqat chop etish",
+            "Tokni tejash",
+            "Tarmoqni o'chirish",
+            "O'rganish va tahlil"
+          ]
+        },
+        {
+          "id": "qwmmb6b9",
+          "text": "Tasvirlar yaratuvchi neyrotarmoqlar qanday guruhga kiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Statik fayl",
+            "Brauzer",
+            "Lokal tarmoq",
+            "Generativ AI"
+          ]
+        },
+        {
+          "id": "qxxsgkv8",
+          "text": "IT to'garagida o'quvchilar asosan nimani o'rganishadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Sport turlari",
+            "Faqat chizish",
+            "Kitob o'qish",
+            "Zamonaviy texnologiya"
+          ]
+        }
+      ]
+    }
+  }
+}
