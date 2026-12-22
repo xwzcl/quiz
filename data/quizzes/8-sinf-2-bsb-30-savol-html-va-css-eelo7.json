@@ -1,0 +1,536 @@
+{
+  "created_at": "2026-12-15T05:06:48.634579+00:00",
+  "id": 76,
+  "slug": "8-sinf-2-bsb-30-savol-html-va-css-eelo7",
+  "mode": "individual",
+  "title": "8-sinf 2-BSB (30 savol — HTML va CSS)",
+  "grade": null,
+  "subject": null,
+  "topic": null,
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "text",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qetmd45p",
+          "text": "HTML da veb-sahifaga rasm joylashtirish uchun ishlatiladigan teg nomini yozing (qavssiz, masalan: div).",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "<img>",
+            "IMG"
+          ],
+          "answer": "img",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qyknjux9",
+          "text": "HTML teglari va dizayn parametrlarini moslashtiring",
+          "time": 20,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "1-darajali sarlavha tegi",
+              "right": "<h1>"
+            },
+            {
+              "left": "Tartiblangan (raqamli) ro‘yxat",
+              "right": "<ol>"
+            },
+            {
+              "left": "Tartiblanmagan (nuqtali) ro‘yxat",
+              "right": "<ul>"
+            },
+            {
+              "left": "Giperhavola tegi",
+              "right": "<a>"
+            },
+            {
+              "left": "Rasm joylashtirish tegi",
+              "right": "<img>"
+            },
+            {
+              "left": "Sahifaning och yashil fon rangi",
+              "right": "#EAF4EC"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qqevemho",
+          "text": "Veb-sahifalar yaratishda ishlatiladigan HTML qanday til hisoblanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Dasturlash tili",
+            "Gipermatnli markerlash tili",
+            "Ma’lumotlar bazasi tili",
+            "Grafik muharrir"
+          ]
+        },
+        {
+          "id": "qp6m2273",
+          "text": "1-topshiriqqa ko‘ra ish stolida yaratiladigan asosiy papka va uning ichidagi rasmlar papkasi qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "WebSite va img",
+            "RoboTech va images",
+            "HTML va photos",
+            "Project va pics"
+          ]
+        },
+        {
+          "id": "qhy112jv",
+          "text": "RoboTech loyihasida yaratiladigan ikkita HTML sahifa qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "main.html va about.html",
+            "index.html va robots.html",
+            "home.html va page2.html",
+            "start.html va info.html"
+          ]
+        },
+        {
+          "id": "qlt0ulc2",
+          "text": "Brauzer yorlig‘ida (tab) sahifa nomini ko‘rsatish uchun qaysi teg ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "<head>",
+            "<title>",
+            "<h1>",
+            "<meta>"
+          ]
+        },
+        {
+          "id": "qdb1s1lr",
+          "text": "index.html va robots.html sahifalarining <title> elementida qaysi nomlar yoziladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Home va Page 2",
+            "RoboTech – Home va RoboTech – Robots",
+            "Index va Robots",
+            "Welcome va Explore"
+          ]
+        },
+        {
+          "id": "q8lar40f",
+          "text": "«Welcome to RoboTech» yozuvi 1-darajali sarlavha bo‘lishi uchun qaysi teg bilan yoziladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "<h2>",
+            "<h1>",
+            "<p>",
+            "<title>"
+          ]
+        },
+        {
+          "id": "qtz03o9n",
+          "text": "«Discover the World of Robotics» yozuvi 2-darajali sarlavha bo‘lishi uchun qaysi teg qo‘llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "<h1>",
+            "<h2>",
+            "<h3>",
+            "<b>"
+          ]
+        },
+        {
+          "id": "qkelpzm4",
+          "text": "«Build the Future» iborasini qalin, kursiv va tagiga chizilgan shaklda formatlash uchun qaysi teglar birga ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "<b>, <i>, <u>",
+            "<h1>, <p>, <a>",
+            "<ul>, <li>, <ol>",
+            "<div>, <span>, <br>"
+          ]
+        },
+        {
+          "id": "q6kez6m5",
+          "text": "HTML da matnni qalin (bold) qilish uchun qaysi teg ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "<i>",
+            "<u>",
+            "<b> (yoki <strong>)",
+            "<p>"
+          ]
+        },
+        {
+          "id": "qi2ab0sm",
+          "text": "HTML da matnni kursiv (qiya) shaklda yozish tegi qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "<b>",
+            "<i> (yoki <em>)",
+            "<u>",
+            "<s>"
+          ]
+        },
+        {
+          "id": "qa2niyis",
+          "text": "HTML da matn tagiga chizish uchun qaysi teg qo‘llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "<u>",
+            "<i>",
+            "<b>",
+            "<hr>"
+          ]
+        },
+        {
+          "id": "q6g5oi25",
+          "text": "«STEPS TO BUILD A ROBOT» (1, 2, 3 raqamli) kabi tartiblangan ro‘yxat yaratish uchun qaysi teg ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "<ul>",
+            "<ol>",
+            "<dl>",
+            "<table>"
+          ]
+        },
+        {
+          "id": "q3fvttlw",
+          "text": "«ROBOT COMPONENTS» (nuqtali: Sensors, Motors, Controllers) kabi tartiblanmagan ro‘yxat tegi qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "<ol>",
+            "<ul>",
+            "<li>",
+            "<p>"
+          ]
+        },
+        {
+          "id": "qnzc2c63",
+          "text": "Har ikkala ro‘yxat (<ol> va <ul>) ichidagi alohida elementlarni belgilash uchun qaysi teg yoziladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "<item>",
+            "<li>",
+            "<tr>",
+            "<dt>"
+          ]
+        },
+        {
+          "id": "q9ao4uns",
+          "text": "Home, Robots, Learn More va About Robots kabi giperhavolalarni yaratish tegi qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "<link>",
+            "<a>",
+            "<nav>",
+            "<href>"
+          ]
+        },
+        {
+          "id": "q6yvi1lh",
+          "text": "<a> tegida havola manzilini ko‘rsatish uchun qaysi atribut ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "src",
+            "href",
+            "alt",
+            "title"
+          ]
+        },
+        {
+          "id": "qactioyj",
+          "text": "robots.html sahifasidan «Back to Home» havolasi orqali bosh sahifaga qaytish uchun href qiymati nima bo‘ladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "href=\"robots.html\"",
+            "href=\"index.html\"",
+            "href=\"home.txt\"",
+            "href=\"#top\""
+          ]
+        },
+        {
+          "id": "qxjuxi4m",
+          "text": "Veb-sahifaga rasm joylashtirish uchun qaysi HTML tegi ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "<picture>",
+            "<img>",
+            "<photo>",
+            "<src>"
+          ]
+        },
+        {
+          "id": "qawu4y3w",
+          "text": "images papkasidagi robot1.jpg rasmini ulash uchun src atributi qanday yoziladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "src=\"robot1.jpg\"",
+            "src=\"images/robot1.jpg\"",
+            "href=\"images/robot1.jpg\"",
+            "alt=\"robot1.jpg\""
+          ]
+        },
+        {
+          "id": "q7byya8v",
+          "text": "3-topshiriqqa ko‘ra robot1.jpg va robot2.jpg rasmlarining kengligi necha piksel qilib belgilanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "150px",
+            "200px",
+            "300px",
+            "500px"
+          ]
+        },
+        {
+          "id": "qjur5tii",
+          "text": "Tasvirni sahifaning o‘ng tomoniga tekislash uchun CSS da qaysi xususiyat qo‘llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "float: left;",
+            "float: right;",
+            "text-align: center;",
+            "display: none;"
+          ]
+        },
+        {
+          "id": "q97t0pu2",
+          "text": "4-topshiriqqa ko‘ra «Welcome to RoboTech» va «Discover the World of Robotics» sarlavhalari uchun qaysi shrift tanlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Arial",
+            "Verdana",
+            "Georgia",
+            "Courier New"
+          ]
+        },
+        {
+          "id": "qzxbw874",
+          "text": "«Welcome to RoboTech» sarlavhasi uchun jadvalda qaysi rang kodi ko‘rsatilgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "#663F85",
+            "#3F4FA0",
+            "#EAF4EC",
+            "#B45F20"
+          ]
+        },
+        {
+          "id": "q7tw14xz",
+          "text": "Sahifa fonini och yashil (#EAF4EC) rangga o‘zgartirish uchun CSS da qaysi xususiyat ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "color: #EAF4EC;",
+            "background-color: #EAF4EC;",
+            "border-color: #EAF4EC;",
+            "font-family: #EAF4EC;"
+          ]
+        },
+        {
+          "id": "qmafh3lb",
+          "text": "«Build the Future» iborasi to‘q sariq (#B45F20), ro‘yxat sarlavhalari esa qaysi rangda bo‘yaladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Qizil (#FF0000)",
+            "Yashil (#2F6B58)",
+            "Qora (#000000)",
+            "Sariq (#FFFF00)"
+          ]
+        },
+        {
+          "id": "qy7i0zd7",
+          "text": "Home, Robots, Learn More va About Robots havolalarining matn rangi va fon rangi qaysi javobda to‘g‘ri berilgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Matn: #000000, Fon: #FFFFFF",
+            "Matn: #2645A0, Fon: #E1E6F4",
+            "Matn: #EAF4EC, Fon: #3F4FA0",
+            "Matn: #B45F20, Fon: #2F6B58"
+          ]
+        },
+        {
+          "id": "q532sdiq",
+          "text": "robots.html sahifasidagi «Explore Robots» va «Robots in Everyday Life» yozuvlari qaysi teglar bilan yoziladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "<h3> va <h4>",
+            "<h1> va <h2>",
+            "<p> va <b>",
+            "<ul> va <li>"
+          ]
+        },
+        {
+          "id": "qmplzgp4",
+          "text": "HTML fayllarni brauzerda ochib ko‘rish uchun ular qaysi kengaytmada saqlanishi shart?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            ".txt",
+            ".docx",
+            ".html",
+            ".css"
+          ]
+        }
+      ]
+    }
+  }
+}
