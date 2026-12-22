@@ -1,0 +1,239 @@
+{
+  "created_at": "2026-11-24T10:25:19.238453+00:00",
+  "id": 38,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-72-dars-bpmmg",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 72-dars. Neyrotarmoqlar: ",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 72-dars. Neyrotarmoqlar: 'Face Reference' (Yuzni saqlash) va 7 ta professional kinematik promt",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "q5okcc4q",
+          "text": "Neyrotarmoqlarda Face Reference funksiyasining asosiy vazifasi nima? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "yuzni"
+          ],
+          "answer": "Yuzni",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qu74khfh",
+          "text": "Atamalarni ularning to'g'ri ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Face Reference",
+              "right": "Yuzni saqlash vositasi"
+            },
+            {
+              "left": "Dataset",
+              "right": "Ma'lumotlar to'plami"
+            },
+            {
+              "left": "Keyframe",
+              "right": "Asosiy kadr"
+            },
+            {
+              "left": "Timeline",
+              "right": "Vaqt o'qi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q2wma9jf",
+          "text": "Neyrotarmoqlarda Face Reference funksiyasining asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Videoni qirqish",
+            "Yuzni saqlash",
+            "Ovoz qo'shish",
+            "Rangni o'zgartirish"
+          ]
+        },
+        {
+          "id": "q56siipt",
+          "text": "Kinematik promtlarda kadr burchagini belgilash uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Internet tezligi",
+            "Fayl formati",
+            "Kamera rakursi",
+            "Matn hajmi"
+          ]
+        },
+        {
+          "id": "qpkkhjp1",
+          "text": "Sun'iy intellekt orqali tayyor tasvirni hosil qilish jarayoni qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Kesh",
+            "Arxiv",
+            "Render",
+            "Skaner"
+          ]
+        },
+        {
+          "id": "qk4gm1zq",
+          "text": "Kinematikada Close-up kadri asosan nimaga qaratilgan bo'ladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Matn yozish",
+            "Yaqindan ko'rsatish",
+            "Uzoq manzara",
+            "Fon musiqasi"
+          ]
+        },
+        {
+          "id": "qd3dpdpu",
+          "text": "Neyrotarmoqni o'qitish uchun ishlatiladigan ma'lumotlar to'plami qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Dataset",
+            "Folder",
+            "Driver",
+            "Script"
+          ]
+        },
+        {
+          "id": "ql3mo9ra",
+          "text": "Kinematik promtlarda yorug'lik effektlarini berish uchun nima muhim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Lighting",
+            "Network",
+            "Coding",
+            "Storage"
+          ]
+        },
+        {
+          "id": "qdvgfxm0",
+          "text": "Keng qamrovli tabiat yoki shahar ko'rinishini aks ettiruvchi kadr turi qanday?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Fast cut",
+            "Wide shot",
+            "Macro shot",
+            "Zoom lens"
+          ]
+        },
+        {
+          "id": "qj4xr7gt",
+          "text": "Animatsiya va videolarda harakat boshlanadigan asosiy kadr nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Filter",
+            "Timeline",
+            "Keyframe",
+            "Layer"
+          ]
+        },
+        {
+          "id": "qt1wb5q8",
+          "text": "Neyrotarmoqda professional natija olish uchun yoziladigan matnli ko'rsatma nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Kod",
+            "Promt",
+            "Virus",
+            "Link"
+          ]
+        },
+        {
+          "id": "qh5m7cs8",
+          "text": "Kinematik promtlarda kadrlarni ketma-ket joylashtirish vaqt o'qi qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Browser",
+            "Timeline",
+            "Storage",
+            "Backup"
+          ]
+        }
+      ]
+    }
+  }
+}
