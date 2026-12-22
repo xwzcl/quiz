@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-11-28T04:17:13.395647+00:00",
+  "id": 44,
+  "slug": "9-sinf-informatika-9-sinf-hujjatlashtirish-baholash-va-z1wci",
+  "mode": "individual",
+  "title": "informatika · 9-sinf · 9-sinf: Hujjatlashtirish, baholash va texnik xizmat ko‘rs",
+  "grade": 9,
+  "subject": "informatika",
+  "topic": "9-sinf: Hujjatlashtirish, baholash va texnik xizmat ko‘rsatish (100-bet)",
+  "book_title": "9-sinf-informatika-cambridge.json",
+  "book_file": "9-sinf-informatika-cambridge.json",
+  "page_from": 100,
+  "page_to": 106,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qdjfwzv0",
+          "text": "Dasturdagi xatolarni topish va tuzatish jarayoni qanday ataladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "debugging",
+            "DEBUGGING",
+            "Debugging"
+          ],
+          "answer": "Debugging",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q4w3q7l2",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Evaluation",
+              "right": "Sifatni baholash jarayoni"
+            },
+            {
+              "left": "Maintenance",
+              "right": "Texnik xizmat ko'rsatish"
+            },
+            {
+              "left": "Debugging",
+              "right": "Xatolarni tuzatish"
+            },
+            {
+              "left": "Backup",
+              "right": "Zaxira nusxa olish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qnvc0kth",
+          "text": "Loyiha yakunida tuziladigan asosiy hisobot hujjati qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Test bayonnomasi",
+            "Umumiy sxema",
+            "Texnik hisobot",
+            "Foydalanuvchi qo'llanmasi"
+          ]
+        },
+        {
+          "id": "qpzqf7lv",
+          "text": "Dastur yoki loyiha sifatini baholash jarayoni ingliz tilida nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Debugging",
+            "Maintenance",
+            "Evaluation",
+            "Documentation"
+          ]
+        },
+        {
+          "id": "qmjmk0iw",
+          "text": "Foydalanuvchilarga dasturdan foydalanish qoidalarini tushuntiruvchi hujjat?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Hisobot",
+            "Dastur kodi",
+            "Arxiv",
+            "Qo'llanma"
+          ]
+        },
+        {
+          "id": "qx48vpfa",
+          "text": "Tizim yoki qurilmalarga muntazam texnik xizmat ko'rsatish jarayoni?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Backup",
+            "Update",
+            "Maintenance",
+            "Testing"
+          ]
+        },
+        {
+          "id": "qjn6ouyr",
+          "text": "Dasturdagi xatolarni topish va tuzatish jarayoni qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Compiling",
+            "Rendering",
+            "Formatting",
+            "Debugging"
+          ]
+        },
+        {
+          "id": "qa7fopxd",
+          "text": "Ma'lumotlarning nusxasini xavfsiz saqlash uchun nima qilinadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Backup",
+            "Delete",
+            "Scan",
+            "Export"
+          ]
+        },
+        {
+          "id": "qs8pvde6",
+          "text": "Loyihani baholashda foydalanuvchilarning fikr-mulohazalari qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Output",
+            "Feedback",
+            "Input",
+            "Query"
+          ]
+        },
+        {
+          "id": "qs302sh6",
+          "text": "Dasturiy ta'minotni yangilash jarayoni qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Clean",
+            "Update",
+            "Format",
+            "Delete"
+          ]
+        },
+        {
+          "id": "q98c57bk",
+          "text": "Texnik xizmat ko'rsatishning asosiy maqsadi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Narxni oshirish",
+            "Nosozlikni oldini olish",
+            "Tezlikni kamaytirish",
+            "Hajmni qisqartirish"
+          ]
+        },
+        {
+          "id": "q81ibmzi",
+          "text": "Hujjatlashtirish bosqichida yaratiladigan asosiy yozma ma'lumot?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Dastur kodi",
+            "Blok-sxema",
+            "Texnik hujjat",
+            "Test fayli"
+          ]
+        }
+      ]
+    }
+  }
+}
