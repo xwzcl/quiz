@@ -1,0 +1,198 @@
+{
+  "created_at": "2026-12-15T03:32:53.946922+00:00",
+  "id": 74,
+  "slug": "6-sinf-2-bsb-excel-va-access-k5han",
+  "mode": "fixed",
+  "title": "6-sinf 2-BSB (Excel va Access)",
+  "grade": null,
+  "subject": null,
+  "topic": null,
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "text",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": null,
+  "questions": [
+    {
+      "id": "qf28tzhb",
+      "text": "Elektron jadvalni formatlashda Calibri shrifti bilan sarlavha va qolgan yozuvlar qanday o‘lchamda belgilanadi?",
+      "time": 20,
+      "type": "buttons",
+      "image": "",
+      "points": 1000,
+      "correct": 1,
+      "explain": "",
+      "options": [
+        "Sarlavha 12pt, qolgani 10pt",
+        "Sarlavha 14pt, qolgani 12pt",
+        "Sarlavha 16pt, qolgani 14pt",
+        "Hammasi 12pt"
+      ]
+    },
+    {
+      "id": "qu2wb6ze",
+      "text": "Jadvalda mevaning sotilmay qolgan miqdorini (G ustun: Miqdori C3, Sotilgani F3) hisoblash uchun qaysi formula yoziladi?",
+      "time": 20,
+      "type": "buttons",
+      "image": "",
+      "points": 1000,
+      "correct": 1,
+      "explain": "",
+      "options": [
+        "=C3+F3",
+        "=C3-F3",
+        "=F3-C3",
+        "=C3*F3"
+      ]
+    },
+    {
+      "id": "qrp0jsno",
+      "text": "Meva sotilishidan tushgan pul miqdorini (H ustun: 1 kg narxi E3, Sotilgani F3) topish formulasi qaysi?",
+      "time": 20,
+      "type": "buttons",
+      "image": "",
+      "points": 1000,
+      "correct": 2,
+      "explain": "",
+      "options": [
+        "=E3+F3",
+        "=E3/F3",
+        "=E3*F3",
+        "=D3-E3"
+      ]
+    },
+    {
+      "id": "qdfj2qpy",
+      "text": "Har bir mevadan ko‘rilgan zarar yoki foyda miqdori (I ustun: Tushgan pul H3, Xarajat D3) qaysi formula bilan hisoblanadi?",
+      "time": 20,
+      "type": "buttons",
+      "image": "",
+      "points": 1000,
+      "correct": 1,
+      "explain": "",
+      "options": [
+        "=D3-H3",
+        "=H3-D3",
+        "=H3+D3",
+        "=H3*D3"
+      ]
+    },
+    {
+      "id": "qp8qpolp",
+      "text": "Jadvalda umumiy xarajat, umumiy daromad va 1 kunlik foyda/zararni hisoblash uchun qaysi funksiya qo‘llaniladi?",
+      "time": 20,
+      "type": "buttons",
+      "image": "",
+      "points": 1000,
+      "correct": 2,
+      "explain": "",
+      "options": [
+        "AVERAGE()",
+        "COUNT()",
+        "SUM()",
+        "MAX()"
+      ]
+    },
+    {
+      "id": "q164pik1",
+      "text": "MS Access dasturida books jadvalidagi book_id maydoni uchun qaysi ma’lumot turi tanlanadi?",
+      "time": 20,
+      "type": "buttons",
+      "image": "",
+      "points": 1000,
+      "correct": 2,
+      "explain": "",
+      "options": [
+        "Короткий текст",
+        "Числовой",
+        "Счетчик",
+        "Дата/время"
+      ]
+    },
+    {
+      "id": "q2z156cc",
+      "text": "MS Access dasturida books jadvalidagi Pages va Price, sum maydonlari uchun qaysi ma’lumot turi belgilanadi?",
+      "time": 20,
+      "type": "buttons",
+      "image": "",
+      "points": 1000,
+      "correct": 2,
+      "explain": "",
+      "options": [
+        "Счетчик",
+        "Короткий текст",
+        "Числовой",
+        "Логический"
+      ]
+    },
+    {
+      "id": "qkv2mjhf",
+      "text": "books jadvalidan ingliz (english) va rus (russian) tilidagi kitoblarni chiqaruvchi so‘rovda qaysi kitoblar natijada chiqadi?",
+      "time": 20,
+      "type": "buttons",
+      "image": "",
+      "points": 1000,
+      "correct": 1,
+      "explain": "",
+      "options": [
+        "Meshpolvon, Tom Soyer",
+        "Pinocchio, Harry Potter, Buratino",
+        "Faqat Pinocchio va Buratino",
+        "Barcha 5 ta kitob"
+      ]
+    },
+    {
+      "id": "q4civv84",
+      "text": "MS Excel’da katakchalar diapazoni yig‘indisini hisoblaydigan funksiyaning inglizcha nomini yozing.",
+      "time": 20,
+      "type": "type",
+      "image": "",
+      "accept": [
+        "sum",
+        "SUM()",
+        "sum()"
+      ],
+      "answer": "SUM",
+      "points": 1000,
+      "explain": ""
+    },
+    {
+      "id": "qwpbiqy1",
+      "text": "Excel formulalari va Access maydon turlarini moslashtiring",
+      "time": 20,
+      "type": "match",
+      "image": "",
+      "pairs": [
+        {
+          "left": "Qolgan meva miqdori (G ustun)",
+          "right": "=C3-F3"
+        },
+        {
+          "left": "Jami pul tushumi (H ustun)",
+          "right": "=E3*F3"
+        },
+        {
+          "left": "Foyda yoki zarar (I ustun)",
+          "right": "=H3-D3"
+        },
+        {
+          "left": "book_id maydoni turi",
+          "right": "Счетчик"
+        },
+        {
+          "left": "Book name, Author, Language",
+          "right": "Короткий текст"
+        },
+        {
+          "left": "Pages, Price, sum maydonlari",
+          "right": "Числовой"
+        }
+      ],
+      "points": 1000,
+      "explain": ""
+    }
+  ]
+}
