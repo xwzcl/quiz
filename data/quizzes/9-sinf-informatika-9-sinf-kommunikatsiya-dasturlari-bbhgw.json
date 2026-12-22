@@ -1,0 +1,239 @@
+{
+  "created_at": "2026-11-14T07:08:47.27159+00:00",
+  "id": 16,
+  "slug": "9-sinf-informatika-9-sinf-kommunikatsiya-dasturlari-bbhgw",
+  "mode": "individual",
+  "title": "informatika · 9-sinf · 9-sinf: Kommunikatsiya dasturlari qamrovi. Maʼlumotlarni ",
+  "grade": 9,
+  "subject": "informatika",
+  "topic": "9-sinf: Kommunikatsiya dasturlari qamrovi. Maʼlumotlarni boshqarish dasturlari (65-bet)",
+  "book_title": "9-sinf-informatika-cambridge.json",
+  "book_file": "9-sinf-informatika-cambridge.json",
+  "page_from": 65,
+  "page_to": 71,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qhtlozm1",
+          "text": "Varaqning ikkala tomoniga avtomatik tarzda chop etish imkonini beruvchi xususiyat qanday nomlanadi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "dupleks"
+          ],
+          "answer": "Dupleks",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qw7viga6",
+          "text": "Savollarni to'g'ri javoblari bilan moslang",
+          "time": 20,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Varaqning ikkala tomoniga avtomatik tarzda chop etish imkonini beruvchi xususiyat qanday nomlanadi?",
+              "right": "Dupleks"
+            },
+            {
+              "left": "Katta sonli nashrlarni bosib chiqarish uchun qaysi turdagi printer eng mos keladi?",
+              "right": "Rangli lazerli printer"
+            },
+            {
+              "left": "Kommunikatsiya dasturlari yordamida amalga oshiriladigan asosiy jarayon qaysi?",
+              "right": "Ma'lumotlarni tarmoq (network) orqali uzatish"
+            },
+            {
+              "left": "Ma'lumotlarni boshqarish dasturlari (Database Management System) nima uchun ishlatiladi?",
+              "right": "Axborotni tartibli saqlash va qidirish uchun"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qug66nlo",
+          "text": "Varaqning ikkala tomoniga avtomatik tarzda chop etish imkonini beruvchi xususiyat qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Duplet",
+            "Triplex",
+            "DTP",
+            "Dupleks"
+          ]
+        },
+        {
+          "id": "qcstnzar",
+          "text": "Katta sonli nashrlarni bosib chiqarish uchun qaysi turdagi printer eng mos keladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Matritsali printer",
+            "Rangli lazerli printer",
+            "Purkagichli printer",
+            "Termo printer"
+          ]
+        },
+        {
+          "id": "qxn69549",
+          "text": "Kommunikatsiya dasturlari yordamida amalga oshiriladigan asosiy jarayon qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Ma'lumotlarni tarmoq (network) orqali uzatish",
+            "Operatsion tizim yadrosini yangilash",
+            "Kompyuter qismlarini diagnostika qilish",
+            "Faqat matnli fayllarni mahalliy diskka saqlash"
+          ]
+        },
+        {
+          "id": "q52piuu5",
+          "text": "Ma'lumotlarni boshqarish dasturlari (Database Management System) nima uchun ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Grafik tasvirlarni avtomatik chizish uchun",
+            "Axborotni tartibli saqlash va qidirish uchun",
+            "Faqat internet sahifalarini dizayn qilish uchun",
+            "Video fayllarni tahrirlash va kesish uchun"
+          ]
+        },
+        {
+          "id": "qw0wzp43",
+          "text": "Kommunikatsiya dasturlarining asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Matnli fayllarni faqat kompyuterda tahrirlash",
+            "Ma'lumotlarni tarmoq orqali uzatish va almashish",
+            "Printer qurilmasini sozlash va boshqarish",
+            "Operatsion tizimni yangilab borish"
+          ]
+        },
+        {
+          "id": "qib7cl54",
+          "text": "Ma'lumotlar bazasida ustun qanday atama bilan yuritiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "So'rov (Query)",
+            "Hisobot (Report)",
+            "Maydon (Field)",
+            "Yozuv (Record)"
+          ]
+        },
+        {
+          "id": "qlg49dbm",
+          "text": "Elektron pochta orqali xat yuborish uchun nima majburiy?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Xatning hajmi 10 megabaytdan ko'p bo'lishi",
+            "Qabul qiluvchining elektron pochta manzili",
+            "Xabarni shifrlash uchun maxsus kalit",
+            "Xatga biriktirilgan rasm fayli"
+          ]
+        },
+        {
+          "id": "q2k7bg1c",
+          "text": "Ma'lumotlarni boshqarish tizimi inglizchada qanday qisqartiriladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "LAN (Local Area Network)",
+            "RAM (Random Access Memory)",
+            "DBMS (Database Management System)",
+            "CPU (Central Processing Unit)"
+          ]
+        },
+        {
+          "id": "qg9470bf",
+          "text": "Tarmoqda turli xil tarmoqlarni o'zaro ulovchi qurilma qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Tarmoq kartasi (NIC)",
+            "Marshrutizator (Router)",
+            "Kommutator (Switch)",
+            "Skaner qurilmasi (Scanner)"
+          ]
+        },
+        {
+          "id": "q9umx3rh",
+          "text": "Ma'lumotlar bazasidan kerakli ma'lumotlarni izlash uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Forma (Form)",
+            "Maydon (Field)",
+            "Hisobot (Report)",
+            "So'rov (Query)"
+          ]
+        }
+      ]
+    }
+  }
+}
