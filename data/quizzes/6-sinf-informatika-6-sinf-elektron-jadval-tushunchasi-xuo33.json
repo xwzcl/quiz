@@ -1,0 +1,267 @@
+{
+  "created_at": "2026-11-10T03:40:15.368171+00:00",
+  "id": 3,
+  "slug": "6-sinf-informatika-6-sinf-elektron-jadval-tushunchasi-xuo33",
+  "mode": "individual",
+  "title": "informatika · 6-sinf · 6-sinf: Elektron jadval tushunchasi. Ma’lumotlarni elektr",
+  "grade": 6,
+  "subject": "informatika",
+  "topic": "6-sinf: Elektron jadval tushunchasi. Ma’lumotlarni elektron jadvalga kiritish (50-bet)",
+  "book_title": "6-sinf-informatika-cambridge.json",
+  "book_file": "6-sinf-informatika-cambridge.json",
+  "page_from": 50,
+  "page_to": 55,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qenghh4g",
+          "text": "Elektron jadvalda ustunlar va qatorlar kesishmasi nima deyiladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "cell",
+            "katak"
+          ],
+          "answer": "Cell",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qkbk8qyt",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Ustun",
+              "right": "Lotin harflari bilan belgilanadi"
+            },
+            {
+              "left": "Qator",
+              "right": "Raqamlar bilan belgilanadi"
+            },
+            {
+              "left": "Katak",
+              "right": "Ustun va qator kesishmasi"
+            },
+            {
+              "left": "Faol katak",
+              "right": "Tanlangan, ramkaga olingan katak"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qr846o11",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Katakcha (Cell)",
+              "right": "Ustun va qator kesishmasi"
+            },
+            {
+              "left": "Faol katakcha (Active cell)",
+              "right": "Hozirda tanlangan va ishlanayotgan katak"
+            },
+            {
+              "left": "Microsoft Excel",
+              "right": "Elektron jadval muharriri"
+            },
+            {
+              "left": "Formula",
+              "right": "Hisob-kitobni bajaruvchi ifoda"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q3gubizi",
+          "text": "Elektron jadvalda ustunlar va qatorlar kesishmasi nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Maydon (Field)",
+            "Blok (Block)",
+            "Katak (Cell)",
+            "Sahifa (Page)"
+          ]
+        },
+        {
+          "id": "qjqmg84a",
+          "text": "Elektron jadvalda ustunlar qanday belgilanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Maxsus belgilar orqali",
+            "Rim raqamlari yordamida",
+            "Arab raqamlari yordamida",
+            "Lotin alifbosi harflari bilan"
+          ]
+        },
+        {
+          "id": "qp1qfbq9",
+          "text": "Elektron jadval dasturining asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Videolarni montaj qilish",
+            "Hisob-kitoblarni avtomatlashtirish",
+            "Matnli hujjatlarni yaratish",
+            "Rasmlarni tahrirlash"
+          ]
+        },
+        {
+          "id": "q9zdblsz",
+          "text": "Elektron jadvalda qatorlar qanday belgilanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Rim raqamlari bilan",
+            "Lotin alifbosi harflari bilan",
+            "Arab raqamlari bilan",
+            "Maxsus belgilar bilan"
+          ]
+        },
+        {
+          "id": "qewamc6a",
+          "text": "Ustun va qator kesishmasidan hosil bo'lgan to'rtburchak nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Diapazon (Range)",
+            "Sahifa (Sheet)",
+            "Katakcha (Cell)",
+            "Formula (Formula)"
+          ]
+        },
+        {
+          "id": "qpomcwuw",
+          "text": "Joriy tanlangan, ma'lumot kiritilayotgan katakcha qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Faol katakcha (Active cell)",
+            "Bo'sh katakcha",
+            "Asosiy katakcha",
+            "O'chiq katakcha"
+          ]
+        },
+        {
+          "id": "qoqtv1h6",
+          "text": "Microsoft Excel elektron jadval muharriri faylining odatiy kengaytmasi qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "(.txt) formati",
+            "(.xlsx) formati",
+            "(.pptx) formati",
+            "(.docx) formati"
+          ]
+        },
+        {
+          "id": "q62bke5e",
+          "text": "Elektron jadvalga qanday ma'lumotlarni kiritish mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Son, matn va formulalar",
+            "Faqat sonli qiymatlar",
+            "Faqat matnli xabarlar",
+            "Faqat tayyor formulalar"
+          ]
+        },
+        {
+          "id": "qrkickmy",
+          "text": "Quyidagilardan qaysi biri elektron jadval dasturiga misol bo'la oladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Microsoft Access (Access)",
+            "Microsoft Excel (Excel)",
+            "Microsoft Word (Word)",
+            "Microsoft Paint (Paint)"
+          ]
+        },
+        {
+          "id": "qfqy2d9b",
+          "text": "Jadval katakchasiga formula kiritish qaysi belgi bilan boshlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Nuqta belgisi (.) bilan",
+            "Plyus belgisi (+) bilan",
+            "Foiz belgisi (%) bilan",
+            "Teng belgisi (=) bilan"
+          ]
+        }
+      ]
+    }
+  }
+}
