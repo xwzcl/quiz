@@ -1,0 +1,207 @@
+{
+  "created_at": "2026-11-20T10:02:49.879088+00:00",
+  "id": 32,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-70-dars-4vdv3",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 70-dars. Photopea: 4 ta y",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 70-dars. Photopea: 4 ta yangi bilim (Select Subject, Spot Healing — J, Liquify — Plastika, Color Dodge) va Oltin Afsonaviy Karta (FIFA/RPG Card) yaratish",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qfic9uz0",
+          "text": "Photopea dasturida rasm fondidan asosiy ob'ektni avtomatik ajratib olish uchun qaysi buyruq ishlatiladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "select"
+          ],
+          "answer": "Select",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qhd6p7xy",
+          "text": "Asboblar va ularning vazifalarini to'g'ri moslashtiring",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Select Subject",
+              "right": "Ob'ektni avtomatik ajratish"
+            },
+            {
+              "left": "Spot Healing",
+              "right": "Dog'larni tozalash"
+            },
+            {
+              "left": "Liquify",
+              "right": "Plastika va deformatsiya"
+            },
+            {
+              "left": "Color Dodge",
+              "right": "Yorqin nur effekti"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qk13e8t8",
+          "text": "Photopea dasturida rasm fondidan asosiy ob'ektni avtomatik ajratib olish uchun qaysi buyruq ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Liquify",
+            "Select Subject",
+            "Spot Healing",
+            "Color Dodge"
+          ]
+        },
+        {
+          "id": "qheal1l9",
+          "text": "Rasm sirtidagi keraksiz dog'lar va nuqtalarni tozalash uchun qaysi vosita qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Color Dodge",
+            "Liquify",
+            "Spot Healing",
+            "Select Subject"
+          ]
+        },
+        {
+          "id": "qb6ff8f4",
+          "text": "Tasvir elementlarini deformatsiya qilish va cho'zish uchun mo'ljallangan vosita qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Color Dodge",
+            "Spot Healing",
+            "Liquify",
+            "Select Subject"
+          ]
+        },
+        {
+          "id": "q9nqaups",
+          "text": "Rasmda yorqin va nurli effektlarni hosil qilishga yordam beradigan rejim qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Spot Healing",
+            "Liquify",
+            "Select Subject",
+            "Color Dodge"
+          ]
+        },
+        {
+          "id": "qo6fuqk6",
+          "text": "Oltin Afsonaviy Karta loyihasi qaysi mashhur o'yinlar uslubida yaratiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Poyga va Simulyator",
+            "Pazl va Platformer",
+            "FIFA va RPG",
+            "Strategiya va Shooter"
+          ]
+        },
+        {
+          "id": "q6xeyb7x",
+          "text": "Photopea dasturi qanday turdagi ilova hisoblanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Matn muharriri",
+            "Arxivator",
+            "Brauzer",
+            "Veb-muharrir"
+          ]
+        },
+        {
+          "id": "qalxstsj",
+          "text": "Oltin kartalarga o'ziga xos hashamatli ko'rinish berish uchun qanday ranglar gammasi ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Faqat qizil",
+            "Oltin va sariq",
+            "Qora va oq",
+            "To'q ko'k"
+          ]
+        },
+        {
+          "id": "qjzvyrnw",
+          "text": "Grafik dizaynda qatlamlar bilan ishlash ingliz tilida qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Vectors",
+            "Brushes",
+            "Filters",
+            "Layers"
+          ]
+        }
+      ]
+    }
+  }
+}
