@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-12-04T15:48:28.63181+00:00",
+  "id": 60,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-web-gemst",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: Web Dasturlash: Internet ",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: Web Dasturlash: Internet qanday ishlaydi? Sayt tuzilmasi",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "jaloldinovaominaxon3@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "q3u4tmdo",
+          "text": "Internetga ulangan har bir qurilmaning raqamli manzili nima deyiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "ip",
+            "IP",
+            "Ip"
+          ],
+          "answer": "Ip",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q4nbne6w",
+          "text": "Asosiy atamalar va ularning vazifalarini to'g'ri moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "HTML",
+              "right": "Sahifa tuzilmasi"
+            },
+            {
+              "left": "CSS",
+              "right": "Sahifa dizayni"
+            },
+            {
+              "left": "Server",
+              "right": "Ma'lumot saqlash"
+            },
+            {
+              "left": "Router",
+              "right": "Tarmoqni bog'lash"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qab8wr2w",
+          "text": "Internetga ulangan har bir qurilmaning raqamli manzili nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Brauzer",
+            "Server",
+            "IP manzil",
+            "Kabel"
+          ]
+        },
+        {
+          "id": "q4xzpw2p",
+          "text": "Veb-sahifalarni ochish va ko'rish uchun mo'ljallangan dastur nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Protsessor",
+            "Server",
+            "Brauzer",
+            "Router"
+          ]
+        },
+        {
+          "id": "qgyzuvwq",
+          "text": "Veb-sahifalarning tuzilishini yaratish uchun qaysi til ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Python",
+            "Windows",
+            "HTML",
+            "Photoshop"
+          ]
+        },
+        {
+          "id": "qe1e1k1r",
+          "text": "Veb-saytlar va fayllar saqlanadigan qudratli kompyuter nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Klaviatura",
+            "Monitor",
+            "Server",
+            "Printer"
+          ]
+        },
+        {
+          "id": "q1kcpm50",
+          "text": "Veb-sahifaning tashqi ko'rinishi va bezaklarini qaysi til boshqaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "HTML",
+            "BIOS",
+            "CSS",
+            "Python"
+          ]
+        },
+        {
+          "id": "qg4bk5eg",
+          "text": "Internet tarmog'idagi qurilmalarni o'zaro bog'lovchi qurilma qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Drayver",
+            "Kabel",
+            "Router",
+            "Ekran"
+          ]
+        },
+        {
+          "id": "qwp496xy",
+          "text": "Veb-saytning internetdagi aniq manzili qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "IP",
+            "HTML",
+            "CSS",
+            "URL"
+          ]
+        },
+        {
+          "id": "qn9975uy",
+          "text": "Internet tarmog'ining dunyo bo'ylab tarqalgan asosiy qismi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Cloud",
+            "Data",
+            "Web",
+            "Net"
+          ]
+        },
+        {
+          "id": "q1g0h6th",
+          "text": "Internetdagi ma'lumotlar joylashgan asosiy hujjat nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Veb-sahifa",
+            "Arxiv",
+            "Papka",
+            "Skaner"
+          ]
+        },
+        {
+          "id": "qe2h8dm5",
+          "text": "Ma'lumotlarni tarmoqda uzatish uchun qoidalar majmui nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Brauzer",
+            "Server",
+            "Dizayn",
+            "Protokol"
+          ]
+        }
+      ]
+    }
+  }
+}
