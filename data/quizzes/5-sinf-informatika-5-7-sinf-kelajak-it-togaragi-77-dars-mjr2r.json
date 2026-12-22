@@ -1,0 +1,209 @@
+{
+  "created_at": "2026-11-30T10:13:48.744589+00:00",
+  "id": 48,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-77-dars-mjr2r",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 77-dars. Neyrotarmoqlar: ",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 77-dars. Neyrotarmoqlar: 2027-yil Devor Taqvimi, IMAX Film Afishasi, Forbes Jurnali va Grand Final (4 ta yangi bilim + 10 ta promt)",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qjg9xxqw",
+          "text": "Kelajak IT to'garagida jami nechta prompt amalda sinab ko'rsatildi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "prompt",
+            "PROMPT",
+            "Prompt"
+          ],
+          "answer": "Prompt",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qj95pxh4",
+          "text": "Mavzu bo'yicha asosiy tushunchalarni ularning ta'riflari bilan to'g'ri moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Devor Taqvimi",
+              "right": "2027-yil uchun mo'ljallangan reja"
+            },
+            {
+              "left": "IMAX Film Afishasi",
+              "right": "Keng formatli kino vizuali"
+            },
+            {
+              "left": "Forbes Jurnali",
+              "right": "Biznes va muvaffaqiyat muhiti"
+            },
+            {
+              "left": "Grand Final",
+              "right": "Yakuniy bosqich va loyiha"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qgtrpquo",
+          "text": "2027-yil Devor Taqvimi dizaynini yaratishda asosiy neyrotarmoq vositasi qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Prompt Engine",
+            "Grid Studio",
+            "Calendar Generator",
+            "Layout Neural"
+          ]
+        },
+        {
+          "id": "qx7oqj9m",
+          "text": "IMAX Film Afishasi uchun yuqori sifatli vizual yaratishda qanday format qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Vector EPS",
+            "High Render",
+            "Cinematic IMAX",
+            "Raster 4K"
+          ]
+        },
+        {
+          "id": "qv7caz99",
+          "text": "Forbes Jurnali muqovasi dizaynida qanday neyrotarmoq uslubi afzal ko'riladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Minimalist Cover",
+            "Editorial Style",
+            "Business Realistic",
+            "Corporate Art"
+          ]
+        },
+        {
+          "id": "qbnpzklr",
+          "text": "Grand Final bosqichida ishtirokchilar nechta yangi bilim asosida ish bajarishadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "4 ta yangi bilim",
+            "5 ta yangi bilim",
+            "3 ta yangi bilim",
+            "2 ta yangi bilim"
+          ]
+        },
+        {
+          "id": "qe6tdzmy",
+          "text": "Kelajak IT to'garagida jami nechta prompt amalda sinab ko'rsatildi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "8 ta prompt",
+            "12 ta prompt",
+            "5 ta prompt",
+            "10 ta prompt"
+          ]
+        },
+        {
+          "id": "qf2w26it",
+          "text": "Neyrotarmoq yordamida yaratilgan vizuallarni yaxshilash uchun qaysi jarayon muhim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Deep Learning",
+            "Layer Blending",
+            "Prompt Engineering",
+            "Data Mining"
+          ]
+        },
+        {
+          "id": "qwu0p7sv",
+          "text": "Film afishalarini tayyorlashda qanday rang sxemasi ko'proq qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Cinematic Tone",
+            "Mono Contrast",
+            "RGB Palette",
+            "CMYK Print"
+          ]
+        },
+        {
+          "id": "qtwn8ecf",
+          "text": "Taqvim va jurnallar uchun sun'iy intellekt generatsiyasida asosiy omil nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Tezlik va hajm",
+            "Ranglar jilosi",
+            "Matn sifati",
+            "Aniqlik va moslik"
+          ]
+        }
+      ]
+    }
+  }
+}
