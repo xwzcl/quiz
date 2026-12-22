@@ -1,0 +1,224 @@
+{
+  "created_at": "2026-11-20T03:35:08.912876+00:00",
+  "id": 30,
+  "slug": "11-sinf-informatika-11-sinf-malumotlarni-intellektual-361wr",
+  "mode": "individual",
+  "title": "informatika · 11-sinf · 11-sinf: Ma’lumotlarni intellektual tahlillash (213-bet)",
+  "grade": 11,
+  "subject": "informatika",
+  "topic": "11-sinf: Ma’lumotlarni intellektual tahlillash (213-bet)",
+  "book_title": "10-11-sinf-informatika-cambridge.json",
+  "book_file": "10-11-sinf-informatika-cambridge.json",
+  "page_from": 213,
+  "page_to": 214,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "match": [
+        {
+          "id": "qaurjm6k",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Klassifikatsiya",
+              "right": "Ob'ektlarni sinflarga ajratish"
+            },
+            {
+              "left": "Klasterlash",
+              "right": "O'xshashlik bo'yicha guruhlash"
+            },
+            {
+              "left": "Regressiya",
+              "right": "Miqdoriy bog'liqlik"
+            },
+            {
+              "left": "Data Mining",
+              "right": "Bilim olish jarayoni"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qzf8di7r",
+          "text": "Ma'lumotlarni intellektual tahlil qilishning asosiy maqsadi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Yashirin qonuniyatlarni aniqlash",
+            "Faqat matn terish",
+            "Fayllarni o'chirish",
+            "Internet tezligini oshirish"
+          ]
+        },
+        {
+          "id": "qf5dj8gl",
+          "text": "Klassifikatsiya jarayoni nimani anglatadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Rasmlarni qirqish",
+            "Matnni tarjima qilish",
+            "Ob'ektlarni sinflarga ajratish",
+            "Fayllarni arxivlash"
+          ]
+        },
+        {
+          "id": "qpstpp7c",
+          "text": "Klasterlash usulining asosiy xususiyati qanday?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Parol o'rnatish",
+            "O'xshashlik bo'yicha guruhlash",
+            "Faqat bitta sinf tanlash",
+            "Ma'lumotni o'chirish"
+          ]
+        },
+        {
+          "id": "qwvm4kso",
+          "text": "Ma'lumotlar bazasidan bilim olish jarayoni qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Hardware Setup",
+            "Web Design",
+            "Network Ping",
+            "Data Mining"
+          ]
+        },
+        {
+          "id": "qrht74ye",
+          "text": "Sun'iy neyron tarmoqlar nimani modellashtiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Kompyuter fleshkasini",
+            "Inson miyasi faoliyatini",
+            "Klaviatura tugmalarini",
+            "Printer ishini"
+          ]
+        },
+        {
+          "id": "qesni80m",
+          "text": "Regressiya tahlili yordamida nima aniqlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Matn uzunligi",
+            "Miqdoriy bog'liqlik",
+            "Fayl hajmi",
+            "Faqat ranglar"
+          ]
+        },
+        {
+          "id": "q0l29moy",
+          "text": "Qarorlar daraxti qanday tuzilishga ega?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Matritsa shaklida",
+            "Chiziqli ro'yxat",
+            "Tarqoq nuqtalar",
+            "Ierarxik daraxtsimon"
+          ]
+        },
+        {
+          "id": "qjom0u2c",
+          "text": "Ma'lumotlarni dastlabki qayta ishlash bosqichida nima qilinadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Printerga yuboriladi",
+            "Faqat nusxa olinadi",
+            "Ekran o'chiriladi",
+            "Xatolardan tozalanadi"
+          ]
+        },
+        {
+          "id": "qth2p0hs",
+          "text": "Intellektual tahlilda o'qitish bosqichi nima uchun kerak?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Ovozni yozish uchun",
+            "Modelni shakllantirish uchun",
+            "Faylni saqlash uchun",
+            "Internetni ulash uchun"
+          ]
+        },
+        {
+          "id": "qay5h8on",
+          "text": "Bashorat qilish vazifasi nimaga asoslanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Tasodifiy raqamlarga",
+            "Faqat klaviaturaga",
+            "O'tgan davr ma'lumotlariga",
+            "Monitor rangiga"
+          ]
+        }
+      ]
+    }
+  }
+}
