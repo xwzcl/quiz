@@ -1,0 +1,209 @@
+{
+  "created_at": "2026-12-03T10:04:25.355609+00:00",
+  "id": 55,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-80-dars-lewvg",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 80-dars. Hayotiy AI Video",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 80-dars. Hayotiy AI Video Loyihalari (Flow AI & Arena AI): O'quvchilar uchun 5 ta real hayotiy video va 4 ta amaliy ko'nikma",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qlwfoctw",
+          "text": "Flow AI va Arena AI vositalari asosan nima uchun ishlatiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "video",
+            "VIDEO",
+            "Video"
+          ],
+          "answer": "Video",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qqk780up",
+          "text": "Atamalar va ularning vazifalarini moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Timeline",
+              "right": "Kadrlar ketma-ketligi"
+            },
+            {
+              "left": "Render",
+              "right": "Yakuniy eksport qilish"
+            },
+            {
+              "left": "Layer",
+              "right": "Video qatlami"
+            },
+            {
+              "left": "Keyframe",
+              "right": "Tayanch kadr"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q86q9khc",
+          "text": "Flow AI va Arena AI vositalari asosan nima uchun ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Matn yozish",
+            "Video yaratish",
+            "Rasm chizish",
+            "Musiqa bastalash"
+          ]
+        },
+        {
+          "id": "q9l0z7iw",
+          "text": "Video loyihalarida kadrlarni bir-biriga bog'lab turuvchi asosiy atama nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Mining",
+            "Timeline",
+            "Volume",
+            "Dataset"
+          ]
+        },
+        {
+          "id": "q8anjudk",
+          "text": "Videoni aniqroq va tiniqroq qilish jarayoni qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Storage",
+            "Render",
+            "Sharpen",
+            "Clustering"
+          ]
+        },
+        {
+          "id": "q3jb951d",
+          "text": "Tayyor video loyihasini yakuniy formatga o'tkazish jarayoni qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Render",
+            "Crop",
+            "Layer",
+            "Cloning"
+          ]
+        },
+        {
+          "id": "qdrzfkr1",
+          "text": "Videolarda turli qatlamlar bilan ishlash uchun ishlatiladigan atama qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Dataset",
+            "Mining",
+            "Volume",
+            "Layer"
+          ]
+        },
+        {
+          "id": "q6zhw9gn",
+          "text": "Arena AI yordamida yaratilgan videolarda harakat tezligini boshqarish uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Storage",
+            "Dataset",
+            "Keyframe",
+            "Clustering"
+          ]
+        },
+        {
+          "id": "q6me9w9t",
+          "text": "Suniy intellekt yordamida videolarni tahrirlashda qo'llaniladigan ma'lumotlar to'plami nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Render",
+            "Layer",
+            "Timeline",
+            "Dataset"
+          ]
+        },
+        {
+          "id": "qbyk3917",
+          "text": "Video loyihasining hajmini o'lchash yoki saqlash uchun qaysi atama ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Storage",
+            "Crop",
+            "Render",
+            "Sharpen"
+          ]
+        }
+      ]
+    }
+  }
+}
