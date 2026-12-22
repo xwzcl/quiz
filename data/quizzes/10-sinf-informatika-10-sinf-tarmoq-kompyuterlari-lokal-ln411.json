@@ -1,0 +1,294 @@
+{
+  "created_at": "2026-11-11T03:30:36.384727+00:00",
+  "id": 8,
+  "slug": "10-sinf-informatika-10-sinf-tarmoq-kompyuterlari-lokal-ln411",
+  "mode": "individual",
+  "title": "informatika · 10-sinf · 10-sinf: Tarmoq kompyuterlari. Lokal hududiy (Local area",
+  "grade": 10,
+  "subject": "informatika",
+  "topic": "10-sinf: Tarmoq kompyuterlari. Lokal hududiy (Local area networks) va global hududiy tarmoq (Wide area networks). (79-bet)",
+  "book_title": "10-11-sinf-informatika-cambridge.json",
+  "book_file": "10-11-sinf-informatika-cambridge.json",
+  "page_from": 79,
+  "page_to": 84,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qobjx6ca",
+          "text": "Lokal hududiy tarmoq (Local Area Network - LAN) qanday qurilmalarni birlashtiradi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "lan",
+            "faqat bitta xona yoki binodagi kompyuterlarni"
+          ],
+          "answer": "LAN",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qze2g4q1",
+          "text": "Atamalar va ularning ta'riflarini moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "LAN (Local Area Network)",
+              "right": "Lokal hududiy tarmoq"
+            },
+            {
+              "left": "WAN (Wide Area Network)",
+              "right": "Global hududiy tarmoq"
+            },
+            {
+              "left": "Kommutator (Switch)",
+              "right": "Tarmoq qurilmalarini o'zaro ulovchi vosita"
+            },
+            {
+              "left": "Marshrutizator (Router)",
+              "right": "Turli tarmoqlarni o'zaro bog'lovchi qurilma"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qtai0sff",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "LAN (Lokal hududiy tarmoq)",
+              "right": "Cheklangan hududdagi qurilmalarni biriktiradi"
+            },
+            {
+              "left": "WAN (Global hududiy tarmoq)",
+              "right": "Keng ko'lamli hududlarni o'zaro ulaydi"
+            },
+            {
+              "left": "Router (Marshrutizator)",
+              "right": "Tarmoqlararo ma'lumot yo'naltiruvchi qurilma"
+            },
+            {
+              "left": "Switch (Kommutator)",
+              "right": "Tarmoq ichidagi tugunlarni bog'lovchi vosita"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "q6i2kse2",
+          "text": "Tarmoq turlari va ularning asosiy vositalarini to'g'ri moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Lokal tarmoq (LAN)",
+              "right": "Cheklangan hududni birlashtiradi"
+            },
+            {
+              "left": "Global tarmoq (WAN)",
+              "right": "Butun dunyo tarmoqlarini qamrab oladi"
+            },
+            {
+              "left": "Kommutator (Switch)",
+              "right": "Lokal tarmoq tugunlarini ulaydi"
+            },
+            {
+              "left": "Marshrutizator (Router)",
+              "right": "Tarmoqlararo ma'lumot yo'naltiradi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qrrxdapc",
+          "text": "Lokal hududiy tarmoq (Local Area Network - LAN) qanday hududni qamrab oladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Faqat bitta shahar hududidagi tarmoqlarni o'zaro ulaydi",
+            "Faqat bitta xona yoki binodagi qurilmalarni birlashtiradi",
+            "Butun yer yuzidagi barcha mamlakatlarni o'zaro bog'laydi",
+            "Faqat bitta davlat ichidagi tarmoqlarni birlashtiradi"
+          ]
+        },
+        {
+          "id": "qrqjtdko",
+          "text": "Global hududiy tarmoq (Wide Area Network - WAN) qaysi ko'lamdagi tarmoqlarni birlashtiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Faqat bitta o'quv markazi xonalarini o'zaro ulaydi",
+            "Faqat bitta bino ichidagi kompyuterlarni o'zaro bog'laydi",
+            "Butun yer yuzi va mamlakatlararo hududlarni qamrab oladi",
+            "Faqat bitta kichik shahar hududini to'liq qamrab oladi"
+          ]
+        },
+        {
+          "id": "q23k903n",
+          "text": "Lokal hududiy tarmoq (Local Area Network - LAN) qanday qurilmalarni birlashtiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Mamlakat miqyosidagi tarmoqlarni o'zaro (LAN)",
+            "Faqat sun'iy yo'ldosh aloqalarini (LAN)",
+            "Butun dunyo bo'ylab barcha kompyuterlarni (LAN)",
+            "Faqat bitta xona yoki binodagi kompyuterlarni (LAN)"
+          ]
+        },
+        {
+          "id": "qg8te1j7",
+          "text": "Tarmoqlarni bir-biriga ulashda xabarlarni uzatish yo'nalishini tanlovchi qurilma nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Modem qurilmasi",
+            "Tarmoq adapteri",
+            "Kommutator (Switch)",
+            "Marshrutizator (Router)"
+          ]
+        },
+        {
+          "id": "qaipahaa",
+          "text": "Lokal tarmoqdagi tugunlarni o'zaro bog'lovchi asosiy qurilma qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Kommutator (Switch)",
+            "Printer qurilmasi",
+            "Server stansiyasi",
+            "Kabel tarmog'i"
+          ]
+        },
+        {
+          "id": "qby46de9",
+          "text": "Global tarmoqlarning eng yirik va mashhur vakili qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Intranet tizimi",
+            "Internet tarmog'i",
+            "Ekstranet tarmog'",
+            "Lokal tarmoqlar"
+          ]
+        },
+        {
+          "id": "qytmgvvn",
+          "text": "Lokal tarmoqda asosiy ma'lumotlarni saqlovchi va tarqatuvchi kuchli kompyuter qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Server kompyuter",
+            "Tranzit qurilma",
+            "Mijoz kompyuter",
+            "Terminal qurilma"
+          ]
+        },
+        {
+          "id": "q1fx5wyn",
+          "text": "Tarmoqdagi ma'lumotlarni himoya qilish uchun ishlatiladigan dasturiy-apparat vositasi nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Bredmauer (Firewall)",
+            "Kommutator qurilmasi",
+            "Antivirus tizimi",
+            "Translyator dasturi"
+          ]
+        },
+        {
+          "id": "q4mbuv5p",
+          "text": "Lokal tarmoqlarda kabel turi sifatida eng ko'p ishlatiladigan vosita qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Radio to'lqinlar",
+            "Koaksial kabel",
+            "O'ralgan juftlik",
+            "Optik tola kabel"
+          ]
+        },
+        {
+          "id": "qf2l3c4n",
+          "text": "Global tarmoqlarda ma'lumotlar almashinuvi qanday asosiy qoida yordamida amalga oshiriladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "TCP IP protokoli",
+            "FTP fayl tizimi",
+            "DNS nomlash tartib",
+            "HTTP tarmoq xati"
+          ]
+        }
+      ]
+    }
+  }
+}
