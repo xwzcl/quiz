@@ -1,0 +1,266 @@
+{
+  "created_at": "2026-11-21T06:06:18.656702+00:00",
+  "id": 33,
+  "slug": "9-sinf-informatika-9-sinf-tahlil-va-loyihalash-92-bet-ton2s",
+  "mode": "individual",
+  "title": "informatika · 9-sinf · 9-sinf: Tahlil va loyihalash (92-bet)",
+  "grade": 9,
+  "subject": "informatika",
+  "topic": "9-sinf: Tahlil va loyihalash (92-bet)",
+  "book_title": "9-sinf-informatika-cambridge.json",
+  "book_file": "9-sinf-informatika-cambridge.json",
+  "page_from": 92,
+  "page_to": 96,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qhxydpz5",
+          "text": "Loyihalash bosqichida tizim talablarini aniqlash uchun qaysi tahlil usuli qo'llaniladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "requirement"
+          ],
+          "answer": "Requirement",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qc8q6ram",
+          "text": "Atamalarni moslashtiring",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Analysis",
+              "right": "Tahlil qilish"
+            },
+            {
+              "left": "Design",
+              "right": "Loyihalash"
+            },
+            {
+              "left": "Testing",
+              "right": "Sinovdan o'tkazish"
+            },
+            {
+              "left": "Deployment",
+              "right": "Amaliyotga joriy etish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qgsrncos",
+          "text": "Atamalarni ularning to'g'ri ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Dataset",
+              "right": "Ma'lumotlar to'plami"
+            },
+            {
+              "left": "Layer",
+              "right": "Qatlam"
+            },
+            {
+              "left": "Storage",
+              "right": "Saqlash joyi"
+            },
+            {
+              "left": "Render",
+              "right": "Tayyorlash jarayoni"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q8xpsptn",
+          "text": "Loyihalash bosqichida tizim talablarini aniqlash uchun qaysi tahlil usuli qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Network Routing",
+            "Code Refactoring",
+            "Data Encryption",
+            "Requirement Analysis"
+          ]
+        },
+        {
+          "id": "qfs11f4r",
+          "text": "Tahlil bosqichida tizim talablarini to'plash uchun qaysi usul eng ko'p qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Renderlash",
+            "Kompilyatsiya",
+            "Animatsiya",
+            "So'rovnoma"
+          ]
+        },
+        {
+          "id": "q5tuo1o8",
+          "text": "Loyihalash jarayonida ma'lumotlar to'plamini ifodalovchi inglizcha atama qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Dataset",
+            "Timeline",
+            "Filter",
+            "Layer"
+          ]
+        },
+        {
+          "id": "q3sorpiw",
+          "text": "Tizim arxitekturasini loyihalashda qatlamlar tushunchasi uchun qaysi so'z ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Render",
+            "Volume",
+            "Layer",
+            "Storage"
+          ]
+        },
+        {
+          "id": "qnjy85c4",
+          "text": "Ma'lumotlarni qayta ishlash va tahlil qilish jarayoni qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Data Mining",
+            "Clustering",
+            "Hosting",
+            "Keyframe"
+          ]
+        },
+        {
+          "id": "qtnyjk9b",
+          "text": "Obyektlarni o'xshash xususiyatlari bo'yicha guruhlarga ajratish jarayoni nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Clustering",
+            "Rendering",
+            "Filtering",
+            "Editing"
+          ]
+        },
+        {
+          "id": "q1rqu793",
+          "text": "Tizimda axborotlarni saqlash va boshqarish joyi qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Storage",
+            "Server",
+            "Volume",
+            "Network"
+          ]
+        },
+        {
+          "id": "qa5jr3cn",
+          "text": "Loyiha natijasini yakuniy ko'rinishga keltirish jarayoni qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Layer",
+            "Dataset",
+            "Mining",
+            "Render"
+          ]
+        },
+        {
+          "id": "qhaprodw",
+          "text": "Ulkan hajmli va tez o'zgaruvchan axborotlar oqimi qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Small Data",
+            "Big Data",
+            "Fast Data",
+            "Hard Data"
+          ]
+        },
+        {
+          "id": "qfyxzl2g",
+          "text": "Tizim loyihasini yaratishda xavfsizlikni ta'minlash uchun qaysi bosqich muhim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Tarqatish",
+            "O'chirish",
+            "Murakkablashtirish",
+            "Himoyalash"
+          ]
+        }
+      ]
+    }
+  }
+}
