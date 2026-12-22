@@ -1,0 +1,267 @@
+{
+  "created_at": "2026-11-16T07:13:38.190796+00:00",
+  "id": 20,
+  "slug": "9-sinf-informatika-9-sinf-olchov-dasturlari-boshqaruv-xfiuq",
+  "mode": "individual",
+  "title": "informatika · 9-sinf · 9-sinf: Oʻlchov dasturlari. Boshqaruv dasturlaridagi mikr",
+  "grade": 9,
+  "subject": "informatika",
+  "topic": "9-sinf: Oʻlchov dasturlari. Boshqaruv dasturlaridagi mikroprotsessorlar (74-bet)",
+  "book_title": "9-sinf-informatika-cambridge.json",
+  "book_file": "9-sinf-informatika-cambridge.json",
+  "page_from": 74,
+  "page_to": 77,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qsqjaejf",
+          "text": "O'lchov dasturlarida fizik kattaliklarni raqamli ko'rinishga o'tkazish uchun nima ishlatiladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "aro",
+            "analog-raqamli o'zgartirgich"
+          ],
+          "answer": "ARO",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qwsar8de",
+          "text": "Atamalar va ularning vazifalarini to'g'ri moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Analog-raqamli o'zgartirgich (ARO)",
+              "right": "Signalni raqamli kodga aylantiradi"
+            },
+            {
+              "left": "Datchik (Sensor)",
+              "right": "Atrof-muhit parametrlarini o'lchaydi"
+            },
+            {
+              "left": "Mikroprotsessor",
+              "right": "Boshqaruv buyruqlarini bajaradi"
+            },
+            {
+              "left": "Raqamli-analog o'zgartirgich (RAO)",
+              "right": "Raqamni analog signalga o'tkazadi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "q6hkaoqj",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Mikroprotsessor",
+              "right": "Ma'lumotlarni qabul qilib tahlil qiluvchi qurilma"
+            },
+            {
+              "left": "Datchik (Sensor)",
+              "right": "Tashqi muhit parametrlarini o'lchovchi qurilma"
+            },
+            {
+              "left": "Vizualizatsiya",
+              "right": "Ma'lumotlarni grafik ko'rinishda aks ettirish"
+            },
+            {
+              "left": "Teskari aloqa",
+              "right": "Tizim ishini nazorat qilish va sozlash mexanizmi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qjp01p90",
+          "text": "O'lchov dasturlarida fizik kattaliklarni raqamli ko'rinishga o'tkazish uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Signallarni kuchaytirgich (Amplifier)",
+            "Elektr impulslari generatori (Generator)",
+            "Analog-raqamli o'zgartirgich (ARO)",
+            "Raqamli-analog o'zgartirgich (RAO)"
+          ]
+        },
+        {
+          "id": "qfgrasoa",
+          "text": "Boshqaruv dasturlarida tashqi muhit parametrlarini o'lchab, mikroprotsessorga uzatuvchi qurilma?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Ovoz kuchaytiruvchi dinamiklar",
+            "Ma'lumotlarni chiqaruvchi ekranlar",
+            "Matnli ma'lumot printerlari",
+            "Atrof-muhit datchiklari (Sensors)"
+          ]
+        },
+        {
+          "id": "q7awmq0d",
+          "text": "O'lchov dasturlarida signalni qayta ishlash uchun ishlatiladigan asosiy qurilma qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Ma'lumotlarni qabul qilish va tahlil qilish (Mikroprotsessor)",
+            "Faqat elektr quvvatini taqsimlash mexanizmi",
+            "Ekranga faqat qora-oq tasvir chiqarish",
+            "Ma'lumotlarni faqat qattiq diskda saqlash"
+          ]
+        },
+        {
+          "id": "q7qyakvo",
+          "text": "Boshqaruv dasturlarida qo'llaniladigan datchiklar qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Tashqi muhit parametrlarini o'lchash (Sensor)",
+            "Dasturning ish tezligini oshiruvchi qism",
+            "Ma'lumotlarni internetga uzatish vositasi",
+            "Kompyuterning asosiy xotirasini kengaytirish"
+          ]
+        },
+        {
+          "id": "qkglxhtu",
+          "text": "O'lchov dasturlari asosan qaysi sohada keng qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Ilmiy tadqiqotlar va tajribalarda",
+            "Kompyuter o'yinlarini yaratishda",
+            "Faqat matnli hujjatlarni tahrirlashda",
+            "Internet sahifalarini dizayn qilishda"
+          ]
+        },
+        {
+          "id": "qqkze5zf",
+          "text": "Mikroprotsessorlar boshqaruv dasturlarida qanday signalni o'tkazishda qatnashadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Matnli fayllarni to'g'ridan-to'g'ri ovozga",
+            "Analog signallarni raqamli ko'rinishga",
+            "Raqamli signallarni qog'ozga chiqarishga",
+            "Ovozni faqat qora-oq rasmga o'tkazish"
+          ]
+        },
+        {
+          "id": "qfcveqig",
+          "text": "Boshqaruv dasturlarida ijro etuvchi mexanizmlar nimani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Dastur kodini kompilyatsiya qilish vazifasi",
+            "Elektr toki kuchlanishini o'lchash qurilmasi",
+            "Faqat ma'lumotlarni qog'ozga yozib olish",
+            "Buyruqlarni bajarib, harakat hosil qilish (Actuator)"
+          ]
+        },
+        {
+          "id": "qewapewz",
+          "text": "O'lchov natijalarini kompyuter ekranida grafik ko'rinishda aks ettirish nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Formatlash (Formatting) jarayoni",
+            "Vizualizatsiya (Visualization) jarayoni",
+            "Arxivlash (Archiving) jarayoni",
+            "Kompilyatsiya (Compilation) jarayoni"
+          ]
+        },
+        {
+          "id": "qmb0i881",
+          "text": "Mikroprotsessorli boshqaruv tizimlarida teskari aloqa nima uchun kerak?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Dasturning hajmini kichraytirish uchun",
+            "Tizim ishini nazorat qilish va sozlash",
+            "Kompyuterni favqulodda o'chirish uchun",
+            "Internet tarmog'ining tezligini oshirish"
+          ]
+        },
+        {
+          "id": "qqmjw9i0",
+          "text": "O'lchov dasturlarining asosiy afzalligi nimadan iborat?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Yuqori aniqlik va tezkorlik",
+            "Qog'oz sarfining doimo ko'pligi",
+            "Faqat qo'lda ishlash imkoniyati",
+            "Murakkab va sekin o'rnatish jarayoni"
+          ]
+        }
+      ]
+    }
+  }
+}
