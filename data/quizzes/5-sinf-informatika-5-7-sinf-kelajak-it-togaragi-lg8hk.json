@@ -1,0 +1,192 @@
+{
+  "created_at": "2026-11-11T10:54:39.792647+00:00",
+  "id": 10,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-lg8hk",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: Pollinations.ai: O'yin qa",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: Pollinations.ai: O'yin qahramonlari va fon rasmlarini generatsiya qilish",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "match": [
+        {
+          "id": "qur70x9g",
+          "text": "Match the AI generation terms with their definitions.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Prompt",
+              "right": "Text instruction for AI"
+            },
+            {
+              "left": "PNG",
+              "right": "Image format with transparency"
+            },
+            {
+              "left": "Pixel art",
+              "right": "Retro game visual style"
+            },
+            {
+              "left": "Pollinations.ai",
+              "right": "AI image generator tool"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qoqfogki",
+          "text": "What is the primary function of Pollinations.ai?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Generating AI images",
+            "Writing program code",
+            "Editing video files",
+            "Compiling music tracks"
+          ]
+        },
+        {
+          "id": "q58ap83z",
+          "text": "Which keyword helps create a game character in cartoon style?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "System code block",
+            "Cartoon style",
+            "Plain document",
+            "Raw data table"
+          ]
+        },
+        {
+          "id": "qq32vnab",
+          "text": "Why are AI tools useful for creating game backgrounds?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "They translate game text into other languages",
+            "They save time and offer unique visuals",
+            "They fix bugs in the game engine",
+            "They automatically write game code"
+          ]
+        },
+        {
+          "id": "qb4uolws",
+          "text": "What is a 'prompt' in AI image generation?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "A password manager tool",
+            "A hardware cooling system",
+            "A computer virus scanner",
+            "A text description of the desired image"
+          ]
+        },
+        {
+          "id": "q0htbdeq",
+          "text": "Which image format best supports transparent backgrounds?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "MP3 format",
+            "ZIP format",
+            "TXT format",
+            "PNG format"
+          ]
+        },
+        {
+          "id": "q6rorger",
+          "text": "What does adding 'pixel art' to a prompt do?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Makes the image look like retro video games",
+            "Increases the file size to maximum",
+            "Turns the image into plain text",
+            "Converts the image into a 3D model"
+          ]
+        },
+        {
+          "id": "qpbepdge",
+          "text": "How can you change the generated image in Pollinations.ai?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "By unplugging the internet router",
+            "By modifying the text prompt",
+            "By rebooting the computer hardware",
+            "By changing the monitor resolution"
+          ]
+        },
+        {
+          "id": "q2bq5g1n",
+          "text": "What should a game background prompt include for best results?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Environment details and lighting style",
+            "The user's secret password",
+            "Only a single random number",
+            "A list of computer hardware specs"
+          ]
+        }
+      ]
+    }
+  }
+}
