@@ -1,0 +1,209 @@
+{
+  "created_at": "2026-12-09T10:55:39.193908+00:00",
+  "id": 68,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-84-dars-ai-sq8hn",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 84-dars. AI da 'Ko'zga Ko",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 84-dars. AI da 'Ko'zga Ko'rinmas Dunyo' (Fan, Mikro-olam va Koinot) Videosini Yaratish (Flow AI & Arena AI): 4 ta yangi bilim va 5 ta ilmiy video promti",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qutsmdwr",
+          "text": "Vatan va tarix mavzusidagi videolarda sun'iy intellekt orqali nima hosil qilinadi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "video",
+            "VIDEO",
+            "Video"
+          ],
+          "answer": "Video",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qqzzxj4m",
+          "text": "Atamalarni ularning to'g'ri ta'riflari bilan moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Flow AI",
+              "right": "Video yaratish platformasi"
+            },
+            {
+              "left": "Arena AI",
+              "right": "Video generatsiya vositasi"
+            },
+            {
+              "left": "Promt",
+              "right": "AI uchun matnli buyruq"
+            },
+            {
+              "left": "Hujjatli video",
+              "right": "Tarix va kelajakni yorituvchi asar"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qfwtdpuw",
+          "text": "Flow AI va Arena AI vositalari qanday turdagi kontent yaratish uchun ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Musiqiy trek",
+            "Matnli maqola",
+            "Video va animatsiya",
+            "3D modellar"
+          ]
+        },
+        {
+          "id": "qnwcm0ty",
+          "text": "Vatan va tarix mavzusidagi videolarda sun'iy intellekt orqali nima hosil qilinadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Jadval va diagrammalar",
+            "Tarmoq sozlamalari",
+            "Epik video promtlar",
+            "Kompyuter viruslari"
+          ]
+        },
+        {
+          "id": "q4h8o34b",
+          "text": "Kelajak O'zbekiston hujjatli videosida asosiy video yaratish uchun qaysi platforma qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Excel",
+            "Notepad",
+            "Flow AI",
+            "Paint"
+          ]
+        },
+        {
+          "id": "qb0826gw",
+          "text": "Arena AI vositasi bu jarayonda qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Matnni tarjima qilish",
+            "Video generatsiya qilish",
+            "Internet tezligini o'lchash",
+            "Ma'lumotlarni tahlil qilish"
+          ]
+        },
+        {
+          "id": "qhxjrls2",
+          "text": "Sun'iy intellekt yordamida video yaratishda beriladigan qisqa ko'rsatma nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Skript",
+            "Promt",
+            "Algoritm",
+            "Kod"
+          ]
+        },
+        {
+          "id": "qfzj7jhm",
+          "text": "Kelajak IT to'garagida yaratiladigan videolarning asosiy yo'nalishlaridan biri qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Faqat o'yinlar",
+            "Robototexnika",
+            "Kiberxavfsizlik",
+            "O'zbekiston tarixi"
+          ]
+        },
+        {
+          "id": "qpt6g9jp",
+          "text": "Video generatsiya qilishda dars davomida nechta yangi bilim berib o'tildi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "8 ta",
+            "2 ta",
+            "4 ta",
+            "6 ta"
+          ]
+        },
+        {
+          "id": "ql58fhk3",
+          "text": "Epik video promtlar soni ushbu darsda nechta qilib belgilangan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "6 ta",
+            "4 ta",
+            "5 ta",
+            "3 ta"
+          ]
+        }
+      ]
+    }
+  }
+}
