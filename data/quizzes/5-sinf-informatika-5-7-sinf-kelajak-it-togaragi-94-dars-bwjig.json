@@ -1,0 +1,209 @@
+{
+  "created_at": "2026-12-19T10:14:00.7831+00:00",
+  "id": 82,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-94-dars-bwjig",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 94-dars. HTML Jadval va A",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 94-dars. HTML Jadval va Anketa Yaratish: <input>, <table>, <tr>, <td> va AI Bilan Dars Jadvali Sayti",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "q7xrz4qz",
+          "text": "HTMLda jadval yaratish uchun qaysi teg ishlatiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "table",
+            "TABLE",
+            "table"
+          ],
+          "answer": "table",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qurzjgcr",
+          "text": "Teglar va ularning vazifalarini moslashtiring",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "<table>",
+              "right": "Jadval asosi"
+            },
+            {
+              "left": "<tr>",
+              "right": "Jadval qatori"
+            },
+            {
+              "left": "<td>",
+              "right": "Jadval katagi"
+            },
+            {
+              "left": "<input>",
+              "right": "Kiritish maydoni"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qh29bevt",
+          "text": "HTMLda jadval yaratish uchun qaysi teg ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "<tr>",
+            "<input>",
+            "<td>",
+            "<table>"
+          ]
+        },
+        {
+          "id": "qpnf96uf",
+          "text": "Jadvalda qator hosil qilish uchun qaysi teg qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "<table>",
+            "<form>",
+            "<td>",
+            "<tr>"
+          ]
+        },
+        {
+          "id": "qsrq7dm0",
+          "text": "Jadval katagini yaratish uchun qaysi teg ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "<input>",
+            "<tr>",
+            "<td>",
+            "<table>"
+          ]
+        },
+        {
+          "id": "qnirj80n",
+          "text": "Anketa uchun ma'lumot kiritish maydoni qaysi teg?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "<td>",
+            "<tr>",
+            "<input>",
+            "<table>"
+          ]
+        },
+        {
+          "id": "qcw3iakw",
+          "text": "AI yordamida dars jadvalini tuzishda nima muhim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Error",
+            "Prompt",
+            "Tag",
+            "Style"
+          ]
+        },
+        {
+          "id": "q1lahwlw",
+          "text": "Web sahifada formalar yaratish uchun qaysi teg ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "<input>",
+            "<table>",
+            "<form>",
+            "<tr>"
+          ]
+        },
+        {
+          "id": "q2qjtkhr",
+          "text": "Ma'lumotlarni tartibli ko'rsatish uchun nima qulay?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Form",
+            "Input",
+            "Prompt",
+            "Table"
+          ]
+        },
+        {
+          "id": "qwvkx8jp",
+          "text": "Sun'iy intellekt yordamchisi qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Row",
+            "AI Bot",
+            "Tag",
+            "Table"
+          ]
+        }
+      ]
+    }
+  }
+}
