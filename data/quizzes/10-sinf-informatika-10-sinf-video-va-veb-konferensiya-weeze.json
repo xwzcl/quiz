@@ -1,0 +1,268 @@
+{
+  "created_at": "2026-11-25T04:12:33.28919+00:00",
+  "id": 40,
+  "slug": "10-sinf-informatika-10-sinf-video-va-veb-konferensiya-weeze",
+  "mode": "individual",
+  "title": "informatika · 10-sinf · 10-sinf: Video va veb konferensiya. Videokonferensiyanin",
+  "grade": 10,
+  "subject": "informatika",
+  "topic": "10-sinf: Video va veb konferensiya. Videokonferensiyaning jamiyatga taʼsiri (90-bet)",
+  "book_title": "10-11-sinf-informatika-cambridge.json",
+  "book_file": "10-11-sinf-informatika-cambridge.json",
+  "page_from": 90,
+  "page_to": 96,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qmfjoltw",
+          "text": "Videokonferensiya o'tkazish uchun nima talab etiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "internet",
+            "INTERNET",
+            "Internet"
+          ],
+          "answer": "Internet",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q1lnlf9p",
+          "text": "Atamalar va ularning tavsiflarini moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Zoom",
+              "right": "Videokonferensiya dasturi"
+            },
+            {
+              "left": "Mikrofon",
+              "right": "Ovozni uzatish vositasi"
+            },
+            {
+              "left": "Kamera",
+              "right": "Tasvirni uzatish moslamasi"
+            },
+            {
+              "left": "Screen Sharing",
+              "right": "Ekran tasvirini ulashish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qcrode6n",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Zoom",
+              "right": "Videokonferensiya dasturi"
+            },
+            {
+              "left": "Mikrofon",
+              "right": "Ovoz yozish qurilmasi"
+            },
+            {
+              "left": "Kamera",
+              "right": "Tasvirga olish qurilmasi"
+            },
+            {
+              "left": "Screen Sharing",
+              "right": "Ekran tasvirini ulashish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q589klux",
+          "text": "Videokonferensiya o'tkazish uchun nima talab etiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Elektr lampochka",
+            "Faqat qog'oz",
+            "Ovoz kuchaytirgich",
+            "Internet va kamera"
+          ]
+        },
+        {
+          "id": "q7iw4dax",
+          "text": "Internet orqali real vaqt rejimida ovozli va video muloqot nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Lokal tarmoq",
+            "Fayl server",
+            "Brauzer",
+            "Web konferensiya"
+          ]
+        },
+        {
+          "id": "q8q1iwnz",
+          "text": "Videokonferensiya uchun asosiy kirish qurilmasi qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Printer",
+            "Stabilizator",
+            "Flesh xotira",
+            "Kamera va mikrofon"
+          ]
+        },
+        {
+          "id": "qco2t572",
+          "text": "Videokonferensiyaning jamiyatga ijobiy ta'siri nimadan iborat?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Internet tezligi",
+            "Kompyuter narxi",
+            "Dastur hajmi",
+            "Masofaviy ta'lim"
+          ]
+        },
+        {
+          "id": "qs8w1qoh",
+          "text": "Veb konferensiya o'tkazish uchun mo'ljallangan dastur qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Paint",
+            "Microsoft Word",
+            "Zoom",
+            "Notepad"
+          ]
+        },
+        {
+          "id": "q577rvct",
+          "text": "Video qo'ng'iroq sifati birinchi navbatda nimaga bog'liq?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Monitor rangi",
+            "Klaviatura turi",
+            "Internet tezligi",
+            "Klaster hajmi"
+          ]
+        },
+        {
+          "id": "qok8h2oc",
+          "text": "Konferensiyaga ruxsatsiz kirishning oldini olish uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Kabel",
+            "Parol",
+            "Printer",
+            "Skaner"
+          ]
+        },
+        {
+          "id": "qt9usxe8",
+          "text": "Ekrandagi ma'lumotni boshqalarga ko'rsatish funksiyasi qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Screen Sharing",
+            "Rendering",
+            "Data Mining",
+            "Clustering"
+          ]
+        },
+        {
+          "id": "qd8vrbh1",
+          "text": "Biznesda videokonferensiyalardan foydalanish nimani tejaydi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Dastur kodi",
+            "Vaqt va mablag'",
+            "Xotira hajmi",
+            "Elektr toki"
+          ]
+        },
+        {
+          "id": "qypsbmih",
+          "text": "Ovozni eshitish uchun qaysi qurilma ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Karnay",
+            "Skaner",
+            "Sichqoncha",
+            "Kamera"
+          ]
+        }
+      ]
+    }
+  }
+}
