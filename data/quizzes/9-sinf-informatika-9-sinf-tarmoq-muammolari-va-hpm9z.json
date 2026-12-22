@@ -1,0 +1,294 @@
+{
+  "created_at": "2026-11-10T05:00:38.588558+00:00",
+  "id": 4,
+  "slug": "9-sinf-informatika-9-sinf-tarmoq-muammolari-va-hpm9z",
+  "mode": "individual",
+  "title": "informatika · 9-sinf · 9-sinf: Tarmoq muammolari va kommunikatsiya (50-bet)",
+  "grade": 9,
+  "subject": "informatika",
+  "topic": "9-sinf: Tarmoq muammolari va kommunikatsiya (50-bet)",
+  "book_title": "9-sinf-informatika-cambridge.json",
+  "book_file": "9-sinf-informatika-cambridge.json",
+  "page_from": 50,
+  "page_to": 56,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qdjfe96v",
+          "text": "Internet tarmog'idagi ikkita qurilma o'rtasida ma'lumotlarni uzatishning eng maqbul yo'lini tanlaydigan qurilma nima deb ataladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "router",
+            "marshrutizator"
+          ],
+          "answer": "Router",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "ql3mor8l",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Modem rejimi",
+              "right": "Smartfonni noutbuk uchun modem sifatida ishlatish jarayoni"
+            },
+            {
+              "left": "Josus dastur",
+              "right": "Parollarni oʻgʻirlashda ishlatiladigan istalmagan dastur"
+            },
+            {
+              "left": "Faks mashinasi",
+              "right": "Telefon tarmogʻi orqali qogʻoz nusxasini yuboruvchi qurilma"
+            },
+            {
+              "left": "Audio konferensiya",
+              "right": "Telefon uskunasi orqali oʻtkaziladigan majlis"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qj7q0cq0",
+          "text": "Atamalarni ularning to'g'ri ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Marshrutizator",
+              "right": "Ma'lumot uzatish yo'lini tanlaydi"
+            },
+            {
+              "left": "Kommutator",
+              "right": "Lokal tarmoq qurilmalarini ulaydi"
+            },
+            {
+              "left": "Modem",
+              "right": "Signallarni raqamli va analogga aylantiradi"
+            },
+            {
+              "left": "Fayrvol",
+              "right": "Tarmoq xavfsizligini ta'minlaydi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qia4xxfv",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Kommutator (Switch)",
+              "right": "Lokal tarmoq qurilmalarini ulovchi vosita"
+            },
+            {
+              "left": "Marshrutizator (Router)",
+              "right": "Tarmoqlararo ma'lumot uzatuvchi qurilma"
+            },
+            {
+              "left": "Ping",
+              "right": "Ma'lumot uzatishdagi kechikish vaqti"
+            },
+            {
+              "left": "Mbps",
+              "right": "Tarmoq tezligini o'lchash birligi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qj0hcbh6",
+          "text": "Smartfonni noutbuk uchun modem sifatida ishlatish jarayoni qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Wi-Fi hotspot",
+            "Router rejimi",
+            "Modem rejimi",
+            "Tarmoq xavfsizligi"
+          ]
+        },
+        {
+          "id": "qqp2ckgq",
+          "text": "Foydalanuvchining harakatlarini yozib oladigan va parollarni oʻgʻirlashda ishlatiladigan istalmagan dastur nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Antivirus",
+            "Josus dastur",
+            "Himoya devori",
+            "Tarmoq administratori"
+          ]
+        },
+        {
+          "id": "q7qgqesq",
+          "text": "Tarmoq administratori muammolar yuzaga kelishining oldini olish uchun foydalanadigan siyosat nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Tarmoq xavfsizligi",
+            "Sanoat josusligi",
+            "Faksimil aloqa",
+            "Elektron pochta"
+          ]
+        },
+        {
+          "id": "qogziik0",
+          "text": "Telefon tarmogʻi orqali qogʻoz hujjatning nusxasini yuboradigan va qabul qiladigan qurilma qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Video kamera",
+            "Displey ekrani",
+            "Marshrutizator",
+            "Faks mashinasi"
+          ]
+        },
+        {
+          "id": "qbp7ac61",
+          "text": "Alohida abonentlar orasida telefon uskunasi orqali oʻtkaziladigan majlis nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Veb-konferensiya",
+            "Video-konferensiya",
+            "Audio konferensiya",
+            "Internet kafe"
+          ]
+        },
+        {
+          "id": "qjb4nd08",
+          "text": "Poyezd bektlari, aeroportlar va mehmonxonalar kabi jamoat joylaridan nimani topish mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Server stansiyalari",
+            "Faks mashinalari",
+            "Wi-Fi hotspotlar",
+            "Internet-kafe kompyuterlari"
+          ]
+        },
+        {
+          "id": "qcu22f8b",
+          "text": "Internet tarmog'idagi ikkita qurilma o'rtasida ma'lumotlarni uzatishning eng maqbul yo'lini tanlaydigan qurilma nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Modem (Modem)",
+            "Kommutator (Switch)",
+            "Marshrutizator (Router)",
+            "Tarmoq kartasi (NIC)"
+          ]
+        },
+        {
+          "id": "q8ri9ux5",
+          "text": "Tarmoqda ma'lumotlar uzatish tezligini o'lchash asosiy birligi qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Kilobayt",
+            "Gigabayt",
+            "Megabit per sekund (Mbps)",
+            "Gerts"
+          ]
+        },
+        {
+          "id": "q750lzy1",
+          "text": "Lokal tarmoqdagi kompyuterlarni o'zaro bog'lovchi asosiy tarmoq qurilmasi nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Kommutator (Switch)",
+            "Klaviatura",
+            "Skaner",
+            "Printer"
+          ]
+        },
+        {
+          "id": "qqrhu2c9",
+          "text": "Kompyuter tarmoqlarida paketlar almashinuvidagi kechikish vaqti qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Protsessor",
+            "Ping",
+            "Interfeys",
+            "Trayver"
+          ]
+        }
+      ]
+    }
+  }
+}
