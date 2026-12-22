@@ -1,0 +1,267 @@
+{
+  "created_at": "2026-11-13T03:33:25.74211+00:00",
+  "id": 13,
+  "slug": "11-sinf-informatika-11-sinf-elektron-tijorat-va-internet-a5dr3",
+  "mode": "individual",
+  "title": "informatika · 11-sinf · 11-sinf: Elektron tijorat va internet banking nima? (211",
+  "grade": 11,
+  "subject": "informatika",
+  "topic": "11-sinf: Elektron tijorat va internet banking nima? (211-bet)",
+  "book_title": "10-11-sinf-informatika-cambridge.json",
+  "book_file": "10-11-sinf-informatika-cambridge.json",
+  "page_from": 211,
+  "page_to": 212,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qe4vs3k2",
+          "text": "Elektron to'lov tizimlarida xavfsizlikni oshirish uchun nima ishlatiladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "otp",
+            "bir martalik sms-kodlar"
+          ],
+          "answer": "OTP",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qgh96o09",
+          "text": "Atamalarni ularning to'g'ri ta'riflari bilan moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Internet banking",
+              "right": "Masofaviy bank xizmatlari tizimi"
+            },
+            {
+              "left": "Elektron tijorat",
+              "right": "Tarmoq orqali amalga oshiriladigan savdo"
+            },
+            {
+              "left": "Plastik karta",
+              "right": "Naqdsiz hisob-kitob vositasi"
+            },
+            {
+              "left": "Onlayn to'lov",
+              "right": "Internet orqali bajariladigan to'lov amaliyoti"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qwsaxwoc",
+          "text": "Elektron tijorat modellarini ularning ta'rifiga moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "B2B",
+              "right": "Korxonadan korxonaga"
+            },
+            {
+              "left": "B2C",
+              "right": "Korxonadan iste'molchiga"
+            },
+            {
+              "left": "C2C",
+              "right": "Iste'molchidan iste'molchiga"
+            },
+            {
+              "left": "G2C",
+              "right": "Davlatdan fuqaroga"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qf35892t",
+          "text": "Elektron tijorat (E-commerce) deganda nima tushuniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Faqatgina bankomatlar orqali naqd pul yechish amaliyoti",
+            "Mobil aloqa operatorlari xizmatlarini boshqarish tizimi",
+            "Kompyuter dasturlarini tarmoqqa yuklash texnologiyasi",
+            "Tovarlar va xizmatlarni Internet tarmog'i orqali oldi-sotdi qilish jarayoni"
+          ]
+        },
+        {
+          "id": "qab1wap5",
+          "text": "Internet banking (Internet banking) xizmatining asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Faqat plastik kartochkalarni naqd pulga almashtirib berish",
+            "Internet tezligini oshirish va tarmoq xavfsizligini ta'minlash",
+            "Shaxsiy kompyuter qismlarini internet orqali yangilash",
+            "Bank filialiga bormasdan masofadan turib hisobvaraqlarni boshqarish"
+          ]
+        },
+        {
+          "id": "q64rjbdb",
+          "text": "B2C elektron tijorat modelining asosiy mazmuni nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Iste'molchidan korxonaga savdo",
+            "Davlatdan korxonaga xizmat",
+            "Korxonadan iste'molchiga savdo",
+            "Korxonadan korxonaga savdo"
+          ]
+        },
+        {
+          "id": "qmxqgkhf",
+          "text": "B2B elektron tijorat modelining asosiy ishtirokchilari kimlar?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Korxonalar va kompaniyalar",
+            "Iste'molchi va chakana savdo",
+            "Faqat jismoniy shaxslar",
+            "Davlat va xususiy banklar"
+          ]
+        },
+        {
+          "id": "qyma0oh5",
+          "text": "Internet banking tizimining an'anaviy bank xizmatidan asosiy ustunligi qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Komissiya haqining yo'qligi",
+            "Doimiy ofisga borish sharti",
+            "Masofadan turib 24/7 boshqarish",
+            "Faqat naqd pul yechib olish"
+          ]
+        },
+        {
+          "id": "q4og1o88",
+          "text": "Elektron to'lov tizimlarida xavfsizlikni oshirish uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Bankomatda kartani qoldirish",
+            "Bir martalik SMS-kodlar (OTP)",
+            "Parolni pochta orqali yuborish",
+            "Faqat qog'oz cheklarni saqlash"
+          ]
+        },
+        {
+          "id": "q1q35rf8",
+          "text": "C2C elektron tijorat modeliga qaysi biri misol bo'ladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Zavodning ulgurji savdo qilish jarayoni",
+            "Davlat xaridlari portalidan foydalanish",
+            "Supermarketdan oziq-ovqat xaridi",
+            "Jismoniy shaxsning boshqasiga narsa sotishi"
+          ]
+        },
+        {
+          "id": "q1rd9mne",
+          "text": "Elektron tijoratning an'anaviy savdoga nisbatan kamchiligi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Do'konni ijaraga olish xarajatlari",
+            "Yetkazib berish tezligining yuqoriligi",
+            "Mahsulotni ushlab ko'ra olmaslik",
+            "Narxlarning doimiy arzon bo'lishi"
+          ]
+        },
+        {
+          "id": "qz34jfma",
+          "text": "Mobil banking ilovalarining internet bankingdan asosiy farqi nimada?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Faqat naqd pul bilan operatsiya qilishi",
+            "Internet aloqasini talab etmasligi",
+            "Maxsus smartfon ilovasi orqali ishlashi",
+            "Faqat kompyuterda ishlashida"
+          ]
+        },
+        {
+          "id": "qe7yj84k",
+          "text": "Internet banking orqali to'lov qilganda ma'lumotlarni shifrlash uchun qaysi texnologiya muhim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Matnli muharrirlarning shifrlari",
+            "SSL/TLS xavfsizlik protokollari",
+            "Fayllarni arxivlash dasturlari",
+            "Video va audio tahrirlash vositasi"
+          ]
+        }
+      ]
+    }
+  }
+}
