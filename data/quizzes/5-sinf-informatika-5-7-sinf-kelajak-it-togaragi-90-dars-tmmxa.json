@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-12-15T10:22:43.620183+00:00",
+  "id": 77,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-90-dars-tmmxa",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 90-dars. HTML Asoslari: 4",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 90-dars. HTML Asoslari: 4 ta Kerakli Teg (<h1>, <p>, <button>, <a>) va 5 ta Sodda Amaliy Kod",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "q6877zwt",
+          "text": "Foydalanuvchi bosishi mumkin bo'lgan interaktiv tugma qaysi teg orqali yaratiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "button",
+            "BUTTON",
+            "button"
+          ],
+          "answer": "button",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q4er88zt",
+          "text": "HTML teglarini vazifalariga moslang.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "<h1>",
+              "right": "Katta sarlavha"
+            },
+            {
+              "left": "<p>",
+              "right": "Matn abzasi"
+            },
+            {
+              "left": "<button>",
+              "right": "Interaktiv tugma"
+            },
+            {
+              "left": "<a>",
+              "right": "Gipermatn havolasi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qegzdcuz",
+          "text": "HTML hujjatida eng asosiy sarlavha qaysi teg yordamida yoziladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "<p>",
+            "<h1>",
+            "<button>",
+            "<a>"
+          ]
+        },
+        {
+          "id": "q6u9ujis",
+          "text": "Matnli qismlarni (abzaslarni) hosil qilish uchun qaysi teg ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "<p>",
+            "<a>",
+            "<h1>",
+            "<button>"
+          ]
+        },
+        {
+          "id": "qlcbea3h",
+          "text": "Foydalanuvchi bosishi mumkin bo'lgan interaktiv tugma qaysi teg orqali yaratiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "<h1>",
+            "<p>",
+            "<button>",
+            "<a>"
+          ]
+        },
+        {
+          "id": "qobsg48t",
+          "text": "Boshqa sahifaga o'tish uchun ishlatiladigan gipermatnli havola tegi qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "<p>",
+            "<button>",
+            "<a>",
+            "<h1>"
+          ]
+        },
+        {
+          "id": "qz58nwtj",
+          "text": "<a> tegida havola manzilini ko'rsatish uchun qaysi atribut ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "src",
+            "url",
+            "link",
+            "href"
+          ]
+        },
+        {
+          "id": "qpjykbm8",
+          "text": "HTML qisqartmasi to'g'ri berilgan javobni toping.",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "High Transfer Modern Language",
+            "Hyper Tool Multi Language",
+            "Hyperlink Text Making Language",
+            "HyperText Markup Language"
+          ]
+        },
+        {
+          "id": "qlh9e2q2",
+          "text": "Veb-sahifaning foydalanuvchiga ko'rinadigan asosiy qismi qaysi teg ichiga yoziladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "body",
+            "head",
+            "html",
+            "title"
+          ]
+        },
+        {
+          "id": "qq7twv4z",
+          "text": "HTML tegidagi yopuvchi tegni ochuvchi tegdan farqlovchi belgi qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "-",
+            "#",
+            "/",
+            "!"
+          ]
+        },
+        {
+          "id": "q4196772",
+          "text": "<button>Bos</button> kodi sahifada qanday natija beradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Havola matni",
+            "Bosiladigan tugma",
+            "Matnli abzas",
+            "Katta sarlavha"
+          ]
+        },
+        {
+          "id": "qn3ynpix",
+          "text": "<a href='google.com'>Google</a> kodi nima vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Sarlavha qo'yadi",
+            "Tugma yaratadi",
+            "Matnni qalinlashtiradi",
+            "Google sahifasiga havola"
+          ]
+        }
+      ]
+    }
+  }
+}
