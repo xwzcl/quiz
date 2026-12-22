@@ -1,0 +1,209 @@
+{
+  "created_at": "2026-12-04T09:40:02.243386+00:00",
+  "id": 58,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-81-dars-ai-ssa8a",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 81-dars. AI da Qisqa 3D M",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 81-dars. AI da Qisqa 3D Multfilm (Ertak Loyihasi) Yaratish (Flow AI & Arena AI): Qahramon izchilligi, ssenariy va 5 ta 3D multfilm promti",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qa5fj3op",
+          "text": "Sun'iy intellektga beriladigan matnli buyruqlar qanday nomlanadi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "prompt",
+            "PROMPT",
+            "Prompt"
+          ],
+          "answer": "Prompt",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q07knlzo",
+          "text": "Atamalarni moslashtiring",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Flow AI",
+              "right": "Multfilm yaratish vositasi"
+            },
+            {
+              "left": "Prompt",
+              "right": "Sun'iy intellektga buyruq"
+            },
+            {
+              "left": "Ssenariy",
+              "right": "Voqealar ketma-ketligi"
+            },
+            {
+              "left": "Consistency",
+              "right": "Qahramon izchilligi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q4hly6no",
+          "text": "Flow AI va Arena AI dasturlari asosiy qaysi maqsad uchun ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Matnli hujjat tahrirlash",
+            "Jadval tuzish",
+            "3D multfilm yaratish",
+            "Tarmoqni sozlash"
+          ]
+        },
+        {
+          "id": "q212gepr",
+          "text": "Multfilm qahramonining har bir kadrda bir xil ko'rinishini saqlash nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Filtering",
+            "Rendering",
+            "Consistency",
+            "Scripting"
+          ]
+        },
+        {
+          "id": "qch8fvb7",
+          "text": "3D multfilm yaratishda syujet ketma-ketligini belgilovchi hujjat nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Arxiv",
+            "Dizayn",
+            "Ssenariy",
+            "Shrift"
+          ]
+        },
+        {
+          "id": "q27v7rp3",
+          "text": "Sun'iy intellektga beriladigan matnli buyruqlar qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Bug",
+            "Prompt",
+            "Pixel",
+            "Layer"
+          ]
+        },
+        {
+          "id": "qvvcndyw",
+          "text": "5-7 sinf o'quvchilari uchun mo'ljallangan ushbu loyiha qaysi formatga oid?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Matn format",
+            "Vektor format",
+            "3D format",
+            "2D format"
+          ]
+        },
+        {
+          "id": "q0rlekqt",
+          "text": "Ertak loyihasida qahramon izchilligini ta'minlash uchun nima muhim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Tasodifiy ranglar",
+            "Internet tezligi",
+            "Katta hajmli fayl",
+            "Aniq promptlar"
+          ]
+        },
+        {
+          "id": "qpkr6urq",
+          "text": "Arena AI vositasi asosan qaysi jarayonda yordam beradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Internetni ulash",
+            "Faylni arxivlash",
+            "Ovoz yozish",
+            "Generatsiya qilish"
+          ]
+        },
+        {
+          "id": "qgj743fx",
+          "text": "Tayyor 3D multfilmni yakuniy ko'rinishga keltirish jarayoni nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Export",
+            "Copy",
+            "Import",
+            "Render"
+          ]
+        }
+      ]
+    }
+  }
+}
