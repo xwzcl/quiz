@@ -1,0 +1,535 @@
+{
+  "created_at": "2026-12-15T04:36:32.793573+00:00",
+  "id": 75,
+  "slug": "9-sinf-ii-chorak-2-bsb-30-savol-siiua",
+  "mode": "individual",
+  "title": "9-sinf II chorak 2-BSB (30 savol)",
+  "grade": null,
+  "subject": null,
+  "topic": null,
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "text",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qh9al4qr",
+          "text": "Telefon qo‘ng‘irog‘i orqali amalga oshiriladigan firibgarlik hujumining inglizcha nomini yozing.",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "vishing"
+          ],
+          "answer": "Vishing",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qvoq6bqo",
+          "text": "Maxfiylik funksiyalari va kiberhujum turlarini moslashtiring",
+          "time": 20,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Tarix va cookie saqlanmaydigan rejim",
+              "right": "InPrivate"
+            },
+            {
+              "left": "Qalqib chiquvchi oynalarni to‘sish",
+              "right": "Pop-up blocker"
+            },
+            {
+              "left": "Elektron pochta orqali aldash",
+              "right": "Phishing"
+            },
+            {
+              "left": "Telefon qo‘ng‘irog‘i orqali aldash",
+              "right": "Vishing"
+            },
+            {
+              "left": "SMS orqali aldash",
+              "right": "Smishing"
+            },
+            {
+              "left": "Xavfsiz shifrlangan protokol",
+              "right": "HTTPS / SSL"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q4a3sl1s",
+          "text": "«Kitobxonlik haftaligi» afishasi (katta sarlavha, bitta asosiy rasm, sana-vaqt, joy va qisqa chaqiriq) uchun qaysi DTP shabloni eng mos keladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "A shablon (katta sarlavha + rasm + qisqa blok)",
+            "B shablon (3 ustunli buklet)",
+            "C shablon (ko‘p matnli hujjat)",
+            "Hech biri mos emas"
+          ]
+        },
+        {
+          "id": "qcdztcgr",
+          "text": "Afishadagi B shablon asosan qaysi turdagi nashrlar uchun mo‘ljallangan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Katta plakat",
+            "Uch ustunli buklet yoki broshyura",
+            "Rasmiy ariza",
+            "Jadval"
+          ]
+        },
+        {
+          "id": "qcpip3gh",
+          "text": "Afishada sarlavha, sana-vaqt va joy ma’lumotlarini o‘quvchi tez ko‘rishi uchun qaysi formatlash yechimi eng samarali?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Kichik kulrang shrift",
+            "Katta, qalin (Bold) va kontrast rangli shrift",
+            "Barcha matnni bir xil o‘lchamda yozish",
+            "Fon bilan bir xil rang tanlash"
+          ]
+        },
+        {
+          "id": "qmk8vlhg",
+          "text": "Afishada rasm va matnning tartibli joylashuvi nimaga yordam beradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Fayl hajmini oshirishga",
+            "Ma’lumotni tez, oson va tushunarli o‘qishga",
+            "Ranglarni kamaytirishga",
+            "Matnni yashirishga"
+          ]
+        },
+        {
+          "id": "qvv701zc",
+          "text": "Afishani nashr qilishdan oldin imlo va grammatik xatolarni tekshirish uchun qaysi vositadan foydalaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Zoom (Kattalashtirish)",
+            "Imlo tekshiruvi (Spell Check / F7)",
+            "Crop (Qirqish)",
+            "Print Preview"
+          ]
+        },
+        {
+          "id": "qg9kqej7",
+          "text": "Boshqaruv dasturida FD(n) buyrug‘i nimani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Orqaga n qadam yuradi",
+            "Oldinga n qadam yuradi",
+            "Chapga 90° buriladi",
+            "O‘ngga 90° buriladi"
+          ]
+        },
+        {
+          "id": "qeu0kl51",
+          "text": "Boshqaruv dasturida BK(n) buyrug‘i nimani anglatadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Oldinga n qadam",
+            "Orqaga n qadam",
+            "Chapga burilish",
+            "To‘xtash"
+          ]
+        },
+        {
+          "id": "qppwo7ey",
+          "text": "LEFT va RIGHT buyruqlari obyektni necha gradusga buradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "45°",
+            "90°",
+            "180°",
+            "360°"
+          ]
+        },
+        {
+          "id": "qaswvrfm",
+          "text": "REPEAT k [...] buyrug‘ining vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Buyruqlarni o‘chiradi",
+            "Qavs ichidagi buyruqlarni k marta takrorlaydi",
+            "Faqat 1 marta bajaradi",
+            "Tezlikni pasaytiradi"
+          ]
+        },
+        {
+          "id": "qhwbsl65",
+          "text": "Obyekt S (C2) nuqtadan G2 nuqtagacha (har katak 1 qadam) borishi uchun qaysi buyruq yoziladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "FD(2)",
+            "FD(3)",
+            "FD(4)",
+            "FD(5)"
+          ]
+        },
+        {
+          "id": "qtfvcws3",
+          "text": "G2 nuqtadan yuqoriga (G5 gacha) burilish va yurish uchun qaysi buyruqlar ketma-ketligi to‘g‘ri?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "RIGHT FD(3)",
+            "LEFT FD(3)",
+            "LEFT FD(4)",
+            "BK(3)"
+          ]
+        },
+        {
+          "id": "q1ehyw0j",
+          "text": "S (C2) nuqtadan boshlab to‘liq to‘rtburchak yo‘lni bosib o‘tish uchun REPEAT bilan qisqartirilgan to‘g‘ri yozuv qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "REPEAT 4 [FD(4) LEFT]",
+            "REPEAT 2 [FD(4) LEFT FD(3) LEFT]",
+            "REPEAT 3 [FD(3) RIGHT]",
+            "REPEAT 2 [FD(4) RIGHT FD(3) RIGHT]"
+          ]
+        },
+        {
+          "id": "q0z8to8k",
+          "text": "To‘liq harakat yakunida (REPEAT 2 [FD(4) LEFT FD(3) LEFT]) obyekt qaysi nuqtada va qayerga qarab to‘xtaydi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "G5 nuqtada, tepaga",
+            "C5 nuqtada, chapga",
+            "C2 (S) nuqtada, o‘ng tomonga",
+            "G2 nuqtada, pastga"
+          ]
+        },
+        {
+          "id": "qltivmbo",
+          "text": "Savdo tashkiloti yangi tizimni avval faqat bitta filialda 2 hafta sinab ko‘rishi qaysi joriy etish usuliga kiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "To‘g‘ridan-to‘g‘ri almashtirish (Direct)",
+            "Parallel joriy etish",
+            "Tajriba tariqasida joriy etish (Pilot)",
+            "Bosqichma-bosqich (Phased)"
+          ]
+        },
+        {
+          "id": "qtit52mh",
+          "text": "Tajriba tariqasida (Pilot) joriy etish usulining asosiy afzalligi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Hamma filial birdaniga o‘tadi",
+            "Xavf kamayadi va xatolar kichik ko‘lamda aniqlanadi",
+            "Sinov shart bo‘lmaydi",
+            "Eski tizim darhol o‘chiriladi"
+          ]
+        },
+        {
+          "id": "q3rb9ez8",
+          "text": "Pilot usulida sinov filiali xodimlari uchun qanday kamchilik yuzaga kelishi mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Xodimlar umuman ishlamaydi",
+            "Yangi tizimdagi dastlabki xatolar tufayli qo‘shimcha qiyinchilik va yuklama bo‘ladi",
+            "Boshqa filiallar yopiladi",
+            "Internet o‘chadi"
+          ]
+        },
+        {
+          "id": "qwk2n0ft",
+          "text": "Sinov filialida tayyorlangan xodimlar keyingi bosqichda qanday foyda keltiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Ishdan ketadi",
+            "Boshqa filiallar xodimlarini o‘qitish va yordam berishda ko‘maklashadi",
+            "Faqat eski tizimda ishlaydi",
+            "Ma’lumotlarni o‘chiradi"
+          ]
+        },
+        {
+          "id": "qxcl8sfs",
+          "text": "Tizimni barcha filiallarga joriy qilishdan oldin sinovda aniqlangan muammolar bilan nima qilish kerak?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "E’tiborsiz qoldirish",
+            "Tuzatish va tizimni qayta tekshirish",
+            "Faqat narxini oshirish",
+            "Filiallarni yopish"
+          ]
+        },
+        {
+          "id": "qthcewgv",
+          "text": "Internet Explorer’da brauzer yopilgach, ko‘rilgan sahifalar tarixi saqlanmasligi uchun qaysi rejim ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Pop-up blocker",
+            "InPrivate",
+            "Location",
+            "Bookmarks"
+          ]
+        },
+        {
+          "id": "q4obyie7",
+          "text": "Veb-saytlarga kompyuterning joylashuv ma’lumotini olishni taqiqlash uchun qaysi funksiya o‘chiriladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "InPrivate",
+            "Pop-up blocker",
+            "Location (Joylashuv)",
+            "Download manager"
+          ]
+        },
+        {
+          "id": "qse42uow",
+          "text": "O‘z-o‘zidan ochiladigan reklama va qalqib chiquvchi oynalarni cheklash uchun nima yoqiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "InPrivate",
+            "Pop-up blocker",
+            "Location",
+            "History"
+          ]
+        },
+        {
+          "id": "qg2936nx",
+          "text": "Umumiy kompyuterda InPrivate rejimi foydalanuvchiga qanday yordam beradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Internet tezligini 10 barobar oshiradi",
+            "Tarix, cookie va parollar saqlanib qolishining oldini oladi",
+            "Viruslarni davolaydi",
+            "Ekranni yoritadi"
+          ]
+        },
+        {
+          "id": "qo1do3gr",
+          "text": "Elektron pochta orqali «Bank hisobingiz bloklandi, havolani bosing» degan yolg‘on xabar qaysi hujum turiga kiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Vishing",
+            "Smishing",
+            "Phishing",
+            "DDoS"
+          ]
+        },
+        {
+          "id": "qaaul3t7",
+          "text": "Telefon qo‘ng‘irog‘i orqali o‘zini bank xodimi deb tanishtirib karta PIN-kodini so‘rash nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Phishing",
+            "Vishing",
+            "Smishing",
+            "Spam"
+          ]
+        },
+        {
+          "id": "qghb8fpo",
+          "text": "SMS orqali «Siz sovrin yutdingiz, havolani bosing» deb keladigan firibgarlik xabari qaysi turga kiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Phishing",
+            "Vishing",
+            "Smishing",
+            "Firewall"
+          ]
+        },
+        {
+          "id": "qa0ov6pz",
+          "text": "Shubhali xabar yoki qo‘ng‘iroq kelganda foydalanuvchi bajarishi kerak bo‘lgan eng xavfsiz amal qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Darhol havolaga kirish",
+            "PIN-kodni aytish",
+            "Havolani bosmaslik, kod bermaslik va rasmiy manbadan tekshirish",
+            "Do‘stlarga tarqatish"
+          ]
+        },
+        {
+          "id": "qg8zp7ww",
+          "text": "https:// manzilidagi «s» harfi nimani bildiradi va SSL nima vazifa bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Speed — tezlashtiradi",
+            "Secure — SSL ma’lumotlarni shifrlab xavfsiz uzatadi",
+            "Simple — soddalashtiradi",
+            "Save — fayl saqlaydi"
+          ]
+        },
+        {
+          "id": "qif3ahpz",
+          "text": "Bulutli texnologiyalarda serverlar ma’lumotlarni saqlashda qanday vazifa bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Ma’lumotlarni faqat fleshkada saqlaydi",
+            "Ma’lumotlarni masofaviy serverda saqlab, internet orqali istalgan qurilmadan foydalanishni ta’minlaydi",
+            "Kompyuterni o‘chiradi",
+            "Faqat rasm chizadi"
+          ]
+        }
+      ]
+    }
+  }
+}
