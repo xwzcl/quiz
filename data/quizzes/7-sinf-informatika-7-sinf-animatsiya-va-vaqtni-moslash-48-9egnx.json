@@ -1,0 +1,268 @@
+{
+  "created_at": "2026-12-07T04:27:58.072861+00:00",
+  "id": 64,
+  "slug": "7-sinf-informatika-7-sinf-animatsiya-va-vaqtni-moslash-48-9egnx",
+  "mode": "individual",
+  "title": "informatika · 7-sinf · 7-sinf: Animatsiya va vaqtni moslash (48-bet)",
+  "grade": 7,
+  "subject": "informatika",
+  "topic": "7-sinf: Animatsiya va vaqtni moslash (48-bet)",
+  "book_title": "7-sinf-informatika-cambridge.json",
+  "book_file": "7-sinf-informatika-cambridge.json",
+  "page_from": 48,
+  "page_to": 50,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qfqbk6pw",
+          "text": "Animatsiyalarning aniq ko'rinishini tomosha qilish uchun qaysi tugma bosiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "animation",
+            "ANIMATION",
+            "Animation"
+          ],
+          "answer": "Animation",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qm9elb59",
+          "text": "Atamalarni moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Effect Options",
+              "right": "Qo'shimcha parametrlarni topish"
+            },
+            {
+              "left": "On click",
+              "right": "Sichqoncha bilan bosilganda boshlanish"
+            },
+            {
+              "left": "Duration",
+              "right": "Animatsiya davomiyligini belgilash"
+            },
+            {
+              "left": "Animation Pane",
+              "right": "Animatsiyalar ro'yxatini ko'rish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qn6h4kvx",
+          "text": "Atamalarni ularning vazifalariga moslang.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Duration",
+              "right": "Animatsiya davomiyligi"
+            },
+            {
+              "left": "Delay",
+              "right": "Kechikish vaqti"
+            },
+            {
+              "left": "Animation Pane",
+              "right": "Boshqaruv paneli"
+            },
+            {
+              "left": "Trigger",
+              "right": "Ishga tushirish sharti"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q5cngd93",
+          "text": "Qo'shimcha parametrlar qaysi tugma orqali topiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Animation Pane",
+            "Start",
+            "Duration",
+            "Effect Options"
+          ]
+        },
+        {
+          "id": "q25w4k7z",
+          "text": "Kontentning uchib ketish yo'nalishini qaysi animatsiyada tanlash mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Fade",
+            "Fly In",
+            "Float In",
+            "Zoom"
+          ]
+        },
+        {
+          "id": "qoiagj3u",
+          "text": "Sichqoncha bilan bosilganda animatsiya boshlanishini bildiruvchi parametr qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "With Previous",
+            "After Previous",
+            "On click",
+            "Duration"
+          ]
+        },
+        {
+          "id": "qtjuaalr",
+          "text": "Kirish va chiqish animatsiyalari uchun mos vaqt odatda qancha?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "4 – 5 soniya",
+            "0.5 – 1 soniya",
+            "3 – 4 soniya",
+            "2 – 3 soniya"
+          ]
+        },
+        {
+          "id": "q97shclc",
+          "text": "Animatsiyalarning aniq ko'rinishini tomosha qilish uchun qaysi tugma bosiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Animation Pane",
+            "Duration",
+            "Effect Options",
+            "Start"
+          ]
+        },
+        {
+          "id": "qyqewb0m",
+          "text": "Animation Pane oynasi ekranning qaysi tomonida ochiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "O'ng tomonida",
+            "Yuqori qismida",
+            "Markazida",
+            "Chap tomonida"
+          ]
+        },
+        {
+          "id": "q3i1vieo",
+          "text": "Animatsiyaning davomiyligini o'zgartirish uchun qaysi parametr ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Effect",
+            "Delay",
+            "Trigger",
+            "Duration"
+          ]
+        },
+        {
+          "id": "qsrgzd3x",
+          "text": "Animatsiya boshlanishidan oldingi kutish vaqtini belgilovchi parametr qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Delay",
+            "Start",
+            "Trigger",
+            "Duration"
+          ]
+        },
+        {
+          "id": "qyogcswg",
+          "text": "Tayyorlangan animatsiyalarni boshqarish va ularning vaqtini tartibga solish uchun qaysi panel ochiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Selection Pane",
+            "Animation Pane",
+            "Task Pane",
+            "Format Pane"
+          ]
+        },
+        {
+          "id": "q3605jmx",
+          "text": "Vaqtni moslash jarayonida animatsiya tezligini oshirish uchun uning davomiyligini nima qilish kerak?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "O'zgartirmaslik",
+            "Kamaytirish",
+            "Oshirish",
+            "O'chirish"
+          ]
+        }
+      ]
+    }
+  }
+}
