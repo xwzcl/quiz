@@ -1,0 +1,240 @@
+{
+  "created_at": "2026-11-10T10:57:03.916692+00:00",
+  "id": 6,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-6vfza",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: Pollinations.ai va Craiyo",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: Pollinations.ai va Craiyon: Ro'yxatdan o'tmasdan SI orqali rasm yaratish",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qn8b738r",
+          "text": "Sun'iy intellekt yordamida rasm yaratishda matnli buyruq nima deb ataladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "prompt",
+            "prompt"
+          ],
+          "answer": "Prompt",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qgy06zeg",
+          "text": "Atamalarni ularning ta'riflari bilan to'g'ri moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Pollinations.ai",
+              "right": "Ro'yxatdan o'tmasdan rasm chizuvchi SI"
+            },
+            {
+              "left": "Craiyon",
+              "right": "DALL-E mini nomi bilan tanilgan SI"
+            },
+            {
+              "left": "Prompt",
+              "right": "Rasm yaratish uchun matnli buyruq"
+            },
+            {
+              "left": "AI",
+              "right": "Sun'iy intellekt tushunchasi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qxysja7y",
+          "text": "Pollinations.ai xizmatining asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Matnli buyruqdan rasm chizish",
+            "Video fayllarni tahrirlash",
+            "Matnni ovozga aylantirish",
+            "Dasturlash kodini yozish"
+          ]
+        },
+        {
+          "id": "qh5dg2ao",
+          "text": "Craiyon orqali rasm yaratish uchun nima qilish kerak?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Ro'yxatdan o'tish shart",
+            "Pulli obuna sotib olish",
+            "Maxsus dastur o'rnatish",
+            "Saytga kirib buyruq yozish"
+          ]
+        },
+        {
+          "id": "qscghfz1",
+          "text": "Sun'iy intellekt yordamida rasm yaratishda matnli buyruq nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Query (Query)",
+            "Prompt (Prompt)",
+            "Code (Code)",
+            "Script (Script)"
+          ]
+        },
+        {
+          "id": "qrdawb90",
+          "text": "Pollinations.ai va Craiyon kabi xizmatlarning asosiy qulayligi nimada?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Ro'yxatdan o'tmasdan ishlashi",
+            "Professional rassom bo'lishi",
+            "Faqat internetsiz ishlashi",
+            "Faqat pulli xizmat ko'rsatishi"
+          ]
+        },
+        {
+          "id": "q42nyzz6",
+          "text": "Sun'iy intellekt atamasining inglizcha qisqartmasi qanday?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Grafik muharrir (GM)",
+            "Internet tarmog'i (IT)",
+            "Dasturlash tili (DT)",
+            "Sun'iy intellekt (AI)"
+          ]
+        },
+        {
+          "id": "qp3v9ytq",
+          "text": "Craiyon dastlab qanday nom bilan tanilgan edi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Stable Diffusion (Stable Diffusion)",
+            "Photoshop (Photoshop)",
+            "DALL-E mini (DALL-E mini)",
+            "Midjourney (Midjourney)"
+          ]
+        },
+        {
+          "id": "qd3p93la",
+          "text": "Rasm yaratishda prompt ko'pincha qaysi tilda yozilsa yaxshi natija beradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Ingliz tilida (English)",
+            "Faqat lotin tilida",
+            "Maxsus shifrlarda",
+            "Qadimgi alifboda"
+          ]
+        },
+        {
+          "id": "qwqgeyz5",
+          "text": "Pollinations.ai xizmatida tayyor bo'lgan rasmni nima qilish mumkin?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Faqat nusxalash mumkin",
+            "Faqat ekranda ko'rish",
+            "Kompyuterga yuklab olish",
+            "Faqat do'stlarga atash"
+          ]
+        },
+        {
+          "id": "qzy7yaqf",
+          "text": "SI rasm chizish jarayonida birinchi navbatda nimaga tayanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Faqat qora rangga",
+            "Faqat chizma chiziqqa",
+            "Faqat tayyor fotoga",
+            "Matnli tavsifga (Prompt)"
+          ]
+        },
+        {
+          "id": "qine1ftm",
+          "text": "Ushbu veb-xizmatlardan foydalanish uchun eng muhim shart nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Maxsus fleshka ulash",
+            "Kuchli video karta bo'lishi",
+            "Internet aloqasi mavjudligi",
+            "Dasturlashni bilish"
+          ]
+        }
+      ]
+    }
+  }
+}
