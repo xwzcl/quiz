@@ -1,0 +1,240 @@
+{
+  "created_at": "2026-11-13T04:22:05.571414+00:00",
+  "id": 14,
+  "slug": "11-sinf-informatika-11-sinf-elektron-pul-otkazmalari-xzfrs",
+  "mode": "individual",
+  "title": "informatika · 11-sinf · 11-sinf: Elektron pul oʻtkazmalari. Zaxiralarni avtomati",
+  "grade": 11,
+  "subject": "informatika",
+  "topic": "11-sinf: Elektron pul oʻtkazmalari. Zaxiralarni avtomatik boshqarish (212-bet)",
+  "book_title": "10-11-sinf-informatika-cambridge.json",
+  "book_file": "10-11-sinf-informatika-cambridge.json",
+  "page_from": 212,
+  "page_to": 213,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qamdark8",
+          "text": "Elektron toʻlov tizimlarida xavfsizlikni taʼminlash uchun nima ishlatiladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "encryption",
+            "shifrlash (encryption) protokollari"
+          ],
+          "answer": "Encryption",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qrqk155m",
+          "text": "Atamalarni ularning toʻgʻri ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Elektron pul oʻtkazmasi",
+              "right": "Bank hisobvaraqlari orasida masofadan mablagʻ yoʻnaltirish"
+            },
+            {
+              "left": "Minimal qoldiq",
+              "right": "Yangi buyurtma berish kerak boʻlgan eng kam daraja"
+            },
+            {
+              "left": "Internet-banking",
+              "right": "Masofadan turib bank xizmatlarini boshqarish tizimi"
+            },
+            {
+              "left": "Shifrlash (Encryption)",
+              "right": "Ma'lumotlarni xavfsiz himoyalash usuli"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qeolumpo",
+          "text": "Elektron pul oʻtkazmalari nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Aksiyalar savdosi va birja operatsiyalari",
+            "Bank hisobvaraqlari orasida masofadan turib mablagʻ oʻtkazish",
+            "Qogʻoz cheklarni chop etish jarayoni",
+            "Naqd pulni sanash va saqlash qurilmasi"
+          ]
+        },
+        {
+          "id": "qfz258w3",
+          "text": "Zaxiralarni avtomatik boshqarish tizimining asosiy maqsadi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Mijozlar bilan telefon orqali muloqot qilish",
+            "Mahsulot dizaynini yaratish va tahrirlash",
+            "Tovarlar qoldigʻini nazorat qilish va buyurtma berish",
+            "Ishchilar maoshini hisoblab borish"
+          ]
+        },
+        {
+          "id": "qocik41b",
+          "text": "Elektron toʻlov tizimlarida xavfsizlikni taʼminlash uchun nima ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Shifrlash (Encryption) protokollari",
+            "Oddiy matnli ochiq xabarlar",
+            "Pochta orqali joʻnatmalar",
+            "Qogʻoz shaklidagi imzolar"
+          ]
+        },
+        {
+          "id": "qh3l9xlj",
+          "text": "Minimal qoldiq (Minimum stock) tushunchasi nimani anglatadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Yangi buyurtma berish kerak boʻlgan eng kam daraja",
+            "Tovarning yaroqlilik muddati",
+            "Ombordagi eng koʻp tovar miqdori",
+            "Omborni tozalash vaqti chegarasi"
+          ]
+        },
+        {
+          "id": "q7u7fj2z",
+          "text": "Elektron pul oʻtkazmalarining afzalliklaridan biri qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Komissiya haqining mutlaqo yoʻqligi",
+            "Internet aloqasi talab etilmasligi",
+            "Faqat cheklangan hududda ishlashi",
+            "Tezkorlik va vaqtni tejash"
+          ]
+        },
+        {
+          "id": "q9rg2dje",
+          "text": "Avtomatik zaxira boshqaruvida qanday ma'lumotlar tahlil qilinadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Ofis binosining umumiy maydoni",
+            "Kompyuter protsessorining quvvati",
+            "Xodimlar ishga kelib-ketish vaqti",
+            "Sotilish tezligi va qoldiq miqdori"
+          ]
+        },
+        {
+          "id": "qx712n8j",
+          "text": "Internet-banking (Internet banking) xizmatidan foydalanish uchun nima talab qilinadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Internet aloqasi va shaxsiy qurilma",
+            "Maxsus faks apparatiga ega boʻlish",
+            "Qogʻoz shaklida ariza topshirish",
+            "Faqat bank binosiga shaxsan borish"
+          ]
+        },
+        {
+          "id": "qs6wi9wx",
+          "text": "Zaxiralarni ortiqcha saqlashning asosiy kamchiligi nimada?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Internet tarmogʻi tezligining tushishi",
+            "Xodimlarning ishdan boʻshashiga olib kelishi",
+            "Kompyuterlarning doimiy qizib ketishi",
+            "Mablagʻning muzlab qolishi va saqlash xarajatlari"
+          ]
+        },
+        {
+          "id": "qiwwnt1p",
+          "text": "Plastik kartochkalar yordamida amalga oshiriladigan toʻlovlar qaysi turga kiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Elektron toʻlovlar (Electronic payments)",
+            "Anʼanaviy barter savdo turi",
+            "Naqd pul operatsiyalari turi",
+            "Qogʻoz hisob-kitob amaliyoti"
+          ]
+        },
+        {
+          "id": "quvnbmm0",
+          "text": "Zaxiralarni avtomatik boshqarish tizimi qaysi sohada eng koʻp qoʻllaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Savdo va logistika (Trade and logistics)",
+            "Qishloq xoʻjaligida qoʻl mehnatida",
+            "Arxitektura chizmalarini chizishda",
+            "Sanʼat va musiqa asarlarida"
+          ]
+        }
+      ]
+    }
+  }
+}
