@@ -1,0 +1,209 @@
+{
+  "created_at": "2026-12-16T10:46:55.810696+00:00",
+  "id": 79,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-91-dars-zk8x6",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 91-dars. HTML Matn Bezash",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 91-dars. HTML Matn Bezash: 4 ta Oson Teg (<b>, <i>, <br>, <hr>) va AI Orqali Web Sayt Yaratish",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "q40e15to",
+          "text": "Sun'iy intellektga beriladigan buyruq yoki so'rov nima deyiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "prompt",
+            "PROMPT",
+            "Prompt"
+          ],
+          "answer": "Prompt",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qxvkckv1",
+          "text": "Teglar va veb-sayt tushunchalarini moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "<b>",
+              "right": "Matnni qalin qilish"
+            },
+            {
+              "left": "<i>",
+              "right": "Matnni qiya qilish"
+            },
+            {
+              "left": "<br>",
+              "right": "Yangi qatorga o'tish"
+            },
+            {
+              "left": "<hr>",
+              "right": "Gorizontal chiziq"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qxufcnc4",
+          "text": "HTML tilida matnni qalin qilish uchun qaysi teg ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "<br>",
+            "<p>",
+            "<i>",
+            "<b>"
+          ]
+        },
+        {
+          "id": "qx9vpm9h",
+          "text": "Matnni qiya (kursiv) qilish uchun qaysi teg qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "<i>",
+            "<hr>",
+            "<b>",
+            "<br>"
+          ]
+        },
+        {
+          "id": "qxa3arx0",
+          "text": "Matnni keyingi qatorga ko'chirish uchun qaysi teg ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "<br>",
+            "<b>",
+            "<i>",
+            "<hr>"
+          ]
+        },
+        {
+          "id": "q0boaacr",
+          "text": "Sahifaga gorizontal chiziq tortish uchun qaysi teg qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "<i>",
+            "<hr>",
+            "<b>",
+            "<br>"
+          ]
+        },
+        {
+          "id": "qk7qefru",
+          "text": "Sun'iy intellektga beriladigan buyruq yoki so'rov nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Tag",
+            "Prompt",
+            "Layout",
+            "Render"
+          ]
+        },
+        {
+          "id": "q4awc0yz",
+          "text": "Veb-sayt sahifasining tuzilishi va maketi qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Tag",
+            "Render",
+            "Layout",
+            "Prompt"
+          ]
+        },
+        {
+          "id": "q2l9lm2y",
+          "text": "Kodlarni brauzerda tayyor ko'rinishga keltirish jarayoni nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Layout",
+            "Prompt",
+            "Tag",
+            "Render"
+          ]
+        },
+        {
+          "id": "qzvh5ng1",
+          "text": "HTML elementlarini belgilovchi maxsus buyruqlar nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Prompt",
+            "Render",
+            "Tag",
+            "Layout"
+          ]
+        }
+      ]
+    }
+  }
+}
