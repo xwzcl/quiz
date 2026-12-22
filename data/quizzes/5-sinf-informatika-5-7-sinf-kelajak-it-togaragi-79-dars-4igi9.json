@@ -1,0 +1,209 @@
+{
+  "created_at": "2026-12-02T10:35:32.697791+00:00",
+  "id": 54,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-79-dars-4igi9",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 79-dars. Neyrotarmoqlarda",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 79-dars. Neyrotarmoqlarda Reklama Brendiga Video Yaratish (Flow AI & Arena AI): Mahsulot taqdimoti, shaxsiy brend roligi va 5 ta reklama video promti",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "q4vnzw0c",
+          "text": "Neyrotarmoqlarda video yaratishda asosiy qadamlardan biri nima deb ataladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "render",
+            "RENDER",
+            "Render"
+          ],
+          "answer": "Render",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qv0n0pzn",
+          "text": "Atamalarni ularning vazifalariga moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Render",
+              "right": "Videoni yakuniy tayyorlash"
+            },
+            {
+              "left": "Prompt",
+              "right": "Sun'iy intellektga buyruq"
+            },
+            {
+              "left": "Timeline",
+              "right": "Kadrlar ketma-ketligi"
+            },
+            {
+              "left": "Sharpen",
+              "right": "Tasvir aniqligini oshirish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qvsi4m5i",
+          "text": "Neyrotarmoqlarda video yaratishda asosiy qadamlardan biri nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Copy",
+            "Delete",
+            "Render",
+            "Format"
+          ]
+        },
+        {
+          "id": "qamtswz4",
+          "text": "Flow AI va Arena AI dasturlarida sifatli natija olish uchun nima muhim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Mouse",
+            "Cable",
+            "Screen",
+            "Prompt"
+          ]
+        },
+        {
+          "id": "qe62kwhu",
+          "text": "Mahsulot taqdimotida vizual jozibadorlikni oshirish uchun qanday vosita ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Speaker",
+            "Battery",
+            "Filter",
+            "Keyboard"
+          ]
+        },
+        {
+          "id": "q96pm5ji",
+          "text": "Shaxsiy brendni rivojlantirishda nurning o'rni qanday atama bilan belgilanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Network",
+            "Storage",
+            "Lighting",
+            "Backup"
+          ]
+        },
+        {
+          "id": "q6drq10g",
+          "text": "Reklama videolarida kadrlar ketma-ketligini ta'minlovchi asosiy element nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Scanner",
+            "Router",
+            "Timeline",
+            "Printer"
+          ]
+        },
+        {
+          "id": "qr3oovkp",
+          "text": "Sun'iy intellekt yordamida videolarni qayta ishlash jarayoni qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Scrolling",
+            "Clicking",
+            "Dragging",
+            "Processing"
+          ]
+        },
+        {
+          "id": "q9h4q589",
+          "text": "Video sifatini yaxshilash va aniqlik kiritish uchun qaysi funksiya ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Zoom",
+            "Mute",
+            "Sharpen",
+            "Lock"
+          ]
+        },
+        {
+          "id": "qvgbiv7j",
+          "text": "Tayyor reklama videosini saqlash jarayoni qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Import",
+            "Export",
+            "Reset",
+            "Delete"
+          ]
+        }
+      ]
+    }
+  }
+}
