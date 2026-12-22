@@ -1,0 +1,224 @@
+{
+  "created_at": "2026-11-12T10:44:22.873343+00:00",
+  "id": 12,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-photopea-mcjee",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: Photopea: Yangi 4 ta usku",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: Photopea: Yangi 4 ta uskuna (G, U, E, C) va AI bilan o'yin kartochkasi yaratish",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "match": [
+        {
+          "id": "qqul1zrr",
+          "text": "Mavzu bo'yicha atamalar va ularning vazifalarini moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Crop (C)",
+              "right": "Tasvirni qirqish va o'lchamini o'zgartirish"
+            },
+            {
+              "left": "Eraser (E)",
+              "right": "Piksellarni o'chirish vositasi"
+            },
+            {
+              "left": "Gradient (G)",
+              "right": "Silliq rang o'tishini hosil qilish"
+            },
+            {
+              "left": "Shapes (U)",
+              "right": "Geometrik vektor shakllarni chizish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qq3euxs0",
+          "text": "Photopeadagi Crop (C) uskunasining asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Rangni tanlash",
+            "Matn qo'shish",
+            "Tasvir hajmini qirqish",
+            "Obyektni o'chirish"
+          ]
+        },
+        {
+          "id": "qqvgxvar",
+          "text": "Photopeadagi Eraser (E) uskunasi qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Chiziq chizish",
+            "Piksellarni o'chirish",
+            "Tasvirni aylantirish",
+            "Rangni to'ldirish"
+          ]
+        },
+        {
+          "id": "qq0mq4iw",
+          "text": "Photopeadagi Gradient (G) uskunasi nima maqsadda ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Kontur chizish",
+            "Silliq rang o'tishini yaratish",
+            "Tasvirni qirqish",
+            "Matn kiritish"
+          ]
+        },
+        {
+          "id": "qavkhsq5",
+          "text": "Photopeadagi U harfi qaysi vositalar guruhiga biriktirilgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Geometrik shakllar",
+            "O'lchov moslamalari",
+            "Mo'yqalamlar",
+            "Matn qatlamlari"
+          ]
+        },
+        {
+          "id": "q270inl7",
+          "text": "O'yin kartochkasini yaratishda sun'iy intellekt (AI) qanday yordam beradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Ovoz yozib olishda",
+            "Faylni saqlashda",
+            "Vizual g'oya va fon yaratishda",
+            "Faqat matn terishda"
+          ]
+        },
+        {
+          "id": "qcsuq90s",
+          "text": "Photopea qanday dastur hisoblanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Matn protsessori",
+            "Video montaj dasturi",
+            "Onlayn rasm muharriri",
+            "Brauzer o'yini"
+          ]
+        },
+        {
+          "id": "qahj2l2j",
+          "text": "Vektor shakllar bilan ishlashning afzalligi nimada?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Faqat mobil qurilmada ishlashi",
+            "Sifatini yo'qotmasdan kattalashtirish",
+            "Fayl hajmini oshirib yuborishi",
+            "Faqat qora-oq rangda bo'lishi"
+          ]
+        },
+        {
+          "id": "qw9aj68i",
+          "text": "O'yin kartochkasining asosiy tarkibiy qismi nima bo'lishi kerak?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Faqat uzun matn",
+            "Faqat qora fon",
+            "Fayl kengaytmasi",
+            "Sarlavha, rasm va qoida"
+          ]
+        },
+        {
+          "id": "q2vl0gca",
+          "text": "Eraser (E) ishlatilganda piksellar bilan nima sodir bo'ladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Yangi qatlam qo'shiladi",
+            "Piksellar shaffof yoki rangsiz bo'ladi",
+            "Dastur yopilib qoladi",
+            "Rasm hajmi kattalashadi"
+          ]
+        },
+        {
+          "id": "qy3lmg5k",
+          "text": "Gradient (G) vaqtida ranglar almashinuvi qanday boshqariladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Ovozli buyruq yordamida",
+            "Matn kiritish yo'li bilan",
+            "Faqat birgina tugma bilan",
+            "Rang nuqtalari va chiziq orqali"
+          ]
+        }
+      ]
+    }
+  }
+}
