@@ -1,0 +1,209 @@
+{
+  "created_at": "2026-12-11T10:28:31.097816+00:00",
+  "id": 69,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-87-dars-v93cf",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 87-dars. Viral AI Video E",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 87-dars. Viral AI Video Effektlari (Flow AI & Arena AI): 'O'yinchoqdan Real Hayotga' (Toy-to-Real) va 5 ta Trend Transformatsiya Promti",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "q4qoxwkg",
+          "text": "Flow AI platformasida video generatsiya qilish uchun nima kiritiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "prompt",
+            "PROMPT",
+            "Prompt"
+          ],
+          "answer": "Prompt",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qzryupzl",
+          "text": "Atamalarni ularning ta'riflari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Prompt",
+              "right": "Sun'iy intellektga beriladigan matnli buyruq"
+            },
+            {
+              "left": "Render",
+              "right": "Tayyor videoni qayta ishlab chiqarish"
+            },
+            {
+              "left": "Keyframe",
+              "right": "Harakat boshqariladigan asosiy kadr"
+            },
+            {
+              "left": "Layer",
+              "right": "Tasvir yoki video qatlami"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qhe8kcm6",
+          "text": "Toy-to-Real transformatsiyasining asosiy maqsadi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Videoni qisqartirish",
+            "Oyinchoqni jonga kiritish",
+            "Rasmni 3D qilish",
+            "Matnni ovozga aylantirish"
+          ]
+        },
+        {
+          "id": "qjuizqt6",
+          "text": "Flow AI platformasida video generatsiya qilish uchun nima kiritiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Falsafa",
+            "Musiqa",
+            "Prompt",
+            "Kod"
+          ]
+        },
+        {
+          "id": "qd50o5c4",
+          "text": "Arena AI vositasi asosan qaysi sohaga mo'ljallangan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Video effektlar",
+            "Buxgalteriya",
+            "Jadval tuzish",
+            "Matn tahriri"
+          ]
+        },
+        {
+          "id": "qkpz7co3",
+          "text": "Video tayyorlash jarayonida yakuniy natijani chiqarish jarayoni nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Upload",
+            "Save",
+            "Export",
+            "Render"
+          ]
+        },
+        {
+          "id": "q9j69fwd",
+          "text": "Transformatsiya promtlarida harakatni boshqarish uchun nima muhim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Aniqlik",
+            "Rangi",
+            "Hajmi",
+            "Uzunlik"
+          ]
+        },
+        {
+          "id": "qytfbkfs",
+          "text": "Video kadrlarini ketma-ketligini belgilovchi asosiy nuqtalar nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Layer",
+            "Keyframe",
+            "Filter",
+            "Timeline"
+          ]
+        },
+        {
+          "id": "qjbbzhqo",
+          "text": "Sun'iy intellekt videolarida tasvir qatlamlarini boshqarish qaysi tushuncha bilan bog'liq?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Render",
+            "Dataset",
+            "Prompt",
+            "Layer"
+          ]
+        },
+        {
+          "id": "q39455j9",
+          "text": "Viral video trendlarini yaratishda sun'iy intellektning qaysi imkoniyati muhim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "O'chirish",
+            "Saqlash",
+            "Generatsiya",
+            "Nashr"
+          ]
+        }
+      ]
+    }
+  }
+}
