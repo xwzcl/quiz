@@ -1,0 +1,239 @@
+{
+  "created_at": "2026-11-18T10:29:59.790659+00:00",
+  "id": 28,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-68-dars-8vjo6",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 68-dars. Photopea: 4 ta y",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 68-dars. Photopea: 4 ta yangi bilim (Pero — P, Deformatsiya — Warp, Smart Object, Yoritgich — Dodge/Burn) va 3D Mahsulot Mockup'i (Futbolka/Krujka) yaratish",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qwxzyv6e",
+          "text": "Photopea dasturida Qalamcha yoki Pero (Pen) vositasini faollashtirish uchun qaysi klavish ishlatiladi?",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "p"
+          ],
+          "answer": "P",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qk7qbh94",
+          "text": "Atamalarni ularning vazifalari bilan moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Pero (Pen)",
+              "right": "Aniq konturlar chizish"
+            },
+            {
+              "left": "Deformatsiya (Warp)",
+              "right": "Tasvirni egib shakl berish"
+            },
+            {
+              "left": "Smart Object",
+              "right": "Sifatni saqlab o'lchamni o'zgartirish"
+            },
+            {
+              "left": "Dodge/Burn",
+              "right": "Yoritish va qoraytirish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qgou7g40",
+          "text": "Photopea dasturida Qalamcha yoki Pero (Pen) vositasini faollashtirish uchun qaysi klavish ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "M",
+            "V",
+            "B",
+            "P"
+          ]
+        },
+        {
+          "id": "qeky2h9c",
+          "text": "Deformatsiya (Warp) vositasi qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Qatlamni butunlay o'chirish",
+            "Ranglarni oq-qora rangga o'tkazish",
+            "Tasvirni egish va shaklini o'zgartirish",
+            "Rasmni kesib olish"
+          ]
+        },
+        {
+          "id": "qa4lr94o",
+          "text": "Smart obyekt (Smart Object) qatlamining asosiy afzalligi nimada?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Faqat qora va oq rangda saqlash",
+            "Fayl hajmini oshirmaslik",
+            "Sifatini yo'qotmasdan o'lchamini o'zgartirish",
+            "Avtomatik ravishda matn qo'shish"
+          ]
+        },
+        {
+          "id": "q16hlg83",
+          "text": "Yoritgich (Dodge / Burn) vositalari nima maqsadda ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Yangi matn kiritish",
+            "Faqat fonni olib tashlash",
+            "Tasvirni aylantirish",
+            "Tasvir qismlarini yoritish yoki qoraytirish"
+          ]
+        },
+        {
+          "id": "qsos7wti",
+          "text": "3D Mahsulot Mockup'i (Futbolka yoki Krujka) yaratishdan asosiy maqsad nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Faylni internetga yuklash",
+            "Dizaynning real buyumda qanday ko'rinishini ko'rsatish",
+            "Hajmini 2D formatga o'tkazish",
+            "Faqat ranglarni o'zgartirish"
+          ]
+        },
+        {
+          "id": "q87fuhzj",
+          "text": "Photopea dasturi qayerda ishlaydigan grafik muharrir hisoblanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Faqat oflayn kompyuterda",
+            "Faqat maxsus fleeshkada",
+            "Faqat telefon ilovasi sifatida",
+            "Veb-brauzerda onlayn tarzda"
+          ]
+        },
+        {
+          "id": "qblbq6ek",
+          "text": "Qatlamni Smart obyektga (Smart Object) aylantirish uchun nima qilinadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Qatlam ustiga sichqonchaning o'ng tugmasini bosib tanlanadi",
+            "Delete tugmasi bosiladi",
+            "Faqat klaviaturadagi P tugmasi bosiladi",
+            "Fayl yopiladi"
+          ]
+        },
+        {
+          "id": "q6k1q931",
+          "text": "Mockup yaratishda Deformatsiya (Warp) nima uchun juda muhim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Faqat ranglarni tanlash uchun",
+            "Fonni kesib olish uchun",
+            "Matnni tarjima qilish uchun",
+            "Logotipni buyum egri chiziqlariga moslashtirish uchun"
+          ]
+        },
+        {
+          "id": "q2ua7o8t",
+          "text": "Pero (Pen) vositasi yordamida ekranda nima chiziladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Tayyor tayyor rasmlar",
+            "Faqat qattiq to'rtburchaklar",
+            "Oddiy yumaloq cho'tka izi",
+            "Aniq konturlar va egri chiziqlar"
+          ]
+        },
+        {
+          "id": "q0x8e4iv",
+          "text": "Dodge (Yoritgich) vositasi ishlatilganda tasvir qismi qanday o'zgaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Qorayadi va to'q tus oladi",
+            "Yorqinlashadi va oqartiriladi",
+            "Rangi ko'k rangga o'tadi",
+            "Butunlay yo'qoladi"
+          ]
+        }
+      ]
+    }
+  }
+}
