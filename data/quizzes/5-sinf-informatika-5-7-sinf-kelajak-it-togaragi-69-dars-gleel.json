@@ -1,0 +1,208 @@
+{
+  "created_at": "2026-11-19T10:22:09.893975+00:00",
+  "id": 29,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-69-dars-gleel",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 69-dars. Photopea: 4 ta y",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 69-dars. Photopea: 4 ta yangi bilim (Smudge — Barmoq, Blur/Sharpen, Rang almashtirgich, Fotofiltr) va Kinematografik Kinoposter yaratish",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qz1cvjc2",
+          "text": "Photopeadagi Smudge (Barmoq) vositasining asosiy vazifasi nima? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "smudge",
+            "tasvir ranglarini aralashtirib yuborish"
+          ],
+          "answer": "Smudge",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q3dubl4b",
+          "text": "Asboblar va ularning vazifalarini to'g'ri juftlang:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Smudge (Barmoq)",
+              "right": "Ranglarni aralashtirib yuborish"
+            },
+            {
+              "left": "Blur (Xiralashtirish)",
+              "right": "Tasvir detallarini silliqlash"
+            },
+            {
+              "left": "Sharpen (Tiniqlashtirish)",
+              "right": "Tasvirni aniqroq qilish"
+            },
+            {
+              "left": "Fotofiltr (Photo Filter)",
+              "right": "Rang tusini berish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qgk7dw5z",
+          "text": "Photopeadagi Smudge (Barmoq) vositasining asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Tasvir qismlarini butunlay o'chirish (Erase)",
+            "Tasvirni qora-oq rangga o'tkazish (Monochrome)",
+            "Tasvir o'lchamini kichraytirish (Resize)",
+            "Tasvir ranglarini aralashtirib yuborish (Smudge)"
+          ]
+        },
+        {
+          "id": "qmg5w7o2",
+          "text": "Blur (Blur) vositasi foto tasvirlarda qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Tasvir detallarini o'tkirlash va tiniqlashtirish",
+            "Tasvirni xiralashtirib, silliqlash (Blur)",
+            "Tasvirga ramka va matn qo'shish vositasi",
+            "Tasvir ranglarini butunlay teskari qilish"
+          ]
+        },
+        {
+          "id": "qw6ffexm",
+          "text": "Sharpen (Sharpen) vositasining asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Tasvir fonini butunlay oq rangga bo'yash",
+            "Tasvirga matn va effektlar kiritish",
+            "Tasvirni aylantirish va qirqish amali",
+            "Tasvirdagi xiralashgan qismlarni tiniqlashtirish (Sharpen)"
+          ]
+        },
+        {
+          "id": "qy8przx3",
+          "text": "Rang almashtirgich (Color Replacement) vositasi nima uchun ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Tasvirga yangi qatlam (Layer) qo'shish",
+            "Obyekt rangini boshqa rangga almashtirish (Color Replacement)",
+            "Tasvirning o'lchamini kattalashtirib berish",
+            "Tasvirni qora-oq formatga o'tkazish amali"
+          ]
+        },
+        {
+          "id": "qnusporq",
+          "text": "Fotofiltr (Photo Filter) vositasi tasvirga qanday ta'sir ko'rsatadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Tasvirni tarmoqqa yuklash uchun saqlash",
+            "Tasvirdagi keraksiz obyektlarni tozalash",
+            "Tasvirga ma'lum bir rang tusini berish (Photo Filter)",
+            "Tasvirning yorqinligini avtomatik oshirish"
+          ]
+        },
+        {
+          "id": "qapzwz6i",
+          "text": "Kinematografik kinoposter yaratishda nimalarga e'tibor beriladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Rasmlarni o'zgartirmasdan shunday qoldirishga",
+            "Matnlarni faqat kichik o'lchamda yozishga",
+            "Kompozitsiya va kino uslubidagi shriftlarga (Kinoposter)",
+            "Faqatgina qora va oq ranglardan foydalanishga"
+          ]
+        },
+        {
+          "id": "qlm075bl",
+          "text": "Photopea dasturi qaysi turdagi muharrir hisoblanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Faqat matnli hujjatlar yaratuvchi dastur",
+            "Video montaj qilish uchun mo'ljallangan ilova",
+            "Onlayn rastrli grafik muharrir (Photopea)",
+            "Uch o'lchamli 3D modellashtirish tizimi"
+          ]
+        },
+        {
+          "id": "qmam9fsa",
+          "text": "Photopeada qatlamlar (Layers) bilan ishlash nima beradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Barcha ranglarni avtomatik bir xil qilishni",
+            "Har bir elementni alohida tahrirlash imkonini (Layers)",
+            "Kompyuter tezligini sezilarli darajada oshirishni",
+            "Fayl hajmini iloji boricha kichik qilishni"
+          ]
+        }
+      ]
+    }
+  }
+}
