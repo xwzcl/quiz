@@ -1,0 +1,548 @@
+{
+  "created_at": "2026-12-16T05:58:35.035353+00:00",
+  "id": 78,
+  "slug": "10-sinf-ii-chorak-2-bsb-50-ball-2kajt",
+  "mode": "individual",
+  "title": "10-sinf II chorak 2-BSB [50 ball]",
+  "grade": null,
+  "subject": null,
+  "topic": null,
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "text",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qyd8p502",
+          "text": "Qamrov radiusi 150 metrgacha bo‘lgan kichik mobil tarmoq hududining nomini yozing (masalan: makroelement).",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "Pikoelement",
+            "piko",
+            "Piko"
+          ],
+          "answer": "pikoelement",
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qbcvld1f",
+          "text": "Tajribali mutaxassisning amaliy tajribasi va mulohazasiga asoslangan bilim turining nomini yozing (1 so‘z, masalan: haqiqiy).",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "Evristik",
+            "evristik bilim"
+          ],
+          "answer": "evristik",
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qgpztxj2",
+          "text": "1 Gbit/s gacha tezlikni ta’minlaydigan mobil aloqa avlodining qisqa nomini yozing (masalan: 2G).",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "4g"
+          ],
+          "answer": "4G",
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qq9g06hf",
+          "text": "Ekspert tizim qoidalarida shartni tekshiruvchi inglizcha kalit so‘zni yozing (masalan: THEN).",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "if"
+          ],
+          "answer": "IF",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qeo9eiws",
+          "text": "Mobil tarmoq qamrovi va avlodlarini moslashtiring",
+          "time": 20,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "150 m qamrov radiusi",
+              "right": "Pikoelement"
+            },
+            {
+              "left": "1,5 km qamrov radiusi",
+              "right": "Mikroelement"
+            },
+            {
+              "left": "5 km qamrov radiusi",
+              "right": "Makroelement"
+            },
+            {
+              "left": "Analogdan raqamliga o‘tish",
+              "right": "2G"
+            },
+            {
+              "left": "2 Mbit/s gacha tezlik",
+              "right": "3G"
+            },
+            {
+              "left": "1 Gbit/s gacha tezlik",
+              "right": "4G"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qmpsails",
+          "text": "Ekspert tizim qismlari va vazifalarini moslashtiring",
+          "time": 20,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Faktlar va qoidalar saqlanadigan joy",
+              "right": "Bilimlar bazasi"
+            },
+            {
+              "left": "Qoidalar asosida mulohaza yuritadi",
+              "right": "Xulosa chiqarish mexanizmi"
+            },
+            {
+              "left": "Foydalanuvchi bilan muloqot oynasi",
+              "right": "Foydalanuvchi interfeysi"
+            },
+            {
+              "left": "Natijaga qanday kelganini izohlaydi",
+              "right": "Tushuntirish tizimi"
+            },
+            {
+              "left": "Faktga asoslangan aniq ma’lumot",
+              "right": "Haqiqiy bilim"
+            },
+            {
+              "left": "Tajribaga asoslangan bilim",
+              "right": "Evristik bilim"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "q1x9ufq0",
+          "text": "Mobil tarmoqda bo‘linadigan radioqamrov hududlari nima deb ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Serverlar",
+            "Uyalar",
+            "Routerlar",
+            "Protokollar"
+          ]
+        },
+        {
+          "id": "qizirkyu",
+          "text": "Har bir uyaning markazida xabarlarni uzatuvchi va qabul qiluvchi qaysi qurilma joylashadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Modem",
+            "Bazaviy radiostansiya",
+            "Switch",
+            "Printer"
+          ]
+        },
+        {
+          "id": "qhp661lp",
+          "text": "Qamrov radiusi 150 m bo‘lgan mobil tarmoq hududi qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Makroelement",
+            "Mikroelement",
+            "Pikoelement",
+            "Nanoelement"
+          ]
+        },
+        {
+          "id": "qncwx8so",
+          "text": "Qamrov radiusi 1,5 km bo‘lgan mobil tarmoq hududi qaysi turga kiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Pikoelement",
+            "Mikroelement",
+            "Makroelement",
+            "Femtoelement"
+          ]
+        },
+        {
+          "id": "qitg1m7f",
+          "text": "Qamrov radiusi 5 km bo‘lgan katta hudud qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Pikoelement",
+            "Mikroelement",
+            "Makroelement",
+            "Lokoelement"
+          ]
+        },
+        {
+          "id": "qnmpvkwj",
+          "text": "Analogdan raqamli uzatishga o‘tish qaysi mobil aloqa avlodiga xos?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "1G",
+            "2G",
+            "3G",
+            "4G"
+          ]
+        },
+        {
+          "id": "q02zwe1j",
+          "text": "Internet, video va onlayn o‘yinlar hamda 2 Mbit/s gacha tezlik qaysi mobil avlodda paydo bo‘lgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "1G",
+            "2G",
+            "3G",
+            "4G"
+          ]
+        },
+        {
+          "id": "q1gnaayr",
+          "text": "1 Gbit/s gacha yuqori tezlikni ta’minlaydigan mobil aloqa avlodi qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "2G",
+            "3G",
+            "4G",
+            "1G"
+          ]
+        },
+        {
+          "id": "qzm9yq3m",
+          "text": "Bazaviy stansiyalar nima sababdan umumiy foydalanishdagi telekommunikatsiya xizmatlariga ulanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Faqat elektr olish uchun",
+            "Foydalanuvchilarni telekom xizmatlari va internetga ulash uchun",
+            "Faqat SMS o‘chirish uchun",
+            "Ekranni yoritish uchun"
+          ]
+        },
+        {
+          "id": "q7ktssci",
+          "text": "Maxsus konferensiya xonasidagi yuqori sifatli kamera butun guruhni ko‘rsatib, interaktiv muloqot qilinadigan uchrashuv qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Veb konferensiya",
+            "Videokonferensiya",
+            "Audio pochta",
+            "Forum"
+          ]
+        },
+        {
+          "id": "q7fz7btb",
+          "text": "Ishtirokchilarga link yuborilib, ular brauzer orqali virtual xonada taqdimotchining ekranidagi kontentni ko‘rishi nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Videokonferensiya",
+            "Veb konferensiya (vebinar)",
+            "Telefon qo‘ng‘irog‘i",
+            "Telegraf"
+          ]
+        },
+        {
+          "id": "qxvdafqh",
+          "text": "Veb konferensiyani tashkil etish uchun zarur bo‘lgan asosiy vositalar to‘plami qaysi javobda to‘g‘ri berilgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Printer va skaner",
+            "Kompyuter, internet, veb-kamera, mikrofon/quloqchin va brauzer",
+            "Faqat fleshka va proyektor",
+            "Faks va klaviatura"
+          ]
+        },
+        {
+          "id": "qrw1xno7",
+          "text": "Videokonferensiyaning asosiy afzalligi va kamchiligi qaysi javobda to‘g‘ri ko‘rsatilgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Arzon, lekin ovozsiz",
+            "Jonli va sifatli muloqot beradi, lekin maxsus jihoz va yuqori tezlikdagi internet talab qiladi",
+            "Internet shart emas",
+            "Faqat matn yoziladi"
+          ]
+        },
+        {
+          "id": "q2zmxqa8",
+          "text": "Ekspert tizimning asosiy maqsadi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Faqat o‘yin yaratish",
+            "Ma’lum sohada inson ekspertning qaror qabul qilish va muammo hal qilish qobiliyatini takrorlash",
+            "Fayllarni arxivlash",
+            "Matn terish"
+          ]
+        },
+        {
+          "id": "qyexdoc4",
+          "text": "Ekspert tizimlar qaysi sohalarda qo‘llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Tibbiy diagnostika, avtomobil diagnostikasi, telefon yordamchisi, qurilma nosozliklarini aniqlash",
+            "Faqat rasm chizishda",
+            "Faqat musiqa tinglashda",
+            "Faqat kalkulyatorda"
+          ]
+        },
+        {
+          "id": "qucu3ssy",
+          "text": "Ekspert tizimning asosiy afzalliklaridan biri qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "24/7 ishlaydi, charchamaydi va tez xulosa beradi",
+            "Doim xato qiladi",
+            "Elektrsiz ishlaydi",
+            "Faqat bitta savolga javob beradi"
+          ]
+        },
+        {
+          "id": "qe3a6bez",
+          "text": "Ekspert tizimning kamchiliklaridan biri qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Juda arzonligi",
+            "Yaratish va yangilash qimmat, sog‘lom fikr (hissiyot) yetishmaydi",
+            "Hech qachon ma’lumot saqlamaydi",
+            "Faqat internetda ishlaydi"
+          ]
+        },
+        {
+          "id": "qg2v1lai",
+          "text": "«Akkumulyator kuchlanishi 12 V» — bu ekspert tizimda qanday bilimga misol?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Evristik bilim",
+            "Haqiqiy (faktik) bilim",
+            "Yolg‘on ma’lumot",
+            "Grafik tasvir"
+          ]
+        },
+        {
+          "id": "q0mw0ztf",
+          "text": "«Tajribali usta xira faralar akkumulyator quvvati kamayganini bildiradi deb hisoblaydi» — bu qaysi bilim turi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Haqiqiy bilim",
+            "Evristik bilim (tajribaga asoslangan)",
+            "Matematik formula",
+            "Audio xabar"
+          ]
+        },
+        {
+          "id": "qd118nx6",
+          "text": "IF–THEN qoidalari ekspert tizimning qaysi qismida saqlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Foydalanuvchi interfeysida",
+            "Qoidalar bazasida (bilimlar bazasi tarkibida)",
+            "Ekran sozlamasida",
+            "Tarmoq kabelida"
+          ]
+        },
+        {
+          "id": "q5e2d2by",
+          "text": "«IF dvigatel ishga tushmasa AND faralar xira yonsa, THEN akkumulyator quvvati yetarli emas» — bu yerda IF nimani bildiradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Natijani",
+            "Shartni",
+            "Tavsiyani",
+            "Xatoni"
+          ]
+        },
+        {
+          "id": "qppygcs4",
+          "text": "Bilimlar bazasidagi qoidalardan foydalanib, zanjirli mulohaza va xulosa chiqaradigan qism nima deyiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Xulosa chiqarish mexanizmi (Inference engine)",
+            "Tushuntirish tizimi",
+            "Printer",
+            "Klaviatura"
+          ]
+        },
+        {
+          "id": "qiyrizvw",
+          "text": "Ekspert tizimda foydalanuvchi bilan muloqot qiladigan, savol kiritish va tashxisni ko‘rsatadigan qism qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Qoidalar bazasi",
+            "Foydalanuvchi interfeysi",
+            "Bazaviy stansiya",
+            "Modem"
+          ]
+        },
+        {
+          "id": "qkvj9j15",
+          "text": "Ekspert tizimda natijaga qanday erishilganini foydalanuvchiga tushuntirib beradigan qism qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Tushuntirish tizimi",
+            "Pikoelement",
+            "Veb-kamera",
+            "Skaner"
+          ]
+        }
+      ]
+    }
+  }
+}
