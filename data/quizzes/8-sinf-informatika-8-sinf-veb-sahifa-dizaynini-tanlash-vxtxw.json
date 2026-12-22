@@ -1,0 +1,236 @@
+{
+  "created_at": "2026-12-01T06:09:00.993339+00:00",
+  "id": 50,
+  "slug": "8-sinf-informatika-8-sinf-veb-sahifa-dizaynini-tanlash-vxtxw",
+  "mode": "individual",
+  "title": "informatika · 8-sinf · 8-sinf: Veb-sahifa dizaynini tanlash ularni boshqarish. R",
+  "grade": 8,
+  "subject": "informatika",
+  "topic": "8-sinf: Veb-sahifa dizaynini tanlash ularni boshqarish. Ranglar (19-bet)",
+  "book_title": "8-sinf-informatika-cambridge.json",
+  "book_file": "8-sinf-informatika-cambridge.json",
+  "page_from": 19,
+  "page_to": 65,
+  "source": "yillik",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qpkk525f",
+          "text": "Scratchda tanlash bloklari qaysi menyuda joylashgan? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "control",
+            "CONTROL",
+            "Control"
+          ],
+          "answer": "Control",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qnwse53n",
+          "text": "Atamalar va ularning vazifalarini moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Tanlash",
+              "right": "Nimani bajarishga qaror qilish uchun savoldan foydalanish"
+            },
+            {
+              "left": "Operator",
+              "right": "Ikkita qiymat yoki o'zgaruvchilar orasida ishlatiladigan buyruq"
+            },
+            {
+              "left": "Tekshirish",
+              "right": "Kiritilgan ma'lumotlar asosli yoki o'rnatilgan chegaralar doirasida ekanini tekshirish"
+            },
+            {
+              "left": "Kostyumlar",
+              "right": "Spraytning o'zaro almashtirib turadigan bir necha xil tasvirlari"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        },
+        {
+          "id": "qm5c2exq",
+          "text": "Tushunchalarni moslashtiring",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "RGB",
+              "right": "Ekran ranglar modeli"
+            },
+            {
+              "left": "CMYK",
+              "right": "Bosma ranglar modeli"
+            },
+            {
+              "left": "Kontrast",
+              "right": "Ranglar farqi"
+            },
+            {
+              "left": "Palette",
+              "right": "Ranglar to'plami"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qtprhjk7",
+          "text": "Scratchda tanlash bloklari qaysi menyuda joylashgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Variables menyusida",
+            "Control menyusida",
+            "Sensing menyusida",
+            "Looks menyusida"
+          ]
+        },
+        {
+          "id": "qrmou5y6",
+          "text": "Sprayt biror rangga tegganini aniqlash uchun qaysi menyu tanlanishi kerak?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Control menyusi",
+            "Looks menyusi",
+            "Variables menyusi",
+            "Sensing menyusi"
+          ]
+        },
+        {
+          "id": "qv7zl5tf",
+          "text": "Foydalanuvchi Scratchga ma'lumot kiritishi uchun qaysi blok ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Say bloki",
+            "Ask and wait bloki",
+            "If bloki",
+            "Forever bloki"
+          ]
+        },
+        {
+          "id": "qi07aogt",
+          "text": "Taymer bloklari Scratchda qaysi menyuda joylashgan?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Variables menyusida",
+            "Looks menyusida",
+            "Sensing menyusida",
+            "Control menyusida"
+          ]
+        },
+        {
+          "id": "qy5k89p7",
+          "text": "Yangi kostyum qo'shish uchun sprayt ustiga bosib qaysi bo'limni tanlash lozim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Variables",
+            "Sensing",
+            "Control",
+            "Costumes"
+          ]
+        },
+        {
+          "id": "q9p0q2eh",
+          "text": "Eng keng tarqalgan tanlash operatori qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "answer operatori",
+            "forever operatori",
+            "if operatori",
+            "timer operatori"
+          ]
+        },
+        {
+          "id": "qgsireta",
+          "text": "Veb-sahifa dizaynida ranglarni tanlash va ularni boshqarish qaysi modelga asoslanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Text modeli",
+            "CMYK modeli",
+            "RGB modeli",
+            "Vector modeli"
+          ]
+        },
+        {
+          "id": "qp6hbldo",
+          "text": "Veb-sahifa ranglar gammasini tanlashda qaysi muhim tamoyilga amal qilinadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Kontrastlik",
+            "Tezlik",
+            "Og'irlik",
+            "Hajmlilik"
+          ]
+        }
+      ]
+    }
+  }
+}
