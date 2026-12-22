@@ -1,0 +1,239 @@
+{
+  "created_at": "2026-11-21T10:21:51.780715+00:00",
+  "id": 34,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-71-dars-9torg",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 71-dars. Neyrotarmoqlar: ",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 71-dars. Neyrotarmoqlar: Shaxsiy Brend Reklama Fotosurati (Personalized Commercial Photography) va 4 ta Professional Promt",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qbcyq7xf",
+          "text": "Personalized Commercial Photography jarayonida asosiy maqsad nima? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "shaxsiy"
+          ],
+          "answer": "Shaxsiy",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q8s2p5uv",
+          "text": "Mavzu bo'yicha asosiy tushunchalarni moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Prompt",
+              "right": "Buyruq matni"
+            },
+            {
+              "left": "Render",
+              "right": "Tasvirni chiqarish"
+            },
+            {
+              "left": "Dataset",
+              "right": "Ma'lumotlar bazasi"
+            },
+            {
+              "left": "Midjourney",
+              "right": "Neyrotarmoq vositasi"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qcy0bq29",
+          "text": "Personalized Commercial Photography jarayonida asosiy maqsad nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Matnli fayllarni tahrirlash",
+            "Shaxsiy brendni targ'ib qilish",
+            "Faqat tabiiy manzara olish",
+            "Video montaj qilish"
+          ]
+        },
+        {
+          "id": "qt1xo4h0",
+          "text": "Professional reklamada qanday prompt turi keng qo'llaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Faqat qora rang",
+            "Aniq vizual tavsif",
+            "Tasodifiy raqamlar",
+            "Bo'sh maydon"
+          ]
+        },
+        {
+          "id": "qwn2wf67",
+          "text": "Neyrotarmoqlar yordamida yaratilgan surat qanday nomlanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Skanerlangan hujjat",
+            "Oddiy chizma",
+            "Vektorli ikonka",
+            "Generativ tasvir"
+          ]
+        },
+        {
+          "id": "qhsl2op9",
+          "text": "Shaxsiy brend reklamasi uchun yorug'lik qanday bo'lishi kerak?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Xira chiroq",
+            "Miltillovchi",
+            "To'liq qorong'i",
+            "Studio yoritish"
+          ]
+        },
+        {
+          "id": "qr4efn1r",
+          "text": "Reklama fotosuratida Dataset nima vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Internet tezligi",
+            "Ma'lumotlar to'plami",
+            "Faqat ovoz yozish",
+            "Ekran o'lchami"
+          ]
+        },
+        {
+          "id": "qv5m5x0y",
+          "text": "Sun'iy intellekt grafikasida Render jarayoni nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Faylni o'chirish",
+            "Matnni o'qish",
+            "Tayyor tasvirni hosil qilish",
+            "Rangni olib tashlash"
+          ]
+        },
+        {
+          "id": "q1rjkgar",
+          "text": "Commercial photography uchun qaysi vosita mos keladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Paint",
+            "Calculator",
+            "Midjourney",
+            "Notepad"
+          ]
+        },
+        {
+          "id": "qqgo4mjl",
+          "text": "Prompt yozishda asosiy qoida nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Faqat bitta so'z",
+            "Aniqlik va tafsilot",
+            "Matnsiz bo'lishi",
+            "Raqamlar ketma-ketligi"
+          ]
+        },
+        {
+          "id": "q050ubo0",
+          "text": "Shaxsiy brend uchun portret suratda nima muhim?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Blur effekt",
+            "Professional qiyofa",
+            "Faqat fon rangi",
+            "Eski uslub"
+          ]
+        },
+        {
+          "id": "q198oka8",
+          "text": "Neyrotarmoqlar yordamida shaxsiy brend yaratishda nima afzallik beradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Sezilarli xarajat",
+            "Qog'oz sarfi",
+            "Tezlik va sifat",
+            "Murakkablik"
+          ]
+        }
+      ]
+    }
+  }
+}
