@@ -1,0 +1,208 @@
+{
+  "created_at": "2026-11-16T10:46:58.410781+00:00",
+  "id": 21,
+  "slug": "5-sinf-informatika-5-7-sinf-kelajak-it-togaragi-66-dars-rrtg9",
+  "mode": "individual",
+  "title": "informatika · 5-sinf · 5–7-sinf: Kelajak IT to'garagi: 66-dars. Photopea: 4 ta y",
+  "grade": 5,
+  "subject": "informatika",
+  "topic": "5–7-sinf: Kelajak IT to'garagi: 66-dars. Photopea: 4 ta yangi bilim (_a_ Qatlamlar, Freym tezligi — ms, Sprite fazalari, GIF Eksport) va Telegram uchun Harakatlanuvchi Stiker (GIF) yaratish",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "togarak",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "q8skndmc",
+          "text": "Fotopea dasturida harakatlanuvchi animatsiya qismlari qanday ataladi? (Javobni inglizcha bitta so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "layers",
+            "qatlamlar"
+          ],
+          "answer": "Layers",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "qwdrgovj",
+          "text": "Atamalarni ularning ma'nolari bilan moslashtiring:",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Freym tezligi",
+              "right": "Millisekund (ms)"
+            },
+            {
+              "left": "Qatlamlar",
+              "right": "Layers"
+            },
+            {
+              "left": "Sprite fazalari",
+              "right": "Harakat ketma-ketligi"
+            },
+            {
+              "left": "Stiker formati",
+              "right": "GIF"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qb37aw9k",
+          "text": "Photopea dasturida animatsiya freymlari tezligi qaysi birlikda belgilanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Sekundlarda (s)",
+            "Kilohertzda (kHz)",
+            "Minutlarda (min)",
+            "Millisekundlarda (ms)"
+          ]
+        },
+        {
+          "id": "qohvl81c",
+          "text": "Fotopea dasturida harakatlanuvchi animatsiya qismlari qanday ataladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Qatlamlar (Layers)",
+            "Konturlar (Contours)",
+            "Filtrlar (Filters)",
+            "Naqshlar (Patterns)"
+          ]
+        },
+        {
+          "id": "qxxlqr54",
+          "text": "Sprite fazalari deganda nima tushuniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Harakat fazalarining ketma-ketligi",
+            "Fayl hajmini kichraytirish",
+            "Matn qo'shish usuli",
+            "Ranglar palitrasi"
+          ]
+        },
+        {
+          "id": "q50dfnab",
+          "text": "Telegram uchun tayyorlangan harakatlanuvchi stiker qaysi formatda saqlanishi kerak?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "JPEG formati",
+            "TXT formati",
+            "BMP formati",
+            "GIF formati"
+          ]
+        },
+        {
+          "id": "qunm4uej",
+          "text": "Photopea dasturida animatsiyani saqlash uchun qaysi menyudan foydalaniladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Eksport (Export as)",
+            "Ko'rinish (View)",
+            "Tahrirlash (Edit)",
+            "Oyna (Window)"
+          ]
+        },
+        {
+          "id": "qyi7dvj6",
+          "text": "Qatlamlar (Layers) paneli Photopea dasturida odatda qayerda joylashgan bo'ladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Yuqori menyuda",
+            "Ekran o'rtasida",
+            "Fayl ichida",
+            "O'ng pastki qismda"
+          ]
+        },
+        {
+          "id": "qpnsw6xj",
+          "text": "Animatsiyada freym tezligi (ms) qiymati qancha kichik bo'lsa, harakat shuncha...",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "to'xtab qoladi",
+            "tezlashadi",
+            "o'zgarmaydi",
+            "sekinlashadi"
+          ]
+        },
+        {
+          "id": "qs4lmfzr",
+          "text": "Photopea qanday turdagi dastur hisoblanadi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Onlayn grafik muharrir",
+            "Video montaj dasturi",
+            "O'yin yaratish muhiti",
+            "Faqat matn muharriri"
+          ]
+        }
+      ]
+    }
+  }
+}
