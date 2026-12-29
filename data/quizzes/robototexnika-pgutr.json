@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-12-29T13:19:17.322374+00:00",
+  "id": 83,
+  "slug": "robototexnika-pgutr",
+  "mode": "individual",
+  "title": "Robototexnika",
+  "grade": null,
+  "subject": null,
+  "topic": "Robototexnika",
+  "book_title": null,
+  "book_file": null,
+  "page_from": null,
+  "page_to": null,
+  "source": "topic",
+  "teacher_email": "obidbekqobilov@gmail.com",
+  "topic_id": null,
+  "slot_template": [
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "buttons",
+    "type",
+    "match"
+  ],
+  "questions": {
+    "bank": {
+      "type": [
+        {
+          "id": "qbb0jjt7",
+          "text": "Robototexnikada dasturlash uchun qaysi tillar ko'p ishlatiladi? (Javobni bitta inglizcha so‘z bilan yozing)",
+          "time": 20,
+          "type": "type",
+          "image": "",
+          "accept": [
+            "python",
+            "PYTHON",
+            "Python"
+          ],
+          "answer": "Python",
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "match": [
+        {
+          "id": "q77egm0v",
+          "text": "Robototexnika tushunchalarini ularning vazifalari bilan moslashtiring.",
+          "time": 40,
+          "type": "match",
+          "image": "",
+          "pairs": [
+            {
+              "left": "Sensor",
+              "right": "Ma'lumot yig'ish"
+            },
+            {
+              "left": "Aktuator",
+              "right": "Harakat yaratish"
+            },
+            {
+              "left": "Mikrokontroller",
+              "right": "Buyruqlarni qayta ishlash"
+            },
+            {
+              "left": "Manipulator",
+              "right": "Ob'ektlarni ko'chirish"
+            }
+          ],
+          "points": 1000,
+          "explain": ""
+        }
+      ],
+      "buttons": [
+        {
+          "id": "qv1bcjli",
+          "text": "Robototexnikada sensorlarning asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Mexanik kuchni oshirish",
+            "Elektr energiyasini tejash",
+            "Atrof-muhitni o'lchash",
+            "Dasturni tezlashtirish"
+          ]
+        },
+        {
+          "id": "qvw2f6bs",
+          "text": "Arduino platasining asosiy mikrokontrolleri qaysi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 3,
+          "explain": "",
+          "options": [
+            "Windows 10",
+            "Intel Core i7",
+            "Raspberry Pi",
+            "ATmega328P"
+          ]
+        },
+        {
+          "id": "qyo0iv6i",
+          "text": "Robot harakatlanishi uchun nima zarur?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Ijro etuvchi mexanizm",
+            "Internet tarmog'i",
+            "Ovoz kuchaytirgich",
+            "Faqat ekran"
+          ]
+        },
+        {
+          "id": "qkmmmsup",
+          "text": "Aktuatorlar robototexnikada qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Harakatni amalga oshiradi",
+            "Elektrni o'chiradi",
+            "Ma'lumotlarni saqlaydi",
+            "Rangni aniqlaydi"
+          ]
+        },
+        {
+          "id": "q5qpwlsh",
+          "text": "Gyroskop sensorining asosiy vazifasi nima?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Masofani aniqlash",
+            "Yorug'likni o'lchash",
+            "Burchak tezligini o'lchash",
+            "Haroratni o'lchash"
+          ]
+        },
+        {
+          "id": "q7ismpvr",
+          "text": "Ultratovushli masofa o'lchagich qanday ishlaydi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 1,
+          "explain": "",
+          "options": [
+            "Issiqlik nurlanishi bilan",
+            "Aks-sado yordamida",
+            "Bosimni o'lchash orqali",
+            "Magnit maydoni orqali"
+          ]
+        },
+        {
+          "id": "qhexdt23",
+          "text": "Robototexnikada dasturlash uchun qaysi tillar ko'p ishlatiladi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Faqat HTML",
+            "Photoshop",
+            "C++ va Python",
+            "Microsoft Word"
+          ]
+        },
+        {
+          "id": "q9tq0sok",
+          "text": "Manipulator robot qanday vazifani bajaradi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 2,
+          "explain": "",
+          "options": [
+            "Faqat ma'lumot o'qish",
+            "Ovoz yozib olish",
+            "Buyumlarni ko'tarib ko'chirish",
+            "Internetga ulanish"
+          ]
+        },
+        {
+          "id": "qd4bepox",
+          "text": "Autonom robotlar qanday ishlaydi?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Mustaqil qaror qabul qiladi",
+            "Faqat pultdan boshqariladi",
+            "Simga bog'langan holda",
+            "Faqat quvvat olib turadi"
+          ]
+        },
+        {
+          "id": "qcgfa5r2",
+          "text": "Servodvigatelning oddiy dvigateldan asosiy farqi nimada?",
+          "time": 20,
+          "type": "buttons",
+          "image": "",
+          "points": 1000,
+          "correct": 0,
+          "explain": "",
+          "options": [
+            "Aniq burchak ostida buriladi",
+            "Faqat tez aylanadi",
+            "Elektr iste'mol qilmaydi",
+            "Quvvati juda past"
+          ]
+        }
+      ]
+    }
+  }
+}
